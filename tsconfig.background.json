@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./dist/markspace/browser",
+    "types": ["chrome"]
+  },
+  "include": ["src/background/**/*.ts"]
+}
