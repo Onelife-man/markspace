@@ -1,8 +1,9 @@
 // @ts-check
 import eslint from "@eslint/js";
+import sheriff from "@softarc/eslint-plugin-sheriff";
+import angular from "angular-eslint";
 import { defineConfig } from "eslint/config";
 import tseslint from "typescript-eslint";
-import angular from "angular-eslint";
 
 export default defineConfig([
   {
@@ -35,10 +36,11 @@ export default defineConfig([
   },
   {
     files: ["**/*.html"],
-    extends: [
-      angular.configs.templateRecommended,
-      angular.configs.templateAccessibility,
-    ],
+    extends: [angular.configs.templateRecommended, angular.configs.templateAccessibility],
     rules: {},
-  }
+  },
+  {
+    files: ["**/*.ts"],
+    extends: [sheriff.configs.all],
+  },
 ]);
