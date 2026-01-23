@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Markspace",
+    "description": "Extension name."
+  },
+  "extDesc": {
+    "message": "Spatial memory bookmark manager. Visual organization with Pages → Columns → Groups hierarchy. Always free, open source, privacy first.",
+    "description": "Extension description."
+  },
+  "authorName": {
+    "message": "Onelife-man",
+    "description": "Author name."
+  }
+}
