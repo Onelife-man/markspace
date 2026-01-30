@@ -1,14 +1,22 @@
 {
-  "extName": {
-    "message": "Markspace",
-    "description": "Назва розширення."
+  "author": {
+    "message": "Onelife-man",
+    "description": "Ім'я автора."
   },
   "extDesc": {
     "message": "Менеджер закладок просторової пам'яті. Візуальна організація з ієрархією Сторінки → Стовпці → Групи. Завжди безкоштовно, з відкритим кодом, конфіденційність понад усе.",
     "description": "Опис розширення."
   },
-  "authorName": {
-    "message": "Onelife-man",
-    "description": "Ім'я автора."
+  "extName": {
+    "message": "Markspace",
+    "description": "Назва розширення."
+  },
+  "shortName": {
+    "message": "Markspace",
+    "description": "Коротка назва розширення."
+  },
+  "popupDefaultTitle": {
+    "message": "Markspace",
+    "description": "Значення за замовчуванням назви вікна."
   }
 }
