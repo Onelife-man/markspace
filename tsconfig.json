@@ -16,7 +16,8 @@
     "module": "preserve",
     "baseUrl": "./",
     "paths": {
-      "@app/types/*": ["./src/app/types/*"]
+      "@app/types/*": ["./src/app/types/*"],
+      "@app/utils/*": ["./src/app/utils/*"]
     }
   },
   "angularCompilerOptions": {
