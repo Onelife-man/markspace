@@ -1,3 +1,5 @@
+export { BookmarksFacade } from "./bookmarks-facade";
+
 export { BookmarksDomainEffects } from "./+state/bookmarks-domain.effects";
 export { bookmarksDomainFeature } from "./+state/bookmarks-domain.reducer";
 

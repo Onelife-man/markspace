@@ -1,4 +1,5 @@
 export {
+  BookmarksFacade,
   BookmarksDomainEffects,
   PagesEffects,
   ColumnsEffects,
