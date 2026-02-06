@@ -1,0 +1,35 @@
+<div class="navigation__wrap">
+  <nav class="navigation">
+    <div class="navigation__pages">
+      @if (pages(); as pages) {
+        <ul class="navigation__list list">
+          @for (page of pages; track page.id) {
+            <li class="list__item">
+              <a
+                class="list__link"
+                [routerLink]="['/', 'newtab', 'page', page.id]"
+                [routerLinkActive]="'list__link--active'"
+                [routerLinkActiveOptions]="{ exact: true }"
+                >{{ page.title }}</a
+              >
+            </li>
+          }
+        </ul>
+      }
+
+      <button class="navigation__add-page" (click)="addPage()">
+        <span>+</span>
+      </button>
+    </div>
+
+    <div class="navigation__actions">
+      <ul class="navigation__list list">
+        <li class="list__item">
+          <a class="list__link" [routerLink]="['/settings']">
+            <span class="">Налаштування</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</div>
