@@ -37,5 +37,8 @@ export const bookmarksDomainFeature = createFeature({
   }),
 });
 
-export const { selectLoading, selectLoaded, selectError } = bookmarksDomainFeature;
-export const fromGroupsDomain = { bookmarksDomainFeature, selectLoading, selectLoaded, selectError };
+export const fromGroupsDomain = {
+  selectLoading: bookmarksDomainFeature.selectLoading,
+  selectLoaded: bookmarksDomainFeature.selectLoaded,
+  selectError: bookmarksDomainFeature.selectError,
+};
