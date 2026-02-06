@@ -84,6 +84,18 @@
                 }
               }
             },
+            "chrome-development": {
+              "outputPath": "dist/chrome",
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            },
+            "firefox-development": {
+              "outputPath": "dist/firefox",
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            },
             "production": {
               "budgets": [
                 {
