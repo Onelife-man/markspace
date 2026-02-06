@@ -135,6 +135,9 @@ importers:
       stylelint-config-standard:
         specifier: ^40.0.0
         version: 40.0.0(stylelint@17.0.0(typescript@5.9.3))
+      stylelint-config-tailwindcss:
+        specifier: ^1.0.1
+        version: 1.0.1(stylelint@17.0.0(typescript@5.9.3))(tailwindcss@4.1.18)
       stylelint-order:
         specifier: ^7.0.1
         version: 7.0.1(stylelint@17.0.0(typescript@5.9.3))
@@ -4076,6 +4079,12 @@ packages:
     engines: {node: '>=20.19.0'}
     peerDependencies:
       stylelint: ^17.0.0
+
+  stylelint-config-tailwindcss@1.0.1:
+    resolution: {integrity: sha512-IeIMivgaB1kxPBgllMzBqyv0g61IwFxxZKo/fDDelfZ/JtPPlSBT04VuOCslk6PIaq5GQvdRnHOP1K3HpxSkeg==}
+    peerDependencies:
+      stylelint: '>=13.13.1'
+      tailwindcss: '>=2.2.16'
 
   stylelint-order@7.0.1:
     resolution: {integrity: sha512-GWPei1zBVDDjxM+/BmcSCiOcHNd8rSqW6FUZtqQGlTRpD0Z5nSzspzWD8rtKif5KPdzUG68DApKEV/y/I9VbTw==}
@@ -8525,6 +8534,11 @@ snapshots:
     dependencies:
       stylelint: 17.0.0(typescript@5.9.3)
       stylelint-config-recommended: 18.0.0(stylelint@17.0.0(typescript@5.9.3))
+
+  stylelint-config-tailwindcss@1.0.1(stylelint@17.0.0(typescript@5.9.3))(tailwindcss@4.1.18):
+    dependencies:
+      stylelint: 17.0.0(typescript@5.9.3)
+      tailwindcss: 4.1.18
 
   stylelint-order@7.0.1(stylelint@17.0.0(typescript@5.9.3)):
     dependencies:
