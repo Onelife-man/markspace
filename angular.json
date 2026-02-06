@@ -16,6 +16,10 @@
         },
         "@schematics/angular:service": {
           "type": "service"
+        },
+        "@schematics/angular:resolver": {
+          "typeSeparator": ".",
+          "functional": false
         }
       },
       "root": "",
