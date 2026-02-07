@@ -1,7 +1,7 @@
 import { GroupsActions } from "./groups.actions";
 import { Group } from "@app/types/index";
 import { EntityState, EntityAdapter, createEntityAdapter } from "@ngrx/entity";
-import { createFeature, createReducer, createSelector, on } from "@ngrx/store";
+import { createFeature, createReducer, on } from "@ngrx/store";
 
 export const groupsFeatureKey = "groups";
 
@@ -33,9 +33,8 @@ export const reducer = createReducer(
 export const groupsFeature = createFeature({
   name: groupsFeatureKey,
   reducer,
-  extraSelectors: selectors => ({
-    ...adapter.getSelectors(selectors.selectGroupsState),
-    selectGroupById: (id: string) => createSelector(selectors.selectEntities, entities => entities[id]),
+  extraSelectors: ({ selectGroupsState }) => ({
+    ...adapter.getSelectors(selectGroupsState),
   }),
 });
 
@@ -47,5 +46,4 @@ export const fromGroups = {
   selectLoading: groupsFeature.selectLoading,
   selectLoaded: groupsFeature.selectLoaded,
   selectError: groupsFeature.selectError,
-  selectGroupById: groupsFeature.selectGroupById,
 };

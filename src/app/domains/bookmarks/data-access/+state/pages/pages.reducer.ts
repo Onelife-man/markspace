@@ -1,7 +1,7 @@
 import { PagesActions } from "./pages.actions";
 import { Page } from "@app/types/index";
 import { EntityState, EntityAdapter, createEntityAdapter } from "@ngrx/entity";
-import { createFeature, createReducer, createSelector, on } from "@ngrx/store";
+import { createFeature, createReducer, on } from "@ngrx/store";
 
 export const pagesFeatureKey = "pages";
 
@@ -31,7 +31,6 @@ export const pagesFeature = createFeature({
   reducer,
   extraSelectors: selectors => ({
     ...adapter.getSelectors(selectors.selectPagesState),
-    selectPageById: (id: string) => createSelector(selectors.selectEntities, entities => entities[id]),
   }),
 });
 
@@ -43,5 +42,4 @@ export const fromPages = {
   selectLoading: pagesFeature.selectLoading,
   selectLoaded: pagesFeature.selectLoaded,
   selectError: pagesFeature.selectError,
-  selectPageById: pagesFeature.selectPageById,
 };

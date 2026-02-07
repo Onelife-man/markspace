@@ -1,7 +1,7 @@
 import { ColumnsActions } from "./columns.actions";
 import { Column } from "@app/types/index";
 import { EntityState, EntityAdapter, createEntityAdapter } from "@ngrx/entity";
-import { createFeature, createReducer, createSelector, on } from "@ngrx/store";
+import { createFeature, createReducer, on } from "@ngrx/store";
 
 export const columnsFeatureKey = "columns";
 
@@ -29,9 +29,8 @@ export const reducer = createReducer(
 export const columnsFeature = createFeature({
   name: columnsFeatureKey,
   reducer,
-  extraSelectors: selectors => ({
-    ...adapter.getSelectors(selectors.selectColumnsState),
-    selectColumnById: (id: string) => createSelector(selectors.selectEntities, entities => entities[id]),
+  extraSelectors: ({ selectColumnsState }) => ({
+    ...adapter.getSelectors(selectColumnsState),
   }),
 });
 
@@ -43,5 +42,4 @@ export const fromColumns = {
   selectLoading: columnsFeature.selectLoading,
   selectLoaded: columnsFeature.selectLoaded,
   selectError: columnsFeature.selectError,
-  selectColumnById: columnsFeature.selectColumnById,
 };

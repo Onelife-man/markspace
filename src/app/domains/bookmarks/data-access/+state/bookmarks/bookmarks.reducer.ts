@@ -1,7 +1,7 @@
 import { BookmarksActions } from "./bookmarks.actions";
 import { Bookmark } from "@app/types/index";
 import { EntityState, EntityAdapter, createEntityAdapter } from "@ngrx/entity";
-import { createFeature, createReducer, createSelector, on } from "@ngrx/store";
+import { createFeature, createReducer, on } from "@ngrx/store";
 
 export const bookmarksFeatureKey = "bookmarks";
 
@@ -53,14 +53,8 @@ export const reducer = createReducer(
 export const bookmarksFeature = createFeature({
   name: bookmarksFeatureKey,
   reducer,
-  extraSelectors: selectors => ({
-    ...adapter.getSelectors(selectors.selectBookmarksState),
-    loading: selectors.selectLoading,
-    loaded: selectors.selectLoaded,
-    error: selectors.selectError,
-    selectBookmarks: (ids: string[]) =>
-      createSelector(selectors.selectEntities, entities => ids.map(id => entities[id])),
-    selectBookmarkById: (id: string) => createSelector(selectors.selectEntities, entities => entities[id]),
+  extraSelectors: ({ selectBookmarksState }) => ({
+    ...adapter.getSelectors(selectBookmarksState),
   }),
 });
 
@@ -72,6 +66,4 @@ export const fromBookmarks = {
   selectLoading: bookmarksFeature.selectLoading,
   selectLoaded: bookmarksFeature.selectLoaded,
   selectError: bookmarksFeature.selectError,
-  selectBookmarks: bookmarksFeature.selectBookmarks,
-  selectBookmarkById: bookmarksFeature.selectBookmarkById,
 };

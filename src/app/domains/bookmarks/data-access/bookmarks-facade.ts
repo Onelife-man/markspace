@@ -6,9 +6,11 @@ import { fromGroups } from "./+state/groups/groups.reducer";
 import { fromPages } from "./+state/pages/pages.reducer";
 import { inject, Injectable } from "@angular/core";
 import { Bookmark } from "@app/types/bookmarks";
+import { Column } from "@app/types/columns";
 import { Group } from "@app/types/groups";
+import { Page } from "@app/types/pages";
 import { Store } from "@ngrx/store";
-import { Observable } from "rxjs";
+import { map, Observable } from "rxjs";
 
 @Injectable({
   providedIn: "root",
@@ -17,13 +19,20 @@ export class BookmarksFacade {
   private readonly store = inject(Store);
 
   public readonly pages$ = this.store.select(fromPages.selectAll);
-  public readonly pageById$ = (id: string) => this.store.select(fromPages.selectPageById(id));
-  public readonly columnById$ = (id: string) => this.store.select(fromColumns.selectColumnById(id));
-  public readonly groupById$ = (id: string) => this.store.select(fromGroups.selectGroupById(id));
-  public readonly bookmarkById$ = (id: string): Observable<Bookmark | undefined> =>
-    this.store.select(fromBookmarks.selectBookmarkById(id));
+  public pageById$(id: string): Observable<Page | undefined> {
+    return this.store.select(fromPages.selectEntities).pipe(map(entities => entities[id]));
+  }
+  public columnById$(id: string): Observable<Column | undefined> {
+    return this.store.select(fromColumns.selectEntities).pipe(map(entities => entities[id]));
+  }
+  public groupById$(id: string): Observable<Group | undefined> {
+    return this.store.select(fromGroups.selectEntities).pipe(map(entities => entities[id]));
+  }
+  public bookmarkById$(id: string): Observable<Bookmark | undefined> {
+    return this.store.select(fromBookmarks.selectEntities).pipe(map(entities => entities[id]));
+  }
 
-  initWholeStore() {
+  initWholeStore(): void {
     this.store.dispatch(BookmarksDomainActions.initWholeStore());
   }
 
