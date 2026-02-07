@@ -13,18 +13,6 @@
   justify-content: space-between;
 }
 
-.navigation__pages {
-  display: flex;
-  flex: 1;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: start;
-  justify-content: start;
-}
-
-.navigation__actions {
-}
-
 .navigation__list {
   display: flex;
   flex-wrap: wrap;
