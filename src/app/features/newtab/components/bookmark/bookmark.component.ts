@@ -1,0 +1,20 @@
+import { ChangeDetectionStrategy, Component, inject, input } from "@angular/core";
+import { toObservable, toSignal } from "@angular/core/rxjs-interop";
+import { BookmarksFacade } from "@app/domains/bookmarks";
+import { switchMap } from "rxjs";
+
+@Component({
+  selector: "app-bookmark",
+  imports: [],
+  templateUrl: "./bookmark.component.html",
+  styleUrl: "./bookmark.component.css",
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class BookmarkComponent {
+  public readonly bookmarkId = input.required<string>();
+  private readonly bookmarksFacade = inject(BookmarksFacade);
+
+  public readonly bookmark = toSignal(
+    toObservable(this.bookmarkId).pipe(switchMap(id => this.bookmarksFacade.bookmarkById$(id))),
+  );
+}

@@ -1,0 +1,9 @@
+@if (column(); as column) {
+  <div class="column">
+    @for (groupId of column.groupsIds; track groupId) {
+      <app-group [groupId]="groupId"></app-group>
+    }
+
+    <button class="add-group hover:bg-indig0-600 dark:hover:bg-indigo-400">+</button>
+  </div>
+}

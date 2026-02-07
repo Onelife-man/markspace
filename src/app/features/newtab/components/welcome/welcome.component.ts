@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 @Component({
-  selector: 'app-newtab',
+  selector: 'app-welcome',
   imports: [],
-  templateUrl: './newtab.html',
-  styleUrl: './newtab.css',
+  templateUrl: './welcome.component.html',
+  styleUrl: './welcome.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Newtab {
+export class WelcomeComponent {
 
 }

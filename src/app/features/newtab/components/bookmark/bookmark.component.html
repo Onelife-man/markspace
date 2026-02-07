@@ -1,0 +1,6 @@
+@if (bookmark(); as bookmark) {
+  <a class="" [href]="bookmark.url" [title]="bookmark.title" rel="noopener noreferrer" target="_blank">
+    <img class="" src="/images/icons/icon-16.png" alt="favicon" />
+    <span class="title">{{ bookmark.title }}</span>
+  </a>
+}

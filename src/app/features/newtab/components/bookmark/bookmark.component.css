@@ -1,0 +1,24 @@
+a {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: start;
+  padding: 4px 8px;
+}
+
+a:hover {
+  color: var(--color-indigo-600);
+  text-decoration: underline;
+}
+
+.title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (prefers-color-scheme: dark) {
+  a:hover {
+    color: var(--color-indigo-400);
+  }
+}

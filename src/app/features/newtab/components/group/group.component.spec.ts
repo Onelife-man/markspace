@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Newtab } from './newtab';
+import { GroupComponent } from './group.component';
 
-describe('Newtab', () => {
-  let component: Newtab;
-  let fixture: ComponentFixture<Newtab>;
+describe('GroupComponent', () => {
+  let component: GroupComponent;
+  let fixture: ComponentFixture<GroupComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Newtab]
+      imports: [GroupComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(Newtab);
+    fixture = TestBed.createComponent(GroupComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
