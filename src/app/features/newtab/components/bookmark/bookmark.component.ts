@@ -1,3 +1,4 @@
+import { FaviconComponent } from "../favicon";
 import { ChangeDetectionStrategy, Component, inject, input } from "@angular/core";
 import { toObservable, toSignal } from "@angular/core/rxjs-interop";
 import { BookmarksFacade } from "@app/domains/bookmarks";
@@ -5,7 +6,7 @@ import { switchMap } from "rxjs";
 
 @Component({
   selector: "app-bookmark",
-  imports: [],
+  imports: [FaviconComponent],
   templateUrl: "./bookmark.component.html",
   styleUrl: "./bookmark.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -43,9 +43,9 @@ const baseManifest = {
   },
   manifest_version: 3,
   name: "__MSG_extName__",
-  permissions: ["bookmarks", "storage", "unlimitedStorage"],
   short_name: "__MSG_shortName__",
   version: VERSION,
+  host_permissions: ["https://t2.gstatic.com/*", "https://icons.duckduckgo.com/*"],
 };
 
 const browserSpecificSettings = {
@@ -54,6 +54,14 @@ const browserSpecificSettings = {
       service_worker: "background.js",
       type: "module",
     },
+    permissions: ["bookmarks", "storage", "unlimitedStorage", "favicon"],
+    web_accessible_resources: [
+      {
+        resources: ["_favicon/*"],
+        matches: ["<all_urls>"],
+        extension_ids: ["*"],
+      },
+    ],
   },
   firefox: {
     background: {
@@ -69,6 +77,7 @@ const browserSpecificSettings = {
         strict_min_version: "121.0",
       },
     },
+    permissions: ["bookmarks", "storage", "unlimitedStorage"],
   },
 };
 

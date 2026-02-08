@@ -1,0 +1,30 @@
+import { ChangeDetectionStrategy, Component, inject, input } from "@angular/core";
+import { toObservable, toSignal } from "@angular/core/rxjs-interop";
+import { switchMap } from "rxjs";
+import { DEFAULT_FALLBACK_ICON } from "src/app/constants";
+import { FaviconService } from "src/app/core/services";
+
+@Component({
+  selector: "app-favicon",
+  imports: [],
+  templateUrl: "./favicon.component.html",
+  styleUrl: "./favicon.component.css",
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class FaviconComponent {
+  private faviconService = inject(FaviconService);
+
+  public url = input.required<string>();
+  public size = input<number>(16);
+  public alt = input<string>("Favicon");
+  public customClass = input<string>();
+
+  public faviconSrc = toSignal(
+    toObservable(this.url).pipe(
+      switchMap(url => this.faviconService.getFavicon({ url, options: { size: this.size() } })),
+    ),
+    {
+      initialValue: DEFAULT_FALLBACK_ICON,
+    },
+  );
+}

@@ -1,0 +1,12 @@
+import { FaviconCacheEntry } from "@app/types/favicon";
+import Dexie, { type EntityTable } from "dexie";
+
+const db = new Dexie("MarkspaceFavicons") as Dexie & {
+  favicons: EntityTable<FaviconCacheEntry, "id">;
+};
+
+db.version(1).stores({
+  favicons: "++id, url, timestamp, expiresAt",
+});
+
+export { db };
