@@ -17,11 +17,13 @@
       }"
     >
       <div class="group__content-inner">
-        @for (child of group.childIds; track child.id) {
-          @if (child.type === "bookmark") {
-            <app-bookmark [bookmarkId]="child.id"></app-bookmark>
-          } @else if (child.type === "group") {
-            <app-group [groupId]="child.id" [isSubGroup]="true"></app-group>
+        @if (!group.collapse) {
+          @for (child of group.childIds; track child.id) {
+            @if (child.type === "bookmark") {
+              <app-bookmark [bookmarkId]="child.id"></app-bookmark>
+            } @else if (child.type === "group") {
+              <app-group [groupId]="child.id" [isSubGroup]="true"></app-group>
+            }
           }
         }
       </div>
