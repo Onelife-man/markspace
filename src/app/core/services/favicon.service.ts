@@ -93,7 +93,11 @@ export class FaviconService {
   /**
    * Завантажує та зберігає favicon
    */
-  private async fetchAndCacheFavicon(payload: { size: number; cacheDuration: number; domain: string }): Promise<string> {
+  private async fetchAndCacheFavicon(payload: {
+    size: number;
+    cacheDuration: number;
+    domain: string;
+  }): Promise<string> {
     const { size, cacheDuration, domain } = payload;
 
     this.loadingUrls.update(urls => {
@@ -142,7 +146,10 @@ export class FaviconService {
       const blob = await response.blob();
       return await this.blobToBase64({ blob });
     } catch (error) {
-      console.error("Error downloading favicon:", error);
+      if (error instanceof DOMException && error.name === "AbortError") {
+        return null;
+      }
+      console.log("Error downloading favicon:", error);
       return null;
     }
   }
@@ -150,20 +157,13 @@ export class FaviconService {
   private async downloadWithFallbacks(payload: { domain: string; size: number }): Promise<string | null> {
     const { domain, size } = payload;
     const controllers: AbortController[] = [];
-    const tasks: Promise<string>[] = [];
+    const tasks: Promise<string | null>[] = [];
 
     const addTask = (faviconUrl: string) => {
       const controller = new AbortController();
       controllers.push(controller);
       const task = this.downloadFavicon({ faviconUrl, signal: controller.signal });
-      tasks.push(
-        task.then(data => {
-          if (!data) {
-            throw new Error("No favicon data");
-          }
-          return data;
-        }),
-      );
+      tasks.push(task);
     };
 
     addTask(this.tryGoogleFavicon({ domain, size }));
@@ -173,13 +173,24 @@ export class FaviconService {
     }
 
     try {
-      const data = await Promise.any(tasks);
-      for (const controller of controllers) {
-        controller.abort();
+      for (const task of tasks) {
+        try {
+          const result = await task;
+          if (result) {
+            controllers.forEach(c => c.abort());
+          }
+          return result;
+        } catch (error) {
+          console.error("Error downloading favicon:", error);
+          continue;
+        }
       }
-      return data;
-    } catch {
       return null;
+    } catch (error) {
+      console.error("Error downloading favicon:", error);
+      return null;
+    } finally {
+      controllers.forEach(c => c.abort());
     }
   }
 
@@ -198,7 +209,11 @@ export class FaviconService {
   /**
    * Зберігає favicon в кеш
    */
-  private async saveFaviconToCache(payload: { domain: string; faviconData: string; cacheDuration: number }): Promise<void> {
+  private async saveFaviconToCache(payload: {
+    domain: string;
+    faviconData: string;
+    cacheDuration: number;
+  }): Promise<void> {
     const { domain, faviconData, cacheDuration } = payload;
     const now = Date.now();
 
