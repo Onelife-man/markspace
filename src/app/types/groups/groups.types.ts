@@ -1,6 +1,6 @@
 export type IconSize = 16 | 32 | 48 | 64 | 96 | 128 | 256;
 export type BookmarksDisplayType = "list" | "grid" | "cloud";
-// export type BookmarkDisplayMode = "icon-only" | "title-only" | "icon-and-title";
+export type BookmarksDisplayMode = "icon-only" | "title-only" | "icon-and-title";
 
 export interface GroupChild {
   id: string;
@@ -22,7 +22,7 @@ export interface GroupSettings {
   bookmarksIconSize: IconSize;
   bookmarksType: BookmarksDisplayType;
   // collapsedVisibleCount: number;
-  // bookmarkDisplayMode: BookmarkDisplayMode;
+  bookmarksDisplayMode: BookmarksDisplayMode;
   isVisibleFolderIcon: boolean;
   isVisibleTotalBookmarks: boolean;
   isVisibleTotalBookmarksOnlyIfCollapse: boolean;

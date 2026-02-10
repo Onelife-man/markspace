@@ -1,6 +1,11 @@
 @if (bookmark(); as bookmark) {
   <a class="" [href]="bookmark.url" [title]="bookmark.title" rel="noopener noreferrer" target="_blank">
-    <app-favicon [alt]="bookmark.title" [size]="iconSize()" [url]="bookmark.url"></app-favicon>
-    <span class="title">{{ bookmark.title }}</span>
+    @if (displayMode() !== "title-only") {
+      <app-favicon [alt]="bookmark.title" [size]="iconSize()" [url]="bookmark.url"></app-favicon>
+    }
+
+    @if (displayMode() !== "icon-only") {
+      <span class="title">{{ bookmark.title }}</span>
+    }
   </a>
 }
