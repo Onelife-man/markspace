@@ -27,38 +27,40 @@ export class FaviconService {
 
   private async getOrFetchFavicon(payload: { domain: string; size: number; cacheDuration: number }): Promise<string> {
     const { domain, size, cacheDuration } = payload;
-    const memoryHit = this.getFromMemoryCache({ domain });
+    const cacheKey = this.createCacheKey({ domain, size });
+    const memoryHit = this.getFromMemoryCache({ domain, size });
     if (memoryHit) {
       return memoryHit.data;
     }
 
-    const cached = await this.getFaviconFromCache({ domain });
+    const cached = await this.getFaviconFromCache({ domain, size });
     if (cached && !this.isCacheExpired({ cache: cached })) {
-      this.memoryCache.set(domain, cached);
+      this.memoryCache.set(cacheKey, cached);
       return cached.data;
     }
 
-    const existing = this.inFlight.get(domain);
+    const existing = this.inFlight.get(cacheKey);
     if (existing) {
       return existing;
     }
 
     const promise = this.fetchAndCacheFavicon({ size, cacheDuration, domain });
-    this.inFlight.set(domain, promise);
+    this.inFlight.set(cacheKey, promise);
     try {
       return await promise;
     } finally {
-      this.inFlight.delete(domain);
+      this.inFlight.delete(cacheKey);
     }
   }
 
-  private getFromMemoryCache(payload: { domain: string }): FaviconCacheEntry | null {
-    const cached = this.memoryCache.get(payload.domain);
+  private getFromMemoryCache(payload: { domain: string; size: number }): FaviconCacheEntry | null {
+    const { domain, size } = payload;
+    const cached = this.memoryCache.get(this.createCacheKey({ domain, size }));
     if (!cached) {
       return null;
     }
     if (this.isCacheExpired({ cache: cached })) {
-      this.memoryCache.delete(payload.domain);
+      this.memoryCache.delete(this.createCacheKey({ domain, size }));
       return null;
     }
     return cached;
@@ -67,8 +69,16 @@ export class FaviconService {
   /**
    * Отримує favicon з кешу
    */
-  private async getFaviconFromCache(payload: { domain: string }): Promise<FaviconCacheEntry | undefined> {
-    return await db.favicons.where("url").equals(payload.domain).first();
+  private async getFaviconFromCache(payload: { domain: string; size: number }): Promise<FaviconCacheEntry | undefined> {
+    const cached = await db.favicons.where("[url+size]").equals([payload.domain, payload.size]).first();
+    if (!cached) {
+      return undefined;
+    }
+    if (this.isCacheExpired({ cache: cached })) {
+      await db.favicons.delete(cached.id);
+      return undefined;
+    }
+    return cached;
   }
 
   /**
@@ -110,9 +120,10 @@ export class FaviconService {
       const faviconData = await this.downloadWithFallbacks({ domain, size });
 
       if (faviconData) {
-        await this.saveFaviconToCache({ domain, faviconData, cacheDuration });
-        this.memoryCache.set(domain, {
+        await this.saveFaviconToCache({ domain, size, faviconData, cacheDuration });
+        this.memoryCache.set(this.createCacheKey({ domain, size }), {
           url: domain,
+          size,
           data: faviconData,
           timestamp: Date.now(),
           expiresAt: Date.now() + cacheDuration,
@@ -211,14 +222,17 @@ export class FaviconService {
    */
   private async saveFaviconToCache(payload: {
     domain: string;
+    size: number;
     faviconData: string;
     cacheDuration: number;
   }): Promise<void> {
-    const { domain, faviconData, cacheDuration } = payload;
+    const { domain, size, faviconData, cacheDuration } = payload;
     const now = Date.now();
 
+    await db.favicons.where("[url+size]").equals([domain, size]).delete();
     await db.favicons.put({
       url: domain,
+      size,
       data: faviconData,
       timestamp: now,
       expiresAt: now + cacheDuration,
@@ -242,5 +256,9 @@ export class FaviconService {
 
   private tryDuckGoFavicon(payload: { domain: string }): string {
     return `https://icons.duckduckgo.com/ip3/${payload.domain}.ico`;
+  }
+
+  private createCacheKey(payload: { domain: string; size: number }): string {
+    return `${payload.domain}-${payload.size}`;
   }
 }

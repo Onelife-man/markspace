@@ -2,6 +2,7 @@ export interface FaviconCacheEntry {
   id?: number;
   url: string;
   data: string;
+  size: number;
   timestamp: number;
   expiresAt: number;
 }

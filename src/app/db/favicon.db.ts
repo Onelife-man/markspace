@@ -6,7 +6,7 @@ const db = new Dexie("MarkspaceFavicons") as Dexie & {
 };
 
 db.version(1).stores({
-  favicons: "++id, url, timestamp, expiresAt",
+  favicons: "++id, [url+size], url, size, timestamp, expiresAt",
 });
 
 export { db };
