@@ -5,5 +5,5 @@
 .page__inner {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 4px;
+  gap: 8px;
 }
