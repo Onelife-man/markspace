@@ -16,7 +16,8 @@
       }
       <li class="list__item">
         <button class="navigation__add-page" (click)="addPage()">
-          <span>+</span>
+          <lucide-angular class="list__icon" [img]="icons.LucidePlus" size="24" strokeWidth="2"></lucide-angular>
+          <span class="visually-hidden">Додати сторінку</span>
         </button>
       </li>
     </ul>
@@ -24,7 +25,8 @@
     <ul class="navigation__list list">
       <li class="list__item">
         <a class="list__link" [routerLink]="['/settings']">
-          <span class="">Налаштування</span>
+          <lucide-angular class="list__icon" [img]="icons.LucideSettings" size="24" strokeWidth="2"></lucide-angular>
+          <span class="visually-hidden">Налаштування</span>
         </a>
       </li>
     </ul>
