@@ -96,6 +96,24 @@
   overflow: hidden;
 }
 
+[data-bookmarks-type="grid"] :host {
+  grid-column: 1 / -1;
+}
+
+[data-bookmarks-type="grid"].group__content-inner {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+  gap: 4px;
+  padding: 4px;
+}
+
+[data-bookmarks-type="cloud"].group__content-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 0 4px 4px;
+}
+
 :host {
   @apply block;
 }

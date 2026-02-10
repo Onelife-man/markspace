@@ -38,7 +38,7 @@
         collapsed: group.collapse,
       }"
     >
-      <div class="group__content-inner">
+      <div class="group__content-inner" [attr.data-bookmarks-type]="group.bookmarksType">
         @if (!group.collapse) {
           @for (child of group.childIds; track child.id) {
             @if (child.type === "bookmark") {
