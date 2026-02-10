@@ -2,6 +2,7 @@ import { FaviconComponent } from "../favicon";
 import { ChangeDetectionStrategy, Component, inject, input } from "@angular/core";
 import { toObservable, toSignal } from "@angular/core/rxjs-interop";
 import { BookmarksFacade } from "@app/domains/bookmarks";
+import { IconSize } from "@app/types/groups";
 import { switchMap } from "rxjs";
 
 @Component({
@@ -13,6 +14,7 @@ import { switchMap } from "rxjs";
 })
 export class BookmarkComponent {
   public readonly bookmarkId = input.required<string>();
+  public readonly iconSize = input<IconSize>(16);
   private readonly bookmarksFacade = inject(BookmarksFacade);
 
   public readonly bookmark = toSignal(
