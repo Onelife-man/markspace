@@ -7,8 +7,15 @@ a {
 }
 
 a:hover {
-  color: var(--color-indigo-600);
+  color: var(--color-indigo-700);
   text-decoration: underline;
+  background-color: var(--color-gray-300);
+}
+
+a:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--color-indigo-700);
+  outline-offset: -2px;
 }
 
 .title {
@@ -19,6 +26,7 @@ a:hover {
 
 @media (prefers-color-scheme: dark) {
   a:hover {
-    color: var(--color-indigo-400);
+    color: var(--color-indigo-300);
+    background-color: var(--color-gray-700);
   }
 }
