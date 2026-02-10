@@ -23,7 +23,9 @@ export interface GroupSettings {
   // bookmarksType: BookmarksDisplayType;
   // collapsedVisibleCount: number;
   // bookmarkDisplayMode: BookmarkDisplayMode;
-  // isVisibleTotalBookmarks: boolean;
+  isVisibleFolderIcon: boolean;
+  isVisibleTotalBookmarks: boolean;
+  isVisibleTotalBookmarksOnlyIfCollapse: boolean;
 }
 
 export interface Group extends GroupNode, GroupSettings {}

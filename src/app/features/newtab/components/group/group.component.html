@@ -6,8 +6,30 @@
     }"
   >
     <button class="group__header" role="button" (click)="collapseGroup()" (keydown.space)="collapseGroup()">
-      <h3 class="group__title">{{ group.title }}</h3>
-      <span class="group__collapse-icon" [class]="{ collapsed: group.collapse }"> ▼ </span>
+      <div class="group__header-left">
+        <lucide-icon
+          class="group__collapse-icon"
+          [class.collapsed]="group.collapse"
+          [img]="icons.ChevronRight"
+          size="16"
+          strokeWidth="1"
+        ></lucide-icon>
+
+        @if (group.isVisibleFolderIcon) {
+          <lucide-icon class="group__folder-icon" [img]="icons.FolderClosed" size="16" strokeWidth="1"></lucide-icon>
+        }
+
+        <h3 class="group__title">{{ group.title }}</h3>
+        @if (isVisibleTotalBookmarks()) {
+          <span class="group__child-count">[{{ group.childIds.length }}]</span>
+        }
+      </div>
+      <div class="group__header-right">
+        <button class="group__settings-icon">
+          <lucide-icon [img]="icons.EllipsisVertical" size="16" strokeWidth="1"></lucide-icon>
+          <span class="visually-hidden">Налаштування групи</span>
+        </button>
+      </div>
     </button>
 
     <div

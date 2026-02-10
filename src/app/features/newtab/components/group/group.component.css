@@ -1,47 +1,88 @@
 .group {
   overflow: hidden;
   background-color: var(--color-gray-200);
-  border-color: var(--color-gray-300);
-  border-bottom-style: solid;
-  border-bottom-width: 1px;
-  border-left-style: solid;
-  border-left-width: 1px;
   border-radius: 4px;
 }
 
 .group__header {
   display: flex;
+  gap: 4px;
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding: 4px;
-  margin-bottom: 4px;
+  padding: 8px;
   cursor: pointer;
-  background-color: var(--color-gray-300);
 }
 
-.group__header:hover {
-  background-color: var(--color-gray-400);
+.group__header:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--color-indigo-600);
+  outline-offset: -2px;
+}
+
+.group__header-left {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: start;
 }
 
 .group__title {
-  font-size: 1.1rem;
 }
 
 .group__collapse-icon {
   transition-timing-function: ease-in-out;
   transition-duration: 0.3s;
   transition-property: rotate;
+  rotate: 90deg;
 }
 
 .group__collapse-icon.collapsed {
-  rotate: 180deg;
+  rotate: 0deg;
+}
+
+.group__child-count {
+  font-size: 12px;
+  color: var(--color-gray-400);
+}
+
+.group__header-right {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: end;
+}
+
+.group__settings-icon {
+  padding: 4px;
+  cursor: pointer;
+  border-radius: 50%;
+  opacity: 0;
+  transition-delay: 0.1s;
+  transition-timing-function: ease-in-out;
+  transition-property: opacity;
+}
+
+.group__header:hover .group__settings-icon,
+.group__header:focus-within .group__settings-icon {
+  opacity: 1;
+}
+
+.group__settings-icon:hover {
+  color: var(--color-indigo-700);
+  background-color: var(--color-gray-300);
+}
+
+.group__settings-icon:focus-visible {
+  border-radius: 50%;
+  outline: 2px solid var(--color-indigo-600);
+  outline-offset: -2px;
+  opacity: 1;
 }
 
 .group__content {
   display: grid;
   grid-template-rows: 1fr;
-  padding: 4px 0;
   transition-timing-function: ease-in-out;
   transition-duration: 0.3s;
   transition-property: all;
@@ -60,7 +101,7 @@
 }
 
 .subgroup {
-  margin: 8px 0 0 8px;
+  margin-left: 4px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -69,11 +110,7 @@
     border-color: var(--color-gray-700);
   }
 
-  .group__header {
-    background-color: var(--color-gray-700);
-  }
-
-  .group__header:hover {
-    background-color: var(--color-gray-600);
+  .group__child-count {
+    color: var(--color-gray-600);
   }
 }
