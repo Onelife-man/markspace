@@ -10,3 +10,8 @@ export const GLOBAL_SETTINGS: GlobalSettings = {
   groups: DEFAULT_GROUP_SETTINGS,
   bookmarks: {},
 };
+
+export const APP_LANGUAGES_WITH_LABEL: { label: string; value: Language }[] = [
+  { label: "English", value: "en" },
+  { label: "Українська", value: "uk" },
+];

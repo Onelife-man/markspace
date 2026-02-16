@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
+import { APP_LANGUAGES_WITH_LABEL } from "@app/constants";
 import { SettingsFacadeService } from "@app/domains/settings";
 import { DropdownListComponent } from "@app/shared/components";
 import type { Language } from "@app/types/settings";
@@ -12,10 +13,7 @@ import type { Language } from "@app/types/settings";
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LanguageSettingsComponent {
-  public readonly items: { label: string; value: Language }[] = [
-    { label: "English", value: "en" },
-    { label: "Українська", value: "uk" },
-  ];
+  public readonly items = APP_LANGUAGES_WITH_LABEL;
 
   private readonly settingsFacade = inject(SettingsFacadeService);
 
