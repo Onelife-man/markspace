@@ -1,0 +1,21 @@
+{
+  "MENU": {
+    "CREATE_NEW_PAGE": "Create new page",
+    "SETTINGS": "Settings",
+    "BACK": "Back",
+    "LANGUAGE_SETTINGS": "Language",
+    "APPEARANCE_SETTINGS": "Appearance",
+    "FONTS_SETTINGS": "Fonts",
+    "PAGES_SETTINGS": "Pages",
+    "GROUPS_SETTINGS": "Groups"
+  },
+  "SETTINGS": {
+    "LABEL": {
+      "LANGUAGE": "Language",
+      "APPEARANCE": "Appearance",
+      "FONTS": "Fonts",
+      "PAGES": "Pages",
+      "GROUPS": "Groups"
+    }
+  }
+}

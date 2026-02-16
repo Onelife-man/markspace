@@ -1,0 +1,21 @@
+{
+  "MENU": {
+    "CREATE_NEW_PAGE": "Створити нову сторінку",
+    "SETTINGS": "Налаштування",
+    "BACK": "Назад",
+    "LANGUAGE_SETTINGS": "Мова",
+    "APPEARANCE_SETTINGS": "Вигляд",
+    "FONTS_SETTINGS": "Шрифти",
+    "PAGES_SETTINGS": "Сторінки",
+    "GROUPS_SETTINGS": "Групи"
+  },
+  "SETTINGS": {
+    "LABEL": {
+      "LANGUAGE": "Мова",
+      "APPEARANCE": "Вигляд",
+      "FONTS": "Шрифти",
+      "PAGES": "Сторінки",
+      "GROUPS": "Групи"
+    }
+  }
+}

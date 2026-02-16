@@ -1,10 +1,10 @@
 <section class="settings">
-  <h1 class="settings__subtitle">Мовні налаштування</h1>
+  <h1 class="settings__subtitle">{{ "MENU.LANGUAGE_SETTINGS" | translate }}</h1>
   <article class="settings__aside">
     <app-dropdown-list
       [defaultValue]="language()"
       [items]="items"
-      [label]="'Мова:'"
+      [label]="'SETTINGS.LABEL.LANGUAGE' | translate"
       (valueSelected)="changeLanguage($event)"
     ></app-dropdown-list>
   </article>

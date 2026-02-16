@@ -4,10 +4,11 @@ import { APP_LANGUAGES_WITH_LABEL } from "@app/constants";
 import { SettingsFacadeService } from "@app/domains/settings";
 import { DropdownListComponent } from "@app/shared/components";
 import type { Language } from "@app/types/settings";
+import { TranslatePipe } from "@ngx-translate/core";
 
 @Component({
   selector: "app-language-settings",
-  imports: [DropdownListComponent],
+  imports: [DropdownListComponent, TranslatePipe],
   templateUrl: "./language-settings.component.html",
   styleUrl: "./language-settings.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
