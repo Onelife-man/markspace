@@ -16,11 +16,16 @@
     "module": "preserve",
     "baseUrl": "./",
     "paths": {
-      "@app/db/*": ["./src/app/db/*"],
+      "@app/constants": ["./src/app/constants/index.ts"],
+      "@app/core/*": ["./src/app/core/*"],
+      "@app/db": ["./src/app/db/index.ts"],
       "@app/domains/*": ["./src/app/domains/*"],
+      "@app/features/*": ["./src/app/features/*"],
+      "@app/shared/*": ["./src/app/shared/*"],
       "@app/types/*": ["./src/app/types/*"],
-      "@app/utils/*": ["./src/app/utils/*"]
-    }
+      "@app/utils": ["./src/app/utils/index.ts"]
+    },
+    "verbatimModuleSyntax": true
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,

@@ -1,4 +1,4 @@
-import { GroupSettings } from "../types";
+import type { GroupSettings } from "@app/types/groups";
 
 export const DEFAULT_GROUP_SETTINGS: GroupSettings = {
   collapse: false,

@@ -1,5 +1,5 @@
-import { Group } from "@app/types/index";
-import { Update } from "@ngrx/entity";
+import type { Group } from "@app/types/groups";
+import { type Update } from "@ngrx/entity";
 import { createActionGroup, props } from "@ngrx/store";
 
 export const GroupsActions = createActionGroup({

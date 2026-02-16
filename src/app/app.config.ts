@@ -1,5 +1,5 @@
 import { routes } from "./app.routes";
-import { ApplicationConfig, provideBrowserGlobalErrorListeners, isDevMode } from "@angular/core";
+import { type ApplicationConfig, provideBrowserGlobalErrorListeners, isDevMode } from "@angular/core";
 import { provideRouter, withHashLocation } from "@angular/router";
 import { provideStore } from "@ngrx/store";
 import { provideStoreDevtools } from "@ngrx/store-devtools";

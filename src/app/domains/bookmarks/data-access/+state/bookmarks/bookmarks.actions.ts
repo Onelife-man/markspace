@@ -1,5 +1,5 @@
-import { Bookmark } from "@app/types/index";
-import { Update } from "@ngrx/entity";
+import type { Bookmark } from "@app/types/bookmarks";
+import type { Update } from "@ngrx/entity";
 import { createActionGroup, emptyProps, props } from "@ngrx/store";
 
 export const BookmarksActions = createActionGroup({

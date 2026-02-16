@@ -1,6 +1,6 @@
 import { ColumnsActions } from "./columns.actions";
-import { Column } from "@app/types/index";
-import { EntityState, EntityAdapter, createEntityAdapter } from "@ngrx/entity";
+import type { Column } from "@app/types/columns";
+import { type EntityState, type EntityAdapter, createEntityAdapter } from "@ngrx/entity";
 import { createFeature, createReducer, on } from "@ngrx/store";
 
 export const columnsFeatureKey = "columns";

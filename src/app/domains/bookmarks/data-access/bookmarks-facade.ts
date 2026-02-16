@@ -5,10 +5,10 @@ import { GroupsActions } from "./+state/groups/groups.actions";
 import { fromGroups } from "./+state/groups/groups.reducer";
 import { fromPages } from "./+state/pages/pages.reducer";
 import { inject, Injectable } from "@angular/core";
-import { Bookmark } from "@app/types/bookmarks";
-import { Column } from "@app/types/columns";
-import { Group } from "@app/types/groups";
-import { Page } from "@app/types/pages";
+import type { Bookmark } from "@app/types/bookmarks";
+import type { Column } from "@app/types/columns";
+import type { Group } from "@app/types/groups";
+import type { Page } from "@app/types/pages";
 import { Store } from "@ngrx/store";
 import { map, Observable } from "rxjs";
 

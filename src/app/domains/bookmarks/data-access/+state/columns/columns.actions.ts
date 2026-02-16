@@ -1,4 +1,4 @@
-import { Column } from "@app/types/index";
+import type { Column } from "@app/types/columns";
 import { createActionGroup, props } from "@ngrx/store";
 
 export const ColumnsActions = createActionGroup({

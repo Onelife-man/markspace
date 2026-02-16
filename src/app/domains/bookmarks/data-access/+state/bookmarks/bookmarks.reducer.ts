@@ -1,6 +1,6 @@
 import { BookmarksActions } from "./bookmarks.actions";
-import { Bookmark } from "@app/types/index";
-import { EntityState, EntityAdapter, createEntityAdapter } from "@ngrx/entity";
+import type { Bookmark } from "@app/types/bookmarks";
+import { type EntityState, type EntityAdapter, createEntityAdapter } from "@ngrx/entity";
 import { createFeature, createReducer, on } from "@ngrx/store";
 
 export const bookmarksFeatureKey = "bookmarks";

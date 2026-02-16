@@ -1,4 +1,4 @@
-import { Page } from "@app/types/index";
+import type { Page } from "@app/types/pages";
 import { createActionGroup, props } from "@ngrx/store";
 
 export const PagesActions = createActionGroup({

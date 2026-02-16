@@ -1,7 +1,7 @@
-import { BookmarkSettings } from "../bookmarks";
-import { ColumnSettings } from "../columns";
-import { GroupSettings } from "../groups";
-import { PageSettings } from "../pages";
+import type { BookmarkSettings } from "../bookmarks";
+import type { ColumnSettings } from "../columns";
+import type { GroupSettings } from "../groups";
+import type { PageSettings } from "../pages";
 
 // export type Theme = "light" | "dark" | "auto";
 

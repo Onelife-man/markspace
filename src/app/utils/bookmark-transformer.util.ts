@@ -1,4 +1,7 @@
-import { BookmarkNode, ColumnNode, GroupChild, GroupNode, PageNode } from "@app/types/index";
+import type { BookmarkNode } from "@app/types/bookmarks";
+import type { ColumnNode } from "@app/types/columns";
+import type { GroupChild, GroupNode } from "@app/types/groups";
+import type { PageNode } from "@app/types/pages";
 
 type NodeType = "page" | "column" | "group" | "bookmark";
 

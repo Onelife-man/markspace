@@ -2,7 +2,7 @@ import { BookmarkComponent } from "../bookmark";
 import { ChangeDetectionStrategy, Component, computed, inject, input } from "@angular/core";
 import { toObservable, toSignal } from "@angular/core/rxjs-interop";
 import { BookmarksFacade } from "@app/domains/bookmarks";
-import { Group } from "@app/types/groups";
+import type { Group } from "@app/types/groups";
 import { LucideAngularModule, ChevronRight, FolderClosed, EllipsisVertical } from "lucide-angular";
 import { switchMap } from "rxjs";
 

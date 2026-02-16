@@ -1,6 +1,6 @@
 import { computed, Injectable, signal } from "@angular/core";
-import { db } from "@app/db/index";
-import { FaviconCacheEntry, FaviconOptions } from "@app/types/favicon";
+import { db } from "@app/db";
+import type { FaviconCacheEntry, FaviconOptions } from "@app/types/favicon";
 import { catchError, from, of } from "rxjs";
 import { DEFAULT_CACHE_DURATION, DEFAULT_FALLBACK_ICON } from "src/app/constants";
 

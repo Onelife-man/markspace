@@ -1,6 +1,6 @@
 import { PagesActions } from "./pages.actions";
-import { Page } from "@app/types/index";
-import { EntityState, EntityAdapter, createEntityAdapter } from "@ngrx/entity";
+import type { Page } from "@app/types/pages";
+import { type EntityState, type EntityAdapter, createEntityAdapter } from "@ngrx/entity";
 import { createFeature, createReducer, on } from "@ngrx/store";
 
 export const pagesFeatureKey = "pages";

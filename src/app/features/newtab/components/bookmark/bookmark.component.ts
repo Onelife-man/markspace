@@ -2,7 +2,7 @@ import { FaviconComponent } from "../favicon";
 import { ChangeDetectionStrategy, Component, inject, input } from "@angular/core";
 import { toObservable, toSignal } from "@angular/core/rxjs-interop";
 import { BookmarksFacade } from "@app/domains/bookmarks";
-import { BookmarksDisplayMode, IconSize } from "@app/types/groups";
+import type { BookmarksDisplayMode, IconSize } from "@app/types/groups";
 import { switchMap } from "rxjs";
 
 @Component({

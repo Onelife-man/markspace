@@ -1,6 +1,6 @@
 import { GroupsActions } from "./groups.actions";
-import { Group } from "@app/types/index";
-import { EntityState, EntityAdapter, createEntityAdapter } from "@ngrx/entity";
+import type { Group } from "@app/types/groups";
+import { type EntityState, type EntityAdapter, createEntityAdapter } from "@ngrx/entity";
 import { createFeature, createReducer, on } from "@ngrx/store";
 
 export const groupsFeatureKey = "groups";
