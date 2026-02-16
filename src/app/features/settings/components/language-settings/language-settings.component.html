@@ -1,0 +1,11 @@
+<section class="settings">
+  <h1 class="settings__subtitle">Мовні налаштування</h1>
+  <article class="settings__aside">
+    <app-dropdown-list
+      [defaultValue]="language()"
+      [items]="items"
+      [label]="'Мова:'"
+      (valueSelected)="changeLanguage($event)"
+    ></app-dropdown-list>
+  </article>
+</section>

@@ -1,0 +1,45 @@
+<div class="dropdown">
+  <label class="dropdown-label" [attr.for]="selectId">{{ label() }}</label>
+
+  <div class="dropdown-control">
+    <button
+      class="dropdown-trigger"
+      type="button"
+      [attr.id]="selectId"
+      [attr.aria-controls]="selectId + '-list'"
+      [attr.aria-expanded]="isOpen()"
+      aria-haspopup="listbox"
+      (click)="toggleMenu()"
+      (keydown.escape)="closeMenu()"
+    >
+      {{ selectedLabel() }}
+    </button>
+
+    @if (isOpen()) {
+      <ul class="dropdown-menu" [attr.id]="selectId + '-list'" role="listbox">
+        @for (item of items(); track item.value) {
+          <li>
+            <button
+              class="dropdown-item"
+              type="button"
+              [class.dropdown-item-selected]="item.value === (selectedValue() || defaultValue())"
+              role="option"
+              [attr.aria-selected]="item.value === (selectedValue() || defaultValue())"
+              (click)="selectItem(item.value)"
+            >
+              {{ item.label }}
+            </button>
+          </li>
+        }
+      </ul>
+
+      <button
+        class="dropdown-backdrop"
+        type="button"
+        tabindex="-1"
+        aria-hidden="true"
+        (click)="closeMenu()"
+      ></button>
+    }
+  </div>
+</div>

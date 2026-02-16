@@ -1,0 +1,35 @@
+import { fromSettings } from "./+state";
+import { SettingsActions } from "./+state";
+import { inject, Injectable } from "@angular/core";
+import type { Language } from "@app/types/settings";
+import { Store } from "@ngrx/store";
+
+@Injectable({
+  providedIn: "root",
+})
+export class SettingsFacadeService {
+  private readonly store = inject(Store);
+
+  public selectSettings$ = this.store.select(fromSettings.selectSettings);
+  public selectLoading$ = this.store.select(fromSettings.selectLoading);
+  public selectLoaded$ = this.store.select(fromSettings.selectLoaded);
+  public selectError$ = this.store.select(fromSettings.selectError);
+
+  public selectLanguage$ = this.store.select(fromSettings.selectLanguage);
+  public selectPagesSettings$ = this.store.select(fromSettings.selectPagesSettings);
+  public selectColumnsSettings$ = this.store.select(fromSettings.selectColumnsSettings);
+  public selectGroupsSettings$ = this.store.select(fromSettings.selectGroupsSettings);
+  public selectBookmarksSettings$ = this.store.select(fromSettings.selectBookmarksSettings);
+
+  // ============================================================================
+  // ACTIONS
+  // ============================================================================
+
+  public loadSettings(): void {
+    this.store.dispatch(SettingsActions.loadSettings());
+  }
+
+  public changeLanguage(payload: { language: Language }): void {
+    this.store.dispatch(SettingsActions.changeLanguage({ language: payload.language }));
+  }
+}

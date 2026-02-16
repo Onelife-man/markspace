@@ -1,1 +1,41 @@
-<p>settings works!</p>
+<div class="settings">
+  <div class="settings__left-side">
+    <nav class="settings__navigation nav">
+      <ul class="nav__list">
+        <li class="nav__item">
+          <a
+            class="nav__link"
+            [routerLink]="['/newtab']"
+            [routerLinkActive]="'nav__link--active'"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
+            <lucide-angular
+              class="list__icon"
+              [img]="icons.LucideChevronLeft"
+              size="24"
+              strokeWidth="2"
+            ></lucide-angular>
+            <span>Назад</span>
+          </a>
+        </li>
+        <li class="nav__item">
+          <a
+            class="nav__link"
+            [routerLink]="['/settings/language']"
+            [routerLinkActive]="'nav__link--active'"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
+            <lucide-angular class="list__icon" [img]="icons.LucideLanguages" size="24" strokeWidth="2"></lucide-angular>
+            <span>Мовні налаштування</span></a
+          >
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="settings__right-side">
+    <div class="settings__right-side-inner">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>
