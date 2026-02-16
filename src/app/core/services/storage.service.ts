@@ -53,7 +53,7 @@ export class StorageService {
       ...currentSettings,
       ...payload.settings,
     };
-    return this.setGlobalSettings({ settings: updatedSettings });
+    await this.setGlobalSettings({ settings: updatedSettings });
   }
 
   /**
@@ -104,6 +104,6 @@ export class StorageService {
       ...overridesSettings.groups[payload.groupId],
       ...payload.settings,
     };
-    return this.setOverridesSettings({ settings: overridesSettings });
+    await this.setOverridesSettings({ settings: overridesSettings });
   }
 }
