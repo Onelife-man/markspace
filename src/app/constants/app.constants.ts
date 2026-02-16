@@ -1,18 +1,12 @@
 import { DEFAULT_GROUP_SETTINGS } from "./group.constants";
-import { AppSettings } from "@app/types/settings";
+import type { GlobalSettings, Language } from "@app/types/settings";
 
-export const DEFAULT_APP_SETTINGS: AppSettings = {
-  global: {},
-  default: {
-    pages: {},
-    columns: {},
-    groups: DEFAULT_GROUP_SETTINGS,
-    bookmarks: {},
-  },
-  overrides: {
-    pages: {},
-    columns: {},
-    groups: {},
-    bookmarks: {},
-  },
+export const APP_LANGUAGES: Language[] = ["en", "uk"];
+
+export const GLOBAL_SETTINGS: GlobalSettings = {
+  language: "en",
+  pages: {},
+  columns: {},
+  groups: DEFAULT_GROUP_SETTINGS,
+  bookmarks: {},
 };

@@ -1,45 +1,67 @@
 import { Injectable } from "@angular/core";
-import { GroupSettings } from "@app/types/groups";
-import { AppSettings } from "@app/types/settings";
-import { StorageData, StorageKey } from "@app/types/storage";
-import { DEFAULT_APP_SETTINGS } from "src/app/constants";
+import { APP_LANGUAGES, GLOBAL_SETTINGS } from "@app/constants";
+import type { GroupSettings } from "@app/types/groups";
+import type { GlobalSettings, GroupsOverrideSettings, Language, OverridesSettings } from "@app/types/settings";
+import { StorageKey } from "@app/types/storage";
 
 @Injectable({
   providedIn: "root",
 })
 export class StorageService {
   // ============================================================================
-  // APP SETTINGS - ROOT
+  // GLOBAL SETTINGS
   // ============================================================================
 
   /**
-   * Get all app settings
+   * Get all global settings
    */
-  public async getAppSettings(): Promise<AppSettings> {
-    const result = (await browser.storage.local.get(StorageKey.APP_SETTINGS)) as StorageData;
+  public async getGlobalSettings(): Promise<GlobalSettings> {
+    const result = (await browser.storage.local.get(StorageKey.GLOBAL_SETTINGS)) as {
+      [StorageKey.GLOBAL_SETTINGS]?: GlobalSettings;
+    };
 
-    return result.appSettings ?? DEFAULT_APP_SETTINGS;
+    const globalSettings = result[StorageKey.GLOBAL_SETTINGS];
+
+    if (globalSettings) {
+      return globalSettings;
+    }
+
+    const settings = { ...GLOBAL_SETTINGS };
+    const browserLanguage = browser.i18n.getUILanguage() as Language;
+
+    if (APP_LANGUAGES.includes(browserLanguage)) {
+      settings.language = browserLanguage;
+    }
+
+    await this.setGlobalSettings({ settings });
+
+    return settings;
   }
 
   /**
-   * Save all app settings
+   * Save global settings
    */
-  public async setAppSettings(settings: AppSettings): Promise<void> {
+  public async setGlobalSettings(payload: { settings: GlobalSettings }): Promise<void> {
     await browser.storage.local.set({
-      [StorageKey.APP_SETTINGS]: settings,
+      [StorageKey.GLOBAL_SETTINGS]: payload.settings,
     });
   }
 
-  // ============================================================================
-  // DEFAULT SETTINGS
-  // ============================================================================
+  public async updateGlobalSettings(payload: { settings: Partial<GlobalSettings> }): Promise<void> {
+    const currentSettings = await this.getGlobalSettings();
+    const updatedSettings = {
+      ...currentSettings,
+      ...payload.settings,
+    };
+    return this.setGlobalSettings({ settings: updatedSettings });
+  }
 
   /**
    * Get default settings for groups
    */
   public async getDefaultGroupSettings(): Promise<GroupSettings> {
-    const appSettings = await this.getAppSettings();
-    return appSettings.default.groups;
+    const globalSettings = await this.getGlobalSettings();
+    return globalSettings.groups;
   }
 
   // ============================================================================
@@ -47,22 +69,41 @@ export class StorageService {
   // ============================================================================
 
   /**
+   * Get all overrides settings
+   */
+  public async getOverridesSettings(): Promise<OverridesSettings> {
+    const result = (await browser.storage.local.get(StorageKey.OVERRIDES_SETTINGS)) as {
+      [StorageKey.OVERRIDES_SETTINGS]?: OverridesSettings;
+    };
+    return result[StorageKey.OVERRIDES_SETTINGS] ?? { pages: {}, columns: {}, groups: {}, bookmarks: {} };
+  }
+
+  /**
+   * Save overrides settings
+   */
+  public async setOverridesSettings(payload: { settings: OverridesSettings }): Promise<void> {
+    await browser.storage.local.set({
+      [StorageKey.OVERRIDES_SETTINGS]: payload.settings,
+    });
+  }
+
+  /**
    * Get all setting overrides for groups
    */
-  public async getGroupsOverrides() {
-    const appSettings = await this.getAppSettings();
-    return appSettings.overrides.groups;
+  public async getGroupsOverrides(): Promise<GroupsOverrideSettings> {
+    const overridesSettings = await this.getOverridesSettings();
+    return overridesSettings.groups ?? {};
   }
 
   /**
    * Update settings for a specific group
    */
-  public async updateGroupOverride(payload: { groupId: string; settings: Partial<GroupSettings> }) {
-    const appSettings = await this.getAppSettings();
-    appSettings.overrides.groups[payload.groupId] = {
-      ...appSettings.overrides.groups[payload.groupId],
+  public async updateGroupOverride(payload: { groupId: string; settings: Partial<GroupSettings> }): Promise<void> {
+    const overridesSettings = await this.getOverridesSettings();
+    overridesSettings.groups[payload.groupId] = {
+      ...overridesSettings.groups[payload.groupId],
       ...payload.settings,
     };
-    return this.setAppSettings(appSettings);
+    return this.setOverridesSettings({ settings: overridesSettings });
   }
 }
