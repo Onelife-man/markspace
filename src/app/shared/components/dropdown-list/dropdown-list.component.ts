@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, effect, input, output, signal } from "@angular/core";
+import { ChangeDetectionStrategy, Component, computed, input, output, signal } from "@angular/core";
 
 export interface DropdownItem<T> {
   label: string;
@@ -28,13 +28,6 @@ export class DropdownListComponent<T> {
     const selectedItem = this.items().find(item => item.value === value);
     return selectedItem?.label ?? this.placeholder();
   });
-
-  constructor() {
-    effect(() => {
-      const defaultValue = this.defaultValue();
-      console.log("Default value changed:", defaultValue);
-    });
-  }
 
   toggleMenu(): void {
     this.isOpen.update(value => !value);
