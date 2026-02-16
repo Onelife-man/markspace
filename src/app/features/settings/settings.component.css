@@ -9,13 +9,14 @@
 }
 
 .settings__left-side {
+  min-width: 120px;
+  max-width: 20%;
   height: 100%;
   border-radius: 4px;
 }
 
 .settings__navigation {
   color: var(--color-gray-300);
-  white-space: nowrap;
 }
 
 .nav__list {
@@ -33,6 +34,7 @@
   position: relative;
   display: flex;
   gap: 4px;
+  align-items: center;
   padding: 4px;
   border-radius: 4px;
 }
