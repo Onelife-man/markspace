@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { LanguageSyncService } from './language-sync.service';
+import { SettingsSyncService } from './settings-sync.service';
 
-describe('LanguageSyncService', () => {
-  let service: LanguageSyncService;
+describe('SettingsSyncService', () => {
+  let service: SettingsSyncService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(LanguageSyncService);
+    service = TestBed.inject(SettingsSyncService);
   });
 
   it('should be created', () => {

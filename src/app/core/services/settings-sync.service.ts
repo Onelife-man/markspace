@@ -6,20 +6,19 @@ import { TranslateService } from "@ngx-translate/core";
 @Injectable({
   providedIn: "root",
 })
-export class LanguageSyncService {
+export class SettingsSyncService {
   private readonly settingsFacade = inject(SettingsFacadeService);
   private readonly translateService = inject(TranslateService);
 
-  init(): void {
+  constructor() {
+    this.languageSync();
+  }
+
+  languageSync(): void {
     this.settingsFacade.selectLanguage$.pipe(takeUntilDestroyed()).subscribe({
       next: language => {
-        console.log("Language changed to:", language);
         this.translateService.use(language);
       },
     });
-  }
-
-  constructor() {
-    this.init();
   }
 }
