@@ -4,5 +4,16 @@ export const settingsRoutes: Route[] = [
   {
     path: "",
     loadComponent: () => import("./settings.component").then(c => c.SettingsComponent),
+    children: [
+      {
+        path: "language",
+        loadComponent: () => import("./components/").then(c => c.LanguageSettingsComponent),
+      },
+      {
+        path: "appearance",
+        loadComponent: () => import("./components/").then(c => c.AppearanceSettingsComponent),
+      },
+      { path: "", redirectTo: "language", pathMatch: "full" },
+    ],
   },
 ];
