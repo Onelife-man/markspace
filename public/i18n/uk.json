@@ -10,6 +10,13 @@
     "GROUPS_SETTINGS": "Групи"
   },
   "SETTINGS": {
+    "TITLE": {
+      "LANGUAGE": "Налаштування мови",
+      "APPEARANCE": "Налаштування вигляду",
+      "FONTS": "Налаштування шрифтів",
+      "PAGES": "Налаштування сторінок",
+      "GROUPS": "Налаштування груп"
+    },
     "LABEL": {
       "LANGUAGE": "Мова",
       "APPEARANCE": "Вигляд",

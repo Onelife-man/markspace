@@ -10,6 +10,13 @@
     "GROUPS_SETTINGS": "Groups"
   },
   "SETTINGS": {
+    "TITLE": {
+      "LANGUAGE": "Language Settings",
+      "APPEARANCE": "Appearance Settings",
+      "FONTS": "Fonts Settings",
+      "PAGES": "Pages Settings",
+      "GROUPS": "Groups Settings"
+    },
     "LABEL": {
       "LANGUAGE": "Language",
       "APPEARANCE": "Appearance",
