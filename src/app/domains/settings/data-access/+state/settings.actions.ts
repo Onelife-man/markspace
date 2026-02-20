@@ -1,4 +1,4 @@
-import type { GlobalSettings, Language } from "@app/types/settings";
+import type { GlobalSettings, Language, Theme } from "@app/types/settings";
 import { createActionGroup, emptyProps, props } from "@ngrx/store";
 
 export const SettingsActions = createActionGroup({
@@ -11,5 +11,9 @@ export const SettingsActions = createActionGroup({
     "Change Language": props<{ language: Language }>(),
     "Change Language Success": props<{ language: Language }>(),
     "Change Language Failure": props<{ error: string }>(),
+
+    "Change Theme": props<{ theme: Theme }>(),
+    "Change Theme Success": props<{ theme: Theme }>(),
+    "Change Theme Failure": props<{ error: string }>(),
   },
 });

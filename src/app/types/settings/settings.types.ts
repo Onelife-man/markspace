@@ -3,7 +3,7 @@ import type { ColumnSettings } from "../columns";
 import type { GroupSettings } from "../groups";
 import type { PageSettings } from "../pages";
 
-// export type Theme = "light" | "dark" | "auto";
+export type Theme = "light" | "dark" | "auto";
 
 // export type ColorScheme = "blue" | "green" | "purple" | "orange" | "red" | "pink";
 
@@ -12,7 +12,7 @@ export type Language = "en" | "uk";
 // export type PagesListDisplay = "horizontal-header" | "vertical-sidebar";
 
 export interface GlobalSettings {
-  // theme: Theme;
+  theme: Theme;
   // colorScheme: ColorScheme;
   language: Language;
   // pagesListDisplay: PagesListDisplay;

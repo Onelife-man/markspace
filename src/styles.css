@@ -4,31 +4,7 @@
 @import "./app/styles/_scroll.css";
 @import "tailwindcss";
 
-*,
-*::after,
-*::before {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-}
-
-html {
-  font-size: 16px;
-  scroll-behavior: smooth;
-  font-weight: 400;
-  line-height: 150%;
-  letter-spacing: 0;
-}
-
-html,
-body {
-  min-height: 100dvh;
-}
-
-body {
-  color: var(--color-gray-900);
-  background-color: var(--color-gray-100);
-}
+@custom-variant dark (&:where(.dark, .dark *));
 
 h1,
 h2,
@@ -62,11 +38,4 @@ h5 {
 
 h6 {
   font-size: 0.75rem;
-}
-
-@media (prefers-color-scheme: dark) {
-  body {
-    color: var(--color-gray-100);
-    background-color: var(--color-gray-900);
-  }
 }

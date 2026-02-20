@@ -38,4 +38,18 @@ export class SettingsEffects {
       }),
     ),
   );
+
+  changeTheme$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(SettingsActions.changeTheme),
+      switchMap(async action => {
+        try {
+          await this.storageService.updateGlobalSettings({ settings: { theme: action.theme } });
+          return SettingsActions.changeThemeSuccess({ theme: action.theme });
+        } catch (error) {
+          return SettingsActions.changeThemeFailure({ error: (error as Error).message });
+        }
+      }),
+    ),
+  );
 }

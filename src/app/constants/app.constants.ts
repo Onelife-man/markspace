@@ -6,6 +6,7 @@ export const APP_LANGUAGES: Language[] = ["en", "uk"];
 export const APP_DEFAULT_LANGUAGE: Language = "en";
 
 export const GLOBAL_SETTINGS: GlobalSettings = {
+  theme: "auto",
   language: "en",
   pages: {},
   columns: {},

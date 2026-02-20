@@ -1,7 +1,7 @@
 import { fromSettings } from "./+state";
 import { SettingsActions } from "./+state";
 import { inject, Injectable } from "@angular/core";
-import type { Language } from "@app/types/settings";
+import type { Language, Theme } from "@app/types/settings";
 import { Store } from "@ngrx/store";
 
 @Injectable({
@@ -16,6 +16,7 @@ export class SettingsFacadeService {
   public selectError$ = this.store.select(fromSettings.selectError);
 
   public selectLanguage$ = this.store.select(fromSettings.selectLanguage);
+  public selectTheme$ = this.store.select(fromSettings.selectTheme);
   public selectPagesSettings$ = this.store.select(fromSettings.selectPagesSettings);
   public selectColumnsSettings$ = this.store.select(fromSettings.selectColumnsSettings);
   public selectGroupsSettings$ = this.store.select(fromSettings.selectGroupsSettings);
@@ -31,5 +32,9 @@ export class SettingsFacadeService {
 
   public changeLanguage(payload: { language: Language }): void {
     this.store.dispatch(SettingsActions.changeLanguage({ language: payload.language }));
+  }
+
+  public changeTheme(payload: { theme: Theme }): void {
+    this.store.dispatch(SettingsActions.changeTheme({ theme: payload.theme }));
   }
 }

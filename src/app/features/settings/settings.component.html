@@ -26,7 +26,23 @@
             [routerLinkActiveOptions]="{ exact: true }"
           >
             <lucide-angular class="list__icon" [img]="icons.LucideLanguages" size="24" strokeWidth="2"></lucide-angular>
-            <span>Мовні налаштування</span></a
+            <span>{{ "MENU.LANGUAGE_SETTINGS" | translate }}</span></a
+          >
+        </li>
+        <li class="nav__item">
+          <a
+            class="nav__link"
+            [routerLink]="['/settings/appearance']"
+            [routerLinkActive]="'nav__link--active'"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
+            <lucide-angular
+              class="list__icon"
+              [img]="icons.LucidePaintRoller"
+              size="24"
+              strokeWidth="2"
+            ></lucide-angular>
+            <span> {{ "MENU.APPEARANCE_SETTINGS" | translate }}</span></a
           >
         </li>
       </ul>
