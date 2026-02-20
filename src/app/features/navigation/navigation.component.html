@@ -1,32 +1,38 @@
-<div class="navigation__wrap">
-  <nav class="navigation">
-    <ul class="navigation__list list">
+<div class="m-4 rounded-sm bg-gray-200 p-2 dark:bg-gray-800">
+  <nav class="flex flex-wrap items-start justify-between gap-8">
+    <ul class="flex flex-wrap items-center justify-start gap-2">
       @if (pages(); as pages) {
         @for (page of pages; track page.id) {
-          <li class="list__item">
+          <li class="">
             <a
-              class="list__link"
+              class="flex rounded-sm p-2 text-base text-gray-900 no-underline hover:bg-indigo-500 hover:text-gray-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 focus-visible:outline-solid dark:text-gray-100 dark:hover:bg-indigo-500 dark:hover:text-gray-100"
               [routerLink]="['/', 'newtab', 'page', page.id]"
-              [routerLinkActive]="'list__link--active'"
+              [routerLinkActive]="'text-indigo-600 dark:text-indigo-400'"
               [routerLinkActiveOptions]="{ exact: true }"
               >{{ page.title }}</a
             >
           </li>
         }
       }
-      <li class="list__item">
-        <button class="navigation__add-page" (click)="addPage()">
-          <lucide-angular class="list__icon" [img]="icons.LucidePlus" size="24" strokeWidth="2"></lucide-angular>
-          <span class="visually-hidden">{{ "MENU.CREATE_NEW_PAGE" | translate }}</span>
+      <li class="">
+        <button
+          class="cursor-pointer rounded-sm border-gray-800 bg-indigo-200 p-2 hover:bg-indigo-500 hover:text-gray-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 focus-visible:outline-solid dark:bg-indigo-400 dark:text-gray-900 dark:hover:bg-indigo-500 dark:hover:text-gray-100"
+          (click)="addPage()"
+        >
+          <lucide-angular class="" [img]="icons.LucidePlus" size="24" strokeWidth="2"></lucide-angular>
+          <span class="sr-only">{{ "MENU.CREATE_NEW_PAGE" | translate }}</span>
         </button>
       </li>
     </ul>
 
-    <ul class="navigation__list list">
-      <li class="list__item">
-        <a class="list__link" [routerLink]="['/settings']">
-          <lucide-angular class="list__icon" [img]="icons.LucideSettings" size="24" strokeWidth="2"></lucide-angular>
-          <span class="visually-hidden">{{ "MENU.SETTINGS" | translate }}</span>
+    <ul class="flex flex-wrap items-center justify-start gap-2">
+      <li class="">
+        <a
+          class="flex rounded-sm p-2 text-base text-gray-900 no-underline hover:bg-indigo-500 hover:text-gray-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 focus-visible:outline-solid dark:text-gray-100 dark:hover:bg-indigo-500 dark:hover:text-gray-100"
+          [routerLink]="['/settings']"
+        >
+          <lucide-angular class="" [img]="icons.LucideSettings" size="24" strokeWidth="2"></lucide-angular>
+          <span class="sr-only">{{ "MENU.SETTINGS" | translate }}</span>
         </a>
       </li>
     </ul>
