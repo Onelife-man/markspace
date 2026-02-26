@@ -9,6 +9,12 @@ export type Theme = "light" | "dark" | "auto";
 
 export type Language = "en" | "uk";
 
+export interface LanguageOption {
+  label: string;
+  value: Language;
+  img: string;
+}
+
 // export type PagesListDisplay = "horizontal-header" | "vertical-sidebar";
 
 export interface GlobalSettings {

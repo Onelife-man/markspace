@@ -1,11 +1,27 @@
 <section>
   <h1>{{ "SETTINGS.TITLE.LANGUAGE" | translate }}</h1>
   <article>
-    <app-dropdown-list
-      [defaultValue]="language()"
-      [items]="items"
-      [label]="'SETTINGS.LABEL.LANGUAGE' | translate"
-      (valueSelected)="changeLanguage($event)"
-    ></app-dropdown-list>
+    <div class="flex items-center justify-start gap-2">
+      <span>{{ "SETTINGS.LABEL.LANGUAGE" | translate }}</span>
+      <app-select [defaultValue]="defaultValue()" [options]="items" (selectionChange)="changeLanguage($event)" filter>
+        <ng-template
+          #optionTemplate
+          let-getOptionLabel="getOptionLabel"
+          let-getOptionValue="getOptionValue"
+          let-highlightedIndex="highlightedIndex"
+          let-index="index"
+          let-isSelected="isSelected"
+          let-option="option"
+          let-selectOption="selectOption"
+        >
+          <div class="flex items-center justify-start gap-1">
+            <img [alt]="option.img" [src]="'./images/flags/' + option.img" />
+            <span [class.highlighted]="highlightedIndex === index" [class.selected]="isSelected">
+              {{ getOptionLabel(option) }}
+            </span>
+          </div>
+        </ng-template>
+      </app-select>
+    </div>
   </article>
 </section>

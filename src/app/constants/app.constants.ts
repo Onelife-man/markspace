@@ -1,5 +1,5 @@
 import { DEFAULT_GROUP_SETTINGS } from "./group.constants";
-import type { GlobalSettings, Language } from "@app/types/settings";
+import type { GlobalSettings, Language, LanguageOption } from "@app/types/settings";
 
 export const APP_LANGUAGES: Language[] = ["en", "uk"];
 
@@ -14,7 +14,7 @@ export const GLOBAL_SETTINGS: GlobalSettings = {
   bookmarks: {},
 };
 
-export const APP_LANGUAGES_WITH_LABEL: { label: string; value: Language }[] = [
-  { label: "English", value: "en" },
-  { label: "Українська", value: "uk" },
+export const APP_LANGUAGES_WITH_LABEL: LanguageOption[] = [
+  { label: "English", value: "en", img: "us.webp" },
+  { label: "Ukrainian", value: "uk", img: "ua.webp" },
 ];

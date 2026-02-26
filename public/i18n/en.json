@@ -24,5 +24,10 @@
       "PAGES": "Pages",
       "GROUPS": "Groups"
     }
-  }
+  },
+  "PLACEHOLDER": {
+    "SELECT": "Select...",
+    "FILTER": "Search..."
+  },
+  "NO_RESULT": "No results found"
 }
