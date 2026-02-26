@@ -1,0 +1,130 @@
+<div
+  class="relative p-0.5"
+  [class]="isDisabled() ? 'pointer-events-none opacity-60' : ''"
+  (clickOutside)="closeDropdown()"
+>
+  <!-- Trigger -->
+  @if (!triggerTemplate) {
+    <button
+      class="dark:focus-visible:ouline-indigo-700 flex w-full cursor-pointer items-center justify-between gap-1 rounded-sm border border-solid border-gray-500 bg-gray-300 p-1 text-start text-gray-700 select-none hover:border-gray-700 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-indigo-300 dark:border-gray-500 dark:bg-gray-700 dark:text-gray-300 dark:hover:border-gray-300"
+      type="button"
+      role="combobox"
+      [attr.aria-activedescendant]="activeDescendant"
+      [attr.aria-autocomplete]="'list'"
+      [attr.aria-controls]="dropdownId"
+      [attr.aria-expanded]="isOpen()"
+      [disabled]="isDisabled()"
+      (click)="toggleDropdown()"
+      (keydown)="onKeyDown($event)"
+      #trigger
+    >
+      @if (selectedItem(); as selectedItem) {
+        <span>{{ getOptionLabel(selectedItem) }}</span>
+      } @else {
+        <span class="text-gray-500 dark:text-gray-500">{{ "PLACEHOLDER.SELECT" | translate }}</span>
+      }
+      <lucide-icon [img]="icons.ChevronDown" [size]="16" [strokeWidth]="1"></lucide-icon>
+    </button>
+  } @else {
+    <ng-container
+      *ngTemplateOutlet="
+        triggerTemplate;
+        context: {
+          selectedItem: selectedItem(),
+          isOpen: isOpen(),
+          toggle: toggleDropdown.bind(this),
+          onKeyDown: onKeyDown.bind(this),
+        }
+      "
+    ></ng-container>
+  }
+
+  <!-- Dropdown panel -->
+  @if (isOpen()) {
+    <div
+      class="absolute top-full right-0 left-0 z-10 m-0.5 max-h-60 min-w-max rounded-sm border border-solid border-gray-500 bg-gray-300 text-gray-700 dark:border-gray-500 dark:bg-gray-700 dark:text-gray-300"
+      role="listbox"
+      [attr.aria-multiselectable]="false"
+      [id]="dropdownId"
+      #dropdown
+    >
+      @if (filter()) {
+        @if (!filterTemplate) {
+          <div class="relative mb-0.5">
+            <input
+              class="w-full border border-solid border-transparent border-b-gray-500 bg-transparent p-1 pe-6 text-gray-700 outline-none dark:border-b-gray-500 dark:text-gray-300"
+              type="text"
+              [attr.aria-label]="'Filter options'"
+              [placeholder]="'PLACEHOLDER.FILTER' | translate"
+              [value]="filterText()"
+              (input)="onFilterInput($event.target.value)"
+              (keydown)="onKeyDown($event)"
+              #filterInput
+            />
+            <lucide-icon
+              class="absolute top-1/2 right-1 -translate-y-1/2"
+              [img]="icons.Search"
+              [size]="16"
+              [strokeWidth]="1"
+            ></lucide-icon>
+          </div>
+        } @else {
+          <ng-container
+            *ngTemplateOutlet="
+              filterTemplate;
+              context: {
+                filterText: filterText(),
+                onFilterInput: onFilterInput.bind(this),
+                onKeyDown: onKeyDown.bind(this),
+                filterPlaceholder: 'PLACEHOLDER.FILTER' | translate,
+              }
+            "
+          ></ng-container>
+        }
+      }
+
+      <!-- Options list -->
+      <ul class="max-h-60 overflow-y-auto text-gray-700 dark:text-gray-300">
+        @for (option of filteredOptions(); track getOptionValue(option)) {
+          <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events -->
+          <li
+            class="cursor-pointer bg-transparent px-1 py-0.5 select-none hover:bg-gray-400 hover:text-amber-400 dark:hover:bg-gray-600"
+            role="option"
+            [attr.aria-selected]="isSelected(option)"
+            [attr.id]="getOptionId($index)"
+            [attr.tabindex]="$index === highlightedIndex() ? 0 : -1"
+            [ngClass]="{
+              'bg-gray-400 text-amber-400 dark:bg-gray-600': highlightedIndex() === $index,
+              'bg-gray-500 font-bold dark:bg-gray-500': isSelected(option),
+            }"
+            (click)="selectOption(option)"
+          >
+            @if (!optionTemplate) {
+              {{ getOptionLabel(option) }}
+            } @else {
+              <ng-container
+                *ngTemplateOutlet="
+                  optionTemplate;
+                  context: {
+                    option: option,
+                    index: $index,
+                    isSelected: isSelected(option),
+                    highlightedIndex: highlightedIndex(),
+                    getOptionLabel: getOptionLabel.bind(this),
+                    getOptionValue: getOptionValue.bind(this),
+                    selectOption: selectOption.bind(this),
+                  }
+                "
+              ></ng-container>
+            }
+          </li>
+        }
+        @if (filteredOptions().length === 0) {
+          <div class="p-1 text-gray-500 italic dark:text-gray-500">
+            {{ "NO_RESULT" | translate }}
+          </div>
+        }
+      </ul>
+    </div>
+  }
+</div>
