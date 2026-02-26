@@ -36,12 +36,8 @@ export const reducer = createReducer(
     error: action.error,
   })),
 
-  on(SettingsActions.changeLanguage, (state, action) => ({
+  on(SettingsActions.changeLanguage, state => ({
     ...state,
-    settings: {
-      ...state.settings,
-      language: action.language,
-    },
     loading: true,
     error: null,
   })),
