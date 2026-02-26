@@ -1,11 +1,11 @@
-<div class="flex h-dvh items-start justify-start gap-4 bg-indigo-500 p-4 dark:bg-indigo-500">
+<div class="flex h-dvh items-start justify-start gap-4 bg-indigo-500 p-4 transition-colors dark:bg-indigo-500">
   <div class="h-full max-w-1/5 min-w-32 rounded-sm">
-    <nav class="text-gray-300 dark:text-gray-300">
+    <nav class="text-gray-300 transition-colors dark:text-gray-300">
       <ul class="flex flex-col items-end gap-1">
         @for (item of menuItems; track item) {
           <li class="w-full">
             <a
-              class="relative flex items-center gap-2 rounded-sm p-2 before:invisible before:absolute before:top-1/2 before:-left-2 before:h-full before:-translate-y-1/2 before:rounded-sm before:bg-gray-200 before:p-0.5 before:content-[''] hover:bg-gray-200 hover:text-gray-800 dark:hover:bg-gray-200 dark:hover:text-gray-800"
+              class="relative flex items-center gap-2 rounded-sm p-2 transition-colors before:invisible before:absolute before:top-1/2 before:-left-2 before:h-full before:-translate-y-1/2 before:rounded-sm before:bg-gray-200 before:p-0.5 before:content-[''] hover:bg-gray-200 hover:text-gray-800 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-indigo-700 focus-visible:outline-solid dark:hover:bg-gray-200 dark:hover:text-gray-800"
               [routerLink]="[item.link]"
               [routerLinkActive]="'text-gray-100 before:visible'"
               [routerLinkActiveOptions]="{ exact: true }"
@@ -19,7 +19,9 @@
     </nav>
   </div>
 
-  <div class="flex h-full w-full rounded-lg bg-gray-200 p-4 text-gray-800 dark:bg-gray-800 dark:text-gray-200">
+  <div
+    class="flex h-full w-full rounded-lg bg-gray-200 p-4 text-gray-800 transition-colors dark:bg-gray-800 dark:text-gray-200"
+  >
     <div class="w-full overflow-auto">
       <router-outlet></router-outlet>
     </div>

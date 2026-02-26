@@ -5,7 +5,7 @@
       <fieldset>
         <legend>{{ "SETTINGS.LABEL.APPEARANCE" | translate }}</legend>
         @for (mode of ["light", "dark", "auto"]; track mode) {
-          <label class="mr-1 ml-1 bg-gray-500 dark:bg-gray-500" [for]="'theme-' + mode">
+          <label class="mr-1 ml-1 bg-gray-500 transition-colors dark:bg-gray-500" [for]="'theme-' + mode">
             <input
               class="peer sr-only"
               name="theme"
