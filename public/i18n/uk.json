@@ -25,6 +25,12 @@
       "GROUPS": "Групи"
     }
   },
+  "CONFIRMATION": {
+    "TITLE": "Підтвердження",
+    "CONFIRM": "Підтвердити",
+    "CANCEL": "Скасувати",
+    "MESSAGE": {}
+  },
   "PLACEHOLDER": {
     "SELECT": "Обрати...",
     "FILTER": "Пошук..."

@@ -25,6 +25,12 @@
       "GROUPS": "Groups"
     }
   },
+  "CONFIRMATION": {
+    "TITLE": "Confirmation",
+    "CONFIRM": "Confirm",
+    "CANCEL": "Cancel",
+    "MESSAGE": {}
+  },
   "PLACEHOLDER": {
     "SELECT": "Select...",
     "FILTER": "Search..."
