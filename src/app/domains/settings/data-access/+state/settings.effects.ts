@@ -1,8 +1,8 @@
 import { SettingsActions } from "./settings.actions";
 import { inject, Injectable } from "@angular/core";
+import { StorageService } from "@app/core/services/storage.service";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
 import { switchMap } from "rxjs";
-import { StorageService } from "src/app/core/services";
 
 @Injectable()
 export class SettingsEffects {

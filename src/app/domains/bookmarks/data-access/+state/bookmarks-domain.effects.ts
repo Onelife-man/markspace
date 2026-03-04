@@ -5,6 +5,7 @@ import { ColumnsActions } from "./columns/columns.actions";
 import { GroupsActions } from "./groups/groups.actions";
 import { PagesActions } from "./pages/pages.actions";
 import { inject, Injectable } from "@angular/core";
+import { StorageService } from "@app/core/services/storage.service";
 import type { Bookmark } from "@app/types/bookmarks";
 import type { Column } from "@app/types/columns";
 import type { Group } from "@app/types/groups";
@@ -13,7 +14,6 @@ import { flattenBookmarks } from "@app/utils";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
 import { Store } from "@ngrx/store";
 import { switchMap, tap } from "rxjs";
-import { StorageService } from "src/app/core/services";
 
 @Injectable()
 export class BookmarksDomainEffects {
