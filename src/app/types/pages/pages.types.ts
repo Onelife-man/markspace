@@ -1,7 +1,7 @@
 export interface PageNode {
   id: string;
-  parentId: string | undefined;
-  index: number | undefined;
+  parentId: string;
+  index: number;
   title: string;
   columnsIds: string[];
 }

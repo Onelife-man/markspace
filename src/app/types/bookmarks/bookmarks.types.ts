@@ -1,7 +1,7 @@
 export interface BookmarkNode {
   id: string;
-  parentId: string | undefined;
-  index: number | undefined;
+  parentId: string;
+  index: number;
   title: string;
   url: string;
 }
