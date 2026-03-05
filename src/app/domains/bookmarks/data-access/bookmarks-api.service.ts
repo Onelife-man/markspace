@@ -8,4 +8,26 @@ export class BookmarksApiService {
     const root = await browser.bookmarks.search({ title: "_markspace_" });
     return browser.bookmarks.getSubTree(root[0].id);
   }
+
+  // ----------BOOKMARKS----------
+
+  public async addBookmark(payload: { title: string; url: string; parentId: string }) {
+    return await browser.bookmarks.create({
+      title: payload.title,
+      url: payload.url,
+      parentId: payload.parentId,
+    });
+  }
+
+  async updateBookmark(payload: { id: string; title?: string; url?: string }) {
+    const { id, title, url } = payload;
+    await browser.bookmarks.update(id, {
+      title: title,
+      url: url,
+    });
+  }
+
+  async deleteBookmark(payload: { id: string }) {
+    await browser.bookmarks.remove(payload.id);
+  }
 }

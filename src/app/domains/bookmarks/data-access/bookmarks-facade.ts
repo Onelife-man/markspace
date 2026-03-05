@@ -1,4 +1,5 @@
 import { BookmarksDomainActions } from "./+state/bookmarks-domain.actions";
+import { BookmarksActions } from "./+state/bookmarks/bookmarks.actions";
 import { fromBookmarks } from "./+state/bookmarks/bookmarks.reducer";
 import { fromColumns } from "./+state/columns/columns.reducer";
 import { GroupsActions } from "./+state/groups/groups.actions";
@@ -34,6 +35,19 @@ export class BookmarksFacade {
 
   initWholeStore(): void {
     this.store.dispatch(BookmarksDomainActions.initWholeStore());
+  }
+
+  // ---------- BOOKMARKS ----------
+  public addBookmark(payload: { title: string; url: string; parentId: string }) {
+    this.store.dispatch(BookmarksActions.addBookmark(payload));
+  }
+
+  public updateBookmark(payload: { bookmarkId: string; update: Partial<Bookmark> }) {
+    this.store.dispatch(BookmarksActions.updateBookmark(payload));
+  }
+
+  public deleteBookmark(payload: { bookmarkId: string }) {
+    this.store.dispatch(BookmarksActions.deleteBookmark({ id: payload.bookmarkId }));
   }
 
   updateGroup(payload: { groupId: string; update: Partial<Group> }) {

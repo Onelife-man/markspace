@@ -1,6 +1,6 @@
 import type { Bookmark } from "@app/types/bookmarks";
 import type { Update } from "@ngrx/entity";
-import { createActionGroup, emptyProps, props } from "@ngrx/store";
+import { createActionGroup, props } from "@ngrx/store";
 
 export const BookmarksActions = createActionGroup({
   source: "Bookmarks/API",
@@ -9,18 +9,16 @@ export const BookmarksActions = createActionGroup({
     "Load Bookmarks Success": props<{ bookmarks: Bookmark[] }>(),
     // "Load Bookmarks Failure": props<{ error: string }>(),
 
-    "Add Bookmark": emptyProps(),
+    "Add Bookmark": props<{ title: string; url: string; parentId: string }>(),
     "Add Bookmark Success": props<{ bookmark: Bookmark }>(),
     "Add Bookmark Failure": props<{ error: string }>(),
 
-    "Update Bookmark": emptyProps(),
+    "Update Bookmark": props<{ bookmarkId: string; update: Partial<Bookmark> }>(),
     "Update Bookmark Success": props<{ bookmark: Update<Bookmark> }>(),
     "Update Bookmark Failure": props<{ error: string }>(),
 
-    "Delete Bookmark": emptyProps(),
+    "Delete Bookmark": props<{ id: string }>(),
     "Delete Bookmark Success": props<{ id: string }>(),
     "Delete Bookmark Failure": props<{ error: string }>(),
-
-    "Clear Bookmarks": emptyProps(),
   },
 });

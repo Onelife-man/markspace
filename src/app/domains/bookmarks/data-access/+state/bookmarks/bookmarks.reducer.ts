@@ -46,8 +46,6 @@ export const reducer = createReducer(
     adapter.removeOne(action.id, { ...state, loading: false }),
   ),
   on(BookmarksActions.deleteBookmarkFailure, (state, { error }) => ({ ...state, loading: false, error })),
-
-  on(BookmarksActions.clearBookmarks, state => adapter.removeAll({ ...state, loaded: false })),
 );
 
 export const bookmarksFeature = createFeature({
