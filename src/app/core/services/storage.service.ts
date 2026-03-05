@@ -1,16 +1,23 @@
 import { Injectable } from "@angular/core";
 import { APP_LANGUAGES, GLOBAL_SETTINGS } from "@app/constants";
 import type { GroupSettings } from "@app/types/groups";
-import type { GlobalSettings, GroupsOverrideSettings, Language, OverridesSettings } from "@app/types/settings";
+import type { PageSettings } from "@app/types/pages";
+import type {
+  GlobalSettings,
+  GroupsOverrideSettings,
+  Language,
+  OverridesSettings,
+  PagesOverrideSettings,
+} from "@app/types/settings";
 import { StorageKey } from "@app/types/storage";
 
 @Injectable({
   providedIn: "root",
 })
 export class StorageService {
-  // ============================================================================
-  // GLOBAL SETTINGS
-  // ============================================================================
+  //! ============================================================================
+  //! GLOBAL SETTINGS
+  //! ============================================================================
 
   /**
    * Get all global settings
@@ -47,6 +54,9 @@ export class StorageService {
     });
   }
 
+  /**
+   * Update global settings
+   */
   public async updateGlobalSettings(payload: { settings: Partial<GlobalSettings> }): Promise<void> {
     const currentSettings = await this.getGlobalSettings();
     const updatedSettings = {
@@ -56,6 +66,22 @@ export class StorageService {
     await this.setGlobalSettings({ settings: updatedSettings });
   }
 
+  // ============================================================================
+  // GLOBAL SETTINGS - PAGES
+  // ============================================================================
+
+  /**
+   * Get default settings for pages
+   */
+  public async getDefaultPageSettings(): Promise<PageSettings> {
+    const globalSettings = await this.getGlobalSettings();
+    return globalSettings.pages;
+  }
+
+  // ============================================================================
+  // GLOBAL SETTINGS - GROUPS
+  // ============================================================================
+
   /**
    * Get default settings for groups
    */
@@ -64,9 +90,9 @@ export class StorageService {
     return globalSettings.groups;
   }
 
-  // ============================================================================
-  // OVERRIDES - GROUPS
-  // ============================================================================
+  //! ============================================================================
+  //! OVERRIDES SETTINGS
+  //! ============================================================================
 
   /**
    * Get all overrides settings
@@ -86,6 +112,43 @@ export class StorageService {
       [StorageKey.OVERRIDES_SETTINGS]: payload.settings,
     });
   }
+
+  // ============================================================================
+  // OVERRIDES SETTINGS - PAGES
+  // ============================================================================
+
+  /**
+   * Get all setting overrides for pages
+   */
+  public async getPagesOverrides(): Promise<PagesOverrideSettings> {
+    const overridesSettings = await this.getOverridesSettings();
+    return overridesSettings.pages ?? {};
+  }
+
+  /**
+   * Update settings for a specific page
+   */
+  public async updatePageOverride(payload: { pageId: string; settings: Partial<PageSettings> }): Promise<void> {
+    const overridesSettings = await this.getOverridesSettings();
+    overridesSettings.pages[payload.pageId] = {
+      ...overridesSettings.pages[payload.pageId],
+      ...payload.settings,
+    };
+    await this.setOverridesSettings({ settings: overridesSettings });
+  }
+
+  /**
+   * Delete settings for a specific page
+   */
+  public async deletePageOverride(payload: { pageId: string }): Promise<void> {
+    const overridesSettings = await this.getOverridesSettings();
+    delete overridesSettings.pages[payload.pageId];
+    await this.setOverridesSettings({ settings: overridesSettings });
+  }
+
+  // ============================================================================
+  // OVERRIDES SETTINGS - GROUPS
+  // ============================================================================
 
   /**
    * Get all setting overrides for groups

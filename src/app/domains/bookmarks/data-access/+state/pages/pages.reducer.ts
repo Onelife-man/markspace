@@ -24,6 +24,18 @@ export const reducer = createReducer(
   on(PagesActions.loadPagesSuccess, (state, action) =>
     adapter.setAll(action.pages, { ...state, loading: false, loaded: true, error: null }),
   ),
+
+  on(PagesActions.addPage, state => ({ ...state, loading: true, error: null })),
+  on(PagesActions.addPageSuccess, (state, { page }) => adapter.addOne(page, { ...state, loading: false })),
+  on(PagesActions.addPageFailure, (state, { error }) => ({ ...state, loading: false, error })),
+
+  on(PagesActions.updatePage, state => ({ ...state, loading: true, error: null })),
+  on(PagesActions.updatePageSuccess, (state, { page }) => adapter.updateOne(page, { ...state, loading: false })),
+  on(PagesActions.updatePageFailure, (state, { error }) => ({ ...state, loading: false, error })),
+
+  on(PagesActions.deletePage, state => ({ ...state, loading: true, error: null })),
+  on(PagesActions.deletePageSuccess, (state, { id }) => adapter.removeOne(id, { ...state, loading: false })),
+  on(PagesActions.deletePageFailure, (state, { error }) => ({ ...state, loading: false, error })),
 );
 
 export const pagesFeature = createFeature({

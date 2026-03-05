@@ -4,6 +4,7 @@ import { fromBookmarks } from "./+state/bookmarks/bookmarks.reducer";
 import { fromColumns } from "./+state/columns/columns.reducer";
 import { GroupsActions } from "./+state/groups/groups.actions";
 import { fromGroups } from "./+state/groups/groups.reducer";
+import { PagesActions } from "./+state/pages/pages.actions";
 import { fromPages } from "./+state/pages/pages.reducer";
 import { inject, Injectable } from "@angular/core";
 import type { Bookmark } from "@app/types/bookmarks";
@@ -61,5 +62,18 @@ export class BookmarksFacade {
 
   public deleteGroup(payload: { id: string }) {
     this.store.dispatch(GroupsActions.deleteGroup(payload));
+  }
+
+  // ---------- PAGES ----------
+  public createPage(payload: { title: string }) {
+    this.store.dispatch(PagesActions.addPage(payload));
+  }
+
+  public updatePage(payload: { pageId: string; update: Partial<Page> }) {
+    this.store.dispatch(PagesActions.updatePage(payload));
+  }
+
+  public deletePage(payload: { id: string }) {
+    this.store.dispatch(PagesActions.deletePage(payload));
   }
 }
