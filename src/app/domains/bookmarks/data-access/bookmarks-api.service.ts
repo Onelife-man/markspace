@@ -4,8 +4,12 @@ import { Injectable } from "@angular/core";
   providedIn: "root",
 })
 export class BookmarksApiService {
-  async getAppRoot() {
-    const root = await browser.bookmarks.search({ title: "_markspace_" });
+  private getAppRoot() {
+    return browser.bookmarks.search({ title: "_markspace_" });
+  }
+
+  public async getAppRootTree() {
+    const root = await this.getAppRoot();
     return browser.bookmarks.getSubTree(root[0].id);
   }
 
