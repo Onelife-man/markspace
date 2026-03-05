@@ -11,6 +11,9 @@ import { LucideAngularModule, LucidePlus, LucideSettings } from "lucide-angular"
   templateUrl: "./navigation.component.html",
   styleUrl: "./navigation.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    class: "block p-0.5",
+  },
 })
 export class NavigationComponent {
   private readonly bookmarksFacade = inject(BookmarksFacade);
