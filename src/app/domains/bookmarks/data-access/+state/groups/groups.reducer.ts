@@ -25,9 +25,17 @@ export const reducer = createReducer(
     adapter.setAll(action.groups, { ...state, loading: false, loaded: true, error: null }),
   ),
 
+  on(GroupsActions.addGroup, state => ({ ...state, loading: true, error: null })),
+  on(GroupsActions.addGroupSuccess, (state, { group }) => adapter.addOne(group, { ...state, loading: false })),
+  on(GroupsActions.addGroupFailure, (state, { error }) => ({ ...state, loading: false, error })),
+
   on(GroupsActions.updateGroup, state => ({ ...state, loading: true, error: null })),
   on(GroupsActions.updateGroupSuccess, (state, { group }) => adapter.updateOne(group, { ...state, loading: false })),
   on(GroupsActions.updateGroupFailure, (state, { error }) => ({ ...state, loading: false, error })),
+
+  on(GroupsActions.deleteGroup, state => ({ ...state, loading: true, error: null })),
+  on(GroupsActions.deleteGroupSuccess, (state, { id }) => adapter.removeOne(id, { ...state, loading: false })),
+  on(GroupsActions.deleteGroupFailure, (state, { error }) => ({ ...state, loading: false, error })),
 );
 
 export const groupsFeature = createFeature({

@@ -1,39 +1,87 @@
+import { BookmarksApiService } from "../../bookmarks-api.service";
 import { GroupsActions } from "./groups.actions";
 import { inject, Injectable } from "@angular/core";
 import { StorageService } from "@app/core/services/storage.service";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
-import { exhaustMap, of, tap, from, catchError, map } from "rxjs";
+import { of, catchError, map, concatMap, forkJoin, from, EMPTY } from "rxjs";
 
 @Injectable()
 export class GroupsEffects {
   private readonly actions$ = inject(Actions);
+  private readonly bookmarksApiService = inject(BookmarksApiService);
   private readonly storageService = inject(StorageService);
 
-  updateGroup$ = createEffect(() =>
+  public addGroup$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(GroupsActions.addGroup),
+      concatMap(action => {
+        const { title, parentId } = action;
+        return forkJoin({
+          group: this.bookmarksApiService.addGroup({ title, parentId }),
+          settings: this.storageService.getDefaultGroupSettings(),
+        }).pipe(
+          map(({ group, settings }) =>
+            GroupsActions.addGroupSuccess({
+              group: {
+                id: group.id,
+                parentId: group.parentId!,
+                index: group.index!,
+                title: group.title!,
+                childIds:
+                  group.children?.map(child => ({ id: child.id, type: child.url ? "bookmark" : "group" })) || [],
+                ...settings,
+              },
+            }),
+          ),
+          catchError(error => of(GroupsActions.addGroupFailure({ error: error.message }))),
+        );
+      }),
+    ),
+  );
+
+  public updateGroup$ = createEffect(() =>
     this.actions$.pipe(
       ofType(GroupsActions.updateGroup),
-      exhaustMap(action =>
-        from(
-          this.storageService.updateGroupOverride({
-            groupId: action.groupId,
-            settings: action.update,
-          }),
-        ).pipe(
-          map(() => GroupsActions.updateGroupSuccess({ group: { id: action.groupId, changes: action.update } })),
-          catchError(err => of(GroupsActions.updateGroupFailure({ error: err.message }))),
+      concatMap(action => {
+        const { groupId, update } = action;
+        if (update.title !== undefined) {
+          return forkJoin({
+            group: this.bookmarksApiService.updateGroup({ id: groupId, title: update.title }),
+            settings: this.storageService.updateGroupOverride({ groupId, settings: update }),
+          }).pipe(
+            map(() => GroupsActions.updateGroupSuccess({ group: { id: groupId, changes: update } })),
+            catchError(error => of(GroupsActions.updateGroupFailure({ error: error.message }))),
+          );
+        } else {
+          return from(this.storageService.updateGroupOverride({ groupId, settings: update })).pipe(
+            map(() => GroupsActions.updateGroupSuccess({ group: { id: groupId, changes: update } })),
+            catchError(error => of(GroupsActions.updateGroupFailure({ error: error.message }))),
+          );
+        }
+      }),
+    ),
+  );
+
+  public deleteGroup$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(GroupsActions.deleteGroup),
+      concatMap(action =>
+        from(this.bookmarksApiService.deleteGroup({ id: action.id })).pipe(
+          map(() => GroupsActions.deleteGroupSuccess({ id: action.id })),
+          catchError(error => of(GroupsActions.deleteGroupFailure({ error: error.message }))),
         ),
       ),
     ),
   );
 
-  updateGroupSuccess$ = createEffect(
+  public deleteGroupSuccess$ = createEffect(
     () =>
       this.actions$.pipe(
-        ofType(GroupsActions.updateGroupSuccess),
-        tap(data => console.log("updateGroupSuccess", data)),
+        ofType(GroupsActions.deleteGroupSuccess),
+        concatMap(action =>
+          from(this.storageService.deleteGroupOverride({ groupId: action.id })).pipe(catchError(() => EMPTY)),
+        ),
       ),
-    {
-      dispatch: false,
-    },
+    { dispatch: false },
   );
 }

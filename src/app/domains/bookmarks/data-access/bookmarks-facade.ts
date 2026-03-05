@@ -50,7 +50,16 @@ export class BookmarksFacade {
     this.store.dispatch(BookmarksActions.deleteBookmark({ id: payload.bookmarkId }));
   }
 
-  updateGroup(payload: { groupId: string; update: Partial<Group> }) {
+  // ---------- GROUPS ----------
+  public createGroup(payload: { title: string; parentId: string }) {
+    this.store.dispatch(GroupsActions.addGroup(payload));
+  }
+
+  public updateGroup(payload: { groupId: string; update: Partial<Group> }) {
     this.store.dispatch(GroupsActions.updateGroup(payload));
+  }
+
+  public deleteGroup(payload: { id: string }) {
+    this.store.dispatch(GroupsActions.deleteGroup(payload));
   }
 }

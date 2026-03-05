@@ -34,4 +34,23 @@ export class BookmarksApiService {
   async deleteBookmark(payload: { id: string }) {
     await browser.bookmarks.remove(payload.id);
   }
+
+  // ----------GROUPS----------
+  public async addGroup(payload: { title: string; parentId: string }) {
+    return await browser.bookmarks.create({
+      title: payload.title,
+      parentId: payload.parentId,
+    });
+  }
+
+  async updateGroup(payload: { id: string; title?: string }) {
+    const { id, title } = payload;
+    await browser.bookmarks.update(id, {
+      title: title,
+    });
+  }
+
+  async deleteGroup(payload: { id: string }) {
+    await browser.bookmarks.remove(payload.id);
+  }
 }

@@ -106,4 +106,13 @@ export class StorageService {
     };
     await this.setOverridesSettings({ settings: overridesSettings });
   }
+
+  /**
+   * Delete settings for a specific group
+   */
+  public async deleteGroupOverride(payload: { groupId: string }): Promise<void> {
+    const overridesSettings = await this.getOverridesSettings();
+    delete overridesSettings.groups[payload.groupId];
+    await this.setOverridesSettings({ settings: overridesSettings });
+  }
 }
