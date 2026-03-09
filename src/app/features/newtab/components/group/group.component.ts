@@ -3,7 +3,8 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from "@an
 import { toObservable, toSignal } from "@angular/core/rxjs-interop";
 import { BookmarksFacade } from "@app/domains/bookmarks";
 import type { Group } from "@app/types/groups";
-import { LucideAngularModule, ChevronRight, FolderClosed, EllipsisVertical } from "lucide-angular";
+import { cn } from "@app/utils";
+import { LucideAngularModule, FolderClosed, EllipsisVertical, ChevronDown } from "lucide-angular";
 import { switchMap } from "rxjs";
 
 @Component({
@@ -12,6 +13,9 @@ import { switchMap } from "rxjs";
   templateUrl: "./group.component.html",
   styleUrl: "./group.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    class: "block col-span-full w-full",
+  },
 })
 export class GroupComponent {
   public readonly groupId = input.required<string>();
@@ -20,7 +24,7 @@ export class GroupComponent {
   private readonly bookmarksFacade = inject(BookmarksFacade);
   public readonly icons = {
     FolderClosed,
-    ChevronRight,
+    ChevronDown,
     EllipsisVertical,
   };
 
@@ -41,6 +45,36 @@ export class GroupComponent {
     }
 
     return false;
+  });
+
+  public readonly groupClasses = computed(() =>
+    cn("overflow-hidden rounded-sm bg-white text-gray-600 dark:bg-gray-800 dark:text-gray-300", {
+      "ml-1": this.isSubGroup(),
+      "pb-1 px-1": !this.isSubGroup(),
+    }),
+  );
+
+  public readonly groupContentClasses = computed(() => {
+    const group = this.group();
+    if (!group) {
+      return "";
+    }
+    return cn("grid transition", {
+      "grid-rows-[0fr]": group.collapse,
+      "grid-rows-[1fr]": !group.collapse,
+    });
+  });
+
+  public readonly groupContentInnerClasses = computed(() => {
+    const group = this.group();
+    if (!group) {
+      return "";
+    }
+
+    return cn("overflow-hidden", {
+      "grid grid-cols-[repeat(auto-fill,minmax(60px,1fr))] gap-1": group.bookmarksType === "grid",
+      "flex flex-wrap gap-1 pb-1 px-1": group.bookmarksType === "cloud",
+    });
   });
 
   public collapseGroup() {
