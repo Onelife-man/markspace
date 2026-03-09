@@ -1,9 +1,0 @@
-.page {
-  padding: 0 16px;
-}
-
-.page__inner {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-}
