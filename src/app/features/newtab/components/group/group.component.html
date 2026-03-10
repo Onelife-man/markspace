@@ -41,7 +41,7 @@
         [attr.data-bookmarks-type]="group.bookmarksType"
         [class]="groupContentInnerClasses()"
       >
-        @if (!group.collapse) {
+        @if (!group.collapse || isChildrenLoaded() === true) {
           @for (child of group.childIds; track child.id) {
             @if (child.type === "bookmark") {
               <app-bookmark

@@ -1,8 +1,7 @@
 import { BookmarkComponent } from "../bookmark";
-import { ChangeDetectionStrategy, Component, computed, inject, input } from "@angular/core";
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from "@angular/core";
 import { toObservable, toSignal } from "@angular/core/rxjs-interop";
 import { BookmarksFacade } from "@app/domains/bookmarks";
-import type { Group } from "@app/types/groups";
 import { cn } from "@app/utils";
 import { LucideAngularModule, FolderClosed, EllipsisVertical, ChevronDown } from "lucide-angular";
 import { switchMap } from "rxjs";
@@ -28,11 +27,13 @@ export class GroupComponent {
     EllipsisVertical,
   };
 
+  public readonly isChildrenLoaded = signal(false);
+
   public readonly group = toSignal(
     toObservable(this.groupId).pipe(switchMap(id => this.bookmarksFacade.groupById$(id))),
   );
 
-  public isVisibleTotalBookmarks = computed(() => {
+  public readonly isVisibleTotalBookmarks = computed(() => {
     const group = this.group();
     if (!group) {
       return false;
@@ -50,7 +51,7 @@ export class GroupComponent {
   public readonly groupClasses = computed(() =>
     cn("overflow-hidden rounded-sm bg-white text-gray-600 dark:bg-gray-800 dark:text-gray-300", {
       "ml-1": this.isSubGroup(),
-      "pb-1 px-1": !this.isSubGroup(),
+      "shadow-sm": !this.isSubGroup(),
     }),
   );
 
@@ -59,7 +60,7 @@ export class GroupComponent {
     if (!group) {
       return "";
     }
-    return cn("grid transition", {
+    return cn("grid transition-[grid-template-rows] duration-200 ease-in-out", {
       "grid-rows-[0fr]": group.collapse,
       "grid-rows-[1fr]": !group.collapse,
     });
@@ -73,9 +74,19 @@ export class GroupComponent {
 
     return cn("overflow-hidden", {
       "grid grid-cols-[repeat(auto-fill,minmax(60px,1fr))] gap-1": group.bookmarksType === "grid",
-      "flex flex-wrap gap-1 pb-1 px-1": group.bookmarksType === "cloud",
+      "flex flex-wrap gap-1": group.bookmarksType === "cloud",
+      "pb-1 px-1": !this.isSubGroup() && this.isChildrenLoaded(),
     });
   });
+
+  constructor() {
+    effect(() => {
+      const group = this.group();
+      if (group && !group.collapse && !this.isChildrenLoaded()) {
+        this.isChildrenLoaded.set(true);
+      }
+    });
+  }
 
   public collapseGroup() {
     const group = this.group();
@@ -85,11 +96,11 @@ export class GroupComponent {
       return;
     }
 
-    const groupId = group.id;
-    const update: Partial<Group> = {
-      collapse: !group.collapse,
-    };
+    const newCollapseValue = !group.collapse;
+    if (!newCollapseValue && !this.isChildrenLoaded()) {
+      this.isChildrenLoaded.set(true);
+    }
 
-    this.bookmarksFacade.updateGroup({ groupId, update });
+    this.bookmarksFacade.updateGroup({ groupId: group.id, update: { collapse: newCollapseValue } });
   }
 }
