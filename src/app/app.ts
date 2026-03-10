@@ -8,8 +8,12 @@ import { RouterOutlet } from "@angular/router";
   styleUrl: "./app.css",
   host: {
     class: "w-full",
+    "(contextmenu)": "onContextMenu($event)",
   },
 })
 export class App {
-  protected readonly title = signal('markspace');
+  protected onContextMenu(event: MouseEvent): void {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }
 }
