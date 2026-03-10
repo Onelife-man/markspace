@@ -1,11 +1,17 @@
 @if (bookmark(); as bookmark) {
-  <a class="" [href]="bookmark.url" [title]="bookmark.title" rel="noopener noreferrer" target="_blank">
+  <a
+    class="flex items-center justify-start gap-2 rounded-sm px-2 py-1 -outline-offset-2 hover:bg-gray-300 hover:text-indigo-700 hover:underline focus-visible:outline-2 focus-visible:outline-indigo-500 dark:hover:bg-gray-700 hover:dark:text-indigo-300 dark:focus-visible:outline-indigo-500"
+    [href]="bookmark.url"
+    [title]="bookmark.title"
+    rel="noopener noreferrer"
+    target="_blank"
+  >
     @if (displayMode() !== "title-only") {
       <app-favicon [alt]="bookmark.title" [size]="iconSize()" [url]="bookmark.url"></app-favicon>
     }
 
     @if (displayMode() !== "icon-only") {
-      <span class="title">{{ bookmark.title }}</span>
+      <span class="overflow-hidden text-ellipsis whitespace-nowrap" id="title">{{ bookmark.title }}</span>
     }
   </a>
 }
