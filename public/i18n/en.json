@@ -35,5 +35,8 @@
     "SELECT": "Select...",
     "FILTER": "Search..."
   },
-  "NO_RESULT": "No results found"
+  "NO_RESULT": "No results found",
+  "BUTTON": {
+    "GROUP_SETTINGS": "Group settings"
+  }
 }
