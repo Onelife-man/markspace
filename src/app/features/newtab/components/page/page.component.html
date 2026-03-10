@@ -1,5 +1,5 @@
 @if (page(); as page) {
-  <div class="px-4 py-0">
+  <div class="h-full px-4 py-0">
     <div class="grid grid-cols-4 gap-2">
       @for (id of page.columnsIds; track id) {
         <app-column [columnId]="id"></app-column>

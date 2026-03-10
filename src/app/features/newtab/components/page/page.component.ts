@@ -11,6 +11,7 @@ import { of, switchMap } from "rxjs";
   templateUrl: "./page.component.html",
   styleUrl: "./page.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: "flex-1" },
 })
 export class PageComponent {
   private readonly route = inject(ActivatedRoute);
