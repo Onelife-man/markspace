@@ -32,6 +32,9 @@ export class GroupComponent {
   public readonly group = toSignal(
     toObservable(this.groupId).pipe(switchMap(id => this.bookmarksFacade.groupById$(id))),
   );
+  public readonly childrenCount = toSignal(
+    toObservable(this.groupId).pipe(switchMap(id => this.bookmarksFacade.groupChildrenCount(id))),
+  );
 
   public readonly isVisibleTotalBookmarks = computed(() => {
     const group = this.group();

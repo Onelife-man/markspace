@@ -1,7 +1,7 @@
 import { GroupsActions } from "./groups.actions";
 import type { Group } from "@app/types/groups";
-import { type EntityState, type EntityAdapter, createEntityAdapter } from "@ngrx/entity";
-import { createFeature, createReducer, on } from "@ngrx/store";
+import { type EntityState, type EntityAdapter, createEntityAdapter, Dictionary } from "@ngrx/entity";
+import { createFeature, createReducer, createSelector, on } from "@ngrx/store";
 
 export const groupsFeatureKey = "groups";
 
@@ -41,10 +41,34 @@ export const reducer = createReducer(
 export const groupsFeature = createFeature({
   name: groupsFeatureKey,
   reducer,
-  extraSelectors: ({ selectGroupsState }) => ({
+  extraSelectors: ({ selectGroupsState, selectEntities }) => ({
     ...adapter.getSelectors(selectGroupsState),
+    selectBookmarksCount: (id: string) =>
+      createSelector(selectEntities, entities => {
+        const group = entities[id];
+        if (!group) {
+          return 0;
+        }
+        console.log("group", group);
+        return getChildrenCount(group, entities);
+      }),
   }),
 });
+
+function getChildrenCount(group: Group, entities: Dictionary<Group>): number {
+  let count = 0;
+  for (const child of group.childIds) {
+    if (child.type === "bookmark") {
+      count++;
+    } else if (child.type === "group") {
+      const childGroup = entities[child.id];
+      if (childGroup) {
+        count += getChildrenCount(childGroup, entities);
+      }
+    }
+  }
+  return count;
+}
 
 export const fromGroups = {
   selectIds: groupsFeature.selectIds,
@@ -54,4 +78,5 @@ export const fromGroups = {
   selectLoading: groupsFeature.selectLoading,
   selectLoaded: groupsFeature.selectLoaded,
   selectError: groupsFeature.selectError,
+  selectBookmarksCount: groupsFeature.selectBookmarksCount,
 };

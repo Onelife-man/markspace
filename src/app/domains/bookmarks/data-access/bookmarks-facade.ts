@@ -30,6 +30,9 @@ export class BookmarksFacade {
   public groupById$(id: string): Observable<Group | undefined> {
     return this.store.select(fromGroups.selectEntities).pipe(map(entities => entities[id]));
   }
+  public groupChildrenCount(id: string): Observable<number> {
+    return this.store.select(fromGroups.selectBookmarksCount(id));
+  }
   public bookmarkById$(id: string): Observable<Bookmark | undefined> {
     return this.store.select(fromBookmarks.selectEntities).pipe(map(entities => entities[id]));
   }
