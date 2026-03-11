@@ -1,7 +1,7 @@
 @if (route(); as route) {
   <a
     [attr.aria-disabled]="disabled() || null"
-    [attr.aria-label]="computedLabel()"
+    [attr.aria-label]="isIconOnly() ? null : computedLabel()"
     [attr.tabindex]="disabled() ? -1 : null"
     [class]="getLinkClasses(rla.isActive)"
     [routerLink]="disabled() ? null : route"
@@ -18,7 +18,7 @@
   </a>
 } @else {
   <button
-    [attr.aria-label]="computedLabel()"
+    [attr.aria-label]="isIconOnly() ? null : computedLabel()"
     [class]="buttonClasses()"
     [disabled]="disabled()"
     [type]="type()"
@@ -33,7 +33,10 @@
 
 <ng-template #iconTemplate>
   @if (iconComputed(); as icon) {
-    <lucide-angular [img]="icon" [size]="iconSize()"></lucide-angular>
+    <lucide-angular aria-hidden="true" [img]="icon" [size]="iconSize()"></lucide-angular>
+    @if (isIconOnly()) {
+      <span class="sr-only">{{ computedLabel() }}</span>
+    }
   }
 </ng-template>
 <ng-template #labelTemplate>

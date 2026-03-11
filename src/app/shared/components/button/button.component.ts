@@ -24,6 +24,29 @@ import {
   variantClasses,
 } from "src/app/constants";
 
+/**
+ * @class ButtonComponent
+ * @selector app-button
+ * @description A custom button component.
+ * @property {ButtonType} `type` - The type of button (default: "button").
+ * @property {boolean} `disabled` - Whether the button is disabled (default: false).
+ * @property {string[]} `route` - The route to navigate to when the button is clicked.
+ * @property {ButtonTarget} `target` - The target of the link (default: "_self").
+ * @property {boolean} `loading` - Whether the button is loading (default: false).
+ * @property {string} `label` - The label of the button (default: null).
+ * @property {string} `ariaLabel` - The aria label of the button (default: null).
+ * @property {LucideIconData} `icon` - The icon of the button (default: null).
+ * @property {ButtonSeverity} `severity` - The severity of the button (default: "primary").
+ * @property {ButtonVariant} `variant` - The variant of the button (default: "solid").
+ * @property {ButtonSize} `size` - The size of the button (default: "medium").
+ * @property {ButtonIconPosition} `iconPos` - The position of the icon (default: "left").
+ * @property {boolean} `raised` - Whether the button is raised (default: false).
+ * @property {boolean} `rounded` - Whether the button is rounded (default: false).
+ * @property {boolean} `fluid` - Whether the button is fluid (default: false).
+ * @property {EventEmitter<void>} `clicked` - Emitted when the button is clicked.
+ * @property {EventEmitter<void>} `focused` - Emitted when the button is focused.
+ * @property {EventEmitter<void>} `blurred` - Emitted when the button is blurred.
+ */
 @Component({
   selector: "app-button",
   imports: [LucideAngularModule, RouterLink, RouterLinkActive, NgTemplateOutlet],
