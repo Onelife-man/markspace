@@ -4,36 +4,35 @@
       @if (pages(); as pages) {
         @for (page of pages; track page.id) {
           <li class="">
-            <a
-              class="flex rounded-sm p-2 text-base text-gray-900 no-underline hover:bg-indigo-500 hover:text-gray-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 focus-visible:outline-solid dark:text-gray-100 dark:hover:bg-indigo-500 dark:hover:text-gray-100"
-              [routerLink]="['/', 'newtab', 'page', page.id]"
-              [routerLinkActive]="'text-indigo-600 dark:text-indigo-400'"
-              [routerLinkActiveOptions]="{ exact: true }"
-              >{{ page.title }}</a
-            >
+            <app-button
+              [label]="page.title"
+              [route]="['/', 'newtab', 'page', page.id]"
+              [severity]="'primary'"
+              [variant]="'ghost'"
+            ></app-button>
           </li>
         }
       }
       <li class="">
-        <button
-          class="cursor-pointer rounded-sm border-gray-800 bg-indigo-200 p-2 hover:bg-indigo-500 hover:text-gray-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 focus-visible:outline-solid dark:bg-indigo-400 dark:text-gray-900 dark:hover:bg-indigo-500 dark:hover:text-gray-100"
-          (click)="addPage()"
-        >
-          <lucide-angular class="" [img]="icons.LucidePlus" size="24" strokeWidth="2"></lucide-angular>
-          <span class="sr-only">{{ "MENU.CREATE_NEW_PAGE" | translate }}</span>
-        </button>
+        <app-button
+          [ariaLabel]="'MENU.CREATE_NEW_PAGE' | translate"
+          [icon]="icons.plus"
+          [severity]="'primary'"
+          [variant]="'solid'"
+          (clicked)="addPage()"
+        ></app-button>
       </li>
     </ul>
 
     <ul class="flex flex-wrap items-center justify-start gap-2">
       <li class="">
-        <a
-          class="flex rounded-sm p-2 text-base text-gray-900 no-underline hover:bg-indigo-500 hover:text-gray-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 focus-visible:outline-solid dark:text-gray-100 dark:hover:bg-indigo-500 dark:hover:text-gray-100"
-          [routerLink]="['/settings']"
-        >
-          <lucide-angular class="" [img]="icons.LucideSettings" size="24" strokeWidth="2"></lucide-angular>
-          <span class="sr-only">{{ "MENU.SETTINGS" | translate }}</span>
-        </a>
+        <app-button
+          [ariaLabel]="'MENU.SETTINGS' | translate"
+          [icon]="icons.settings"
+          [route]="['/', 'settings']"
+          [severity]="'secondary'"
+          [variant]="'ghost'"
+        ></app-button>
       </li>
     </ul>
   </nav>
