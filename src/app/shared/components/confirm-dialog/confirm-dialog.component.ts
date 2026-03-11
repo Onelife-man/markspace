@@ -1,3 +1,4 @@
+import { ButtonComponent } from "../button/button.component";
 import { DIALOG_DATA, DialogRef } from "@angular/cdk/dialog";
 import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
 import type { ConfirmDialogData } from "@app/types/confirm";
@@ -6,7 +7,7 @@ import { LucideAngularModule, LucideX } from "lucide-angular";
 
 @Component({
   selector: "app-confirm-dialog",
-  imports: [LucideAngularModule, TranslatePipe],
+  imports: [LucideAngularModule, TranslatePipe, ButtonComponent],
   templateUrl: "./confirm-dialog.component.html",
   styleUrl: "./confirm-dialog.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -14,14 +15,12 @@ import { LucideAngularModule, LucideX } from "lucide-angular";
 export class ConfirmDialogComponent {
   public readonly dialogRef: DialogRef<boolean> = inject(DialogRef);
   public readonly data: ConfirmDialogData = inject(DIALOG_DATA);
-  public readonly icons = {
-    close: LucideX,
-  };
+
+  protected readonly icons = { close: LucideX };
 
   public onConfirm(): void {
     this.dialogRef.close(true);
   }
-
   public onCancel(): void {
     this.dialogRef.close(false);
   }
