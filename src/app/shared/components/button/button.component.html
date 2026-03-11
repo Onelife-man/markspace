@@ -1,0 +1,43 @@
+@if (route(); as route) {
+  <a
+    [attr.aria-disabled]="disabled() || null"
+    [attr.aria-label]="computedLabel()"
+    [attr.tabindex]="disabled() ? -1 : null"
+    [class]="getLinkClasses(rla.isActive)"
+    [routerLink]="disabled() ? null : route"
+    [routerLinkActiveOptions]="{ exact: true }"
+    [target]="target()"
+    (blur)="blurred.emit()"
+    (click)="clicked.emit()"
+    (focus)="focused.emit()"
+    #rla="routerLinkActive"
+    routerLinkActive
+  >
+    <ng-container *ngTemplateOutlet="iconTemplate"></ng-container>
+    <ng-container *ngTemplateOutlet="labelTemplate"></ng-container>
+  </a>
+} @else {
+  <button
+    [attr.aria-label]="computedLabel()"
+    [class]="buttonClasses()"
+    [disabled]="disabled()"
+    [type]="type()"
+    (blur)="blurred.emit()"
+    (click)="clicked.emit()"
+    (focus)="focused.emit()"
+  >
+    <ng-container *ngTemplateOutlet="iconTemplate"></ng-container>
+    <ng-container *ngTemplateOutlet="labelTemplate"></ng-container>
+  </button>
+}
+
+<ng-template #iconTemplate>
+  @if (iconComputed(); as icon) {
+    <lucide-angular [img]="icon" [size]="iconSize()"></lucide-angular>
+  }
+</ng-template>
+<ng-template #labelTemplate>
+  @if (label(); as label) {
+    <span>{{ label }}</span>
+  }
+</ng-template>
