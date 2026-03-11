@@ -54,8 +54,8 @@ function processNode(payload: {
     }
     result.bookmarksNode.push({
       id: node.id,
-      parentId: node.parentId,
-      index: node.index,
+      parentId: node.parentId!,
+      index: node.index!,
       title: node.title,
       url: node.url!,
     });
@@ -73,8 +73,8 @@ function processNode(payload: {
     case "page": {
       result.pagesNode.push({
         id: node.id,
-        parentId: node.parentId,
-        index: node.index,
+        parentId: node.parentId!,
+        index: node.index!,
         title: node.title,
         columnsIds: children.map(child => child.id),
       });
@@ -102,8 +102,8 @@ function processNode(payload: {
 
       result.groupsNode.push({
         id: node.id,
-        parentId: node.parentId,
-        index: node.index,
+        parentId: node.parentId!,
+        index: node.index!,
         title: node.title,
         childIds,
       });
