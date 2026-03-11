@@ -27,8 +27,6 @@
   },
   "CONFIRMATION": {
     "TITLE": "Confirmation",
-    "CONFIRM": "Confirm",
-    "CANCEL": "Cancel",
     "MESSAGE": {}
   },
   "PLACEHOLDER": {
@@ -37,6 +35,8 @@
   },
   "NO_RESULT": "No results found",
   "BUTTON": {
+    "CONFIRM": "Confirm",
+    "CANCEL": "Cancel",
     "GROUP_SETTINGS": "Group settings"
   }
 }

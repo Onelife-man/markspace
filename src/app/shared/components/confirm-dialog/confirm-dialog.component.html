@@ -6,7 +6,7 @@
   >
     <h2 class="text-base font-bold">{{ data.title }}</h2>
     <app-button
-      [ariaLabel]="'CONFIRM.CANCEL' | translate"
+      [ariaLabel]="data.cancelText"
       [icon]="icons.close"
       [severity]="'danger'"
       [variant]="'ghost'"

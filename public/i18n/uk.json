@@ -27,8 +27,6 @@
   },
   "CONFIRMATION": {
     "TITLE": "Підтвердження",
-    "CONFIRM": "Підтвердити",
-    "CANCEL": "Скасувати",
     "MESSAGE": {}
   },
   "PLACEHOLDER": {
@@ -37,6 +35,8 @@
   },
   "NO_RESULT": "Нічого не знайдено",
   "BUTTON": {
+    "CONFIRM": "Підтвердити",
+    "CANCEL": "Скасувати",
     "GROUP_SETTINGS": "Налаштування групи"
   }
 }
