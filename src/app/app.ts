@@ -7,7 +7,7 @@ import { RouterOutlet } from "@angular/router";
   templateUrl: "./app.html",
   styleUrl: "./app.css",
   host: {
-    class: "w-full",
+    class: "w-full text-base",
     "(contextmenu)": "onContextMenu($event)",
   },
 })
