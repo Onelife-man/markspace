@@ -29,6 +29,27 @@
     "TITLE": "Confirmation",
     "MESSAGE": {}
   },
+  "CM": {
+    "OPEN_IN_NEW_TAB": "Open in new tab",
+    "CUT_BOOKMARK": "Cut",
+    "COPY_BOOKMARK": "Copy",
+    "COPY_URL": "Copy URL address",
+    "EDIT_BOOKMARK": "Edit",
+    "DELETE_BOOKMARK": "Delete",
+    "OPEN_ALL_BOOKMARKS": "Open all",
+    "ADD_BOOKMARK": "Add bookmark",
+    "ADD_GROUP": "Add group",
+    "CUT_GROUP": "Cut group",
+    "COPY_GROUP": "Copy group",
+    "PASTE_COPIED_BOOKMARK": "Paste copied bookmark",
+    "PASTE_COPIED_GROUP": "Paste copied group",
+    "EDIT_GROUP": "Edit group",
+    "DELETE_GROUP": "Delete group",
+    "DUPLICATE_PAGE": "Duplicate page",
+    "RENAME_PAGE": "Rename page",
+    "EDIT_PAGE": "Edit page",
+    "DELETE_PAGE": "Delete page"
+  },
   "PLACEHOLDER": {
     "SELECT": "Select...",
     "FILTER": "Search..."

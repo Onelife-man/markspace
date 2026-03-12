@@ -1,0 +1,42 @@
+import type { LucideIconData } from "lucide-angular";
+
+export interface BookmarkPayload {
+  id: string;
+  parentId: string;
+  index: number;
+  title: string;
+  url: string;
+}
+
+export interface GroupPayload {
+  id: string;
+  parentId: string;
+  index: number;
+  title: string;
+}
+
+export interface PagePayload {
+  id: string;
+  parentId: string;
+  index: number;
+  title: string;
+}
+
+export interface ContextMenuPayloadMap {
+  page: PagePayload;
+  group: GroupPayload;
+  bookmark: BookmarkPayload;
+}
+export interface ContextMenuItem<T extends ContextMenuTarget> {
+  icon?: LucideIconData;
+  key: string;
+  action: (payload: ContextMenuPayloadMap[T]) => void;
+}
+
+export type ContextMenuSection<T extends ContextMenuTarget> = ContextMenuItem<T>[];
+
+export type ContextMenuTarget = keyof ContextMenuPayloadMap;
+
+export type ContextMenuConfig = {
+  [T in ContextMenuTarget]: ContextMenuSection<T>[];
+};

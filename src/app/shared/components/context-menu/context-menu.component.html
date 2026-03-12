@@ -1,0 +1,22 @@
+@for (section of sections(); track $index; let sectionIdx = $index) {
+  <div class="[&+&]:border-t [&+&]:border-gray-200 dark:[&+&]:border-gray-600" role="group">
+    @for (item of section; track item.key; let itemIdx = $index) {
+      <button
+        type="button"
+        role="menuitem"
+        [attr.tabindex]="isActive({ sectionIdx, itemIdx }) ? 0 : -1"
+        [class]="buttonClasses({ sectionIdx, itemIdx })"
+        (click)="onItemClick(item.action)"
+        (pointermove)="onPointerMove({ sectionIdx, itemIdx })"
+        #menuItem
+      >
+        @if (item.icon) {
+          <lucide-angular [img]="item.icon" size="16"></lucide-angular>
+        } @else {
+          <span class="aspect-square w-4"></span>
+        }
+        <span>{{ item.key | translate }}</span>
+      </button>
+    }
+  </div>
+}

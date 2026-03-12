@@ -20,6 +20,10 @@
         "@schematics/angular:resolver": {
           "typeSeparator": ".",
           "functional": false
+        },
+        "@schematics/angular:directive": {
+          "flat": false,
+          "type": "directive"
         }
       },
       "root": "",

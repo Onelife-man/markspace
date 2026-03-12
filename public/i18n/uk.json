@@ -29,6 +29,27 @@
     "TITLE": "Підтвердження",
     "MESSAGE": {}
   },
+  "CM": {
+    "OPEN_IN_NEW_TAB": "Відкрити в новій вкладці",
+    "CUT_BOOKMARK": "Вирізати",
+    "COPY_BOOKMARK": "Копіювати",
+    "COPY_URL": "Копіювати URL-адресу",
+    "EDIT_BOOKMARK": "Редагувати",
+    "DELETE_BOOKMARK": "Видалити",
+    "OPEN_ALL_BOOKMARKS": "Відкрити всі",
+    "ADD_BOOKMARK": "Додати закладку",
+    "ADD_GROUP": "Додати групу",
+    "CUT_GROUP": "Вирізати групу",
+    "COPY_GROUP": "Копіювати групу",
+    "PASTE_COPIED_BOOKMARK": "Вставити скопійовану закладку",
+    "PASTE_COPIED_GROUP": "Вставити скопійовану групу",
+    "EDIT_GROUP": "Редагувати групу",
+    "DELETE_GROUP": "Видалити групу",
+    "DUPLICATE_PAGE": "Дублювати сторінку",
+    "RENAME_PAGE": "Перейменувати сторінку",
+    "EDIT_PAGE": "Редагувати сторінку",
+    "DELETE_PAGE": "Видалити сторінку"
+  },
   "PLACEHOLDER": {
     "SELECT": "Обрати...",
     "FILTER": "Пошук..."
