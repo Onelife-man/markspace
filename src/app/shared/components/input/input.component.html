@@ -1,0 +1,15 @@
+<input
+  [autocomplete]="autocomplete()"
+  [class]="inputClass()"
+  [disabled]="isDisabled()"
+  [id]="id()"
+  [placeholder]="placeholder()"
+  [readonly]="readonly()"
+  [type]="type()"
+  [value]="value()"
+  (input)="onChange($event)"
+/>
+
+@if (icon(); as icon) {
+  <lucide-angular [class]="iconClass()" [img]="icon" [size]="iconSize()"></lucide-angular>
+}
