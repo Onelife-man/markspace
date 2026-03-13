@@ -1,8 +1,9 @@
 import { ButtonComponent } from "../button/button.component";
 import { DIALOG_DATA, DialogRef } from "@angular/cdk/dialog";
-import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
-import type { ConfirmDialogData } from "@app/types/confirm";
-import { LucideAngularModule, LucideX } from "lucide-angular";
+import { ChangeDetectionStrategy, Component, computed, inject } from "@angular/core";
+import { severityMap, XVariantClass } from "@app/constants";
+import type { ConfirmDialogData, ConfirmIcons } from "@app/types/confirm";
+import { InfoIcon, LucideAngularModule, LucideX, OctagonAlert, TriangleAlert } from "lucide-angular";
 
 @Component({
   selector: "app-confirm-dialog",
@@ -10,12 +11,28 @@ import { LucideAngularModule, LucideX } from "lucide-angular";
   templateUrl: "./confirm-dialog.component.html",
   styleUrl: "./confirm-dialog.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    role: "alertdialog",
+    "[attr.aria-labelledby]": "'dialog-title'",
+    "[attr.aria-describedby]": "'dialog-desc'",
+    class:
+      "block text-base rounded-sm border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 shadow-md overflow-hidden",
+  },
 })
 export class ConfirmDialogComponent {
   public readonly dialogRef: DialogRef<boolean> = inject(DialogRef);
   public readonly data: ConfirmDialogData = inject(DIALOG_DATA);
 
-  protected readonly icons = { close: LucideX };
+  protected readonly icons: ConfirmIcons = {
+    close: LucideX,
+    warning: TriangleAlert,
+    danger: OctagonAlert,
+    success: InfoIcon,
+    info: InfoIcon,
+  };
+
+  protected readonly XClass = computed(() => XVariantClass[this.data.type]);
+  protected readonly confirmButtonSeverity = computed(() => severityMap[this.data.type]);
 
   public onConfirm(): void {
     this.dialogRef.close(true);
