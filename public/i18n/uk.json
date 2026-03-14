@@ -50,6 +50,19 @@
     "EDIT_PAGE": "Редагувати сторінку",
     "DELETE_PAGE": "Видалити сторінку"
   },
+  "EDIT-DIALOG": {
+    "BOOKMARK": {
+      "TITLE": "Редагування закладки",
+      "LABEL": {
+        "TITLE": "Назва",
+        "URL": "URL"
+      },
+      "PLACEHOLDER": {
+        "TITLE": "назва",
+        "URL": "url"
+      }
+    }
+  },
   "PLACEHOLDER": {
     "SELECT": "Обрати...",
     "FILTER": "Пошук..."
@@ -58,6 +71,7 @@
   "BUTTON": {
     "CONFIRM": "Підтвердити",
     "CANCEL": "Скасувати",
+    "SAVE": "Зберегти",
     "GROUP_SETTINGS": "Налаштування групи"
   }
 }
