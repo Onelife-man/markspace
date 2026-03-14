@@ -49,7 +49,6 @@ export const groupsFeature = createFeature({
         if (!group) {
           return 0;
         }
-        console.log("group", group);
         return getChildrenCount(group, entities);
       }),
   }),
