@@ -54,14 +54,8 @@ const browserSpecificSettings = {
       service_worker: "background.js",
       type: "module",
     },
-    permissions: ["bookmarks", "storage", "unlimitedStorage", "favicon"],
-    web_accessible_resources: [
-      {
-        resources: ["_favicon/*"],
-        matches: ["<all_urls>"],
-        extension_ids: ["*"],
-      },
-    ],
+    permissions: ["bookmarks", "storage", "unlimitedStorage"],
+    web_accessible_resources: [],
   },
   firefox: {
     background: {

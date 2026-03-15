@@ -2,17 +2,20 @@ import { computed, Injectable, signal } from "@angular/core";
 import { db } from "@app/db";
 import type { FaviconCacheEntry, FaviconOptions } from "@app/types/favicon";
 import { catchError, from, of } from "rxjs";
-import { DEFAULT_CACHE_DURATION, DEFAULT_FALLBACK_ICON } from "src/app/constants";
+import { DEFAULT_CACHE_DURATION, DEFAULT_FALLBACK_ICON, MULTI_TENANT_HOSTS } from "src/app/constants";
 
 @Injectable({
   providedIn: "root",
 })
 export class FaviconService {
-  private loadingUrls = signal<Set<string>>(new Set());
-  public isLoading = computed(() => this.loadingUrls().size > 0);
+  private readonly loadingCount = signal(0);
+  public isLoading = computed(() => this.loadingCount() > 0);
   private memoryCache = new Map<string, FaviconCacheEntry>();
   private inFlight = new Map<string, Promise<string>>();
-  private readonly isChrome = navigator.userAgent.includes("Chrome/");
+
+  constructor() {
+    this.cleanExpiredCache();
+  }
 
   public getFavicon(payload: { url: string; options: FaviconOptions }) {
     const { size = 16, fallbackIcon = DEFAULT_FALLBACK_ICON, cacheDuration = DEFAULT_CACHE_DURATION } = payload.options;
@@ -86,8 +89,15 @@ export class FaviconService {
    */
   private extractDomain(payload: { url: string }): string {
     try {
-      const urlObj = new URL(payload.url);
-      return urlObj.hostname;
+      const { hostname, pathname } = new URL(payload.url);
+
+      if (this.isMultiTenantHost(hostname)) {
+        const pathSegment = pathname.split("/").filter(Boolean)[0] ?? "";
+        const normalizedKey = pathSegment ? `${hostname}/${pathSegment}` : hostname;
+        return normalizedKey;
+      }
+
+      return hostname;
     } catch {
       return payload.url;
     }
@@ -110,11 +120,7 @@ export class FaviconService {
   }): Promise<string> {
     const { size, cacheDuration, domain } = payload;
 
-    this.loadingUrls.update(urls => {
-      const newSet = new Set(urls);
-      newSet.add(domain);
-      return newSet;
-    });
+    this.loadingCount.update(n => n + 1);
 
     try {
       const faviconData = await this.downloadWithFallbacks({ domain, size });
@@ -135,11 +141,7 @@ export class FaviconService {
       console.error(`Failed to fetch favicon for ${domain}:`, error);
       return DEFAULT_FALLBACK_ICON;
     } finally {
-      this.loadingUrls.update(urls => {
-        const newSet = new Set(urls);
-        newSet.delete(domain);
-        return newSet;
-      });
+      this.loadingCount.update(n => n - 1);
     }
   }
 
@@ -167,41 +169,23 @@ export class FaviconService {
 
   private async downloadWithFallbacks(payload: { domain: string; size: number }): Promise<string | null> {
     const { domain, size } = payload;
-    const controllers: AbortController[] = [];
-    const tasks: Promise<string | null>[] = [];
-
-    const addTask = (faviconUrl: string) => {
-      const controller = new AbortController();
-      controllers.push(controller);
-      const task = this.downloadFavicon({ faviconUrl, signal: controller.signal });
-      tasks.push(task);
-    };
-
-    addTask(this.tryGoogleFavicon({ domain, size }));
-    addTask(this.tryDuckGoFavicon({ domain }));
-    if (this.isChrome) {
-      addTask(this.tryChromiumFavicon({ domain, size }));
-    }
+    const urls = [this.tryGoogleFavicon({ domain, size }), this.tryDuckGoFavicon({ domain })];
+    const controller = new AbortController();
+    const tasks = urls.map(faviconUrl =>
+      this.downloadFavicon({ faviconUrl, signal: controller.signal }).then(result => {
+        if (!result) {
+          return Promise.reject(new Error("No favicon found"));
+        }
+        return result;
+      }),
+    );
 
     try {
-      for (const task of tasks) {
-        try {
-          const result = await task;
-          if (result) {
-            controllers.forEach(c => c.abort());
-          }
-          return result;
-        } catch (error) {
-          console.error("Error downloading favicon:", error);
-          continue;
-        }
-      }
+      const result = await Promise.any(tasks);
+      controller.abort();
+      return result;
+    } catch {
       return null;
-    } catch (error) {
-      console.error("Error downloading favicon:", error);
-      return null;
-    } finally {
-      controllers.forEach(c => c.abort());
     }
   }
 
@@ -246,19 +230,27 @@ export class FaviconService {
     return `https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://${payload.domain}&size=${payload.size}`;
   }
 
-  private tryChromiumFavicon(payload: { domain: string; size: number }): string {
-    const { domain, size } = payload;
-    const url = new URL(browser.runtime.getURL("/_favicon/"));
-    url.searchParams.set("pageUrl", domain);
-    url.searchParams.set("size", String(size));
-    return url.toString();
-  }
-
   private tryDuckGoFavicon(payload: { domain: string }): string {
     return `https://icons.duckduckgo.com/ip3/${payload.domain}.ico`;
   }
 
   private createCacheKey(payload: { domain: string; size: number }): string {
     return `${payload.domain}-${payload.size}`;
+  }
+
+  private isMultiTenantHost(hostname: string): boolean {
+    return [...MULTI_TENANT_HOSTS].some(host => hostname.endsWith(host));
+  }
+
+  private async cleanExpiredCache(): Promise<void> {
+    const now = Date.now();
+    console.log(now);
+    await db.favicons
+      .where("expiresAt")
+      .below(now)
+      .delete()
+      .then(n => {
+        console.log(`Deleted ${n} expired favicons`);
+      });
   }
 }
