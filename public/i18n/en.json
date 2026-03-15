@@ -27,7 +27,9 @@
   },
   "CONFIRMATION": {
     "TITLE": "Confirmation",
-    "MESSAGE": {}
+    "MESSAGE": {
+      "DELETE_BOOKMARK": "Are you sure you want to delete the bookmark \"{{title}}\"? This action cannot be undone."
+    }
   },
   "CM": {
     "OPEN_IN_NEW_TAB": "Open in new tab",
@@ -71,6 +73,7 @@
   "BUTTON": {
     "CONFIRM": "Confirm",
     "CANCEL": "Cancel",
+    "DELETE": "Delete",
     "SAVE": "Save",
     "GROUP_SETTINGS": "Group settings"
   }

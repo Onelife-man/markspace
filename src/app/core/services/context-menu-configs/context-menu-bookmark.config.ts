@@ -1,42 +1,81 @@
+import type { ConfirmationService } from "../confirmation.service";
+import type { EditDialogService } from "../edit-dialog.service";
+import type { BookmarksFacade } from "@app/domains/bookmarks";
 import type { BookmarkPayload, ContextMenuSection } from "@app/types/context-menu";
+import { copyBookmarkToClipboard } from "@app/utils";
+import type { TranslateService } from "@ngx-translate/core";
 import { LucideCopy, LucideExternalLink, LucidePen, LucideScissors, LucideTrash2 } from "lucide-angular";
 
-export function bookmarkContextMenuSections(): ContextMenuSection<"bookmark">[] {
+interface Dependencies {
+  facade: BookmarksFacade;
+  confirmationService: ConfirmationService;
+  translateService: TranslateService;
+  editDialogService: EditDialogService;
+}
+
+export function bookmarkContextMenuSections(deps: Dependencies): ContextMenuSection<"bookmark">[] {
   return [
     [
       {
         key: "CM.OPEN_IN_NEW_TAB",
         icon: LucideExternalLink,
-        action: (payload: BookmarkPayload) => console.log("open in new tab"),
+        action: (payload: BookmarkPayload) => {
+          window.open(payload.url, "_blank", "noopener,noreferrer");
+        },
       },
     ],
     [
       {
         key: "CM.CUT_BOOKMARK",
         icon: LucideScissors,
-        action: (payload: BookmarkPayload) => console.log("cut bookmark"),
+        action: (payload: BookmarkPayload) => {
+          copyBookmarkToClipboard({ bookmarkId: payload.id, action: "cut" });
+        },
       },
       {
         key: "CM.COPY_BOOKMARK",
         icon: LucideCopy,
-        action: (payload: BookmarkPayload) => console.log("copy bookmark"),
+        action: (payload: BookmarkPayload) => {
+          copyBookmarkToClipboard({ bookmarkId: payload.id, action: "copy" });
+        },
       },
       {
         key: "CM.COPY_URL",
         icon: LucideCopy,
-        action: (payload: BookmarkPayload) => console.log("copy url"),
+        action: (payload: BookmarkPayload) => {
+          navigator.clipboard.writeText(payload.url);
+        },
       },
       {
         key: "CM.EDIT_BOOKMARK",
         icon: LucidePen,
-        action: (payload: BookmarkPayload) => console.log("edit bookmark"),
+        action: (payload: BookmarkPayload) => {
+          deps.editDialogService.openBookmarkDialog({ bookmark: payload });
+        },
       },
     ],
     [
       {
         key: "CM.DELETE_BOOKMARK",
         icon: LucideTrash2,
-        action: (payload: BookmarkPayload) => console.log("delete bookmark"),
+        action: (payload: BookmarkPayload) => {
+          deps.confirmationService
+            .confirm({
+              type: "danger",
+              message: deps.translateService.instant("CONFIRMATION.MESSAGE.DELETE_BOOKMARK", {
+                title: payload.title,
+              }),
+              confirmText: deps.translateService.instant("BUTTON.DELETE"),
+              cancelText: deps.translateService.instant("BUTTON.CANCEL"),
+            })
+            .subscribe({
+              next: isDeleted => {
+                if (isDeleted) {
+                  deps.facade.deleteBookmark({ bookmarkId: payload.id });
+                }
+              },
+            });
+        },
       },
     ],
   ];
