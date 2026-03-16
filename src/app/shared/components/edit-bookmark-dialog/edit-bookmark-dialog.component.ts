@@ -4,7 +4,7 @@ import { DIALOG_DATA, DialogRef } from "@angular/cdk/dialog";
 import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
 import { FormBuilder, ReactiveFormsModule } from "@angular/forms";
 import { BookmarksFacade } from "@app/domains/bookmarks";
-import type { Bookmark } from "@app/types/bookmarks";
+import type { BookmarkPayload } from "@app/types/context-menu";
 import { TranslatePipe } from "@ngx-translate/core";
 import { LucideAngularModule, LucideX } from "lucide-angular";
 
@@ -24,7 +24,7 @@ export class EditBookmarkDialogComponent {
   // ==================== Static ===================================================
   // ==================== Dependencies =============================================
   private readonly dialogRef = inject(DialogRef);
-  private readonly data: Bookmark = inject(DIALOG_DATA);
+  private readonly data: BookmarkPayload = inject(DIALOG_DATA);
   private readonly fb = inject(FormBuilder);
   private readonly facade = inject(BookmarksFacade);
   // ==================== Inputs ===================================================
