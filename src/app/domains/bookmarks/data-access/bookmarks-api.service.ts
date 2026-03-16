@@ -60,7 +60,7 @@ export class BookmarksApiService {
   }
 
   async deleteGroup(payload: { id: string }) {
-    await browser.bookmarks.remove(payload.id);
+    await browser.bookmarks.removeTree(payload.id);
   }
 
   // ----------PAGES----------
@@ -80,6 +80,6 @@ export class BookmarksApiService {
   }
 
   public async deletePage(payload: { id: string }) {
-    await browser.bookmarks.remove(payload.id);
+    await browser.bookmarks.removeTree(payload.id);
   }
 }
