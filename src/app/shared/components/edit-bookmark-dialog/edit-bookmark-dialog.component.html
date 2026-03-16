@@ -1,7 +1,7 @@
 <header
   class="flex items-center justify-between border-b border-gray-200 bg-gray-200 p-3 select-none dark:border-gray-700 dark:bg-gray-700"
 >
-  <h2 class="font-bold">{{ "EDIT-DIALOG.BOOKMARK.TITLE" | translate }}</h2>
+  <h2 class="font-bold">{{ "DIALOG.BOOKMARK.EDIT.TITLE" | translate }}</h2>
 
   <app-button
     [ariaLabel]="'BUTTON.CANCEL' | translate"
@@ -16,20 +16,20 @@
   <form class="flex flex-col gap-y-2" [formGroup]="form" (ngSubmit)="onSubmit()">
     <div class="px-4 py-6 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
       <div class="flex flex-col">
-        <label for="title">{{ "EDIT-DIALOG.BOOKMARK.LABEL.TITLE" | translate }}</label>
+        <label for="title">{{ "DIALOG.LABEL.TITLE" | translate }}</label>
         <app-input
           [formControl]="form.controls.title"
           [id]="'title'"
-          [placeholder]="'EDIT-DIALOG.BOOKMARK.PLACEHOLDER.TITLE' | translate"
+          [placeholder]="'EDIT-DIALOG.PLACEHOLDER.TITLE' | translate"
           fluid
         ></app-input>
       </div>
       <div class="flex flex-col">
-        <label for="url">{{ "EDIT-DIALOG.BOOKMARK.LABEL.URL" | translate }}</label>
+        <label for="url">{{ "DIALOG.LABEL.URL" | translate }}</label>
         <app-input
           [formControl]="form.controls.url"
           [id]="'url'"
-          [placeholder]="'EDIT-DIALOG.BOOKMARK.PLACEHOLDER.URL' | translate"
+          [placeholder]="'EDIT-DIALOG.PLACEHOLDER.URL' | translate"
           [type]="'url'"
           fluid
         ></app-input>

@@ -54,17 +54,26 @@
     "EDIT_PAGE": "Редагувати сторінку",
     "DELETE_PAGE": "Видалити сторінку"
   },
-  "EDIT-DIALOG": {
+  "DIALOG": {
     "BOOKMARK": {
-      "TITLE": "Редагування закладки",
-      "LABEL": {
-        "TITLE": "Назва",
-        "URL": "URL"
-      },
-      "PLACEHOLDER": {
-        "TITLE": "назва",
-        "URL": "url"
-      }
+      "CREATE.TITLE": "Створення закладки",
+      "EDIT.TITLE": "Редагування закладки"
+    },
+    "GROUP": {
+      "CREATE.TITLE": "Створення групи",
+      "EDIT.TITLE": "Редагування групи"
+    },
+    "PAGE": {
+      "CREATE.TITLE": "Створення сторінки",
+      "EDIT.TITLE": "Редагування сторінки"
+    },
+    "LABEL": {
+      "TITLE": "Назва",
+      "URL": "URL"
+    },
+    "PLACEHOLDER": {
+      "TITLE": "Назва",
+      "URL": "url"
     }
   },
   "PLACEHOLDER": {

@@ -54,17 +54,26 @@
     "EDIT_PAGE": "Edit page",
     "DELETE_PAGE": "Delete page"
   },
-  "EDIT-DIALOG": {
+  "DIALOG": {
     "BOOKMARK": {
-      "TITLE": "Edit bookmark",
-      "LABEL": {
-        "TITLE": "Title",
-        "URL": "URL"
-      },
-      "PLACEHOLDER": {
-        "TITLE": "title",
-        "URL": "url"
-      }
+      "CREATE.TITLE": "Create bookmark",
+      "EDIT.TITLE": "Edit bookmark"
+    },
+    "GROUP": {
+      "CREATE.TITLE": "Create group",
+      "EDIT.TITLE": "Edit group"
+    },
+    "PAGE": {
+      "CREATE.TITLE": "Create page",
+      "EDIT.TITLE": "Edit page"
+    },
+    "LABEL": {
+      "TITLE": "Title",
+      "URL": "URL"
+    },
+    "PLACEHOLDER": {
+      "TITLE": "title",
+      "URL": "url"
     }
   },
   "PLACEHOLDER": {
