@@ -15,12 +15,21 @@ export class BookmarksApiService {
 
   // ----------BOOKMARKS----------
 
-  public async addBookmark(payload: { title: string; url: string; parentId: string }) {
-    return await browser.bookmarks.create({
-      title: payload.title,
-      url: payload.url,
-      parentId: payload.parentId,
-    });
+  public async addBookmark(payload: { title?: string; url: string; parentId: string }) {
+    const { url, parentId } = payload;
+    let title = payload.title;
+    if (!title) {
+      title = payload.url
+        .replace(/^https?:\/\//, "")
+        .replace(/^www\./, "")
+        .split("/")[0]
+        .split("?")[0];
+      if (title.includes(".")) {
+        title = title.split(".")[0];
+        title = title.charAt(0).toUpperCase() + title.slice(1);
+      }
+    }
+    return await browser.bookmarks.create({ title: title, url, parentId });
   }
 
   async updateBookmark(payload: { id: string; title?: string; url?: string }) {

@@ -9,7 +9,7 @@ export const BookmarksActions = createActionGroup({
     "Load Bookmarks Success": props<{ bookmarks: Bookmark[] }>(),
     // "Load Bookmarks Failure": props<{ error: string }>(),
 
-    "Add Bookmark": props<{ title: string; url: string; parentId: string }>(),
+    "Add Bookmark": props<{ title?: string; url: string; parentId: string }>(),
     "Add Bookmark Success": props<{ bookmark: Bookmark }>(),
     "Add Bookmark Failure": props<{ error: string }>(),
 

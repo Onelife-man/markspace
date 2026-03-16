@@ -42,7 +42,7 @@ export class BookmarksFacade {
   }
 
   // ---------- BOOKMARKS ----------
-  public addBookmark(payload: { title: string; url: string; parentId: string }) {
+  public addBookmark(payload: { title?: string; url: string; parentId: string }) {
     this.store.dispatch(BookmarksActions.addBookmark(payload));
   }
 
