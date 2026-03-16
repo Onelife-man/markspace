@@ -28,7 +28,9 @@
   "CONFIRMATION": {
     "TITLE": "Confirmation",
     "MESSAGE": {
-      "DELETE_BOOKMARK": "Are you sure you want to delete the bookmark \"{{title}}\"? This action cannot be undone."
+      "DELETE_BOOKMARK": "Are you sure you want to delete the bookmark \"{{title}}\"? This action cannot be undone.",
+      "DELETE_GROUP": "Are you sure you want to delete the group \"{{title}}\"? This action cannot be undone.",
+      "DELETE_PAGE": "Are you sure you want to delete the page \"{{title}}\"? This action cannot be undone."
     }
   },
   "CM": {
