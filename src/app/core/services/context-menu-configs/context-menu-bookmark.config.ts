@@ -1,5 +1,5 @@
+import type { BookmarkDialogService } from "../bookmark-dialog.service";
 import type { ConfirmationService } from "../confirmation.service";
-import type { EditDialogService } from "../edit-dialog.service";
 import type { BookmarksFacade } from "@app/domains/bookmarks";
 import type { BookmarkPayload, ContextMenuSection } from "@app/types/context-menu";
 import { copyBookmarkToClipboard } from "@app/utils";
@@ -10,7 +10,7 @@ interface Dependencies {
   facade: BookmarksFacade;
   confirmationService: ConfirmationService;
   translateService: TranslateService;
-  editDialogService: EditDialogService;
+  dialogService: BookmarkDialogService;
 }
 
 export function bookmarkContextMenuSections(deps: Dependencies): ContextMenuSection<"bookmark">[] {
@@ -50,7 +50,7 @@ export function bookmarkContextMenuSections(deps: Dependencies): ContextMenuSect
         key: "CM.EDIT_BOOKMARK",
         icon: LucidePen,
         action: (payload: BookmarkPayload) => {
-          deps.editDialogService.openBookmarkDialog({ bookmark: payload });
+          deps.dialogService.openEditBookmarkDialog({ bookmark: payload });
         },
       },
     ],
