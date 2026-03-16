@@ -13,7 +13,7 @@ interface Dependencies {
   dialogService: BookmarkDialogService;
 }
 
-export function bookmarkContextMenuSections(deps: Dependencies): ContextMenuSection<"bookmark">[] {
+export async function bookmarkContextMenuSections(deps: Dependencies): Promise<ContextMenuSection<"bookmark">[]> {
   return [
     [
       {
