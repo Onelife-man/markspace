@@ -38,5 +38,5 @@ export type ContextMenuSection<T extends ContextMenuTarget> = ContextMenuItem<T>
 export type ContextMenuTarget = keyof ContextMenuPayloadMap;
 
 export type ContextMenuConfig = {
-  [T in ContextMenuTarget]: ContextMenuSection<T>[];
+  [T in ContextMenuTarget]: () => Promise<ContextMenuSection<T>[]>;
 };

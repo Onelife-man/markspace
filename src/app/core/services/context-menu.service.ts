@@ -16,13 +16,14 @@ export class ContextMenuService {
   protected readonly dialogService = inject(BookmarkDialogService);
 
   public readonly config: ContextMenuConfig = {
-    bookmark: bookmarkContextMenuSections({
-      facade: this.bookmarksFacade,
-      confirmationService: this.confirmationService,
-      translateService: this.translateService,
-      dialogService: this.dialogService,
-    }),
-    group: groupContextMenuSections(),
-    page: pageContextMenuSections(),
+    bookmark: async () =>
+      await bookmarkContextMenuSections({
+        facade: this.bookmarksFacade,
+        confirmationService: this.confirmationService,
+        translateService: this.translateService,
+        dialogService: this.dialogService,
+      }),
+    group: async () => await groupContextMenuSections(),
+    page: async () => await pageContextMenuSections(),
   };
 }

@@ -2,16 +2,14 @@ import {
   afterNextRender,
   ChangeDetectionStrategy,
   Component,
-  computed,
   ElementRef,
   inject,
   output,
   signal,
   viewChildren,
-  type Signal,
 } from "@angular/core";
 import { ContextMenuService } from "@app/core/services/context-menu.service";
-import type { ContextMenuConfig, ContextMenuPayloadMap, ContextMenuTarget } from "@app/types/context-menu";
+import type { ContextMenuPayloadMap, ContextMenuSection, ContextMenuTarget } from "@app/types/context-menu";
 import { cn } from "@app/utils";
 import { TranslatePipe } from "@ngx-translate/core";
 import { LucideAngularModule } from "lucide-angular";
@@ -44,14 +42,8 @@ export class ContextMenuComponent<T extends ContextMenuTarget> {
   public readonly payload = signal<ContextMenuPayloadMap[T] | undefined>(undefined);
   private readonly activeSectionIdx = signal(0);
   private readonly activeItemIdx = signal(0);
+  protected readonly sections = signal<ContextMenuSection<T>[]>([]);
   // ==================== Computed =================================================
-  protected readonly sections: Signal<ContextMenuConfig[T]> = computed(() => {
-    const target = this.contextTarget();
-    if (!target) {
-      return [];
-    }
-    return this.contextMenuService.config[target];
-  });
   protected buttonClasses(payload: { sectionIdx: number; itemIdx: number }): string {
     return cn(
       "flex w-full cursor-pointer items-center justify-start gap-1 border-none px-2 py-1 transition-colors outline-none",
@@ -62,7 +54,7 @@ export class ContextMenuComponent<T extends ContextMenuTarget> {
   }
   // ==================== Lifecycle ================================================
   constructor() {
-    afterNextRender(() => this.menuItemsRef()[0]?.nativeElement.focus());
+    afterNextRender(() => this.loadSections());
   }
   // ==================== Event Handlers ===========================================
   protected onItemClick(itemAction: (payload: ContextMenuPayloadMap[T]) => void): void {
@@ -107,6 +99,15 @@ export class ContextMenuComponent<T extends ContextMenuTarget> {
     }
   }
   // ==================== Methods ===========================================
+  private async loadSections(): Promise<void> {
+    const target = this.contextTarget();
+    if (!target) {
+      return;
+    }
+    const sections = await this.contextMenuService.config[target]();
+    this.sections.set(sections);
+    setTimeout(() => this.menuItemsRef()[0]?.nativeElement.focus(), 0);
+  }
   protected isActive(payload: { sectionIdx: number; itemIdx: number }): boolean {
     return this.activeSectionIdx() === payload.sectionIdx && this.activeItemIdx() === payload.itemIdx;
   }
