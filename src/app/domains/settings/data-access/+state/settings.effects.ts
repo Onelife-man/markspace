@@ -15,7 +15,6 @@ export class SettingsEffects {
       switchMap(async () => {
         try {
           const settings = await this.storageService.getGlobalSettings();
-          console.log("Loaded settings:", settings.language);
           return SettingsActions.loadSettingsSuccess({ settings });
         } catch (error) {
           return SettingsActions.loadSettingsFailure({ error: (error as Error).message });
@@ -29,7 +28,6 @@ export class SettingsEffects {
       ofType(SettingsActions.changeLanguage),
       switchMap(async action => {
         try {
-          console.log("Changing language to:", action.language);
           await this.storageService.updateGlobalSettings({ settings: { language: action.language } });
           return SettingsActions.changeLanguageSuccess({ language: action.language });
         } catch (error) {

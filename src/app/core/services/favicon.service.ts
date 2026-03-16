@@ -244,7 +244,6 @@ export class FaviconService {
 
   private async cleanExpiredCache(): Promise<void> {
     const now = Date.now();
-    console.log(now);
     await db.favicons
       .where("expiresAt")
       .below(now)
