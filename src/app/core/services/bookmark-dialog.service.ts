@@ -18,9 +18,9 @@ const baseConfig = {
 export class BookmarkDialogService {
   private readonly dialog = inject(Dialog);
 
-  public openEditBookmarkDialog(payload: { bookmark: Bookmark }): Observable<void | undefined> {
-    const { bookmark } = payload;
-    const config: DialogConfig<BookmarkPayload, DialogRef<void, unknown>> = { data: bookmark, ...baseConfig };
+  public openEditBookmarkDialog(payload: BookmarkPayload): Observable<void | undefined> {
+    const { id, title, url } = payload;
+    const config: DialogConfig<BookmarkPayload, DialogRef<void, unknown>> = { data: { id, title, url }, ...baseConfig };
     const dialogRef = this.dialog.open(EditBookmarkDialogComponent, config);
     return dialogRef.closed;
   }
