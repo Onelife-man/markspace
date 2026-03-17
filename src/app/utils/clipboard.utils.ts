@@ -1,4 +1,4 @@
-import { ClipboardKey, type Clipboard, type ClipboardAction } from "@app/types/clipboard";
+import { ClipboardKey, type Clipboard, type ClipboardAction, type ClipboardData } from "@app/types/clipboard";
 
 export function copyBookmarkToClipboard(payload: { bookmarkId: string; action: ClipboardAction }): void {
   const data: Clipboard = {
@@ -24,7 +24,7 @@ export function copyGroupToClipboard(payload: { groupId: string; action: Clipboa
   browser.storage.session.set(data);
 }
 
-export async function getClipboard(): Promise<Clipboard | undefined> {
+export async function getClipboard(): Promise<ClipboardData | undefined> {
   return browser.storage.session.get(ClipboardKey.Clipboard).then(({ clipboard }) => clipboard);
 }
 
