@@ -2,9 +2,10 @@ import { ButtonComponent } from "../button/button.component";
 import { InputComponent } from "../input/input.component";
 import { DIALOG_DATA, DialogRef } from "@angular/cdk/dialog";
 import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
-import { FormBuilder, ReactiveFormsModule } from "@angular/forms";
+import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
 import { BookmarksFacade } from "@app/domains/bookmarks";
 import type { BookmarkPayload } from "@app/types/context-menu";
+import { generateTitleFromUrl } from "@app/utils";
 import { TranslatePipe } from "@ngx-translate/core";
 import { LucideAngularModule, LucideX } from "lucide-angular";
 
@@ -35,7 +36,7 @@ export class EditBookmarkDialogComponent {
   // ==================== State ====================================================
   protected readonly form = this.fb.group({
     title: this.fb.control(this.data.title, { nonNullable: true, validators: [] }),
-    url: this.fb.control(this.data.url, { nonNullable: true, validators: [] }),
+    url: this.fb.control(this.data.url, { nonNullable: true, validators: [Validators.required] }),
   });
   // ==================== Computed =================================================
   // ==================== Lifecycle ================================================
@@ -45,7 +46,15 @@ export class EditBookmarkDialogComponent {
     this.dialogRef.close();
   }
   protected onSubmit(): void {
-    this.facade.updateBookmark({ bookmarkId: this.data.id, update: this.form.value });
+    const { title, url } = this.form.value;
+    if (this.form.invalid || !url) {
+      this.form.markAllAsTouched();
+      return;
+    }
+    this.facade.updateBookmark({
+      bookmarkId: this.data.id,
+      update: { title: title || generateTitleFromUrl({ url }), url },
+    });
     this.dialogRef.close();
   }
 }
