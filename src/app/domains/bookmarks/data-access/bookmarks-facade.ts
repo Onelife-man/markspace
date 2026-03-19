@@ -12,7 +12,7 @@ import type { Column } from "@app/types/columns";
 import type { Group } from "@app/types/groups";
 import type { Page } from "@app/types/pages";
 import { Store } from "@ngrx/store";
-import { map, Observable } from "rxjs";
+import { firstValueFrom, map, Observable } from "rxjs";
 
 @Injectable({
   providedIn: "root",
@@ -37,6 +37,10 @@ export class BookmarksFacade {
     return this.store.select(fromBookmarks.selectEntities).pipe(map(entities => entities[id]));
   }
 
+  public async getBookmarksByGroupId(payload: { bookmarkIds: string[] }) {
+    return await firstValueFrom(this.store.select(fromBookmarks.selectBookmarks(payload.bookmarkIds)));
+  }
+
   initWholeStore(): void {
     this.store.dispatch(BookmarksDomainActions.initWholeStore());
   }
@@ -50,6 +54,10 @@ export class BookmarksFacade {
     this.store.dispatch(BookmarksActions.updateBookmark(payload));
   }
 
+  public moveBookmark(payload: { bookmarkId: string; oldParentId: string; newParentId: string; index?: number }) {
+    this.store.dispatch(BookmarksActions.moveBookmark(payload));
+  }
+
   public deleteBookmark(payload: { bookmarkId: string }) {
     this.store.dispatch(BookmarksActions.deleteBookmark({ id: payload.bookmarkId }));
   }
@@ -61,6 +69,14 @@ export class BookmarksFacade {
 
   public updateGroup(payload: { groupId: string; update: Partial<Group> }) {
     this.store.dispatch(GroupsActions.updateGroup(payload));
+  }
+
+  public copyGroup(payload: { groupId: string; newParentId: string; index?: number }) {
+    this.store.dispatch(GroupsActions.copyGroup(payload));
+  }
+
+  public moveGroup(payload: { groupId: string; oldParentId: string; newParentId: string; index?: number }) {
+    this.store.dispatch(GroupsActions.moveGroup(payload));
   }
 
   public deleteGroup(payload: { id: string }) {

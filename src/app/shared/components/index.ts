@@ -4,4 +4,8 @@ export { ButtonComponent } from "./button/button.component";
 export { InputComponent } from "./input/input.component";
 export { ContextMenuComponent } from "./context-menu/context-menu.component";
 
+export { AddBookmarkDialogComponent } from "./add-bookmark-dialog/add-bookmark-dialog.component";
 export { EditBookmarkDialogComponent } from "./edit-bookmark-dialog/edit-bookmark-dialog.component";
+
+export { AddGroupDialogComponent } from "./add-group-dialog/add-group-dialog.component";
+export { EditGroupDialogComponent } from "./edit-group-dialog/edit-group-dialog.component";

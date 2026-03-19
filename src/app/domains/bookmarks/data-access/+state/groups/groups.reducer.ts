@@ -1,5 +1,6 @@
+import { BookmarksActions } from "../bookmarks/bookmarks.actions";
 import { GroupsActions } from "./groups.actions";
-import type { Group } from "@app/types/groups";
+import type { Group, GroupChild } from "@app/types/groups";
 import { type EntityState, type EntityAdapter, createEntityAdapter, Dictionary } from "@ngrx/entity";
 import { createFeature, createReducer, createSelector, on } from "@ngrx/store";
 
@@ -25,13 +26,108 @@ export const reducer = createReducer(
     adapter.setAll(action.groups, { ...state, loading: false, loaded: true, error: null }),
   ),
 
+  on(BookmarksActions.addBookmarkSuccess, (state, { bookmark }) => {
+    const parentGroup = state.entities[bookmark.parentId];
+    if (!parentGroup) {
+      return state;
+    }
+    return adapter.updateOne(
+      {
+        id: bookmark.parentId,
+        changes: { childIds: [...parentGroup.childIds, { id: bookmark.id, type: "bookmark" }] },
+      },
+      state,
+    );
+  }),
+
+  on(BookmarksActions.moveBookmarkSuccess, (state, action) => {
+    const movedBookmarkId = `${action.bookmark.id}`;
+    const newParentId = action.bookmark.changes.parentId;
+    if (!newParentId) {
+      return state;
+    }
+    const oldParentGroup = state.entities[action.oldParentId];
+    const newParentGroup = state.entities[newParentId];
+    if (!oldParentGroup || !newParentGroup) {
+      return state;
+    }
+    const oldParentGroupChildIds: GroupChild[] = oldParentGroup.childIds.filter(c => c.id !== movedBookmarkId);
+    const newParentGroupChildIds: GroupChild[] = [
+      ...newParentGroup.childIds,
+      { id: movedBookmarkId, type: "bookmark" },
+    ];
+    return adapter.updateMany(
+      [
+        { id: oldParentGroup.id, changes: { childIds: oldParentGroupChildIds } },
+        { id: newParentGroup.id, changes: { childIds: newParentGroupChildIds } },
+      ],
+      { ...state, loading: false },
+    );
+  }),
+
   on(GroupsActions.addGroup, state => ({ ...state, loading: true, error: null })),
-  on(GroupsActions.addGroupSuccess, (state, { group }) => adapter.addOne(group, { ...state, loading: false })),
+  on(GroupsActions.addGroupSuccess, (state, { group }) => {
+    const stateWithNewGroup = adapter.addOne(group, { ...state, loading: false });
+    const parentGroup = stateWithNewGroup.entities[group.parentId];
+    if (!parentGroup) {
+      return stateWithNewGroup;
+    }
+    return adapter.updateOne(
+      {
+        id: group.parentId,
+        changes: { childIds: [...parentGroup.childIds, { id: group.id, type: "group" }] },
+      },
+      stateWithNewGroup,
+    );
+  }),
   on(GroupsActions.addGroupFailure, (state, { error }) => ({ ...state, loading: false, error })),
 
   on(GroupsActions.updateGroup, state => ({ ...state, loading: true, error: null })),
   on(GroupsActions.updateGroupSuccess, (state, { group }) => adapter.updateOne(group, { ...state, loading: false })),
   on(GroupsActions.updateGroupFailure, (state, { error }) => ({ ...state, loading: false, error })),
+
+  on(GroupsActions.copyGroup, state => ({ ...state, loading: true, error: null })),
+  on(GroupsActions.copyGroupSuccess, (state, action) => {
+    const { groups, newParentId, rootGroupId } = action;
+    const stateWithCopiesGroups = adapter.addMany(groups, { ...state, loading: false });
+    const parentGroup = stateWithCopiesGroups.entities[newParentId];
+    if (!parentGroup) {
+      return stateWithCopiesGroups;
+    }
+    return adapter.updateOne(
+      {
+        id: newParentId,
+        changes: { childIds: [...parentGroup.childIds, { id: rootGroupId, type: "group" }] },
+      },
+      stateWithCopiesGroups,
+    );
+  }),
+  on(GroupsActions.copyGroupFailure, (state, { error }) => ({ ...state, loading: false, error })),
+
+  on(GroupsActions.moveGroup, state => ({ ...state, loading: true, error: null })),
+  on(GroupsActions.moveGroupSuccess, (state, action) => {
+    const movedGroupId = `${action.group.id}`;
+    const newParentId = action.group.changes.parentId;
+    if (!newParentId) {
+      return state;
+    }
+    const oldParentGroup = state.entities[action.oldParentId];
+    const newParentGroup = state.entities[newParentId];
+    if (!oldParentGroup || !newParentGroup) {
+      return state;
+    }
+    const oldParentGroupChildIds: GroupChild[] = oldParentGroup.childIds.filter(c => c.id !== movedGroupId);
+    const newParentGroupChildIds: GroupChild[] = [...newParentGroup.childIds, { id: movedGroupId, type: "group" }];
+
+    return adapter.updateMany(
+      [
+        { id: oldParentGroup.id, changes: { childIds: oldParentGroupChildIds } },
+        { id: newParentGroup.id, changes: { childIds: newParentGroupChildIds } },
+      ],
+      { ...state, loading: false },
+    );
+  }),
+  on(GroupsActions.moveGroupFailure, (state, { error }) => ({ ...state, loading: false, error })),
 
   on(GroupsActions.deleteGroup, state => ({ ...state, loading: true, error: null })),
   on(GroupsActions.deleteGroupSuccess, (state, { id }) => adapter.removeOne(id, { ...state, loading: false })),

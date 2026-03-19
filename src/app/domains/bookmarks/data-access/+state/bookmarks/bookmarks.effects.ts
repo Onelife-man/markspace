@@ -42,6 +42,21 @@ export class BookmarksEffects {
     ),
   );
 
+  public moveBookmark$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(BookmarksActions.moveBookmark),
+      concatMap(action => {
+        const { bookmarkId: id, oldParentId, newParentId: parentId, index } = action;
+        return from(this.bookmarksApiService.moveBookmark({ id, parentId, index })).pipe(
+          map(() =>
+            BookmarksActions.moveBookmarkSuccess({ bookmark: { id, changes: { parentId, index } }, oldParentId }),
+          ),
+          catchError(error => of(BookmarksActions.moveBookmarkFailure({ error: error.message }))),
+        );
+      }),
+    ),
+  );
+
   public deleteBookmark$ = createEffect(() =>
     this.actions$.pipe(
       ofType(BookmarksActions.deleteBookmark),

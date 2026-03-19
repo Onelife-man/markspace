@@ -1,7 +1,8 @@
+import { GroupsActions } from "../groups/groups.actions";
 import { BookmarksActions } from "./bookmarks.actions";
 import type { Bookmark } from "@app/types/bookmarks";
 import { type EntityState, type EntityAdapter, createEntityAdapter } from "@ngrx/entity";
-import { createFeature, createReducer, on } from "@ngrx/store";
+import { createFeature, createReducer, createSelector, on } from "@ngrx/store";
 
 export const bookmarksFeatureKey = "bookmarks";
 
@@ -41,18 +42,27 @@ export const reducer = createReducer(
   ),
   on(BookmarksActions.updateBookmarkFailure, (state, { error }) => ({ ...state, loading: false, error })),
 
+  on(BookmarksActions.moveBookmark, state => ({ ...state, loading: true, error: null })),
+  on(BookmarksActions.moveBookmarkSuccess, (state, { bookmark }) =>
+    adapter.updateOne(bookmark, { ...state, loading: false }),
+  ),
+  on(BookmarksActions.moveBookmarkFailure, (state, { error }) => ({ ...state, loading: false, error })),
+
   on(BookmarksActions.deleteBookmark, state => ({ ...state, loading: true, error: null })),
   on(BookmarksActions.deleteBookmarkSuccess, (state, action) =>
     adapter.removeOne(action.id, { ...state, loading: false }),
   ),
   on(BookmarksActions.deleteBookmarkFailure, (state, { error }) => ({ ...state, loading: false, error })),
+
+  on(GroupsActions.copyGroupSuccess, (state, { bookmarks }) => adapter.addMany(bookmarks, state)),
 );
 
 export const bookmarksFeature = createFeature({
   name: bookmarksFeatureKey,
   reducer,
-  extraSelectors: ({ selectBookmarksState }) => ({
+  extraSelectors: ({ selectBookmarksState, selectEntities }) => ({
     ...adapter.getSelectors(selectBookmarksState),
+    selectBookmarks: (ids: string[]) => createSelector(selectEntities, bookmarks => ids.map(id => bookmarks[id])),
   }),
 });
 
@@ -64,4 +74,5 @@ export const fromBookmarks = {
   selectLoading: bookmarksFeature.selectLoading,
   selectLoaded: bookmarksFeature.selectLoaded,
   selectError: bookmarksFeature.selectError,
+  selectBookmarks: bookmarksFeature.selectBookmarks,
 };

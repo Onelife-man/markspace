@@ -1,0 +1,56 @@
+<header
+  class="flex items-center justify-between border-b border-gray-200 bg-gray-200 p-3 select-none dark:border-gray-700 dark:bg-gray-700"
+>
+  <h2 class="font-bold">{{ "DIALOG.BOOKMARK.CREATE.TITLE" | translate }}</h2>
+
+  <app-button
+    [ariaLabel]="'BUTTON.CANCEL' | translate"
+    [icon]="icons.close"
+    [severity]="'danger'"
+    [variant]="'ghost'"
+    (clicked)="onCancel()"
+  ></app-button>
+</header>
+
+<main class="">
+  <form class="flex flex-col gap-y-2" [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="px-4 py-6 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+      <div class="flex flex-col">
+        <label for="title">{{ "DIALOG.LABEL.TITLE" | translate }}</label>
+        <app-input
+          [formControl]="form.controls.title"
+          [id]="'title'"
+          [placeholder]="'DIALOG.PLACEHOLDER.TITLE' | translate"
+          cdkFocusInitial
+          fluid
+        ></app-input>
+      </div>
+      <div class="flex flex-col">
+        <label for="url">{{ "DIALOG.LABEL.URL" | translate }}</label>
+        <app-input
+          [formControl]="form.controls.url"
+          [id]="'url'"
+          [placeholder]="'DIALOG.PLACEHOLDER.URL' | translate"
+          [type]="'url'"
+          fluid
+        ></app-input>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-evenly gap-2 border-t border-gray-200 p-3 dark:border-gray-700">
+      <app-button
+        [label]="'BUTTON.SAVE' | translate"
+        [severity]="'success'"
+        [type]="'submit'"
+        [variant]="'solid'"
+      ></app-button>
+
+      <app-button
+        [label]="'BUTTON.CANCEL' | translate"
+        [severity]="'danger'"
+        [variant]="'ghost'"
+        (clicked)="onCancel()"
+      ></app-button>
+    </div>
+  </form>
+</main>

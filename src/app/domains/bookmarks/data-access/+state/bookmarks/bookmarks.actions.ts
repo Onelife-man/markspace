@@ -17,6 +17,10 @@ export const BookmarksActions = createActionGroup({
     "Update Bookmark Success": props<{ bookmark: Update<Bookmark> }>(),
     "Update Bookmark Failure": props<{ error: string }>(),
 
+    "Move Bookmark": props<{ bookmarkId: string; oldParentId: string; newParentId: string; index?: number }>(),
+    "Move Bookmark Success": props<{ bookmark: Update<Bookmark>; oldParentId: string }>(),
+    "Move Bookmark Failure": props<{ error: string }>(),
+
     "Delete Bookmark": props<{ id: string }>(),
     "Delete Bookmark Success": props<{ id: string }>(),
     "Delete Bookmark Failure": props<{ error: string }>(),

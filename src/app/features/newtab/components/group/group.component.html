@@ -1,5 +1,15 @@
 @if (group(); as group) {
-  <div [class]="groupClasses()">
+  <div
+    [appContextMenu]="'group'"
+    [class]="groupClasses()"
+    [contextMenuPayload]="{
+      id: group.id,
+      parentId: group.parentId,
+      index: group.index,
+      title: group.title,
+      childIds: group.childIds,
+    }"
+  >
     <button
       class="group flex w-full cursor-pointer items-center justify-between gap-x-1 rounded-sm p-1 -outline-offset-2 focus-visible:outline-2 focus-visible:outline-indigo-500 dark:focus-visible:outline-indigo-400"
       role="button"
@@ -28,6 +38,15 @@
       <div class="flex items-center justify-end gap-x-1">
         <button
           class="cursor-pointer rounded-full p-1 opacity-0 -outline-offset-2 transition-opacity delay-100 group-hover:opacity-100 group-focus-visible:opacity-100 hover:bg-gray-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-indigo-500 dark:hover:bg-gray-700 dark:focus-visible:outline-indigo-400"
+          [appContextMenu]="'group'"
+          [contextMenuPayload]="{
+            id: group.id,
+            parentId: group.parentId,
+            index: group.index,
+            title: group.title,
+            childIds: group.childIds,
+          }"
+          [contextMenuTrigger]="'click'"
         >
           <lucide-icon [img]="icons.EllipsisVertical" size="16" strokeWidth="1"></lucide-icon>
           <span class="sr-only">{{ "BUTTON.GROUP_SETTINGS" | translate }}</span>

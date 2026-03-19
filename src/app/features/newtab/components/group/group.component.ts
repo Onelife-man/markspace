@@ -2,6 +2,7 @@ import { BookmarkComponent } from "../bookmark";
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from "@angular/core";
 import { toObservable, toSignal } from "@angular/core/rxjs-interop";
 import { BookmarksFacade } from "@app/domains/bookmarks";
+import { ContextMenuDirective } from "@app/shared/directives";
 import { cn } from "@app/utils";
 import { TranslatePipe } from "@ngx-translate/core";
 import { LucideAngularModule, FolderClosed, EllipsisVertical, ChevronDown } from "lucide-angular";
@@ -9,7 +10,7 @@ import { switchMap } from "rxjs";
 
 @Component({
   selector: "app-group",
-  imports: [BookmarkComponent, LucideAngularModule, TranslatePipe],
+  imports: [BookmarkComponent, LucideAngularModule, TranslatePipe, ContextMenuDirective],
   templateUrl: "./group.component.html",
   styleUrl: "./group.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -13,6 +13,10 @@ export class BookmarksApiService {
     return browser.bookmarks.getSubTree(root[0].id);
   }
 
+  public async getGroupTree(payload: { id: string }): Promise<browser.bookmarks.BookmarkTreeNode> {
+    return (await browser.bookmarks.getSubTree(payload.id))[0];
+  }
+
   // ----------BOOKMARKS----------
 
   public async addBookmark(payload: { title: string; url: string; parentId: string }) {
@@ -22,10 +26,12 @@ export class BookmarksApiService {
 
   async updateBookmark(payload: { id: string; title?: string; url?: string }) {
     const { id, title, url } = payload;
-    await browser.bookmarks.update(id, {
-      title: title,
-      url: url,
-    });
+    await browser.bookmarks.update(id, { title, url });
+  }
+
+  async moveBookmark(payload: { id: string; parentId: string; index?: number }) {
+    const { id, parentId, index } = payload;
+    await browser.bookmarks.move(id, { parentId, index });
   }
 
   async deleteBookmark(payload: { id: string }) {
@@ -40,11 +46,14 @@ export class BookmarksApiService {
     });
   }
 
-  async updateGroup(payload: { id: string; title?: string }) {
+  async updateGroup(payload: { id: string; title: string }) {
     const { id, title } = payload;
-    await browser.bookmarks.update(id, {
-      title: title,
-    });
+    await browser.bookmarks.update(id, { title: title });
+  }
+
+  async moveGroup(payload: { id: string; parentId: string; index?: number }) {
+    const { id, parentId, index } = payload;
+    await browser.bookmarks.move(id, { parentId, index });
   }
 
   async deleteGroup(payload: { id: string }) {

@@ -1,3 +1,4 @@
+import type { Bookmark } from "@app/types/bookmarks";
 import type { Group } from "@app/types/groups";
 import { type Update } from "@ngrx/entity";
 import { createActionGroup, props } from "@ngrx/store";
@@ -14,6 +15,14 @@ export const GroupsActions = createActionGroup({
     "Update Group": props<{ groupId: string; update: Partial<Group> }>(),
     "Update Group Success": props<{ group: Update<Group> }>(),
     "Update Group Failure": props<{ error: string }>(),
+
+    "Copy Group": props<{ groupId: string; newParentId: string; index?: number }>(),
+    "Copy Group Success": props<{ groups: Group[]; bookmarks: Bookmark[]; newParentId: string; rootGroupId: string }>(),
+    "Copy Group Failure": props<{ error: string }>(),
+
+    "Move Group": props<{ groupId: string; oldParentId: string; newParentId: string; index?: number }>(),
+    "Move Group Success": props<{ group: Update<Group>; oldParentId: string }>(),
+    "Move Group Failure": props<{ error: string }>(),
 
     "Delete Group": props<{ id: string }>(),
     "Delete Group Success": props<{ id: string }>(),

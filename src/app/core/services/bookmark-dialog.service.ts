@@ -1,7 +1,12 @@
 import { Dialog, DialogConfig, DialogRef } from "@angular/cdk/dialog";
 import { inject, Injectable } from "@angular/core";
-import { EditBookmarkDialogComponent } from "@app/shared/components";
-import type { BookmarkPayload } from "@app/types/context-menu";
+import {
+  AddBookmarkDialogComponent,
+  AddGroupDialogComponent,
+  EditBookmarkDialogComponent,
+  EditGroupDialogComponent,
+} from "@app/shared/components";
+import type { BookmarkPayload, GroupPayload } from "@app/types/context-menu";
 import type { Observable } from "rxjs";
 
 const baseConfig = {
@@ -18,10 +23,30 @@ const baseConfig = {
 export class BookmarkDialogService {
   private readonly dialog = inject(Dialog);
 
+  public openAddBookmarkDialog(payload: { parentId: string }): Observable<void | undefined> {
+    const { parentId } = payload;
+    const config: DialogConfig<{ parentId: string }, DialogRef<void, unknown>> = { data: { parentId }, ...baseConfig };
+    const dialogRef = this.dialog.open(AddBookmarkDialogComponent, config);
+    return dialogRef.closed;
+  }
+
   public openEditBookmarkDialog(payload: BookmarkPayload): Observable<void | undefined> {
     const { id, title, url } = payload;
     const config: DialogConfig<BookmarkPayload, DialogRef<void, unknown>> = { data: { id, title, url }, ...baseConfig };
     const dialogRef = this.dialog.open(EditBookmarkDialogComponent, config);
+    return dialogRef.closed;
+  }
+
+  public openAddGroupDialog(payload: { parentId: string }): Observable<void | undefined> {
+    const { parentId } = payload;
+    const config: DialogConfig<{ parentId: string }, DialogRef<void, unknown>> = { data: { parentId }, ...baseConfig };
+    const dialogRef = this.dialog.open(AddGroupDialogComponent, config);
+    return dialogRef.closed;
+  }
+
+  public openEditGroupDialog(payload: GroupPayload): Observable<void | undefined> {
+    const config: DialogConfig<GroupPayload, DialogRef<void, unknown>> = { data: payload, ...baseConfig };
+    const dialogRef = this.dialog.open(EditGroupDialogComponent, config);
     return dialogRef.closed;
   }
 }

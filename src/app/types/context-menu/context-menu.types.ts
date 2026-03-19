@@ -1,9 +1,10 @@
+import type { GroupChild } from "../groups";
 import type { LucideIconData } from "lucide-angular";
 
 export interface BookmarkPayload {
   id: string;
-  parentId: string;
-  index: number;
+  // parentId: string;
+  // index: number;
   title: string;
   url: string;
 }
@@ -13,6 +14,7 @@ export interface GroupPayload {
   parentId: string;
   index: number;
   title: string;
+  childIds: GroupChild[];
 }
 
 export interface PagePayload {

@@ -23,7 +23,13 @@ export class ContextMenuService {
         translateService: this.translateService,
         dialogService: this.dialogService,
       }),
-    group: async () => await groupContextMenuSections(),
+    group: async () =>
+      await groupContextMenuSections({
+        facade: this.bookmarksFacade,
+        confirmationService: this.confirmationService,
+        translateService: this.translateService,
+        dialogService: this.dialogService,
+      }),
     page: async () => await pageContextMenuSections(),
   };
 }
