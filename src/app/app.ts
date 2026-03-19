@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { Component, HostListener } from "@angular/core";
 import { RouterOutlet } from "@angular/router";
 
 @Component({
@@ -8,12 +8,11 @@ import { RouterOutlet } from "@angular/router";
   styleUrl: "./app.css",
   host: {
     class: "w-full text-base",
-    "(contextmenu)": "onContextMenu($event)",
   },
 })
 export class App {
+  @HostListener("document:contextmenu", ["$event"])
   protected onContextMenu(event: MouseEvent): void {
     event.preventDefault();
-    event.stopImmediatePropagation();
   }
 }
