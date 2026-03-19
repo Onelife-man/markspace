@@ -22,7 +22,7 @@ import { LucideAngularModule } from "lucide-angular";
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class:
-      "relative z-50 block min-w-40 overflow-hidden rounded-sm border border-solid border-gray-200 bg-white text-gray-600 shadow-sm select-none dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300",
+      "relative text-base z-50 block min-w-40 overflow-hidden rounded-sm border border-solid border-gray-200 bg-white text-gray-600 shadow-sm select-none dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300",
     role: "menu",
     "(keydown)": "onKeyDown($event)",
   },
@@ -34,6 +34,7 @@ export class ContextMenuComponent<T extends ContextMenuTarget> {
   // ==================== Inputs ===================================================
   // ==================== Outputs ==================================================
   public readonly itemClicked = output<void>();
+  public readonly sectionsLoaded = output<void>();
   // ==================== View Queries =============================================
   private readonly menuItemsRef = viewChildren<ElementRef<HTMLElement>>("menuItem");
   // ==================== Constants ================================================
@@ -106,6 +107,7 @@ export class ContextMenuComponent<T extends ContextMenuTarget> {
     }
     const sections = await this.contextMenuService.config[target]();
     this.sections.set(sections);
+    this.sectionsLoaded.emit();
     setTimeout(() => this.menuItemsRef()[0]?.nativeElement.focus(), 0);
   }
   protected isActive(payload: { sectionIdx: number; itemIdx: number }): boolean {

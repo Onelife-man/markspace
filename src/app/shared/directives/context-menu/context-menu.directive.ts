@@ -53,7 +53,7 @@ export class ContextMenuDirective<T extends ContextMenuTarget> implements OnDest
 
   @HostListener("keydown", ["$event"])
   onKeyDown(event: KeyboardEvent): void {
-    const isContextMenuShortcut = event.key === "F10" && event.shiftKey;
+    const isContextMenuShortcut = (event.key === "F10" && event.shiftKey) || event.key === "ContextMenu";
     if (isContextMenuShortcut) {
       event.preventDefault();
       event.stopPropagation();
@@ -69,32 +69,35 @@ export class ContextMenuDirective<T extends ContextMenuTarget> implements OnDest
         ? this.overlay
             .position()
             .flexibleConnectedTo(this.elementRef)
+            .withFlexibleDimensions(false)
+            .withPush(false)
             .withPositions([
               { originX: "start", originY: "bottom", overlayX: "start", overlayY: "top" },
               { originX: "start", originY: "top", overlayX: "start", overlayY: "bottom" },
+              { originX: "end", originY: "bottom", overlayX: "end", overlayY: "top" },
+              { originX: "end", originY: "top", overlayX: "end", overlayY: "bottom" },
             ])
         : this.overlay
             .position()
             .flexibleConnectedTo({ x: event.clientX, y: event.clientY })
+            .withFlexibleDimensions(false)
+            .withPush(true)
             .withPositions([
               { originX: "start", originY: "top", overlayX: "start", overlayY: "top" },
-              { originX: "start", originY: "bottom", overlayX: "start", overlayY: "bottom" },
-              { originX: "end", originY: "top", overlayX: "end", overlayY: "top" },
-              { originX: "end", originY: "bottom", overlayX: "end", overlayY: "bottom" },
+              { originX: "start", originY: "top", overlayX: "end", overlayY: "top" },
+              { originX: "start", originY: "top", overlayX: "start", overlayY: "bottom" },
+              { originX: "start", originY: "top", overlayX: "end", overlayY: "bottom" },
             ]);
-
-    const backdrop = this.overlayRef?.backdropElement;
-
-    backdrop?.addEventListener("contextmenu", (e: MouseEvent) => {
-      e.preventDefault();
-      e.stopPropagation();
-    });
 
     this.overlayRef = this.overlay.create({
       positionStrategy,
       scrollStrategy: this.overlay.scrollStrategies.close(),
       hasBackdrop: true,
-      // backdropClass: "cdk-overlay-transparent-backdrop",
+    });
+
+    this.overlayRef.backdropElement?.addEventListener("contextmenu", (e: MouseEvent) => {
+      e.preventDefault();
+      e.stopPropagation();
     });
 
     this.overlayRef.backdropClick().subscribe({
@@ -116,6 +119,11 @@ export class ContextMenuDirective<T extends ContextMenuTarget> implements OnDest
     componentRef.instance.payload.set(this.contextMenuPayload());
 
     componentRef.instance.itemClicked.subscribe(() => this.close());
+
+    componentRef.instance.sectionsLoaded.subscribe(() => {
+      componentRef.changeDetectorRef.detectChanges();
+      this.overlayRef?.updatePosition();
+    });
   }
 
   private close(): void {
