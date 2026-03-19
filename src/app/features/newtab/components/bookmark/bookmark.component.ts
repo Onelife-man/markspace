@@ -2,12 +2,13 @@ import { FaviconComponent } from "../favicon";
 import { ChangeDetectionStrategy, Component, inject, input } from "@angular/core";
 import { toObservable, toSignal } from "@angular/core/rxjs-interop";
 import { BookmarksFacade } from "@app/domains/bookmarks";
+import { ContextMenuDirective } from "@app/shared/directives";
 import type { BookmarksDisplayMode, IconSize } from "@app/types/groups";
 import { switchMap } from "rxjs";
 
 @Component({
   selector: "app-bookmark",
-  imports: [FaviconComponent],
+  imports: [FaviconComponent, ContextMenuDirective],
   templateUrl: "./bookmark.component.html",
   styleUrl: "./bookmark.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,

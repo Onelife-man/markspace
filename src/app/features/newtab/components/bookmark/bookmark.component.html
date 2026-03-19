@@ -1,6 +1,8 @@
 @if (bookmark(); as bookmark) {
   <a
     class="flex items-center justify-start gap-2 rounded-sm px-2 py-1 -outline-offset-2 hover:bg-gray-300 hover:text-indigo-700 hover:underline focus-visible:outline-2 focus-visible:outline-indigo-500 dark:hover:bg-gray-700 hover:dark:text-indigo-300 dark:focus-visible:outline-indigo-500"
+    [appContextMenu]="'bookmark'"
+    [contextMenuPayload]="{ id: bookmark.id, title: bookmark.title, url: bookmark.url }"
     [href]="bookmark.url"
     [title]="bookmark.title"
     rel="noopener noreferrer"
