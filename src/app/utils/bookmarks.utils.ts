@@ -10,3 +10,7 @@ export function generateTitleFromUrl(payload: { url: string }): string {
   }
   return title;
 }
+
+export function normalizeUrl(payload: { url: string }): string {
+  return /^https?:\/\//i.test(payload.url) ? payload.url : `https://${payload.url}`;
+}

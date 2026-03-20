@@ -4,8 +4,9 @@ import { DIALOG_DATA, DialogRef } from "@angular/cdk/dialog";
 import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
 import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
 import { BookmarksFacade } from "@app/domains/bookmarks";
+import type { Bookmark } from "@app/types/bookmarks";
 import type { BookmarkPayload } from "@app/types/context-menu";
-import { generateTitleFromUrl } from "@app/utils";
+import { generateTitleFromUrl, normalizeUrl } from "@app/utils";
 import { TranslatePipe } from "@ngx-translate/core";
 import { LucideAngularModule, LucideX } from "lucide-angular";
 
@@ -36,7 +37,10 @@ export class EditBookmarkDialogComponent {
   // ==================== State ====================================================
   protected readonly form = this.fb.group({
     title: this.fb.control(this.data.title, { nonNullable: true, validators: [] }),
-    url: this.fb.control(this.data.url, { nonNullable: true, validators: [Validators.required] }),
+    url: this.fb.control(this.data.url, {
+      nonNullable: true,
+      validators: [Validators.required],
+    }),
   });
   // ==================== Computed =================================================
   // ==================== Lifecycle ================================================
@@ -46,15 +50,24 @@ export class EditBookmarkDialogComponent {
     this.dialogRef.close();
   }
   protected onSubmit(): void {
-    const { title, url } = this.form.value;
-    if (this.form.invalid || !url) {
+    if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
-    this.facade.updateBookmark({
-      bookmarkId: this.data.id,
-      update: { title: title || generateTitleFromUrl({ url }), url },
-    });
+
+    const value = this.form.getRawValue();
+    const update: Partial<Bookmark> = {};
+
+    const url = normalizeUrl({ url: value.url.trim() });
+    const title = value.title.trim() || generateTitleFromUrl({ url });
+
+    if (title !== this.data.title) update.title = title;
+    if (url !== this.data.url) update.url = url;
+
+    if (Object.keys(update).length > 0) {
+      this.facade.updateBookmark({ bookmarkId: this.data.id, update });
+    }
+
     this.dialogRef.close();
   }
 }
