@@ -80,7 +80,7 @@ export class GroupComponent {
     return cn("overflow-hidden", {
       "grid grid-cols-[repeat(auto-fill,minmax(60px,1fr))] gap-1": group.bookmarksType === "grid",
       "flex flex-wrap gap-1": group.bookmarksType === "cloud",
-      "pb-1 px-1": !this.isSubGroup() && this.isChildrenLoaded(),
+      "pb-1 px-1": !this.isSubGroup() && this.isChildrenLoaded() && !group.collapse,
     });
   });
 
