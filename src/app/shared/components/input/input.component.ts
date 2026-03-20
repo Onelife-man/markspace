@@ -3,7 +3,9 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  ElementRef,
   forwardRef,
+  inject,
   input,
   model,
   signal,
@@ -44,11 +46,12 @@ import { LucideAngularModule, type LucideIconData } from "lucide-angular";
       useExisting: forwardRef(() => InputComponent),
     },
   ],
-  host: { class: "inline-block relative group" },
+  host: { class: "inline-block relative group", tabindex: "-1", "(focus)": "onHostFocus()" },
 })
 export class InputComponent implements ControlValueAccessor {
   // ==================== Static ===================================================
   // ==================== Dependencies =============================================
+  private readonly elementRef = inject(ElementRef);
   // ==================== Inputs ===================================================
   public readonly value = model<string>("");
   public readonly id = input<string>("");
@@ -96,6 +99,9 @@ export class InputComponent implements ControlValueAccessor {
   );
   // ==================== Lifecycle ================================================
   // ==================== Event Handlers ===========================================
+  protected onHostFocus(): void {
+    this.elementRef.nativeElement.querySelector("input")?.focus();
+  }
   // ==================== Methods ==================================================
 
   private onChangeFn: (value: unknown) => void = () => {
