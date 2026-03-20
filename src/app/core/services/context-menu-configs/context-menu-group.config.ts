@@ -31,7 +31,7 @@ export async function groupContextMenuSections(deps: Dependencies): Promise<Cont
   return [
     [
       {
-        key: "CM.OPEN_ALL_BOOKMARKS",
+        key: "CONTEXT_MENU.GROUP.OPEN_ALL",
         icon: LucideExternalLink,
         action: async (payload: GroupPayload) => {
           const bookmarkIds = payload.childIds.filter(c => c.type === "bookmark").map(c => c.id);
@@ -42,31 +42,31 @@ export async function groupContextMenuSections(deps: Dependencies): Promise<Cont
     ],
     [
       {
-        key: "CM.ADD_BOOKMARK",
+        key: "CONTEXT_MENU.GROUP.ADD_BOOKMARK",
         icon: LucidePlus,
         action: (payload: GroupPayload) => deps.dialogService.openAddBookmarkDialog({ parentId: payload.id }),
       },
       {
-        key: "CM.ADD_GROUP",
+        key: "CONTEXT_MENU.GROUP.ADD_GROUP",
         icon: LucideFolderPlus,
         action: (payload: GroupPayload) => deps.dialogService.openAddGroupDialog({ parentId: payload.id }),
       },
     ],
     [
       {
-        key: "CM.CUT_GROUP",
+        key: "CONTEXT_MENU.GROUP.CUT",
         icon: LucideScissors,
         action: (payload: GroupPayload) => copyGroupToClipboard({ groupId: payload.id, action: "cut" }),
       },
       {
-        key: "CM.COPY_GROUP",
+        key: "CONTEXT_MENU.GROUP.COPY",
         icon: LucideFolders,
         action: (payload: GroupPayload) => copyGroupToClipboard({ groupId: payload.id, action: "copy" }),
       },
       ...(hasBookmark
         ? [
             {
-              key: "CM.PASTE_COPIED_BOOKMARK",
+              key: "CONTEXT_MENU.GROUP.PASTE_BOOKMARK",
               icon: LucideClipboardPaste,
               action: async (payload: GroupPayload) => {
                 const isRemove = clipboard.action === "cut";
@@ -92,7 +92,7 @@ export async function groupContextMenuSections(deps: Dependencies): Promise<Cont
       ...(hasGroup
         ? [
             {
-              key: "CM.PASTE_COPIED_GROUP",
+              key: "CONTEXT_MENU.GROUP.PASTE_GROUP",
               icon: LucideClipboardPaste,
               action: async (payload: GroupPayload) => {
                 const isRemove = clipboard.action === "cut";
@@ -115,31 +115,31 @@ export async function groupContextMenuSections(deps: Dependencies): Promise<Cont
           ]
         : []),
       {
-        key: "CM.EDIT_GROUP",
+        key: "CONTEXT_MENU.GROUP.EDIT",
         icon: LucideFolderCog,
         action: (payload: GroupPayload) => deps.dialogService.openEditGroupDialog(payload),
       },
     ],
     [
       {
-        key: "CM.DELETE_GROUP",
+        key: "CONTEXT_MENU.GROUP.DELETE",
         icon: LucideTrash2,
         action: (payload: GroupPayload) => {
           const message =
             payload.childIds.length > 0
-              ? deps.translateService.instant("CONFIRMATION.MESSAGE.DELETE_GROUP_WITH_CHILDREN", {
+              ? deps.translateService.instant("CONFIRMATION.GROUP.DELETE_WITH_CHILDREN", {
                   count: payload.childIds.length,
                   title: payload.title,
                 })
-              : deps.translateService.instant("CONFIRMATION.MESSAGE.DELETE_GROUP", {
+              : deps.translateService.instant("CONFIRMATION.GROUP.DELETE", {
                   title: payload.title,
                 });
 
           return deps.confirmationService
             .confirm({
               message,
-              confirmText: deps.translateService.instant("BUTTON.DELETE"),
-              cancelText: deps.translateService.instant("BUTTON.CANCEL"),
+              confirmText: deps.translateService.instant("COMMON.BUTTON.DELETE"),
+              cancelText: deps.translateService.instant("COMMON.BUTTON.CANCEL"),
             })
             .subscribe({
               next: isDeleted => {

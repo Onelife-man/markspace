@@ -30,10 +30,10 @@ export class SettingsComponent {
 
   public menuItems = [
     { link: "/newtab", icon: this.icons.LucideChevronLeft, label: "MENU.BACK" },
-    { link: "/settings/language", icon: this.icons.LucideLanguages, label: "MENU.LANGUAGE_SETTINGS" },
-    { link: "/settings/appearance", icon: this.icons.LucidePaintRoller, label: "MENU.APPEARANCE_SETTINGS" },
-    // { link: "/settings/fonts", icon: this.icons.LucideType, label: "MENU.FONTS_SETTINGS" },
-    // { link: "/settings/pages", icon: this.icons.LucidePanelTop, label: "MENU.PAGES_SETTINGS" },
-    // { link: "/settings/groups", icon: this.icons.LucideGroup, label: "MENU.GROUPS_SETTINGS" },
+    { link: "/settings/language", icon: this.icons.LucideLanguages, label: "MENU.SETTINGS.LANGUAGE" },
+    { link: "/settings/appearance", icon: this.icons.LucidePaintRoller, label: "MENU.SETTINGS.APPEARANCE" },
+    // { link: "/settings/fonts", icon: this.icons.LucideType, label: "MENU.SETTINGS.FONTS" },
+    // { link: "/settings/pages", icon: this.icons.LucidePanelTop, label: "MENU.SETTINGS.PAGES" },
+    // { link: "/settings/groups", icon: this.icons.LucideGroup, label: "MENU.SETTINGS.GROUPS" },
   ];
 }

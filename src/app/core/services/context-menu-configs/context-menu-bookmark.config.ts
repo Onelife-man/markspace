@@ -17,7 +17,7 @@ export async function bookmarkContextMenuSections(deps: Dependencies): Promise<C
   return [
     [
       {
-        key: "CM.OPEN_IN_NEW_TAB",
+        key: "CONTEXT_MENU.BOOKMARK.OPEN_IN_NEW_TAB",
         icon: LucideExternalLink,
         action: (payload: BookmarkPayload) => {
           window.open(payload.url, "_blank", "noopener,noreferrer");
@@ -26,28 +26,28 @@ export async function bookmarkContextMenuSections(deps: Dependencies): Promise<C
     ],
     [
       {
-        key: "CM.CUT_BOOKMARK",
+        key: "CONTEXT_MENU.BOOKMARK.CUT",
         icon: LucideScissors,
         action: (payload: BookmarkPayload) => {
           copyBookmarkToClipboard({ bookmarkId: payload.id, action: "cut" });
         },
       },
       {
-        key: "CM.COPY_BOOKMARK",
+        key: "CONTEXT_MENU.BOOKMARK.COPY",
         icon: LucideCopy,
         action: (payload: BookmarkPayload) => {
           copyBookmarkToClipboard({ bookmarkId: payload.id, action: "copy" });
         },
       },
       {
-        key: "CM.COPY_URL",
+        key: "CONTEXT_MENU.BOOKMARK.COPY_URL",
         icon: LucideCopy,
         action: (payload: BookmarkPayload) => {
           navigator.clipboard.writeText(payload.url);
         },
       },
       {
-        key: "CM.EDIT_BOOKMARK",
+        key: "CONTEXT_MENU.BOOKMARK.EDIT",
         icon: LucidePen,
         action: (payload: BookmarkPayload) => {
           const { id, title, url } = payload;
@@ -57,17 +57,17 @@ export async function bookmarkContextMenuSections(deps: Dependencies): Promise<C
     ],
     [
       {
-        key: "CM.DELETE_BOOKMARK",
+        key: "CONTEXT_MENU.BOOKMARK.DELETE",
         icon: LucideTrash2,
         action: (payload: BookmarkPayload) => {
           deps.confirmationService
             .confirm({
               type: "danger",
-              message: deps.translateService.instant("CONFIRMATION.MESSAGE.DELETE_BOOKMARK", {
+              message: deps.translateService.instant("CONFIRMATION.BOOKMARK.DELETE", {
                 title: payload.title,
               }),
-              confirmText: deps.translateService.instant("BUTTON.DELETE"),
-              cancelText: deps.translateService.instant("BUTTON.CANCEL"),
+              confirmText: deps.translateService.instant("COMMON.BUTTON.DELETE"),
+              cancelText: deps.translateService.instant("COMMON.BUTTON.CANCEL"),
             })
             .subscribe({
               next: isDeleted => {

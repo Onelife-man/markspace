@@ -1,9 +1,9 @@
 <section>
-  <h1>{{ "SETTINGS.TITLE.APPEARANCE" | translate }}</h1>
+  <h1>{{ "SETTINGS.APPEARANCE.TITLE" | translate }}</h1>
   <article>
     @if (theme(); as theme) {
       <fieldset>
-        <legend>{{ "SETTINGS.LABEL.APPEARANCE" | translate }}</legend>
+        <legend>{{ "SETTINGS.APPEARANCE.LABEL" | translate }}</legend>
         @for (mode of ["light", "dark", "auto"]; track mode) {
           <label class="mr-1 ml-1 bg-gray-500 transition-colors dark:bg-gray-500" [for]="'theme-' + mode">
             <input

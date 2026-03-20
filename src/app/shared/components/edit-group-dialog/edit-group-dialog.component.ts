@@ -50,7 +50,7 @@ export class EditGroupDialogComponent {
       this.form.markAllAsTouched();
       return;
     }
-    const { title = this.translateService.instant("WITHOUT_NAME") } = this.form.value;
+    const { title = this.translateService.instant("DIALOG.GROUP.WITHOUT_NAME") } = this.form.value;
     this.facade.updateGroup({ groupId: this.data.id, update: { title } });
     this.dialogRef.close();
   }

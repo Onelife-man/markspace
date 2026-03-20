@@ -1,8 +1,8 @@
 <section>
-  <h1>{{ "SETTINGS.TITLE.LANGUAGE" | translate }}</h1>
+  <h1>{{ "SETTINGS.LANGUAGE.TITLE" | translate }}</h1>
   <article>
     <div class="flex items-center justify-start gap-2">
-      <span>{{ "SETTINGS.LABEL.LANGUAGE" | translate }}</span>
+      <span>{{ "SETTINGS.LANGUAGE.LABEL" | translate }}</span>
       <app-select [defaultValue]="defaultValue()" [options]="items" (selectionChange)="changeLanguage($event)" filter>
         <ng-template
           #optionTemplate

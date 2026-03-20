@@ -49,7 +49,7 @@ export class AddGroupDialogComponent {
       this.form.markAllAsTouched();
       return;
     }
-    const { title = this.translateService.instant("WITHOUT_NAME") } = this.form.value;
+    const { title = this.translateService.instant("DIALOG.GROUP.WITHOUT_NAME") } = this.form.value;
     this.facade.createGroup({ title, parentId: this.data.parentId });
     this.dialogRef.close();
   }

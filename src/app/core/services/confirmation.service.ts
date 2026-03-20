@@ -25,8 +25,8 @@ export class ConfirmationService {
       type: payload.type || "danger",
       title: payload.title || this.translateService.instant("CONFIRMATION.TITLE"),
       message: payload.message,
-      confirmText: payload.confirmText || this.translateService.instant("BUTTON.CONFIRM"),
-      cancelText: payload.cancelText || this.translateService.instant("BUTTON.CANCEL"),
+      confirmText: payload.confirmText || this.translateService.instant("COMMON.BUTTON.CONFIRM"),
+      cancelText: payload.cancelText || this.translateService.instant("COMMON.BUTTON.CANCEL"),
     };
 
     const dialogRef = this.dialog.open<boolean>(ConfirmDialogComponent, {

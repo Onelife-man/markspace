@@ -21,7 +21,7 @@
       @if (selectedItem(); as selectedItem) {
         <span>{{ getOptionLabel(selectedItem) }}</span>
       } @else {
-        <span class="text-gray-500 dark:text-gray-500">{{ "PLACEHOLDER.SELECT" | translate }}</span>
+        <span class="text-gray-500 dark:text-gray-500">{{ "COMMON.SELECT.PLACEHOLDER.SELECT" | translate }}</span>
       }
       <lucide-icon [img]="icons.ChevronDown" [size]="16" [strokeWidth]="1"></lucide-icon>
     </button>
@@ -54,8 +54,8 @@
             <input
               class="w-full border border-solid border-transparent border-b-gray-500 bg-transparent p-1 pe-6 text-gray-700 transition-colors outline-none dark:border-b-gray-500 dark:text-gray-300"
               type="text"
-              [attr.aria-label]="'Filter options'"
-              [placeholder]="'PLACEHOLDER.FILTER' | translate"
+              [attr.aria-label]="'COMMON.SELECT.ARIA_LABEL.FILTER' | translate"
+              [placeholder]="'COMMON.SELECT.PLACEHOLDER.FILTER' | translate"
               [value]="filterText()"
               (input)="onFilterInput($event.target.value)"
               (keydown)="onKeyDown($event)"
@@ -76,7 +76,7 @@
                 filterText: filterText(),
                 onFilterInput: onFilterInput.bind(this),
                 onKeyDown: onKeyDown.bind(this),
-                filterPlaceholder: 'PLACEHOLDER.FILTER' | translate,
+                filterPlaceholder: 'COMMON.SELECT.PLACEHOLDER.FILTER' | translate,
               }
             "
           ></ng-container>
@@ -121,7 +121,7 @@
         }
         @if (filteredOptions().length === 0) {
           <div class="p-1 text-gray-500 italic dark:text-gray-500">
-            {{ "NO_RESULT" | translate }}
+            {{ "COMMON.SELECT.NO_RESULT" | translate }}
           </div>
         }
       </ul>

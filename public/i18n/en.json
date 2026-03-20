@@ -1,23 +1,27 @@
 {
+  "COMMON": {
+    "BUTTON": {
+      "CONFIRM": "Confirm",
+      "CANCEL": "Cancel",
+      "SAVE": "Save",
+      "DELETE": "Delete"
+    },
+    "SELECT": {
+      "PLACEHOLDER": {
+        "SELECT": "Select...",
+        "FILTER": "Search..."
+      },
+      "ARIA_LABEL": {
+        "FILTER": "Filter options"
+      },
+      "NO_RESULT": "No results found"
+    }
+  },
   "MENU": {
     "CREATE_NEW_PAGE": "Create new page",
-    "SETTINGS": "Settings",
     "BACK": "Back",
-    "LANGUAGE_SETTINGS": "Language",
-    "APPEARANCE_SETTINGS": "Appearance",
-    "FONTS_SETTINGS": "Fonts",
-    "PAGES_SETTINGS": "Pages",
-    "GROUPS_SETTINGS": "Groups"
-  },
-  "SETTINGS": {
-    "TITLE": {
-      "LANGUAGE": "Language Settings",
-      "APPEARANCE": "Appearance Settings",
-      "FONTS": "Fonts Settings",
-      "PAGES": "Pages Settings",
-      "GROUPS": "Groups Settings"
-    },
-    "LABEL": {
+    "SETTINGS": {
+      "ROOT": "Settings",
       "LANGUAGE": "Language",
       "APPEARANCE": "Appearance",
       "FONTS": "Fonts",
@@ -25,67 +29,92 @@
       "GROUPS": "Groups"
     }
   },
-  "CONFIRMATION": {
-    "TITLE": "Confirmation",
-    "MESSAGE": {
-      "DELETE_BOOKMARK": "Are you sure you want to delete the bookmark \"{{title}}\"? This action cannot be undone.",
-      "DELETE_GROUP": "Are you sure you want to delete the group \"{{title}}\"? This action cannot be undone.",
-      "DELETE_PAGE": "Are you sure you want to delete the page \"{{title}}\"? This action cannot be undone."
+  "SETTINGS": {
+    "LANGUAGE": {
+      "TITLE": "Language Settings",
+      "LABEL": "Language"
+    },
+    "APPEARANCE": {
+      "TITLE": "Appearance Settings",
+      "LABEL": "Appearance"
+    },
+    "FONTS": {
+      "TITLE": "Fonts Settings",
+      "LABEL": "Fonts"
+    },
+    "PAGES": {
+      "TITLE": "Pages Settings",
+      "LABEL": "Pages"
+    },
+    "GROUPS": {
+      "TITLE": "Groups Settings",
+      "LABEL": "Groups"
     }
-  },
-  "CM": {
-    "OPEN_IN_NEW_TAB": "Open in new tab",
-    "CUT_BOOKMARK": "Cut",
-    "COPY_BOOKMARK": "Copy",
-    "COPY_URL": "Copy URL address",
-    "EDIT_BOOKMARK": "Edit",
-    "DELETE_BOOKMARK": "Delete",
-    "OPEN_ALL_BOOKMARKS": "Open all",
-    "ADD_BOOKMARK": "Add bookmark",
-    "ADD_GROUP": "Add group",
-    "CUT_GROUP": "Cut group",
-    "COPY_GROUP": "Copy group",
-    "PASTE_COPIED_BOOKMARK": "Paste copied bookmark",
-    "PASTE_COPIED_GROUP": "Paste copied group",
-    "EDIT_GROUP": "Edit group",
-    "DELETE_GROUP": "Delete group",
-    "DUPLICATE_PAGE": "Duplicate page",
-    "RENAME_PAGE": "Rename page",
-    "EDIT_PAGE": "Edit page",
-    "DELETE_PAGE": "Delete page"
   },
   "DIALOG": {
+    "COMMON": {
+      "LABEL": {
+        "TITLE": "Title",
+        "URL": "URL"
+      },
+      "PLACEHOLDER": {
+        "TITLE": "title",
+        "URL": "url"
+      }
+    },
     "BOOKMARK": {
-      "CREATE.TITLE": "Create bookmark",
-      "EDIT.TITLE": "Edit bookmark"
+      "CREATE_TITLE": "Create bookmark",
+      "EDIT_TITLE": "Edit bookmark"
     },
     "GROUP": {
-      "CREATE.TITLE": "Create group",
-      "EDIT.TITLE": "Edit group"
+      "CREATE_TITLE": "Create group",
+      "EDIT_TITLE": "Edit group",
+      "WITHOUT_NAME": "without a name"
     },
     "PAGE": {
-      "CREATE.TITLE": "Create page",
-      "EDIT.TITLE": "Edit page"
-    },
-    "LABEL": {
-      "TITLE": "Title",
-      "URL": "URL"
-    },
-    "PLACEHOLDER": {
-      "TITLE": "title",
-      "URL": "url"
+      "CREATE_TITLE": "Create page",
+      "EDIT_TITLE": "Edit page"
     }
   },
-  "PLACEHOLDER": {
-    "SELECT": "Select...",
-    "FILTER": "Search..."
+  "CONFIRMATION": {
+    "TITLE": "Confirmation",
+    "BOOKMARK": {
+      "DELETE": "Are you sure you want to delete the bookmark \"{{title}}\"? This action cannot be undone."
+    },
+    "GROUP": {
+      "DELETE": "Are you sure you want to delete the group \"{{title}}\"? This action cannot be undone.",
+      "DELETE_WITH_CHILDREN": "There are {{count}} child elements in the group. Are you sure you want to delete the group \"{{title}}\"? This action cannot be undone."
+    },
+    "PAGE": {
+      "DELETE": "Are you sure you want to delete the page \"{{title}}\"? This action cannot be undone."
+    }
   },
-  "NO_RESULT": "No results found",
-  "BUTTON": {
-    "CONFIRM": "Confirm",
-    "CANCEL": "Cancel",
-    "DELETE": "Delete",
-    "SAVE": "Save",
-    "GROUP_SETTINGS": "Group settings"
+  "CONTEXT_MENU": {
+    "BOOKMARK": {
+      "OPEN_IN_NEW_TAB": "Open in new tab",
+      "CUT": "Cut",
+      "COPY": "Copy",
+      "COPY_URL": "Copy URL address",
+      "EDIT": "Edit",
+      "DELETE": "Delete"
+    },
+    "GROUP": {
+      "TRIGGER_BUTTON": "Group settings",
+      "OPEN_ALL": "Open all",
+      "ADD_BOOKMARK": "Add bookmark",
+      "ADD_GROUP": "Add group",
+      "CUT": "Cut group",
+      "COPY": "Copy group",
+      "PASTE_BOOKMARK": "Paste copied bookmark",
+      "PASTE_GROUP": "Paste copied group",
+      "EDIT": "Edit group",
+      "DELETE": "Delete group"
+    },
+    "PAGE": {
+      "DUPLICATE": "Duplicate page",
+      "RENAME": "Rename page",
+      "EDIT": "Edit page",
+      "DELETE": "Delete page"
+    }
   }
 }
