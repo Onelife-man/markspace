@@ -1,7 +1,7 @@
 import { BookmarksActions } from "../bookmarks/bookmarks.actions";
 import { GroupsActions } from "./groups.actions";
 import type { Group, GroupChild } from "@app/types/groups";
-import { type EntityState, type EntityAdapter, createEntityAdapter, Dictionary } from "@ngrx/entity";
+import { type EntityState, type EntityAdapter, createEntityAdapter, Dictionary, type Update } from "@ngrx/entity";
 import { createFeature, createReducer, createSelector, on } from "@ngrx/store";
 
 export const groupsFeatureKey = "groups";
@@ -108,24 +108,28 @@ export const reducer = createReducer(
   on(GroupsActions.moveGroupSuccess, (state, action) => {
     const movedGroupId = `${action.group.id}`;
     const newParentId = action.group.changes.parentId;
-    if (!newParentId) {
-      return state;
-    }
     const oldParentGroup = state.entities[action.oldParentId];
-    const newParentGroup = state.entities[newParentId];
-    if (!oldParentGroup || !newParentGroup) {
-      return state;
+    const newParentGroup = newParentId ? state.entities[newParentId] : null;
+    const update: Update<Group>[] = [];
+    if (newParentId) {
+      update.push({ id: movedGroupId, changes: { parentId: newParentId } });
     }
-    const oldParentGroupChildIds: GroupChild[] = oldParentGroup.childIds.filter(c => c.id !== movedGroupId);
-    const newParentGroupChildIds: GroupChild[] = [...newParentGroup.childIds, { id: movedGroupId, type: "group" }];
-
-    return adapter.updateMany(
-      [
-        { id: oldParentGroup.id, changes: { childIds: oldParentGroupChildIds } },
-        { id: newParentGroup.id, changes: { childIds: newParentGroupChildIds } },
-      ],
-      { ...state, loading: false },
-    );
+    if (oldParentGroup) {
+      update.push({
+        id: oldParentGroup.id,
+        changes: { childIds: oldParentGroup.childIds.filter(c => c.id !== movedGroupId) },
+      });
+    }
+    if (newParentGroup) {
+      update.push({
+        id: newParentGroup.id,
+        changes: { childIds: [...newParentGroup.childIds, { id: movedGroupId, type: "group" }] },
+      });
+    }
+    if (update.length === 0) {
+      return { ...state, loading: false };
+    }
+    return adapter.updateMany(update, { ...state, loading: false });
   }),
   on(GroupsActions.moveGroupFailure, (state, { error }) => ({ ...state, loading: false, error })),
 

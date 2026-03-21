@@ -110,6 +110,11 @@
       "EDIT": "Edit group",
       "DELETE": "Delete group"
     },
+    "COLUMN": {
+      "TRIGGER_BUTTON": "Column settings",
+      "ADD_GROUP": "Add group",
+      "PASTE_GROUP": "Paste copied group"
+    },
     "PAGE": {
       "DUPLICATE": "Duplicate page",
       "RENAME": "Rename page",

@@ -1,6 +1,11 @@
 import { BookmarkDialogService } from "./bookmark-dialog.service";
 import { ConfirmationService } from "./confirmation.service";
-import { bookmarkContextMenuSections, groupContextMenuSections, pageContextMenuSections } from "./context-menu-configs";
+import {
+  bookmarkContextMenuSections,
+  columnContextMenuSections,
+  groupContextMenuSections,
+  pageContextMenuSections,
+} from "./context-menu-configs";
 import { inject, Injectable } from "@angular/core";
 import { BookmarksFacade } from "@app/domains/bookmarks";
 import type { ContextMenuConfig } from "@app/types/context-menu";
@@ -30,6 +35,8 @@ export class ContextMenuService {
         translateService: this.translateService,
         dialogService: this.dialogService,
       }),
+    column: async () =>
+      await columnContextMenuSections({ facade: this.bookmarksFacade, dialogService: this.dialogService }),
     page: async () => await pageContextMenuSections(),
   };
 }

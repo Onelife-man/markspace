@@ -17,6 +17,10 @@ export interface GroupPayload {
   childIds: GroupChild[];
 }
 
+export interface ColumnPayload {
+  id: string;
+}
+
 export interface PagePayload {
   id: string;
   parentId: string;
@@ -26,6 +30,7 @@ export interface PagePayload {
 
 export interface ContextMenuPayloadMap {
   page: PagePayload;
+  column: ColumnPayload;
   group: GroupPayload;
   bookmark: BookmarkPayload;
 }

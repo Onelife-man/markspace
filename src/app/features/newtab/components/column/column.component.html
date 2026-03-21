@@ -1,9 +1,21 @@
 @if (column(); as column) {
-  <div class="column">
+  <div class="flex flex-col gap-2" role="tree">
     @for (groupId of column.groupsIds; track groupId) {
       <app-group [groupId]="groupId"></app-group>
     }
 
-    <button class="add-group hover:bg-indig0-600 dark:hover:bg-indigo-400">+</button>
+    <div class="h-30 opacity-0 transition-opacity hover:opacity-100">
+      <app-button
+        [appContextMenu]="'column'"
+        [ariaLabel]="'CONTEXT_MENU.COLUMN.TRIGGER_BUTTON' | translate"
+        [contextMenuPayload]="{ id: column.id }"
+        [contextMenuTrigger]="'click'"
+        [icon]="icons.plus"
+        [severity]="'primary'"
+        [variant]="'ghost'"
+        fluid
+        raised
+      ></app-button>
+    </div>
   </div>
 }
