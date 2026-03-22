@@ -70,15 +70,15 @@ export class GroupsEffects {
         forkJoin({
           sourceTree: from(this.bookmarksApiService.getGroupTree({ id: action.groupId })),
           groupsOverrides: from(this.storageService.getGroupsOverrides()),
-          defaultSettings: from(this.storageService.getDefaultGroupSettings()),
+          groupDefaultSettings: from(this.storageService.getDefaultGroupSettings()),
         }).pipe(
-          concatMap(({ sourceTree, groupsOverrides, defaultSettings }) =>
+          concatMap(({ sourceTree, groupsOverrides, groupDefaultSettings }) =>
             from(
               copyGroupAsync({
                 sourceNode: sourceTree,
                 newParentId: action.newParentId,
                 groupsOverrides,
-                defaultSettings,
+                groupDefaultSettings,
                 services: { bookmarksApiService: this.bookmarksApiService, storageService: this.storageService },
               }),
             ),

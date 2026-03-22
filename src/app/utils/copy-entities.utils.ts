@@ -19,7 +19,7 @@ interface CopyGroupPayload {
   sourceNode: browser.bookmarks.BookmarkTreeNode;
   newParentId: string;
   groupsOverrides: GroupsOverrideSettings;
-  defaultSettings: GroupSettings;
+  groupDefaultSettings: GroupSettings;
   services: {
     bookmarksApiService: BookmarksApiService;
     storageService: StorageService;
@@ -45,10 +45,10 @@ export async function copyBookmarkAsync(payload: CopyBookmarkPayload): Promise<B
 }
 
 export async function copyGroupAsync(payload: CopyGroupPayload): Promise<CopyGroupResult> {
-  const { sourceNode, newParentId, groupsOverrides, defaultSettings } = payload;
+  const { sourceNode, newParentId, groupsOverrides, groupDefaultSettings } = payload;
   const { bookmarksApiService, storageService } = payload.services;
   const newGroupNode = await bookmarksApiService.addGroup({ title: sourceNode.title, parentId: newParentId });
-  const inheritedSettings: GroupSettings = { ...defaultSettings, ...groupsOverrides[sourceNode.id] };
+  const inheritedSettings: GroupSettings = { ...groupDefaultSettings, ...groupsOverrides[sourceNode.id] };
   await storageService.updateGroupOverride({ groupId: newGroupNode.id, settings: inheritedSettings });
 
   const childIds: GroupChild[] = [];
@@ -68,7 +68,7 @@ export async function copyGroupAsync(payload: CopyGroupPayload): Promise<CopyGro
         sourceNode: child,
         newParentId: newGroupNode.id,
         groupsOverrides,
-        defaultSettings,
+        groupDefaultSettings,
         services: { bookmarksApiService, storageService },
       });
       nestedGroups.push(...result.nestedGroups);
