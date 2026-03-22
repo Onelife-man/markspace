@@ -17,7 +17,7 @@ export const GroupsActions = createActionGroup({
     "Update Group Failure": props<{ error: string }>(),
 
     "Copy Group": props<{ groupId: string; newParentId: string; index?: number }>(),
-    "Copy Group Success": props<{ groups: Group[]; bookmarks: Bookmark[]; newParentId: string; rootGroupId: string }>(),
+    "Copy Group Success": props<{ group: Group; nestedGroups: Group[]; bookmarks: Bookmark[] }>(),
     "Copy Group Failure": props<{ error: string }>(),
 
     "Move Group": props<{ groupId: string; oldParentId: string; newParentId: string; index?: number }>(),

@@ -88,16 +88,16 @@ export const reducer = createReducer(
 
   on(GroupsActions.copyGroup, state => ({ ...state, loading: true, error: null })),
   on(GroupsActions.copyGroupSuccess, (state, action) => {
-    const { groups, newParentId, rootGroupId } = action;
-    const stateWithCopiesGroups = adapter.addMany(groups, { ...state, loading: false });
-    const parentGroup = stateWithCopiesGroups.entities[newParentId];
+    const { group, nestedGroups } = action;
+    const stateWithCopiesGroups = adapter.addMany([group, ...nestedGroups], { ...state, loading: false });
+    const parentGroup = stateWithCopiesGroups.entities[group.parentId];
     if (!parentGroup) {
       return stateWithCopiesGroups;
     }
     return adapter.updateOne(
       {
-        id: newParentId,
-        changes: { childIds: [...parentGroup.childIds, { id: rootGroupId, type: "group" }] },
+        id: group.parentId,
+        changes: { childIds: [...parentGroup.childIds, { id: group.id, type: "group" }] },
       },
       stateWithCopiesGroups,
     );

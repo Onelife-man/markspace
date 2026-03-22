@@ -1,0 +1,89 @@
+import type { StorageService } from "@app/core/services/storage.service";
+import type { BookmarksApiService } from "@app/domains/bookmarks/data-access/index";
+import type { Bookmark } from "@app/types/bookmarks";
+import type { Group, GroupChild, GroupSettings } from "@app/types/groups";
+import type { GroupsOverrideSettings } from "@app/types/settings";
+
+interface CopyBookmarkPayload {
+  bookmark: {
+    title: string;
+    url: string;
+    parentId: string;
+  };
+  services: {
+    bookmarksApiService: BookmarksApiService;
+  };
+}
+
+interface CopyGroupPayload {
+  sourceNode: browser.bookmarks.BookmarkTreeNode;
+  newParentId: string;
+  groupsOverrides: GroupsOverrideSettings;
+  defaultSettings: GroupSettings;
+  services: {
+    bookmarksApiService: BookmarksApiService;
+    storageService: StorageService;
+  };
+}
+
+interface CopyGroupResult {
+  group: Group;
+  nestedGroups: Group[];
+  bookmarks: Bookmark[];
+}
+
+export async function copyBookmarkAsync(payload: CopyBookmarkPayload): Promise<Bookmark> {
+  const { title, url, parentId } = payload.bookmark;
+  const newBookmark = await payload.services.bookmarksApiService.addBookmark({ title, url, parentId });
+  return {
+    id: newBookmark.id,
+    parentId: newBookmark.parentId!,
+    index: newBookmark.index!,
+    title: newBookmark.title!,
+    url: newBookmark.url!,
+  };
+}
+
+export async function copyGroupAsync(payload: CopyGroupPayload): Promise<CopyGroupResult> {
+  const { sourceNode, newParentId, groupsOverrides, defaultSettings } = payload;
+  const { bookmarksApiService, storageService } = payload.services;
+  const newGroupNode = await bookmarksApiService.addGroup({ title: sourceNode.title, parentId: newParentId });
+  const inheritedSettings: GroupSettings = { ...defaultSettings, ...groupsOverrides[sourceNode.id] };
+  await storageService.updateGroupOverride({ groupId: newGroupNode.id, settings: inheritedSettings });
+
+  const childIds: GroupChild[] = [];
+  const nestedGroups: Group[] = [];
+  const bookmarks: Bookmark[] = [];
+  for (const child of sourceNode.children ?? []) {
+    if (child.url) {
+      const { title, url } = child;
+      const newBookmark = await copyBookmarkAsync({
+        bookmark: { title, url, parentId: newGroupNode.id },
+        services: { bookmarksApiService },
+      });
+      bookmarks.push(newBookmark);
+      childIds.push({ id: newBookmark.id, type: "bookmark" });
+    } else {
+      const result = await copyGroupAsync({
+        sourceNode: child,
+        newParentId: newGroupNode.id,
+        groupsOverrides,
+        defaultSettings,
+        services: { bookmarksApiService, storageService },
+      });
+      nestedGroups.push(...result.nestedGroups);
+      bookmarks.push(...result.bookmarks);
+      childIds.push({ id: result.group.id, type: "group" });
+    }
+  }
+
+  const group: Group = {
+    id: newGroupNode.id,
+    parentId: newParentId,
+    index: newGroupNode.index!,
+    title: newGroupNode.title!,
+    childIds,
+    ...inheritedSettings,
+  };
+  return { group, nestedGroups, bookmarks };
+}
