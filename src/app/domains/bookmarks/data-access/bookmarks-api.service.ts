@@ -4,13 +4,13 @@ import { Injectable } from "@angular/core";
   providedIn: "root",
 })
 export class BookmarksApiService {
-  private getAppRoot() {
-    return browser.bookmarks.search({ title: "_markspace_" });
+  public async getAppRoot() {
+    return (await browser.bookmarks.search({ title: "_markspace_" }))[0];
   }
 
   public async getAppRootTree() {
     const root = await this.getAppRoot();
-    return browser.bookmarks.getSubTree(root[0].id);
+    return browser.bookmarks.getSubTree(root.id);
   }
 
   public async getGroupTree(payload: { id: string }): Promise<browser.bookmarks.BookmarkTreeNode> {
@@ -65,7 +65,7 @@ export class BookmarksApiService {
     const root = await this.getAppRoot();
     return await browser.bookmarks.create({
       title: payload.title,
-      parentId: root[0].id,
+      parentId: root.id,
     });
   }
 
