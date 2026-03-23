@@ -71,7 +71,7 @@ export async function copyGroupAsync(payload: CopyGroupPayload): Promise<CopyGro
         groupDefaultSettings,
         services: { bookmarksApiService, storageService },
       });
-      nestedGroups.push(...result.nestedGroups);
+      nestedGroups.push(result.group, ...result.nestedGroups);
       bookmarks.push(...result.bookmarks);
       childIds.push({ id: result.group.id, type: "group" });
     }
