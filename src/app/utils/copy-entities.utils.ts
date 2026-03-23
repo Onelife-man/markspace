@@ -48,8 +48,11 @@ export async function copyGroupAsync(payload: CopyGroupPayload): Promise<CopyGro
   const { sourceNode, newParentId, groupsOverrides, groupDefaultSettings } = payload;
   const { bookmarksApiService, storageService } = payload.services;
   const newGroupNode = await bookmarksApiService.addGroup({ title: sourceNode.title, parentId: newParentId });
-  const inheritedSettings: GroupSettings = { ...groupDefaultSettings, ...groupsOverrides[sourceNode.id] };
-  await storageService.updateGroupOverride({ groupId: newGroupNode.id, settings: inheritedSettings });
+  const overriddenSettings = groupsOverrides[sourceNode.id];
+  const inheritedSettings: GroupSettings = { ...groupDefaultSettings, ...overriddenSettings };
+  if (overriddenSettings) {
+    await storageService.updateGroupOverride({ groupId: newGroupNode.id, settings: overriddenSettings });
+  }
 
   const childIds: GroupChild[] = [];
   const nestedGroups: Group[] = [];
