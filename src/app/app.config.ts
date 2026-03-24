@@ -1,6 +1,6 @@
 import { routes } from "./app.routes";
 import { APP_DEFAULT_LANGUAGE } from "./constants";
-import { initializeSettingsSync, SettingsInitializers } from "./core/initializers";
+import { AppInitializerService, initializeSettingsSync } from "./core/initializers";
 import { SettingsEffects, settingsFeature } from "./domains/settings";
 import { provideHttpClient } from "@angular/common/http";
 import {
@@ -35,8 +35,8 @@ export const appConfig: ApplicationConfig = {
     provideState(settingsFeature),
     provideEffects(SettingsEffects),
     provideStoreDevtools({ maxAge: 25, logOnly: !isDevMode() }),
-    SettingsInitializers,
-    provideAppInitializer(() => inject(SettingsInitializers).initialize()),
+    AppInitializerService,
+    provideAppInitializer(() => inject(AppInitializerService).appInit()),
     provideEnvironmentInitializer(() => initializeSettingsSync()),
   ],
 };

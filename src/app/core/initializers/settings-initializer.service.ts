@@ -1,8 +1,11 @@
-import { inject } from "@angular/core";
+import { inject, Injectable } from "@angular/core";
 import { SettingsFacadeService } from "@app/domains/settings";
 import { filter, firstValueFrom, take, tap } from "rxjs";
 
-export class SettingsInitializers {
+@Injectable({
+  providedIn: "root",
+})
+export class SettingsInitializerService {
   private readonly settingsFacade = inject(SettingsFacadeService);
 
   public initialize() {
