@@ -13,7 +13,7 @@ export class BookmarksApiService {
     return browser.bookmarks.getSubTree(root.id);
   }
 
-  public async getGroupTree(payload: { id: string }): Promise<browser.bookmarks.BookmarkTreeNode> {
+  public async getTreeNode(payload: { id: string }): Promise<browser.bookmarks.BookmarkTreeNode> {
     return (await browser.bookmarks.getSubTree(payload.id))[0];
   }
 

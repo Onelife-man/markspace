@@ -68,7 +68,7 @@ export class GroupsEffects {
       ofType(GroupsActions.copyGroup),
       concatMap(action =>
         forkJoin({
-          sourceTree: from(this.bookmarksApiService.getGroupTree({ id: action.groupId })),
+          sourceTree: from(this.bookmarksApiService.getTreeNode({ id: action.groupId })),
           groupsOverrides: from(this.storageService.getGroupsOverrides()),
           groupDefaultSettings: from(this.storageService.getDefaultGroupSettings()),
         }).pipe(
