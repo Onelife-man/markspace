@@ -30,15 +30,29 @@ export class BookmarksDomainEffects {
 
         const { pagesNode, columnsNode, groupsNode, bookmarksNode } = flattenBookmarks({ rootTree });
 
-        const groupsSettings = await this.storageService.getGroupsOverrides();
-        const groupsDefaultSettings = await this.storageService.getDefaultGroupSettings();
+        const globalSettings = await this.storageService.getGlobalSettings();
+        const overridesSettings = await this.storageService.getOverridesSettings();
 
-        const pages: Page[] = pagesNode;
-        const columns: Column[] = columnsNode;
-        const groups: Group[] = groupsNode.map(group => {
-          return { ...group, ...groupsDefaultSettings, ...groupsSettings[group.id] };
-        });
-        const bookmarks: Bookmark[] = bookmarksNode;
+        const pages: Page[] = pagesNode.map(page => ({
+          ...page,
+          ...globalSettings.pages,
+          ...overridesSettings.pages[page.id],
+        }));
+        const columns: Column[] = columnsNode.map(column => ({
+          ...column,
+          ...globalSettings.columns,
+          ...overridesSettings.columns[column.id],
+        }));
+        const groups: Group[] = groupsNode.map(group => ({
+          ...group,
+          ...globalSettings.groups,
+          ...overridesSettings.groups[group.id],
+        }));
+        const bookmarks: Bookmark[] = bookmarksNode.map(bookmark => ({
+          ...bookmark,
+          ...globalSettings.bookmarks,
+          ...overridesSettings.bookmarks[bookmark.id],
+        }));
 
         this.store.dispatch(PagesActions.loadPagesSuccess({ pages }));
         this.store.dispatch(ColumnsActions.loadColumnsSuccess({ columns }));
