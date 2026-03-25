@@ -4,6 +4,7 @@ import { toSignal } from "@angular/core/rxjs-interop";
 import { ActivatedRoute } from "@angular/router";
 import { BookmarksFacade } from "@app/domains/bookmarks";
 import { ContextMenuDirective } from "@app/shared/directives";
+import { setLastPageId } from "@app/utils";
 import { of, switchMap } from "rxjs";
 
 @Component({
@@ -22,7 +23,11 @@ export class PageComponent {
     this.route.paramMap.pipe(
       switchMap(params => {
         const pageId = params.get("id");
-        return pageId ? this.bookmarksFacade.pageById$(pageId) : of(undefined);
+        if (pageId) {
+          setLastPageId({ pageId });
+          return this.bookmarksFacade.pageById$(pageId);
+        }
+        return of(undefined);
       }),
     ),
   );

@@ -17,7 +17,7 @@ export const initialState: State = {
 
 export const reducer = createReducer(
   initialState,
-  on(BookmarksDomainActions.initWholeStore, state => ({ ...state, loading: true, loaded: true, error: null })),
+  on(BookmarksDomainActions.initWholeStore, state => ({ ...state, loading: true, loaded: false, error: null })),
   on(BookmarksDomainActions.initWholeStoreSuccess, state => ({ ...state, loading: false, loaded: true, error: null })),
   on(BookmarksDomainActions.initWholeStoreFailure, (state, { error }) => ({
     ...state,

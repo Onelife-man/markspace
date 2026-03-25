@@ -3,7 +3,7 @@ import { PagesActions } from "./pages.actions";
 import { inject, Injectable } from "@angular/core";
 import { StorageService } from "@app/core/services/storage.service";
 import type { Column } from "@app/types/columns";
-import { collectPageNestedIds, copyPageAsync } from "@app/utils";
+import { clearLastPageIdIfCurrent, collectPageNestedIds, copyPageAsync } from "@app/utils";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
 import { catchError, concatMap, EMPTY, forkJoin, from, map, of } from "rxjs";
 
@@ -129,16 +129,17 @@ export class PagesEffects {
     () =>
       this.actions$.pipe(
         ofType(PagesActions.deletePageSuccess),
-        concatMap(action =>
-          from(
+        concatMap(action => {
+          clearLastPageIdIfCurrent({ pageId: action.id });
+          return from(
             this.storageService.deleteOverrides({
               pageIds: [action.id],
               columnIds: action.nestedColumnIds,
               groupIds: action.nestedGroupIds,
               bookmarkIds: action.nestedBookmarkIds,
             }),
-          ).pipe(catchError(() => EMPTY)),
-        ),
+          ).pipe(catchError(() => EMPTY));
+        }),
       ),
     {
       dispatch: false,

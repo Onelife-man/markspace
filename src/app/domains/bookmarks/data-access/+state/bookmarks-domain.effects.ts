@@ -4,16 +4,18 @@ import { BookmarksActions } from "./bookmarks/bookmarks.actions";
 import { ColumnsActions } from "./columns/columns.actions";
 import { GroupsActions } from "./groups/groups.actions";
 import { PagesActions } from "./pages/pages.actions";
+import { fromPages } from "./pages/pages.reducer";
 import { inject, Injectable } from "@angular/core";
+import { Router } from "@angular/router";
 import { StorageService } from "@app/core/services/storage.service";
 import type { Bookmark } from "@app/types/bookmarks";
 import type { Column } from "@app/types/columns";
 import type { Group } from "@app/types/groups";
 import type { Page } from "@app/types/pages";
-import { flattenBookmarks } from "@app/utils";
+import { flattenBookmarks, getLastPageId } from "@app/utils";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
 import { Store } from "@ngrx/store";
-import { switchMap, tap } from "rxjs";
+import { concatMap, from, switchMap, take, tap } from "rxjs";
 
 @Injectable()
 export class BookmarksDomainEffects {
@@ -21,6 +23,7 @@ export class BookmarksDomainEffects {
   private readonly bookmarksApiService = inject(BookmarksApiService);
   private readonly store = inject(Store);
   private readonly storageService = inject(StorageService);
+  private readonly router = inject(Router);
 
   initWholeStore$ = createEffect(() =>
     this.actions$.pipe(
@@ -67,7 +70,20 @@ export class BookmarksDomainEffects {
     () =>
       this.actions$.pipe(
         ofType(BookmarksDomainActions.initWholeStoreSuccess),
-        tap(() => console.log("initWholeStoreSuccess")),
+        concatMap(() => from(getLastPageId())),
+        concatMap(lastPageId =>
+          this.store.select(fromPages.selectAll).pipe(
+            take(1),
+            tap(pages => {
+              const targetPageId = lastPageId && pages.find(page => page.id === lastPageId) ? lastPageId : pages[0].id;
+              if (targetPageId) {
+                this.router.navigate(["newtab", "page", `${targetPageId}`]);
+              } else {
+                this.router.navigate(["newtab", "welcome"]);
+              }
+            }),
+          ),
+        ),
       ),
     {
       dispatch: false,

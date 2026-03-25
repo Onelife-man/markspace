@@ -39,11 +39,6 @@ export const newtabRoutes: Route[] = [
         path: "page/:id",
         loadComponent: () => import("./components/page").then(c => c.PageComponent),
       },
-      {
-        path: "",
-        redirectTo: "welcome",
-        pathMatch: "full",
-      },
     ],
   },
 ];
