@@ -6,7 +6,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
 import { BookmarksFacade } from "@app/domains/bookmarks";
 import type { Bookmark } from "@app/types/bookmarks";
 import type { BookmarkPayload } from "@app/types/context-menu";
-import { generateTitleFromUrl, normalizeUrl } from "@app/utils";
+import { getTitleFromUrl, normalizeUrl } from "@app/utils";
 import { TranslatePipe } from "@ngx-translate/core";
 import { LucideAngularModule, LucideX } from "lucide-angular";
 
@@ -49,7 +49,7 @@ export class EditBookmarkDialogComponent {
   protected onCancel(): void {
     this.dialogRef.close();
   }
-  protected onSubmit(): void {
+  protected async onSubmit(): Promise<void> {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
@@ -59,7 +59,7 @@ export class EditBookmarkDialogComponent {
     const update: Partial<Bookmark> = {};
 
     const url = normalizeUrl({ url: value.url.trim() });
-    const title = value.title.trim() || generateTitleFromUrl({ url });
+    const title = value.title.trim() || (await getTitleFromUrl({ url }));
 
     if (title !== this.data.title) update.title = title;
     if (url !== this.data.url) update.url = url;

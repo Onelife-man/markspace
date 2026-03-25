@@ -4,7 +4,7 @@ import { DIALOG_DATA, DialogRef } from "@angular/cdk/dialog";
 import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
 import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
 import { BookmarksFacade } from "@app/domains/bookmarks";
-import { generateTitleFromUrl, normalizeUrl } from "@app/utils";
+import { getTitleFromUrl, normalizeUrl } from "@app/utils";
 import { TranslatePipe } from "@ngx-translate/core";
 import { LucideAngularModule, LucideX } from "lucide-angular";
 
@@ -44,7 +44,7 @@ export class AddBookmarkDialogComponent {
   protected onCancel(): void {
     this.dialogRef.close();
   }
-  protected onSubmit(): void {
+  protected async onSubmit(): Promise<void> {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
@@ -52,7 +52,7 @@ export class AddBookmarkDialogComponent {
 
     const value = this.form.getRawValue();
     const url = normalizeUrl({ url: value.url.trim() });
-    const title = value.title.trim() || generateTitleFromUrl({ url });
+    const title = value.title.trim() || (await getTitleFromUrl({ url }));
 
     this.facade.createBookmark({ parentId: this.data.parentId, title, url });
     this.dialogRef.close();

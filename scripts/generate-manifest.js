@@ -45,7 +45,7 @@ const baseManifest = {
   name: "__MSG_extName__",
   short_name: "__MSG_shortName__",
   version: VERSION,
-  host_permissions: ["https://t2.gstatic.com/*", "https://icons.duckduckgo.com/*"],
+  host_permissions: ["https://t2.gstatic.com/*", "https://icons.duckduckgo.com/*", "https://*/*", "http://*/*"],
 };
 
 const browserSpecificSettings = {
