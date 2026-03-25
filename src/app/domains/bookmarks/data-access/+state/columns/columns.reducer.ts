@@ -1,4 +1,5 @@
 import { GroupsActions } from "../groups/groups.actions";
+import { PagesActions } from "../pages/pages.actions";
 import { ColumnsActions } from "./columns.actions";
 import type { Column } from "@app/types/columns";
 import { type EntityState, type EntityAdapter, createEntityAdapter, type Update } from "@ngrx/entity";
@@ -80,6 +81,10 @@ export const reducer = createReducer(
   on(ColumnsActions.loadColumnsSuccess, (state, action) =>
     adapter.setAll(action.columns, { ...state, loading: false, loaded: true, error: null }),
   ),
+
+  on(PagesActions.addPageSuccess, (state, { columns }) => adapter.addMany(columns, state)),
+
+  on(PagesActions.duplicatePageSuccess, (state, { columns }) => adapter.addMany(columns, state)),
 );
 
 export const columnsFeature = createFeature({

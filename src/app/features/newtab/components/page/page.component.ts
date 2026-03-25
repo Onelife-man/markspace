@@ -3,11 +3,12 @@ import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { ActivatedRoute } from "@angular/router";
 import { BookmarksFacade } from "@app/domains/bookmarks";
+import { ContextMenuDirective } from "@app/shared/directives";
 import { of, switchMap } from "rxjs";
 
 @Component({
   selector: "app-page",
-  imports: [ColumnComponent],
+  imports: [ColumnComponent, ContextMenuDirective],
   templateUrl: "./page.component.html",
   styleUrl: "./page.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,

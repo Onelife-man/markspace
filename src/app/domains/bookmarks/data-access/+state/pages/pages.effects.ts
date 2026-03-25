@@ -2,6 +2,8 @@ import { BookmarksApiService } from "../../bookmarks-api.service";
 import { PagesActions } from "./pages.actions";
 import { inject, Injectable } from "@angular/core";
 import { StorageService } from "@app/core/services/storage.service";
+import type { Column } from "@app/types/columns";
+import { copyPageAsync } from "@app/utils";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
 import { catchError, concatMap, EMPTY, forkJoin, from, map, of } from "rxjs";
 
@@ -18,23 +20,66 @@ export class PagesEffects {
         const { title } = action;
         return forkJoin({
           page: this.bookmarksApiService.addPage({ title }),
-          settings: this.storageService.getDefaultPageSettings(),
+          globalSettings: this.storageService.getGlobalSettings(),
         }).pipe(
-          map(({ page, settings }) =>
-            PagesActions.addPageSuccess({
-              page: {
-                id: page.id,
-                index: page.index!,
-                parentId: page.parentId!,
-                title: page.title,
-                columnsIds: page.children?.map(child => child.id) || [],
-                ...settings,
-              },
-            }),
-          ),
-          catchError(error => of(PagesActions.addPageFailure({ error: error.message }))),
+          concatMap(({ page, globalSettings }) => {
+            const columnRequests = Array.from({ length: globalSettings.columnsCount }, () =>
+              from(this.bookmarksApiService.addColumn({ parentId: page.id })),
+            );
+            return forkJoin(columnRequests).pipe(
+              map(columnResults => {
+                const columns: Column[] = columnResults.map(c => ({
+                  id: c.id,
+                  index: c.index!,
+                  parentId: c.parentId!,
+                  groupsIds: [],
+                }));
+                return PagesActions.addPageSuccess({
+                  page: {
+                    id: page.id,
+                    index: page.index!,
+                    parentId: page.parentId!,
+                    title: page.title,
+                    columnsIds: columns.map(c => c.id),
+                    ...globalSettings.pages,
+                  },
+                  columns,
+                });
+              }),
+              catchError(error => of(PagesActions.addPageFailure({ error: error.message }))),
+            );
+          }),
         );
       }),
+    ),
+  );
+
+  public duplicatePage$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(PagesActions.duplicatePage),
+      concatMap(action =>
+        forkJoin({
+          sourceTree: this.bookmarksApiService.getTreeNode({ id: action.pageId }),
+          globalSettings: this.storageService.getGlobalSettings(),
+          overridesSettings: this.storageService.getOverridesSettings(),
+        }).pipe(
+          concatMap(({ sourceTree, globalSettings, overridesSettings }) =>
+            from(
+              copyPageAsync({
+                sourceNode: sourceTree,
+                globalSettings,
+                overridesSettings,
+                services: { bookmarksApiService: this.bookmarksApiService, storageService: this.storageService },
+              }),
+            ),
+          ),
+          map(({ page, columns, groups, bookmarks }) => {
+            console.log(page);
+            return PagesActions.duplicatePageSuccess({ page, columns, groups, bookmarks });
+          }),
+          catchError(error => of(PagesActions.duplicatePageFailure({ error: error.message }))),
+        ),
+      ),
     ),
   );
 

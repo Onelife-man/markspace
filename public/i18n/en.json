@@ -73,7 +73,8 @@
     },
     "PAGE": {
       "CREATE_TITLE": "Create page",
-      "EDIT_TITLE": "Edit page"
+      "EDIT_TITLE": "Edit page",
+      "RENAME_TITLE": "Rename page"
     }
   },
   "CONFIRMATION": {

@@ -1,4 +1,5 @@
 import { GroupsActions } from "../groups/groups.actions";
+import { PagesActions } from "../pages/pages.actions";
 import { BookmarksActions } from "./bookmarks.actions";
 import type { Bookmark } from "@app/types/bookmarks";
 import { type EntityState, type EntityAdapter, createEntityAdapter } from "@ngrx/entity";
@@ -55,6 +56,8 @@ export const reducer = createReducer(
   on(BookmarksActions.deleteBookmarkFailure, (state, { error }) => ({ ...state, loading: false, error })),
 
   on(GroupsActions.copyGroupSuccess, (state, { bookmarks }) => adapter.addMany(bookmarks, state)),
+
+  on(PagesActions.duplicatePageSuccess, (state, { bookmarks }) => adapter.addMany(bookmarks, state)),
 );
 
 export const bookmarksFeature = createFeature({

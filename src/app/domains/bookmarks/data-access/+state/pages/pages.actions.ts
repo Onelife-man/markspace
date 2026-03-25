@@ -1,3 +1,6 @@
+import type { Bookmark } from "@app/types/bookmarks";
+import type { Column } from "@app/types/columns";
+import type { Group } from "@app/types/groups";
 import type { Page } from "@app/types/pages";
 import type { Update } from "@ngrx/entity";
 import { createActionGroup, props } from "@ngrx/store";
@@ -8,8 +11,12 @@ export const PagesActions = createActionGroup({
     "Load Pages Success": props<{ pages: Page[] }>(),
 
     "Add Page": props<{ title: string }>(),
-    "Add Page Success": props<{ page: Page }>(),
+    "Add Page Success": props<{ page: Page; columns: Column[] }>(),
     "Add Page Failure": props<{ error: string }>(),
+
+    "Duplicate Page": props<{ pageId: string }>(),
+    "Duplicate Page Success": props<{ page: Page; columns: Column[]; groups: Group[]; bookmarks: Bookmark[] }>(),
+    "Duplicate Page Failure": props<{ error: string }>(),
 
     "Update Page": props<{ pageId: string; update: Partial<Page> }>(),
     "Update Page Success": props<{ page: Update<Page> }>(),

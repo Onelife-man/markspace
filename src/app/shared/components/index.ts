@@ -9,3 +9,7 @@ export { EditBookmarkDialogComponent } from "./edit-bookmark-dialog/edit-bookmar
 
 export { AddGroupDialogComponent } from "./add-group-dialog/add-group-dialog.component";
 export { EditGroupDialogComponent } from "./edit-group-dialog/edit-group-dialog.component";
+
+export { AddPageDialogComponent } from "./add-page-dialog/add-page-dialog.component";
+export { RenamePageDialogComponent } from "./rename-page-dialog/rename-page-dialog.component";
+export { EditPageDialogComponent } from "./edit-page-dialog/edit-page-dialog.component";

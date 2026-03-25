@@ -29,6 +29,10 @@ export const reducer = createReducer(
   on(PagesActions.addPageSuccess, (state, { page }) => adapter.addOne(page, { ...state, loading: false })),
   on(PagesActions.addPageFailure, (state, { error }) => ({ ...state, loading: false, error })),
 
+  on(PagesActions.duplicatePage, state => ({ ...state, loading: true, error: null })),
+  on(PagesActions.duplicatePageSuccess, (state, { page }) => adapter.addOne(page, { ...state, loading: false })),
+  on(PagesActions.duplicatePageFailure, (state, { error }) => ({ ...state, loading: false, error })),
+
   on(PagesActions.updatePage, state => ({ ...state, loading: true, error: null })),
   on(PagesActions.updatePageSuccess, (state, { page }) => adapter.updateOne(page, { ...state, loading: false })),
   on(PagesActions.updatePageFailure, (state, { error }) => ({ ...state, loading: false, error })),

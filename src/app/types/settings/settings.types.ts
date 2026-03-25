@@ -22,7 +22,7 @@ export interface GlobalSettings {
   // colorScheme: ColorScheme;
   language: Language;
   // pagesListDisplay: PagesListDisplay;
-  // columnsCount: number;
+  columnsCount: number;
   // fontFamily: string;
   // fontSize: number;
   pages: PageSettings;

@@ -37,6 +37,12 @@ export class ContextMenuService {
       }),
     column: async () =>
       await columnContextMenuSections({ facade: this.bookmarksFacade, dialogService: this.dialogService }),
-    page: async () => await pageContextMenuSections(),
+    page: async () =>
+      await pageContextMenuSections({
+        facade: this.bookmarksFacade,
+        confirmationService: this.confirmationService,
+        translateService: this.translateService,
+        dialogService: this.dialogService,
+      }),
   };
 }

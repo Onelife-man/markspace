@@ -5,6 +5,9 @@
         @for (page of pages; track page.id) {
           <li class="">
             <app-button
+              [appContextMenu]="'page'"
+              [contextMenuPayload]="{ id: page.id, parentId: page.parentId, index: page.index, title: page.title }"
+              [contextMenuTrigger]="'contextmenu'"
               [label]="page.title"
               [route]="['/', 'newtab', 'page', page.id]"
               [severity]="'primary'"

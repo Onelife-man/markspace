@@ -1,5 +1,14 @@
 @if (page(); as page) {
-  <div class="h-full px-4 py-0">
+  <div
+    class="h-full px-4 py-0"
+    [appContextMenu]="'page'"
+    [contextMenuPayload]="{
+      id: page.id,
+      parentId: page.parentId,
+      index: page.index,
+      title: page.title,
+    }"
+  >
     <div class="grid grid-cols-4 gap-2">
       @for (id of page.columnsIds; track id) {
         <app-column [columnId]="id"></app-column>

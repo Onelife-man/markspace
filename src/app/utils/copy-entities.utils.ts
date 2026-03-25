@@ -1,8 +1,10 @@
 import type { StorageService } from "@app/core/services/storage.service";
 import type { BookmarksApiService } from "@app/domains/bookmarks/data-access/index";
 import type { Bookmark } from "@app/types/bookmarks";
+import type { Column } from "@app/types/columns";
 import type { Group, GroupChild, GroupSettings } from "@app/types/groups";
-import type { GroupsOverrideSettings } from "@app/types/settings";
+import type { Page, PageSettings } from "@app/types/pages";
+import type { GlobalSettings, GroupsOverrideSettings, OverridesSettings } from "@app/types/settings";
 
 interface CopyBookmarkPayload {
   bookmark: {
@@ -26,9 +28,43 @@ interface CopyGroupPayload {
   };
 }
 
+interface CopyColumnPayload {
+  sourceNode: browser.bookmarks.BookmarkTreeNode;
+  parentId: string;
+  groupsOverrides: GroupsOverrideSettings;
+  groupDefaultSettings: GroupSettings;
+  services: {
+    bookmarksApiService: BookmarksApiService;
+    storageService: StorageService;
+  };
+}
+
+interface CopyPagePayload {
+  sourceNode: browser.bookmarks.BookmarkTreeNode;
+  globalSettings: GlobalSettings;
+  overridesSettings: OverridesSettings;
+  services: {
+    bookmarksApiService: BookmarksApiService;
+    storageService: StorageService;
+  };
+}
+
 interface CopyGroupResult {
   group: Group;
   nestedGroups: Group[];
+  bookmarks: Bookmark[];
+}
+
+interface CopyColumnResult {
+  column: Column;
+  groups: Group[];
+  bookmarks: Bookmark[];
+}
+
+interface CopyPageResult {
+  page: Page;
+  columns: Column[];
+  groups: Group[];
   bookmarks: Bookmark[];
 }
 
@@ -89,4 +125,80 @@ export async function copyGroupAsync(payload: CopyGroupPayload): Promise<CopyGro
     ...inheritedSettings,
   };
   return { group, nestedGroups, bookmarks };
+}
+
+export async function copyColumnAsync(payload: CopyColumnPayload): Promise<CopyColumnResult> {
+  const { sourceNode, parentId, groupDefaultSettings, groupsOverrides } = payload;
+  const { bookmarksApiService, storageService } = payload.services;
+  const newColumnNode = await bookmarksApiService.addColumn({ parentId });
+
+  const groupsIds: string[] = [];
+  const groups: Group[] = [];
+  const bookmarks: Bookmark[] = [];
+  for (const child of sourceNode.children ?? []) {
+    if (child.url) {
+      continue;
+    } else {
+      const result = await copyGroupAsync({
+        sourceNode: child,
+        newParentId: newColumnNode.id,
+        groupsOverrides,
+        groupDefaultSettings,
+        services: { bookmarksApiService, storageService },
+      });
+      groups.push(result.group, ...result.nestedGroups);
+      bookmarks.push(...result.bookmarks);
+      groupsIds.push(result.group.id);
+    }
+  }
+  const column: Column = {
+    id: newColumnNode.id,
+    parentId,
+    index: newColumnNode.index!,
+    groupsIds,
+  };
+  return { column, groups, bookmarks };
+}
+
+export async function copyPageAsync(payload: CopyPagePayload): Promise<CopyPageResult> {
+  const { sourceNode, globalSettings, overridesSettings } = payload;
+  const { bookmarksApiService, storageService } = payload.services;
+  const newPage = await bookmarksApiService.addPage({ title: `${sourceNode.title} (copy)` });
+  const overriddenSettings = overridesSettings.pages[sourceNode.id];
+  const inheritedSettings: PageSettings = { ...globalSettings.pages, ...overriddenSettings };
+  if (overriddenSettings) {
+    await storageService.updatePageOverride({ pageId: newPage.id, settings: overriddenSettings });
+  }
+
+  const columnsIds: string[] = [];
+  const columns: Column[] = [];
+  const groups: Group[] = [];
+  const bookmarks: Bookmark[] = [];
+  for (const child of sourceNode.children ?? []) {
+    if (child.url) {
+      continue;
+    } else {
+      const result = await copyColumnAsync({
+        sourceNode: child,
+        parentId: newPage.id,
+        groupDefaultSettings: globalSettings.groups,
+        groupsOverrides: overridesSettings.groups,
+        services: { bookmarksApiService, storageService },
+      });
+      columns.push(result.column);
+      groups.push(...result.groups);
+      bookmarks.push(...result.bookmarks);
+      columnsIds.push(result.column.id);
+    }
+  }
+  const title = newPage.title;
+  const page: Page = {
+    id: newPage.id,
+    parentId: newPage.parentId!,
+    index: newPage.index!,
+    title,
+    columnsIds,
+    ...inheritedSettings,
+  };
+  return { page, columns, groups, bookmarks };
 }

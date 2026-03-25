@@ -1,26 +1,55 @@
+import type { BookmarkDialogService } from "../bookmark-dialog.service";
+import type { ConfirmationService } from "../confirmation.service";
+import type { BookmarksFacade } from "@app/domains/bookmarks";
 import type { PagePayload, ContextMenuSection } from "@app/types/context-menu";
+import type { TranslateService } from "@ngx-translate/core";
 import { LucidePen, LucideTrash2 } from "lucide-angular";
 
-export async function pageContextMenuSections(): Promise<ContextMenuSection<"page">[]> {
+interface Dependencies {
+  facade: BookmarksFacade;
+  confirmationService: ConfirmationService;
+  translateService: TranslateService;
+  dialogService: BookmarkDialogService;
+}
+
+export async function pageContextMenuSections(deps: Dependencies): Promise<ContextMenuSection<"page">[]> {
   return [
     [
       {
         key: "CONTEXT_MENU.PAGE.DUPLICATE",
         icon: undefined,
-        action: (payload: PagePayload) => console.log("duplicate page"),
+        action: (payload: PagePayload) => deps.facade.duplicatePage({ pageId: payload.id }),
       },
       {
         key: "CONTEXT_MENU.PAGE.RENAME",
         icon: LucidePen,
-        action: (payload: PagePayload) => console.log("rename page"),
+        action: (payload: PagePayload) => deps.dialogService.openRenamePageDialog(payload),
       },
-      { key: "CONTEXT_MENU.PAGE.EDIT", icon: LucidePen, action: (payload: PagePayload) => console.log("edit page") },
+      {
+        key: "CONTEXT_MENU.PAGE.EDIT",
+        icon: LucidePen,
+        action: (payload: PagePayload) => deps.dialogService.openEditPageDialog(payload),
+      },
     ],
     [
       {
         key: "CONTEXT_MENU.PAGE.DELETE",
         icon: LucideTrash2,
-        action: (payload: PagePayload) => console.log("delete page"),
+        action: (payload: PagePayload) =>
+          deps.confirmationService
+            .confirm({
+              type: "danger",
+              message: deps.translateService.instant("CONFIRMATION.PAGE.DELETE", { title: payload.title }),
+              confirmText: deps.translateService.instant("COMMON.BUTTON.DELETE"),
+              cancelText: deps.translateService.instant("COMMON.BUTTON.CANCEL"),
+            })
+            .subscribe({
+              next: isDeleted => {
+                if (isDeleted) {
+                  deps.facade.deletePage({ id: payload.id });
+                }
+              },
+            }),
       },
     ],
   ];

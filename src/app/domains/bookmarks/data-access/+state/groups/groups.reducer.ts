@@ -1,4 +1,5 @@
 import { BookmarksActions } from "../bookmarks/bookmarks.actions";
+import { PagesActions } from "../pages/pages.actions";
 import { GroupsActions } from "./groups.actions";
 import type { Group, GroupChild } from "@app/types/groups";
 import { type EntityState, type EntityAdapter, createEntityAdapter, Dictionary, type Update } from "@ngrx/entity";
@@ -136,6 +137,8 @@ export const reducer = createReducer(
   on(GroupsActions.deleteGroup, state => ({ ...state, loading: true, error: null })),
   on(GroupsActions.deleteGroupSuccess, (state, { id }) => adapter.removeOne(id, { ...state, loading: false })),
   on(GroupsActions.deleteGroupFailure, (state, { error }) => ({ ...state, loading: false, error })),
+
+  on(PagesActions.duplicatePageSuccess, (state, { groups }) => adapter.addMany(groups, state)),
 );
 
 export const groupsFeature = createFeature({

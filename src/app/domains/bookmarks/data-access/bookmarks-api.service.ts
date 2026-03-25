@@ -60,6 +60,11 @@ export class BookmarksApiService {
     await browser.bookmarks.removeTree(payload.id);
   }
 
+  // ----------COLUMNS----------
+  public async addColumn(payload: { parentId: string }) {
+    return await browser.bookmarks.create({ title: `column-${Date.now()}`, parentId: payload.parentId });
+  }
+
   // ----------PAGES----------
   public async addPage(payload: { title: string }) {
     const root = await this.getAppRoot();

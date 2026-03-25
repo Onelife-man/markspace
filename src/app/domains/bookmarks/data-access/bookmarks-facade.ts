@@ -88,6 +88,10 @@ export class BookmarksFacade {
     this.store.dispatch(PagesActions.addPage(payload));
   }
 
+  public duplicatePage(payload: { pageId: string }) {
+    this.store.dispatch(PagesActions.duplicatePage(payload));
+  }
+
   public updatePage(payload: { pageId: string; update: Partial<Page> }) {
     this.store.dispatch(PagesActions.updatePage(payload));
   }

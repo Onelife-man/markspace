@@ -8,6 +8,7 @@ export const APP_DEFAULT_LANGUAGE: Language = "en";
 export const GLOBAL_SETTINGS: GlobalSettings = {
   theme: "auto",
   language: "en",
+  columnsCount: 4,
   pages: {},
   columns: {},
   groups: DEFAULT_GROUP_SETTINGS,
