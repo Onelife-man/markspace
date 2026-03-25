@@ -1,14 +1,16 @@
 import { BookmarksApiService } from "../../bookmarks-api.service";
 import { BookmarksActions } from "./bookmarks.actions";
 import { inject, Injectable } from "@angular/core";
+import { StorageService } from "@app/core/services/storage.service";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
-import { concatMap, of, from } from "rxjs";
+import { concatMap, of, from, EMPTY } from "rxjs";
 import { map, catchError } from "rxjs/operators";
 
 @Injectable()
 export class BookmarksEffects {
   private readonly actions$ = inject(Actions);
   private readonly bookmarksApiService = inject(BookmarksApiService);
+  private readonly storageService = inject(StorageService);
 
   public addBookmark$ = createEffect(() =>
     this.actions$.pipe(
@@ -67,5 +69,16 @@ export class BookmarksEffects {
         );
       }),
     ),
+  );
+
+  public deleteBookmarkSuccess$ = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType(BookmarksActions.deleteBookmarkSuccess),
+        concatMap(action =>
+          from(this.storageService.deleteBookmarkOverride({ bookmarkId: action.id })).pipe(catchError(() => EMPTY)),
+        ),
+      ),
+    { dispatch: false },
   );
 }

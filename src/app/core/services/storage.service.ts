@@ -179,4 +179,19 @@ export class StorageService {
     };
     await this.setOverridesSettings({ settings: overridesSettings });
   }
+
+  // ============================================================================
+  // OVERRIDES SETTINGS - BOOKMARKS
+  // ============================================================================
+
+  /**
+   * Delete settings for a specific bookmark
+   */
+  public async deleteBookmarkOverride(payload: { bookmarkId: string }): Promise<void> {
+    const overridesSettings = await this.getOverridesSettings();
+    const deleted = delete overridesSettings.bookmarks[payload.bookmarkId];
+    if (deleted) {
+      await this.setOverridesSettings({ settings: overridesSettings });
+    }
+  }
 }
