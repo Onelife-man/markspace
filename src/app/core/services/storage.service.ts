@@ -113,6 +113,25 @@ export class StorageService {
     });
   }
 
+  /**
+   * Delete overrides settings
+   */
+  public async deleteOverrides(payload: {
+    pageIds?: string[];
+    columnIds?: string[];
+    groupIds?: string[];
+    bookmarkIds?: string[];
+  }): Promise<void> {
+    const overridesSettings = await this.getOverridesSettings();
+
+    payload.pageIds?.forEach(pageId => delete overridesSettings.pages[pageId]);
+    payload.columnIds?.forEach(columnId => delete overridesSettings.columns[columnId]);
+    payload.groupIds?.forEach(groupId => delete overridesSettings.groups[groupId]);
+    payload.bookmarkIds?.forEach(bookmarkId => delete overridesSettings.bookmarks[bookmarkId]);
+
+    await this.setOverridesSettings({ settings: overridesSettings });
+  }
+
   // ============================================================================
   // OVERRIDES SETTINGS - PAGES
   // ============================================================================
@@ -137,15 +156,6 @@ export class StorageService {
     await this.setOverridesSettings({ settings: overridesSettings });
   }
 
-  /**
-   * Delete settings for a specific page
-   */
-  public async deletePageOverride(payload: { pageId: string }): Promise<void> {
-    const overridesSettings = await this.getOverridesSettings();
-    delete overridesSettings.pages[payload.pageId];
-    await this.setOverridesSettings({ settings: overridesSettings });
-  }
-
   // ============================================================================
   // OVERRIDES SETTINGS - GROUPS
   // ============================================================================
@@ -167,15 +177,6 @@ export class StorageService {
       ...overridesSettings.groups[payload.groupId],
       ...payload.settings,
     };
-    await this.setOverridesSettings({ settings: overridesSettings });
-  }
-
-  /**
-   * Delete settings for a specific group
-   */
-  public async deleteGroupOverride(payload: { groupId: string }): Promise<void> {
-    const overridesSettings = await this.getOverridesSettings();
-    delete overridesSettings.groups[payload.groupId];
     await this.setOverridesSettings({ settings: overridesSettings });
   }
 }

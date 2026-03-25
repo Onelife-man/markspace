@@ -135,10 +135,14 @@ export const reducer = createReducer(
   on(GroupsActions.moveGroupFailure, (state, { error }) => ({ ...state, loading: false, error })),
 
   on(GroupsActions.deleteGroup, state => ({ ...state, loading: true, error: null })),
-  on(GroupsActions.deleteGroupSuccess, (state, { id }) => adapter.removeOne(id, { ...state, loading: false })),
+  on(GroupsActions.deleteGroupSuccess, (state, { id, nestedGroupIds }) =>
+    adapter.removeMany([id, ...nestedGroupIds], { ...state, loading: false }),
+  ),
   on(GroupsActions.deleteGroupFailure, (state, { error }) => ({ ...state, loading: false, error })),
 
   on(PagesActions.duplicatePageSuccess, (state, { groups }) => adapter.addMany(groups, state)),
+
+  on(PagesActions.deletePageSuccess, (state, { nestedGroupIds }) => adapter.removeMany(nestedGroupIds, state)),
 );
 
 export const groupsFeature = createFeature({

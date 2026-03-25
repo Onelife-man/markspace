@@ -85,6 +85,8 @@ export const reducer = createReducer(
   on(PagesActions.addPageSuccess, (state, { columns }) => adapter.addMany(columns, state)),
 
   on(PagesActions.duplicatePageSuccess, (state, { columns }) => adapter.addMany(columns, state)),
+
+  on(PagesActions.deletePageSuccess, (state, { nestedColumnIds }) => adapter.removeMany(nestedColumnIds, state)),
 );
 
 export const columnsFeature = createFeature({

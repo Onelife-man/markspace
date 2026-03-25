@@ -57,7 +57,11 @@ export const reducer = createReducer(
 
   on(GroupsActions.copyGroupSuccess, (state, { bookmarks }) => adapter.addMany(bookmarks, state)),
 
+  on(GroupsActions.deleteGroupSuccess, (state, { nestedBookmarkIds }) => adapter.removeMany(nestedBookmarkIds, state)),
+
   on(PagesActions.duplicatePageSuccess, (state, { bookmarks }) => adapter.addMany(bookmarks, state)),
+
+  on(PagesActions.deletePageSuccess, (state, { nestedBookmarkIds }) => adapter.removeMany(nestedBookmarkIds, state)),
 );
 
 export const bookmarksFeature = createFeature({

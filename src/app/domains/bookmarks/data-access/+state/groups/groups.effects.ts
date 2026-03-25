@@ -2,7 +2,7 @@ import { BookmarksApiService } from "../../bookmarks-api.service";
 import { GroupsActions } from "./groups.actions";
 import { inject, Injectable } from "@angular/core";
 import { StorageService } from "@app/core/services/storage.service";
-import { copyGroupAsync } from "@app/utils";
+import { collectNestedIds, copyGroupAsync } from "@app/utils";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
 import { of, catchError, map, concatMap, forkJoin, from, EMPTY } from "rxjs";
 
@@ -109,8 +109,14 @@ export class GroupsEffects {
     this.actions$.pipe(
       ofType(GroupsActions.deleteGroup),
       concatMap(action =>
-        from(this.bookmarksApiService.deleteGroup({ id: action.id })).pipe(
-          map(() => GroupsActions.deleteGroupSuccess({ id: action.id })),
+        from(this.bookmarksApiService.getTreeNode({ id: action.id })).pipe(
+          concatMap(tree => {
+            const { nestedGroupIds, nestedBookmarkIds } = collectNestedIds({ node: tree });
+            return from(this.bookmarksApiService.deleteGroup({ id: action.id })).pipe(
+              map(() => GroupsActions.deleteGroupSuccess({ id: action.id, nestedGroupIds, nestedBookmarkIds })),
+              catchError(error => of(GroupsActions.deleteGroupFailure({ error: error.message }))),
+            );
+          }),
           catchError(error => of(GroupsActions.deleteGroupFailure({ error: error.message }))),
         ),
       ),
@@ -121,9 +127,10 @@ export class GroupsEffects {
     () =>
       this.actions$.pipe(
         ofType(GroupsActions.deleteGroupSuccess),
-        concatMap(action =>
-          // TODO: реалізувати видалення налаштувань вкладених груп
-          from(this.storageService.deleteGroupOverride({ groupId: action.id })).pipe(catchError(() => EMPTY)),
+        concatMap(({ id, nestedGroupIds, nestedBookmarkIds }) =>
+          from(
+            this.storageService.deleteOverrides({ groupIds: [id, ...nestedGroupIds], bookmarkIds: nestedBookmarkIds }),
+          ).pipe(catchError(() => EMPTY)),
         ),
       ),
     { dispatch: false },

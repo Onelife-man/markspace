@@ -3,7 +3,7 @@ import { PagesActions } from "./pages.actions";
 import { inject, Injectable } from "@angular/core";
 import { StorageService } from "@app/core/services/storage.service";
 import type { Column } from "@app/types/columns";
-import { copyPageAsync } from "@app/utils";
+import { collectPageNestedIds, copyPageAsync } from "@app/utils";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
 import { catchError, concatMap, EMPTY, forkJoin, from, map, of } from "rxjs";
 
@@ -110,9 +110,16 @@ export class PagesEffects {
     this.actions$.pipe(
       ofType(PagesActions.deletePage),
       concatMap(action =>
-        from(this.bookmarksApiService.deletePage({ id: action.id })).pipe(
-          map(() => PagesActions.deletePageSuccess({ id: action.id })),
-          catchError(error => of(PagesActions.deletePageFailure({ error: error.message }))),
+        from(this.bookmarksApiService.getTreeNode({ id: action.id })).pipe(
+          concatMap(treeNode => {
+            const { nestedColumnIds, nestedBookmarkIds, nestedGroupIds } = collectPageNestedIds({ node: treeNode });
+            return from(this.bookmarksApiService.deletePage({ id: action.id })).pipe(
+              map(() =>
+                PagesActions.deletePageSuccess({ id: action.id, nestedColumnIds, nestedGroupIds, nestedBookmarkIds }),
+              ),
+              catchError(error => of(PagesActions.deletePageFailure({ error: error.message }))),
+            );
+          }),
         ),
       ),
     ),
@@ -123,7 +130,14 @@ export class PagesEffects {
       this.actions$.pipe(
         ofType(PagesActions.deletePageSuccess),
         concatMap(action =>
-          from(this.storageService.deletePageOverride({ pageId: action.id })).pipe(catchError(() => EMPTY)),
+          from(
+            this.storageService.deleteOverrides({
+              pageIds: [action.id],
+              columnIds: action.nestedColumnIds,
+              groupIds: action.nestedGroupIds,
+              bookmarkIds: action.nestedBookmarkIds,
+            }),
+          ).pipe(catchError(() => EMPTY)),
         ),
       ),
     {
