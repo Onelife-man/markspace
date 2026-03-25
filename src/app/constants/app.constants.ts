@@ -1,6 +1,8 @@
 import { DEFAULT_GROUP_SETTINGS } from "./group.constants";
 import type { GlobalSettings, Language, LanguageOption } from "@app/types/settings";
 
+export const SETTINGS_VERSION = 1;
+
 export const APP_LANGUAGES: Language[] = ["en", "uk"];
 
 export const APP_DEFAULT_LANGUAGE: Language = "en";
