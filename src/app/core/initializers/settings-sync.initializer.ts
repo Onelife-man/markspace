@@ -22,4 +22,11 @@ export function initializeSettingsSync() {
       );
     },
   });
+
+  settingsFacade.selectColorPalette$.pipe(takeUntilDestroyed()).subscribe({
+    next: colorPalette => {
+      const root = document.documentElement;
+      root.setAttribute("data-color-scheme", colorPalette);
+    },
+  });
 }

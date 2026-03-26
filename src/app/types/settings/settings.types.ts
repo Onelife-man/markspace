@@ -5,10 +5,15 @@ import type { PageSettings } from "../pages";
 
 export type Theme = "light" | "dark" | "auto";
 
-// export type ColorScheme = "blue" | "green" | "purple" | "orange" | "red" | "pink";
+export type SeasonsPalette = "spring" | "summer" | "autumn" | "winter";
+export type MusicPalette = "rock" | "jpop" | "jazz" | "electronic" | "classical" | "metal" | "reggae";
+export type ColorPalette = "default" | SeasonsPalette | MusicPalette;
+export interface ColorPaletteOption {
+  label: string;
+  value: ColorPalette;
+}
 
 export type Language = "en" | "uk";
-
 export interface LanguageOption {
   label: string;
   value: Language;
@@ -19,7 +24,7 @@ export interface LanguageOption {
 
 export interface GlobalSettings {
   theme: Theme;
-  // colorScheme: ColorScheme;
+  colorPalette: ColorPalette;
   language: Language;
   // pagesListDisplay: PagesListDisplay;
   columnsCount: number;

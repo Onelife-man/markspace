@@ -61,6 +61,15 @@ export const reducer = createReducer(
     error: null,
   })),
   on(SettingsActions.changeThemeFailure, (state, action) => ({ ...state, loading: false, error: action.error })),
+
+  on(SettingsActions.changeColorPalette, state => ({ ...state, loading: true, error: null })),
+  on(SettingsActions.changeColorPaletteSuccess, (state, action) => ({
+    ...state,
+    settings: { ...state.settings, colorPalette: action.colorPalette },
+    loading: false,
+    error: null,
+  })),
+  on(SettingsActions.changeColorPaletteFailure, (state, action) => ({ ...state, loading: false, error: action.error })),
 );
 
 export const settingsFeature = createFeature({
@@ -74,6 +83,7 @@ export const settingsFeature = createFeature({
 
     selectLanguage: createSelector(selectSettingsState, state => state.settings.language),
     selectTheme: createSelector(selectSettingsState, state => state.settings.theme),
+    selectColorPalette: createSelector(selectSettingsState, state => state.settings.colorPalette),
     selectPagesSettings: createSelector(selectSettingsState, state => state.settings.pages),
     selectColumnsSettings: createSelector(selectSettingsState, state => state.settings.columns),
     selectGroupsSettings: createSelector(selectSettingsState, state => state.settings.groups),
@@ -89,6 +99,7 @@ export const fromSettings = {
 
   selectLanguage: settingsFeature.selectLanguage,
   selectTheme: settingsFeature.selectTheme,
+  selectColorPalette: settingsFeature.selectColorPalette,
   selectPagesSettings: settingsFeature.selectPagesSettings,
   selectColumnsSettings: settingsFeature.selectColumnsSettings,
   selectGroupsSettings: settingsFeature.selectGroupsSettings,

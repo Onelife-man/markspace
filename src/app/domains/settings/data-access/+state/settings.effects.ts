@@ -50,4 +50,18 @@ export class SettingsEffects {
       }),
     ),
   );
+
+  changeColorPalette$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(SettingsActions.changeColorPalette),
+      switchMap(async ({ colorPalette }) => {
+        try {
+          await this.storageService.updateGlobalSettings({ settings: { colorPalette } });
+          return SettingsActions.changeColorPaletteSuccess({ colorPalette });
+        } catch (error) {
+          return SettingsActions.changeColorPaletteFailure({ error: (error as Error).message });
+        }
+      }),
+    ),
+  );
 }

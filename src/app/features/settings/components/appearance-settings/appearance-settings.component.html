@@ -1,11 +1,11 @@
-<section>
+<section class="flex flex-col gap-4">
   <h1>{{ "SETTINGS.APPEARANCE.TITLE" | translate }}</h1>
   <article>
     @if (theme(); as theme) {
       <fieldset>
         <legend>{{ "SETTINGS.APPEARANCE.LABEL" | translate }}</legend>
         @for (mode of ["light", "dark", "auto"]; track mode) {
-          <label class="mr-1 ml-1 bg-gray-500 transition-colors dark:bg-gray-500" [for]="'theme-' + mode">
+          <label class="bg-primary-500 dark:bg-primary-500 mr-1 ml-1 transition-colors" [for]="'theme-' + mode">
             <input
               class="peer sr-only"
               name="theme"
@@ -16,11 +16,25 @@
               (change)="onThemeChange($event)"
             />
             <span
-              class="relative inline-block min-w-20 cursor-pointer rounded-sm border-2 border-solid border-transparent bg-gray-300 p-1 text-center leading-none text-gray-700 transition-colors duration-300 ease-in-out peer-checked:z-10 peer-checked:border-indigo-500 peer-checked:bg-indigo-500 peer-checked:text-gray-100 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gray-900 peer-focus-visible:outline-solid hover:bg-indigo-300 hover:text-gray-700 dark:bg-gray-700 dark:text-gray-300 dark:peer-checked:border-indigo-500 dark:peer-checked:bg-indigo-500 dark:peer-checked:text-gray-100 dark:peer-focus-visible:outline-gray-100 dark:hover:bg-indigo-300 dark:hover:text-gray-700"
+              class="bg-primary-300 text-primary-700 peer-checked:border-accent-500 peer-checked:bg-accent-500 peer-checked:text-primary-100 peer-focus-visible:outline-primary-900 hover:bg-accent-300 hover:text-primary-700 dark:bg-primary-700 dark:text-primary-300 dark:peer-checked:border-accent-500 dark:peer-checked:bg-accent-500 dark:peer-checked:text-primary-100 dark:peer-focus-visible:outline-primary-100 dark:hover:bg-accent-300 dark:hover:text-primary-700 relative inline-block min-w-20 cursor-pointer rounded-sm border-2 border-solid border-transparent p-1 text-center leading-none transition-colors duration-300 ease-in-out peer-checked:z-10 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-solid"
               >{{ mode | titlecase }}</span
             >
           </label>
         }
+      </fieldset>
+    }
+  </article>
+
+  <article>
+    @if (colorPalette(); as colorPalette) {
+      <fieldset>
+        <legend>{{ "SETTINGS.APPEARANCE.COLOR_PALETTE.LABEL" | translate }}</legend>
+
+        <app-select
+          [defaultValue]="defaultPalette()"
+          [options]="palettes"
+          (selectionChange)="changeColorPalette($event)"
+        ></app-select>
       </fieldset>
     }
   </article>
