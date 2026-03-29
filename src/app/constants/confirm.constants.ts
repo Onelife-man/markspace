@@ -8,8 +8,8 @@ export const severityMap: Record<ConfirmType, ButtonSeverity> = {
   success: "success",
 };
 export const XVariantClass: Record<ConfirmType, string> = {
-  danger: "text-red-500",
-  warning: "text-amber-500",
-  info: "text-sky-500",
-  success: "text-emerald-500",
+  danger: "text-danger-500",
+  warning: "text-warning-500",
+  info: "text-info-500",
+  success: "text-success-500",
 };

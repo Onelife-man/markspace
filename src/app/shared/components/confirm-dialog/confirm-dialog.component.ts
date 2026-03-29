@@ -16,7 +16,7 @@ import { InfoIcon, LucideAngularModule, LucideX, OctagonAlert, TriangleAlert } f
     "[attr.aria-labelledby]": "'dialog-title'",
     "[attr.aria-describedby]": "'dialog-desc'",
     class:
-      "block text-base rounded-sm border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 shadow-md overflow-hidden",
+      "block text-base rounded-sm border border-primary-200 dark:border-primary-700 bg-primary-50 dark:bg-primary-800 shadow-md overflow-hidden",
   },
 })
 export class ConfirmDialogComponent {

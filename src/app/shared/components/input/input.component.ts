@@ -75,22 +75,22 @@ export class InputComponent implements ControlValueAccessor {
   protected readonly inputClass = computed(() => {
     return cn(
       "border outline-none transition-all",
-      "bg-white border-gray-300 text-gray-900 placeholder:text-gray-400 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-100 dark:placeholder:text-gray-500 hover:border-gray-400 dark:hover:border-gray-500 focus-visible:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-500/20 dark:focus-visible:border-indigo-400 dark:focus-visible:ring-indigo-400/25",
-      "disabled:bg-gray-100 disabled:border-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed dark:disabled:bg-gray-900 dark:disabled:border-gray-700 dark:disabled:text-gray-600",
-      "read-only:bg-gray-50 read-only:border-gray-200 read-only:text-gray-500 read-only:cursor-default dark:read-only:bg-gray-900/50 dark:read-only:border-gray-700 dark:read-only:text-gray-500",
+      "bg-white border-primary-300 text-primary-900 placeholder:text-primary-400 dark:bg-primary-800 dark:border-primary-600 dark:text-primary-100 dark:placeholder:text-primary-500 hover:border-primary-400 dark:hover:border-primary-500 focus-visible:outline-none focus-visible:border-accent-500 focus-visible:ring-2 focus-visible:ring-accent-500/20 dark:focus-visible:border-accent-400 dark:focus-visible:ring-accent-400/25",
+      "disabled:bg-primary-100 disabled:border-primary-200 disabled:text-primary-400 disabled:cursor-not-allowed dark:disabled:bg-primary-900 dark:disabled:border-primary-700 dark:disabled:text-primary-600",
+      "read-only:bg-primary-50 read-only:border-primary-200 read-only:text-primary-500 read-only:cursor-default dark:read-only:bg-primary-900/50 dark:read-only:border-primary-700 dark:read-only:text-primary-500",
       this.rounded() ? "rounded-full" : "rounded-sm",
       this.raised() ? "shadow-sm" : "",
       this.fluid() ? "w-full" : "",
       formSizeClasses[this.size()],
       this.icon() ? paddingLeftClasses[this.size()] : "",
-      "group-[.ng-invalid.ng-touched]:border-red-500",
-      "group-[.ng-invalid.ng-touched]:focus-visible:ring-red-500/20",
-      "dark:group-[.ng-invalid.ng-touched]:border-red-400",
-      "dark:group-[.ng-invalid.ng-touched]:focus-visible:ring-red-400/25",
-      "group-[.ng-valid.ng-touched]:border-emerald-500",
-      "group-[.ng-valid.ng-touched]:focus-visible:ring-emerald-500/20",
-      "dark:group-[.ng-valid.ng-touched]:border-emerald-400",
-      "dark:group-[.ng-valid.ng-touched]:focus-visible:ring-emerald-400/25",
+      "group-[.ng-invalid.ng-touched]:border-danger-500",
+      "group-[.ng-invalid.ng-touched]:focus-visible:ring-danger-500/20",
+      "dark:group-[.ng-invalid.ng-touched]:border-danger-400",
+      "dark:group-[.ng-invalid.ng-touched]:focus-visible:ring-danger-400/25",
+      "group-[.ng-valid.ng-touched]:border-success-500",
+      "group-[.ng-valid.ng-touched]:focus-visible:ring-success-500/20",
+      "dark:group-[.ng-valid.ng-touched]:border-success-400",
+      "dark:group-[.ng-valid.ng-touched]:focus-visible:ring-success-400/25",
     );
   });
   protected readonly iconSize = computed(() => formIconSizeMap[this.size()]);

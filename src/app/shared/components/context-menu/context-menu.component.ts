@@ -22,7 +22,7 @@ import { LucideAngularModule } from "lucide-angular";
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class:
-      "relative text-base z-50 block min-w-40 overflow-hidden rounded-sm border border-solid border-gray-200 bg-white text-gray-600 shadow-sm select-none dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300",
+      "relative text-base z-50 block min-w-40 overflow-hidden rounded-sm border border-solid border-primary-200 bg-white text-primary-600 shadow-sm select-none dark:border-primary-600 dark:bg-primary-700 dark:text-primary-300",
     role: "menu",
     "(keydown)": "onKeyDown($event)",
   },
@@ -49,7 +49,7 @@ export class ContextMenuComponent<T extends ContextMenuTarget> {
     return cn(
       "flex w-full cursor-pointer items-center justify-start gap-1 border-none px-2 py-1 transition-colors outline-none",
       {
-        "text-white bg-indigo-600 dark:bg-indigo-500": this.isActive(payload),
+        "text-white bg-accent-600 dark:bg-accent-500": this.isActive(payload),
       },
     );
   }

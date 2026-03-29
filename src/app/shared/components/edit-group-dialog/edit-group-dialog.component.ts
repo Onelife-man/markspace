@@ -17,7 +17,7 @@ import { LucideAngularModule, LucideX } from "lucide-angular";
   host: {
     role: "dialog",
     class:
-      "block text-base overflow-hidden bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-sm text-gray-600 dark:text-gray-300 shadow-md",
+      "block text-base overflow-hidden bg-primary-50 dark:bg-primary-800 border border-primary-200 dark:border-primary-700 rounded-sm text-primary-600 dark:text-primary-300 shadow-md",
   },
 })
 export class EditGroupDialogComponent {

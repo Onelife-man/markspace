@@ -1,5 +1,5 @@
 <header
-  class="flex items-center justify-between gap-2 border-b border-gray-200 bg-gray-200 p-3 select-none dark:border-gray-700 dark:bg-gray-700"
+  class="border-primary-200 bg-primary-200 dark:border-primary-700 dark:bg-primary-700 flex items-center justify-between gap-2 border-b p-3 select-none"
 >
   <h2 class="flex items-center gap-2 font-bold" id="dialog-title">
     <lucide-angular [class]="XClass()" [img]="icons[data.type]"></lucide-angular>
@@ -15,10 +15,10 @@
 </header>
 
 <main class="px-4 py-6">
-  <p class="text-sm leading-relaxed text-gray-600 dark:text-gray-400" id="dialog-desc">{{ data.message }}</p>
+  <p class="text-primary-600 dark:text-primary-400 text-sm leading-relaxed" id="dialog-desc">{{ data.message }}</p>
 </main>
 
-<footer class="flex items-center justify-end gap-2 border-t border-gray-200 p-3 select-none dark:border-gray-700">
+<footer class="border-primary-200 dark:border-primary-700 flex items-center justify-end gap-2 border-t p-3 select-none">
   <app-button
     [label]="data.cancelText"
     [severity]="'secondary'"

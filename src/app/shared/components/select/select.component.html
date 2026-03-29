@@ -6,7 +6,7 @@
   <!-- Trigger -->
   @if (!triggerTemplate) {
     <button
-      class="dark:focus-visible:ouline-indigo-700 flex w-full cursor-pointer items-center justify-between gap-1 rounded-sm border border-solid border-gray-500 bg-gray-300 p-1 text-start text-gray-700 transition-colors select-none hover:border-gray-700 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-indigo-300 dark:border-gray-500 dark:bg-gray-700 dark:text-gray-300 dark:hover:border-gray-300"
+      class="dark:focus-visible:ouline-accent-700 border-primary-500 bg-primary-300 text-primary-700 hover:border-primary-700 focus-visible:outline-accent-300 dark:border-primary-500 dark:bg-primary-700 dark:text-primary-300 dark:hover:border-primary-300 flex w-full cursor-pointer items-center justify-between gap-1 rounded-sm border border-solid p-1 text-start transition-colors select-none focus-visible:outline-2 focus-visible:outline-offset-0"
       type="button"
       role="combobox"
       [attr.aria-activedescendant]="activeDescendant"
@@ -21,7 +21,7 @@
       @if (selectedItem(); as selectedItem) {
         <span>{{ getOptionLabel(selectedItem) }}</span>
       } @else {
-        <span class="text-gray-500 dark:text-gray-500">{{ "COMMON.SELECT.PLACEHOLDER.SELECT" | translate }}</span>
+        <span class="text-primary-500 dark:text-primary-500">{{ "COMMON.SELECT.PLACEHOLDER.SELECT" | translate }}</span>
       }
       <lucide-icon [img]="icons.ChevronDown" [size]="16" [strokeWidth]="1"></lucide-icon>
     </button>
@@ -42,7 +42,7 @@
   <!-- Dropdown panel -->
   @if (isOpen()) {
     <div
-      class="absolute top-full right-0 left-0 z-10 m-0.5 max-h-60 min-w-max rounded-sm border border-solid border-gray-500 bg-gray-300 text-gray-700 transition-colors dark:border-gray-500 dark:bg-gray-700 dark:text-gray-300"
+      class="border-primary-500 bg-primary-300 text-primary-700 dark:border-primary-500 dark:bg-primary-700 dark:text-primary-300 absolute top-full right-0 left-0 z-10 m-0.5 max-h-60 min-w-max rounded-sm border border-solid transition-colors"
       role="listbox"
       [attr.aria-multiselectable]="false"
       [id]="dropdownId"
@@ -52,7 +52,7 @@
         @if (!filterTemplate) {
           <div class="relative mb-0.5">
             <input
-              class="w-full border border-solid border-transparent border-b-gray-500 bg-transparent p-1 pe-6 text-gray-700 transition-colors outline-none dark:border-b-gray-500 dark:text-gray-300"
+              class="border-b-primary-500 text-primary-700 dark:border-b-primary-500 dark:text-primary-300 w-full border border-solid border-transparent bg-transparent p-1 pe-6 transition-colors outline-none"
               type="text"
               [attr.aria-label]="'COMMON.SELECT.ARIA_LABEL.FILTER' | translate"
               [placeholder]="'COMMON.SELECT.PLACEHOLDER.FILTER' | translate"
@@ -84,18 +84,18 @@
       }
 
       <!-- Options list -->
-      <ul class="max-h-60 overflow-y-auto text-gray-700 transition-colors dark:text-gray-300">
+      <ul class="text-primary-700 dark:text-primary-300 max-h-60 overflow-y-auto transition-colors">
         @for (option of filteredOptions(); track getOptionValue(option)) {
           <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events -->
           <li
-            class="cursor-pointer bg-transparent px-1 py-0.5 transition-colors select-none hover:bg-gray-400 dark:hover:bg-gray-600"
+            class="hover:bg-primary-400 dark:hover:bg-primary-600 cursor-pointer bg-transparent px-1 py-0.5 transition-colors select-none"
             role="option"
             [attr.aria-selected]="isSelected(option)"
             [attr.id]="getOptionId($index)"
             [attr.tabindex]="$index === highlightedIndex() ? 0 : -1"
             [ngClass]="{
-              'bg-gray-400 dark:bg-gray-600': highlightedIndex() === $index,
-              'bg-gray-500 font-bold text-gray-100 dark:bg-gray-500': isSelected(option),
+              'bg-primary-400 dark:bg-primary-600': highlightedIndex() === $index,
+              'bg-primary-500 text-primary-100 dark:bg-primary-500 font-bold': isSelected(option),
             }"
             (click)="selectOption(option)"
           >
@@ -120,7 +120,7 @@
           </li>
         }
         @if (filteredOptions().length === 0) {
-          <div class="p-1 text-gray-500 italic dark:text-gray-500">
+          <div class="text-primary-500 dark:text-primary-500 p-1 italic">
             {{ "COMMON.SELECT.NO_RESULT" | translate }}
           </div>
         }

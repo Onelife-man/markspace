@@ -27,97 +27,97 @@ export const iconSizeMap: Record<ButtonSize, number> = {
 export const variantClasses: Record<ButtonSeverity, Record<ButtonVariant, string>> = {
   primary: {
     solid:
-      "bg-indigo-600 text-white hover:bg-indigo-700 active:bg-indigo-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:bg-indigo-500 dark:hover:bg-indigo-400 dark:active:bg-indigo-600 dark:focus-visible:ring-indigo-400 dark:focus-visible:ring-offset-gray-900",
+      "bg-accent-600 text-white hover:bg-accent-700 active:bg-accent-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 dark:bg-accent-500 dark:hover:bg-accent-400 dark:active:bg-accent-600 dark:focus-visible:ring-accent-400 dark:focus-visible:ring-offset-primary-900",
     outline:
-      "border border-indigo-500 text-indigo-600 hover:bg-indigo-50 hover:border-indigo-600 hover:text-indigo-700 active:bg-indigo-100 active:border-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:border-indigo-400 dark:text-indigo-400 dark:hover:bg-indigo-900/40 dark:hover:border-indigo-300 dark:hover:text-indigo-300 dark:active:bg-indigo-900/60 dark:focus-visible:ring-indigo-400 dark:focus-visible:ring-offset-gray-900",
+      "border border-accent-500 text-accent-600 hover:bg-accent-50 hover:border-accent-600 hover:text-accent-700 active:bg-accent-100 active:border-accent-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 dark:border-accent-400 dark:text-accent-400 dark:hover:bg-accent-900/40 dark:hover:border-accent-300 dark:hover:text-accent-300 dark:active:bg-accent-900/60 dark:focus-visible:ring-accent-400 dark:focus-visible:ring-offset-primary-900",
     ghost:
-      "text-indigo-600 hover:bg-indigo-50 hover:text-indigo-700 active:bg-indigo-100 active:text-indigo-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:text-indigo-400 dark:hover:bg-indigo-900/40 dark:hover:text-indigo-300 dark:active:bg-indigo-900/60 dark:focus-visible:ring-indigo-400 dark:focus-visible:ring-offset-gray-900",
+      "text-accent-600 hover:bg-accent-50 hover:text-accent-700 active:bg-accent-100 active:text-accent-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 dark:text-accent-400 dark:hover:bg-accent-900/40 dark:hover:text-accent-300 dark:active:bg-accent-900/60 dark:focus-visible:ring-accent-400 dark:focus-visible:ring-offset-primary-900",
   },
   secondary: {
     solid:
-      "bg-gray-600 text-white hover:bg-gray-700 active:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-500 focus-visible:ring-offset-2 dark:bg-gray-500 dark:hover:bg-gray-400 dark:active:bg-gray-600 dark:focus-visible:ring-gray-400 dark:focus-visible:ring-offset-gray-900",
+      "bg-primary-600 text-white hover:bg-primary-700 active:bg-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:bg-primary-500 dark:hover:bg-primary-400 dark:active:bg-primary-600 dark:focus-visible:ring-primary-400 dark:focus-visible:ring-offset-primary-900",
     outline:
-      "border border-gray-400 text-gray-600 hover:bg-gray-100 hover:border-gray-500 active:bg-gray-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:ring-offset-2 dark:border-gray-500 dark:text-gray-300 dark:hover:bg-gray-700/50 dark:hover:border-gray-400 dark:hover:text-gray-200 dark:active:bg-gray-700 dark:focus-visible:ring-gray-500 dark:focus-visible:ring-offset-gray-900",
+      "border border-primary-400 text-primary-600 hover:bg-primary-100 hover:border-primary-500 active:bg-primary-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2 dark:border-primary-500 dark:text-primary-300 dark:hover:bg-primary-700/50 dark:hover:border-primary-400 dark:hover:text-primary-200 dark:active:bg-primary-700 dark:focus-visible:ring-primary-500 dark:focus-visible:ring-offset-primary-900",
     ghost:
-      "text-gray-600 hover:bg-gray-100 hover:text-gray-700 active:bg-gray-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:ring-offset-2 dark:text-gray-300 dark:hover:bg-gray-700/50 dark:hover:text-gray-200 dark:active:bg-gray-700 dark:focus-visible:ring-gray-500 dark:focus-visible:ring-offset-gray-900",
+      "text-primary-600 hover:bg-primary-100 hover:text-primary-700 active:bg-primary-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2 dark:text-primary-300 dark:hover:bg-primary-700/50 dark:hover:text-primary-200 dark:active:bg-primary-700 dark:focus-visible:ring-primary-500 dark:focus-visible:ring-offset-primary-900",
   },
   success: {
     solid:
-      "bg-emerald-600 text-white hover:bg-emerald-700 active:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 dark:hover:bg-emerald-500 dark:active:bg-emerald-700 dark:focus-visible:ring-offset-gray-900",
+      "bg-success-600 text-white hover:bg-success-700 active:bg-success-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-success-500 focus-visible:ring-offset-2 dark:hover:bg-success-500 dark:active:bg-success-700 dark:focus-visible:ring-offset-primary-900",
     outline:
-      "border border-emerald-500 text-emerald-600 hover:bg-emerald-50 hover:border-emerald-600 active:bg-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 dark:border-emerald-500 dark:text-emerald-400 dark:hover:bg-emerald-900/40 dark:hover:border-emerald-400 dark:hover:text-emerald-300 dark:active:bg-emerald-900/60 dark:focus-visible:ring-offset-gray-900",
+      "border border-success-500 text-success-600 hover:bg-success-50 hover:border-success-600 active:bg-success-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-success-500 focus-visible:ring-offset-2 dark:border-success-500 dark:text-success-400 dark:hover:bg-success-900/40 dark:hover:border-success-400 dark:hover:text-success-300 dark:active:bg-success-900/60 dark:focus-visible:ring-offset-primary-900",
     ghost:
-      "text-emerald-600 hover:bg-emerald-50 hover:text-emerald-700 active:bg-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 dark:text-emerald-400 dark:hover:bg-emerald-900/40 dark:hover:text-emerald-300 dark:active:bg-emerald-900/60 dark:focus-visible:ring-offset-gray-900",
+      "text-success-600 hover:bg-success-50 hover:text-success-700 active:bg-success-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-success-500 focus-visible:ring-offset-2 dark:text-success-400 dark:hover:bg-success-900/40 dark:hover:text-success-300 dark:active:bg-success-900/60 dark:focus-visible:ring-offset-primary-900",
   },
   info: {
     solid:
-      "bg-sky-600 text-white hover:bg-sky-700 active:bg-sky-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:hover:bg-sky-500 dark:active:bg-sky-700 dark:focus-visible:ring-offset-gray-900",
+      "bg-info-600 text-white hover:bg-info-700 active:bg-info-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-info-500 focus-visible:ring-offset-2 dark:hover:bg-info-500 dark:active:bg-info-700 dark:focus-visible:ring-offset-primary-900",
     outline:
-      "border border-sky-500 text-sky-600 hover:bg-sky-50 hover:border-sky-600 active:bg-sky-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:border-sky-500 dark:text-sky-400 dark:hover:bg-sky-900/40 dark:hover:border-sky-400 dark:hover:text-sky-300 dark:active:bg-sky-900/60 dark:focus-visible:ring-offset-gray-900",
+      "border border-info-500 text-info-600 hover:bg-info-50 hover:border-info-600 active:bg-info-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-info-500 focus-visible:ring-offset-2 dark:border-info-500 dark:text-info-400 dark:hover:bg-info-900/40 dark:hover:border-info-400 dark:hover:text-info-300 dark:active:bg-info-900/60 dark:focus-visible:ring-offset-primary-900",
     ghost:
-      "text-sky-600 hover:bg-sky-50 hover:text-sky-700 active:bg-sky-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:text-sky-400 dark:hover:bg-sky-900/40 dark:hover:text-sky-300 dark:active:bg-sky-900/60 dark:focus-visible:ring-offset-gray-900",
+      "text-info-600 hover:bg-info-50 hover:text-info-700 active:bg-info-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-info-500 focus-visible:ring-offset-2 dark:text-info-400 dark:hover:bg-info-900/40 dark:hover:text-info-300 dark:active:bg-info-900/60 dark:focus-visible:ring-offset-primary-900",
   },
   warning: {
     solid:
-      "bg-amber-500 text-white hover:bg-amber-600 active:bg-amber-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 dark:text-gray-900 dark:hover:bg-amber-400 dark:active:bg-amber-600 dark:active:text-white dark:focus-visible:ring-offset-gray-900",
+      "bg-warning-500 text-white hover:bg-warning-600 active:bg-warning-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warning-400 focus-visible:ring-offset-2 dark:text-primary-900 dark:hover:bg-warning-400 dark:active:bg-warning-600 dark:active:text-white dark:focus-visible:ring-offset-primary-900",
     outline:
-      "border border-amber-400 text-amber-600 hover:bg-amber-50 hover:border-amber-500 active:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 dark:border-amber-400 dark:text-amber-400 dark:hover:bg-amber-900/40 dark:hover:border-amber-300 dark:hover:text-amber-300 dark:active:bg-amber-900/60  dark:focus-visible:ring-offset-gray-900",
+      "border border-warning-400 text-warning-600 hover:bg-warning-50 hover:border-warning-500 active:bg-warning-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warning-400 focus-visible:ring-offset-2 dark:border-warning-400 dark:text-warning-400 dark:hover:bg-warning-900/40 dark:hover:border-warning-300 dark:hover:text-warning-300 dark:active:bg-warning-900/60  dark:focus-visible:ring-offset-primary-900",
     ghost:
-      "text-amber-600 hover:bg-amber-50 hover:text-amber-700 active:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 dark:text-amber-400 dark:hover:bg-amber-900/40 dark:hover:text-amber-300 dark:active:bg-amber-900/60 dark:focus-visible:ring-offset-gray-900",
+      "text-warning-600 hover:bg-warning-50 hover:text-warning-700 active:bg-warning-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warning-400 focus-visible:ring-offset-2 dark:text-warning-400 dark:hover:bg-warning-900/40 dark:hover:text-warning-300 dark:active:bg-warning-900/60 dark:focus-visible:ring-offset-primary-900",
   },
   help: {
     solid:
-      "bg-violet-600 text-white hover:bg-violet-700 active:bg-violet-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:hover:bg-violet-500 dark:active:bg-violet-700 dark:focus-visible:ring-offset-gray-900",
+      "bg-help-600 text-white hover:bg-help-700 active:bg-help-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-help-500 focus-visible:ring-offset-2 dark:hover:bg-help-500 dark:active:bg-help-700 dark:focus-visible:ring-offset-primary-900",
     outline:
-      "border border-violet-500 text-violet-600 hover:bg-violet-50 hover:border-violet-600 active:bg-violet-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:border-violet-500 dark:text-violet-400 dark:hover:bg-violet-900/40 dark:hover:border-violet-400 dark:hover:text-violet-300 dark:active:bg-violet-900/60 dark:focus-visible:ring-offset-gray-900",
+      "border border-help-500 text-help-600 hover:bg-help-50 hover:border-help-600 active:bg-help-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-help-500 focus-visible:ring-offset-2 dark:border-help-500 dark:text-help-400 dark:hover:bg-help-900/40 dark:hover:border-help-400 dark:hover:text-help-300 dark:active:bg-help-900/60 dark:focus-visible:ring-offset-primary-900",
     ghost:
-      "text-violet-600 hover:bg-violet-50 hover:text-violet-700 active:bg-violet-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:text-violet-400 dark:hover:bg-violet-900/40 dark:hover:text-violet-300 dark:active:bg-violet-900/60 dark:focus-visible:ring-offset-gray-900",
+      "text-help-600 hover:bg-help-50 hover:text-help-700 active:bg-help-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-help-500 focus-visible:ring-offset-2 dark:text-help-400 dark:hover:bg-help-900/40 dark:hover:text-help-300 dark:active:bg-help-900/60 dark:focus-visible:ring-offset-primary-900",
   },
   danger: {
     solid:
-      "bg-red-600 text-white hover:bg-red-700 active:bg-red-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 dark:hover:bg-red-500 dark:active:bg-red-700 dark:focus-visible:ring-offset-gray-900",
+      "bg-danger-600 text-white hover:bg-danger-700 active:bg-danger-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger-500 focus-visible:ring-offset-2 dark:hover:bg-danger-500 dark:active:bg-danger-700 dark:focus-visible:ring-offset-primary-900",
     outline:
-      "border border-red-500 text-red-600 hover:bg-red-50 hover:border-red-600 active:bg-red-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 dark:border-red-500 dark:text-red-400 dark:hover:bg-red-900/40 dark:hover:border-red-400 dark:hover:text-red-300 dark:active:bg-red-900/60 dark:focus-visible:ring-offset-gray-900",
+      "border border-danger-500 text-danger-600 hover:bg-danger-50 hover:border-danger-600 active:bg-danger-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger-500 focus-visible:ring-offset-2 dark:border-danger-500 dark:text-danger-400 dark:hover:bg-danger-900/40 dark:hover:border-danger-400 dark:hover:text-danger-300 dark:active:bg-danger-900/60 dark:focus-visible:ring-offset-primary-900",
     ghost:
-      "text-red-600 hover:bg-red-50 hover:text-red-700 active:bg-red-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 dark:text-red-400 dark:hover:bg-red-900/40 dark:hover:text-red-300 dark:active:bg-red-900/60 dark:focus-visible:ring-offset-gray-900",
+      "text-danger-600 hover:bg-danger-50 hover:text-danger-700 active:bg-danger-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger-500 focus-visible:ring-offset-2 dark:text-danger-400 dark:hover:bg-danger-900/40 dark:hover:text-danger-300 dark:active:bg-danger-900/60 dark:focus-visible:ring-offset-primary-900",
   },
 };
 
 export const routerLinkActiveClasses: Record<ButtonSeverity, Record<ButtonVariant, string>> = {
   primary: {
-    solid: "bg-indigo-800 dark:bg-indigo-700 text-white",
-    outline: "bg-indigo-600 text-white border-indigo-600 dark:bg-indigo-500 dark:border-indigo-500",
-    ghost: "bg-indigo-100 text-indigo-700 font-semibold dark:bg-indigo-900/50 dark:text-indigo-300",
+    solid: "bg-accent-800 dark:bg-accent-700 text-white",
+    outline: "bg-accent-600 text-white border-accent-600 dark:bg-accent-500 dark:border-accent-500",
+    ghost: "bg-accent-100 text-accent-700 font-semibold dark:bg-accent-900/50 dark:text-accent-300",
   },
   secondary: {
-    solid: "bg-gray-800 dark:bg-gray-700 text-white",
-    outline: "bg-gray-600 text-white border-gray-600 dark:bg-gray-500 dark:border-gray-500",
-    ghost: "bg-gray-100 text-gray-700 font-semibold dark:bg-gray-900/50 dark:text-gray-300",
+    solid: "bg-primary-800 dark:bg-primary-700 text-white",
+    outline: "bg-primary-600 text-white border-primary-600 dark:bg-primary-500 dark:border-primary-500",
+    ghost: "bg-primary-100 text-primary-700 font-semibold dark:bg-primary-900/50 dark:text-primary-300",
   },
   success: {
-    solid: "bg-emerald-800 dark:bg-emerald-700 text-white",
-    outline: "bg-emerald-600 text-white border-emerald-600 dark:bg-emerald-500 dark:border-emerald-500",
-    ghost: "bg-emerald-100 text-emerald-700 font-semibold dark:bg-emerald-900/50 dark:text-emerald-300",
+    solid: "bg-success-800 dark:bg-success-700 text-white",
+    outline: "bg-success-600 text-white border-success-600 dark:bg-success-500 dark:border-success-500",
+    ghost: "bg-success-100 text-success-700 font-semibold dark:bg-success-900/50 dark:text-success-300",
   },
   info: {
-    solid: "bg-sky-800 dark:bg-sky-700 text-white",
-    outline: "bg-sky-600 text-white border-sky-600 dark:bg-sky-500 dark:border-sky-500",
-    ghost: "bg-sky-100 text-sky-700 font-semibold dark:bg-sky-900/50 dark:text-sky-300",
+    solid: "bg-info-800 dark:bg-info-700 text-white",
+    outline: "bg-info-600 text-white border-info-600 dark:bg-info-500 dark:border-info-500",
+    ghost: "bg-info-100 text-info-700 font-semibold dark:bg-info-900/50 dark:text-info-300",
   },
   warning: {
-    solid: "bg-amber-700 text-white dark:bg-amber-600",
-    outline: "bg-amber-600 text-white border-amber-600 dark:bg-amber-500 dark:border-amber-500",
-    ghost: "bg-amber-100 text-amber-700 font-semibold dark:bg-amber-900/50 dark:text-amber-300",
+    solid: "bg-warning-700 text-white dark:bg-warning-600",
+    outline: "bg-warning-600 text-white border-warning-600 dark:bg-warning-500 dark:border-warning-500",
+    ghost: "bg-warning-100 text-warning-700 font-semibold dark:bg-warning-900/50 dark:text-warning-300",
   },
   help: {
-    solid: "bg-violet-800 dark:bg-violet-700 text-white",
-    outline: "bg-violet-600 text-white border-violet-600 dark:bg-violet-500 dark:border-violet-500",
-    ghost: "bg-violet-100 text-violet-700 font-semibold dark:bg-violet-900/50 dark:text-violet-300",
+    solid: "bg-help-800 dark:bg-help-700 text-white",
+    outline: "bg-help-600 text-white border-help-600 dark:bg-help-500 dark:border-help-500",
+    ghost: "bg-help-100 text-help-700 font-semibold dark:bg-help-900/50 dark:text-help-300",
   },
   danger: {
-    solid: "bg-red-800 dark:bg-red-700 text-white",
-    outline: "bg-red-600 text-white border-red-600 dark:bg-red-500 dark:border-red-500",
-    ghost: "bg-red-100 text-red-700 font-semibold dark:bg-red-900/50 dark:text-red-300",
+    solid: "bg-danger-800 dark:bg-danger-700 text-white",
+    outline: "bg-danger-600 text-white border-danger-600 dark:bg-danger-500 dark:border-danger-500",
+    ghost: "bg-danger-100 text-danger-700 font-semibold dark:bg-danger-900/50 dark:text-danger-300",
   },
 };
 
@@ -128,88 +128,90 @@ export const linkDisabledBaseClasses =
 
 export const buttonDisabledClasses: Record<ButtonSeverity, Record<ButtonVariant, string>> = {
   primary: {
-    solid: "disabled:bg-indigo-300 dark:disabled:bg-indigo-950 dark:disabled:text-indigo-600",
+    solid: "disabled:bg-accent-300 dark:disabled:bg-accent-950 dark:disabled:text-accent-600",
     outline:
-      "disabled:border-indigo-200 disabled:text-indigo-300 dark:disabled:border-indigo-900 dark:disabled:text-indigo-800",
-    ghost: "disabled:text-indigo-300 dark:disabled:text-indigo-800",
+      "disabled:border-accent-200 disabled:text-accent-300 dark:disabled:border-accent-900 dark:disabled:text-accent-800",
+    ghost: "disabled:text-accent-300 dark:disabled:text-accent-800",
   },
   secondary: {
-    solid: "disabled:bg-gray-300 dark:disabled:bg-gray-800 dark:disabled:text-gray-500",
+    solid: "disabled:bg-primary-300 dark:disabled:bg-primary-800 dark:disabled:text-primary-500",
     outline:
-      "disabled:border-gray-200 disabled:text-gray-300 dark:disabled:border-gray-700 dark:disabled:text-gray-600",
-    ghost: "disabled:text-gray-300 dark:disabled:text-gray-600",
+      "disabled:border-primary-200 disabled:text-primary-300 dark:disabled:border-primary-700 dark:disabled:text-primary-600",
+    ghost: "disabled:text-primary-300 dark:disabled:text-primary-600",
   },
   success: {
-    solid: "disabled:bg-emerald-300 dark:disabled:bg-emerald-950 dark:disabled:text-emerald-600",
+    solid: "disabled:bg-success-300 dark:disabled:bg-success-950 dark:disabled:text-success-600",
     outline:
-      "disabled:border-emerald-200 disabled:text-emerald-300 dark:disabled:border-emerald-900 dark:disabled:text-emerald-800 ",
-    ghost: "disabled:text-emerald-300 dark:disabled:text-emerald-800 ",
+      "disabled:border-success-200 disabled:text-success-300 dark:disabled:border-success-900 dark:disabled:text-success-800 ",
+    ghost: "disabled:text-success-300 dark:disabled:text-success-800 ",
   },
   info: {
-    solid: "disabled:bg-sky-300 dark:disabled:bg-sky-950 dark:disabled:text-sky-600",
-    outline: "disabled:border-sky-200 disabled:text-sky-300 dark:disabled:border-sky-900 dark:disabled:text-sky-800",
-    ghost: "disabled:text-sky-300 dark:disabled:text-sky-800 ",
+    solid: "disabled:bg-info-300 dark:disabled:bg-info-950 dark:disabled:text-info-600",
+    outline:
+      "disabled:border-info-200 disabled:text-info-300 dark:disabled:border-info-900 dark:disabled:text-info-800",
+    ghost: "disabled:text-info-300 dark:disabled:text-info-800 ",
   },
   warning: {
-    solid: "disabled:bg-amber-200 dark:disabled:bg-amber-950 dark:disabled:text-amber-700",
+    solid: "disabled:bg-warning-200 dark:disabled:bg-warning-950 dark:disabled:text-warning-700",
     outline:
-      "disabled:border-amber-200 disabled:text-amber-300 dark:disabled:border-amber-900 dark:disabled:text-amber-800",
-    ghost: "disabled:text-amber-300 dark:disabled:text-amber-800",
+      "disabled:border-warning-200 disabled:text-warning-300 dark:disabled:border-warning-900 dark:disabled:text-warning-800",
+    ghost: "disabled:text-warning-300 dark:disabled:text-warning-800",
   },
   help: {
-    solid: "disabled:bg-violet-300 dark:disabled:bg-violet-950 dark:disabled:text-violet-600",
+    solid: "disabled:bg-help-300 dark:disabled:bg-help-950 dark:disabled:text-help-600",
     outline:
-      "disabled:border-violet-200 disabled:text-violet-300 dark:disabled:border-violet-900 dark:disabled:text-violet-800",
-    ghost: "disabled:text-violet-300 dark:disabled:text-violet-800",
+      "disabled:border-help-200 disabled:text-help-300 dark:disabled:border-help-900 dark:disabled:text-help-800",
+    ghost: "disabled:text-help-300 dark:disabled:text-help-800",
   },
   danger: {
-    solid: "disabled:bg-red-300 dark:disabled:bg-red-950 dark:disabled:text-red-600 ",
-    outline: "disabled:border-red-200 disabled:text-red-300 dark:disabled:border-red-900 dark:disabled:text-red-800",
-    ghost: "disabled:text-red-300 dark:disabled:text-red-800",
+    solid: "disabled:bg-danger-300 dark:disabled:bg-danger-950 dark:disabled:text-danger-600 ",
+    outline:
+      "disabled:border-danger-200 disabled:text-danger-300 dark:disabled:border-danger-900 dark:disabled:text-danger-800",
+    ghost: "disabled:text-danger-300 dark:disabled:text-danger-800",
   },
 };
 
 export const linkDisabledClasses: Record<ButtonSeverity, Record<ButtonVariant, string>> = {
   primary: {
-    solid: "aria-disabled:bg-indigo-300 dark:aria-disabled:bg-indigo-950 dark:aria-disabled:text-indigo-600",
+    solid: "aria-disabled:bg-accent-300 dark:aria-disabled:bg-accent-950 dark:aria-disabled:text-accent-600",
     outline:
-      "aria-disabled:border-indigo-200 aria-disabled:text-indigo-300 dark:aria-disabled:border-indigo-900 dark:aria-disabled:text-indigo-800",
-    ghost: "aria-disabled:text-indigo-300 dark:aria-disabled:text-indigo-800",
+      "aria-disabled:border-accent-200 aria-disabled:text-accent-300 dark:aria-disabled:border-accent-900 dark:aria-disabled:text-accent-800",
+    ghost: "aria-disabled:text-accent-300 dark:aria-disabled:text-accent-800",
   },
   secondary: {
-    solid: "aria-disabled:bg-gray-300 dark:aria-disabled:bg-gray-800 dark:aria-disabled:text-gray-500",
+    solid: "aria-disabled:bg-primary-300 dark:aria-disabled:bg-primary-800 dark:aria-disabled:text-primary-500",
     outline:
-      "aria-disabled:border-gray-200 aria-disabled:text-gray-300 dark:aria-disabled:border-gray-700 dark:aria-disabled:text-gray-600",
-    ghost: "aria-disabled:text-gray-300 dark:aria-disabled:text-gray-600",
+      "aria-disabled:border-primary-200 aria-disabled:text-primary-300 dark:aria-disabled:border-primary-700 dark:aria-disabled:text-primary-600",
+    ghost: "aria-disabled:text-primary-300 dark:aria-disabled:text-primary-600",
   },
   success: {
-    solid: "aria-disabled:bg-emerald-300 dark:aria-disabled:bg-emerald-950 dark:aria-disabled:text-emerald-600",
+    solid: "aria-disabled:bg-success-300 dark:aria-disabled:bg-success-950 dark:aria-disabled:text-success-600",
     outline:
-      "aria-disabled:border-emerald-200 aria-disabled:text-emerald-300 dark:aria-disabled:border-emerald-900 dark:aria-disabled:text-emerald-800 ",
-    ghost: "aria-disabled:text-emerald-300 dark:aria-disabled:text-emerald-800 ",
+      "aria-disabled:border-success-200 aria-disabled:text-success-300 dark:aria-disabled:border-success-900 dark:aria-disabled:text-success-800 ",
+    ghost: "aria-disabled:text-success-300 dark:aria-disabled:text-success-800 ",
   },
   info: {
-    solid: "aria-disabled:bg-sky-300 dark:aria-disabled:bg-sky-950 dark:aria-disabled:text-sky-600",
+    solid: "aria-disabled:bg-info-300 dark:aria-disabled:bg-info-950 dark:aria-disabled:text-info-600",
     outline:
-      "aria-disabled:border-sky-200 aria-disabled:text-sky-300 dark:aria-disabled:border-sky-900 dark:aria-disabled:text-sky-800",
-    ghost: "aria-disabled:text-sky-300 dark:aria-disabled:text-sky-800 ",
+      "aria-disabled:border-info-200 aria-disabled:text-info-300 dark:aria-disabled:border-info-900 dark:aria-disabled:text-info-800",
+    ghost: "aria-disabled:text-info-300 dark:aria-disabled:text-info-800 ",
   },
   warning: {
-    solid: "aria-disabled:bg-amber-200 dark:aria-disabled:bg-amber-950 dark:aria-disabled:text-amber-700",
+    solid: "aria-disabled:bg-warning-200 dark:aria-disabled:bg-warning-950 dark:aria-disabled:text-warning-700",
     outline:
-      "aria-disabled:border-amber-200 aria-disabled:text-amber-300 dark:aria-disabled:border-amber-900 dark:aria-disabled:text-amber-800",
-    ghost: "aria-disabled:text-amber-300 dark:aria-disabled:text-amber-800",
+      "aria-disabled:border-warning-200 aria-disabled:text-warning-300 dark:aria-disabled:border-warning-900 dark:aria-disabled:text-warning-800",
+    ghost: "aria-disabled:text-warning-300 dark:aria-disabled:text-warning-800",
   },
   help: {
-    solid: "aria-disabled:bg-violet-300 dark:aria-disabled:bg-violet-950 dark:aria-disabled:text-violet-600",
+    solid: "aria-disabled:bg-help-300 dark:aria-disabled:bg-help-950 dark:aria-disabled:text-help-600",
     outline:
-      "aria-disabled:border-violet-200 aria-disabled:text-violet-300 dark:aria-disabled:border-violet-900 dark:aria-disabled:text-violet-800",
-    ghost: "aria-disabled:text-violet-300 dark:aria-disabled:text-violet-800",
+      "aria-disabled:border-help-200 aria-disabled:text-help-300 dark:aria-disabled:border-help-900 dark:aria-disabled:text-help-800",
+    ghost: "aria-disabled:text-help-300 dark:aria-disabled:text-help-800",
   },
   danger: {
-    solid: "aria-disabled:bg-red-300 dark:aria-disabled:bg-red-950 dark:aria-disabled:text-red-600 ",
+    solid: "aria-disabled:bg-danger-300 dark:aria-disabled:bg-danger-950 dark:aria-disabled:text-danger-600 ",
     outline:
-      "aria-disabled:border-red-200 aria-disabled:text-red-300 dark:aria-disabled:border-red-900 dark:aria-disabled:text-red-800",
-    ghost: "aria-disabled:text-red-300 dark:aria-disabled:text-red-800",
+      "aria-disabled:border-danger-200 aria-disabled:text-danger-300 dark:aria-disabled:border-danger-900 dark:aria-disabled:text-danger-800",
+    ghost: "aria-disabled:text-danger-300 dark:aria-disabled:text-danger-800",
   },
 };

@@ -54,7 +54,7 @@ export class GroupComponent {
   });
 
   public readonly groupClasses = computed(() =>
-    cn("overflow-hidden rounded-sm bg-white text-gray-600 dark:bg-gray-800 dark:text-gray-300", {
+    cn("overflow-hidden rounded-sm bg-white text-primary-600 dark:bg-primary-800 dark:text-primary-300", {
       "ml-1": this.isSubGroup(),
       "shadow-sm": !this.isSubGroup(),
     }),
