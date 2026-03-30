@@ -13,11 +13,9 @@ import { cn } from "@app/utils";
 import { LucideAngularModule, LucideLoaderCircle, type LucideIconData } from "lucide-angular";
 import {
   buttonDisabledBaseClasses,
-  buttonDisabledClasses,
   iconPosClasses,
   iconSizeMap,
   linkDisabledBaseClasses,
-  linkDisabledClasses,
   routerLinkActiveClasses,
   sizeClasses,
   sizeClassesIconOnly,
@@ -98,7 +96,6 @@ export class ButtonComponent {
       this.fluid() ? "w-full" : "w-fit",
       this.loading() ? "pointer-events-none animate-spin" : "",
       buttonDisabledBaseClasses,
-      buttonDisabledClasses[this.severity()][this.variant()],
     ),
   );
   public readonly linkClasses = computed(() =>
@@ -112,7 +109,6 @@ export class ButtonComponent {
       this.fluid() ? "w-full" : "w-fit",
       this.loading() ? "pointer-events-none animate-spin" : "",
       linkDisabledBaseClasses,
-      linkDisabledClasses[this.severity()][this.variant()],
     ),
   );
   // ==================== Lifecycle ================================================

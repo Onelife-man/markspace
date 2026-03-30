@@ -27,191 +27,101 @@ export const iconSizeMap: Record<ButtonSize, number> = {
 export const variantClasses: Record<ButtonSeverity, Record<ButtonVariant, string>> = {
   primary: {
     solid:
-      "bg-accent-600 text-white hover:bg-accent-700 active:bg-accent-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 dark:bg-accent-500 dark:hover:bg-accent-400 dark:active:bg-accent-600 dark:focus-visible:ring-accent-400 dark:focus-visible:ring-offset-primary-900",
+      "border border-accent-600 hover:border-accent-700 active:border-accent-800 dark:border-accent-500 dark:hover:border-accent-600 dark:active:border-accent-700 bg-accent-600 hover:bg-accent-700 active:bg-accent-800 dark:bg-accent-500 dark:hover:bg-accent-600 dark:active:bg-accent-700 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-primary-900 focus-visible:ring-accent-600 dark:focus-visible:ring-accent-500 ",
     outline:
-      "border border-accent-500 text-accent-600 hover:bg-accent-50 hover:border-accent-600 hover:text-accent-700 active:bg-accent-100 active:border-accent-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 dark:border-accent-400 dark:text-accent-400 dark:hover:bg-accent-900/40 dark:hover:border-accent-300 dark:hover:text-accent-300 dark:active:bg-accent-900/60 dark:focus-visible:ring-accent-400 dark:focus-visible:ring-offset-primary-900",
+      "border border-accent-600 hover:border-accent-600 active:border-accent-600 dark:border-accent-500 dark:hover:border-accent-500 dark:active:border-accent-500 bg-transparent hover:bg-accent-500/10 active:bg-accent-500/20 dark:hover:bg-accent-900/40 dark:active:bg-accent-900/60 text-accent-600 hover:text-accent-600 active:text-accent-600 dark:text-accent-500 dark:hover:text-accent-500 dark:active:text-accent-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-primary-900 focus-visible:ring-accent-600 dark:focus-visible:ring-accent-500",
     ghost:
-      "text-accent-600 hover:bg-accent-50 hover:text-accent-700 active:bg-accent-100 active:text-accent-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 dark:text-accent-400 dark:hover:bg-accent-900/40 dark:hover:text-accent-300 dark:active:bg-accent-900/60 dark:focus-visible:ring-accent-400 dark:focus-visible:ring-offset-primary-900",
+      "border border-transparent bg-transparent hover:bg-accent-500/10 active:bg-accent-500/20 dark:hover:bg-accent-900/40 dark:active:bg-accent-900/60 text-accent-600 hover:text-accent-600 active:text-accent-600 dark:text-accent-500 dark:hover:text-accent-500 dark:active:text-accent-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-primary-900 focus-visible:ring-accent-600 dark:focus-visible:ring-accent-500",
   },
   secondary: {
     solid:
-      "bg-primary-600 text-white hover:bg-primary-700 active:bg-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:bg-primary-500 dark:hover:bg-primary-400 dark:active:bg-primary-600 dark:focus-visible:ring-primary-400 dark:focus-visible:ring-offset-primary-900",
+      "border border-primary-600 hover:border-primary-700 active:border-primary-800 dark:border-primary-500 dark:hover:border-primary-600 dark:active:border-primary-700 bg-primary-600 hover:bg-primary-700 active:bg-primary-800 dark:bg-primary-500 dark:hover:bg-primary-600 dark:active:bg-primary-700 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-primary-900 focus-visible:ring-primary-600 dark:focus-visible:ring-primary-500 ",
     outline:
-      "border border-primary-400 text-primary-600 hover:bg-primary-100 hover:border-primary-500 active:bg-primary-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2 dark:border-primary-500 dark:text-primary-300 dark:hover:bg-primary-700/50 dark:hover:border-primary-400 dark:hover:text-primary-200 dark:active:bg-primary-700 dark:focus-visible:ring-primary-500 dark:focus-visible:ring-offset-primary-900",
+      "border border-primary-600 hover:border-primary-600 active:border-primary-600 dark:border-primary-500 dark:hover:border-primary-500 dark:active:border-primary-500 bg-transparent hover:bg-primary-500/10 active:bg-primary-500/20 dark:hover:bg-primary-900/40 dark:active:bg-primary-900/60 text-primary-600 hover:text-primary-600 active:text-primary-600 dark:text-primary-500 dark:hover:text-primary-500 dark:active:text-primary-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-primary-900 focus-visible:ring-primary-600 dark:focus-visible:ring-primary-500",
     ghost:
-      "text-primary-600 hover:bg-primary-100 hover:text-primary-700 active:bg-primary-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2 dark:text-primary-300 dark:hover:bg-primary-700/50 dark:hover:text-primary-200 dark:active:bg-primary-700 dark:focus-visible:ring-primary-500 dark:focus-visible:ring-offset-primary-900",
+      "border border-transparent bg-transparent hover:bg-primary-500/10 active:bg-primary-500/20 dark:hover:bg-primary-900/40 dark:active:bg-primary-900/60 text-primary-600 hover:text-primary-600 active:text-primary-600 dark:text-primary-500 dark:hover:text-primary-500 dark:active:text-primary-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-primary-900 focus-visible:ring-primary-600 dark:focus-visible:ring-primary-500",
   },
   success: {
     solid:
-      "bg-success-600 text-white hover:bg-success-700 active:bg-success-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-success-500 focus-visible:ring-offset-2 dark:hover:bg-success-500 dark:active:bg-success-700 dark:focus-visible:ring-offset-primary-900",
+      "border border-success-600 hover:border-success-700 active:border-success-800 dark:border-success-500 dark:hover:border-success-600 dark:active:border-success-700 bg-success-600 hover:bg-success-700 active:bg-success-800 dark:bg-success-500 dark:hover:bg-success-600 dark:active:bg-success-700 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-primary-900 focus-visible:ring-success-600 dark:focus-visible:ring-success-500 ",
     outline:
-      "border border-success-500 text-success-600 hover:bg-success-50 hover:border-success-600 active:bg-success-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-success-500 focus-visible:ring-offset-2 dark:border-success-500 dark:text-success-400 dark:hover:bg-success-900/40 dark:hover:border-success-400 dark:hover:text-success-300 dark:active:bg-success-900/60 dark:focus-visible:ring-offset-primary-900",
+      "border border-success-600 hover:border-success-600 active:border-success-600 dark:border-success-500 dark:hover:border-success-500 dark:active:border-success-500 bg-transparent hover:bg-success-500/10 active:bg-success-500/20 dark:hover:bg-success-900/40 dark:active:bg-success-900/60 text-success-600 hover:text-success-600 active:text-success-600 dark:text-success-500 dark:hover:text-success-500 dark:active:text-success-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-primary-900 focus-visible:ring-success-600 dark:focus-visible:ring-success-500",
     ghost:
-      "text-success-600 hover:bg-success-50 hover:text-success-700 active:bg-success-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-success-500 focus-visible:ring-offset-2 dark:text-success-400 dark:hover:bg-success-900/40 dark:hover:text-success-300 dark:active:bg-success-900/60 dark:focus-visible:ring-offset-primary-900",
+      "border border-transparent bg-transparent hover:bg-success-500/10 active:bg-success-500/20 dark:hover:bg-success-900/40 dark:active:bg-success-900/60 text-success-600 hover:text-success-600 active:text-success-600 dark:text-success-500 dark:hover:text-success-500 dark:active:text-success-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-primary-900 focus-visible:ring-success-600 dark:focus-visible:ring-success-500",
   },
   info: {
     solid:
-      "bg-info-600 text-white hover:bg-info-700 active:bg-info-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-info-500 focus-visible:ring-offset-2 dark:hover:bg-info-500 dark:active:bg-info-700 dark:focus-visible:ring-offset-primary-900",
+      "border border-info-600 hover:border-info-700 active:border-info-800 dark:border-info-500 dark:hover:border-info-600 dark:active:border-info-700 bg-info-600 hover:bg-info-700 active:bg-info-800 dark:bg-info-500 dark:hover:bg-info-600 dark:active:bg-info-700 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-primary-900 focus-visible:ring-info-600 dark:focus-visible:ring-info-500 ",
     outline:
-      "border border-info-500 text-info-600 hover:bg-info-50 hover:border-info-600 active:bg-info-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-info-500 focus-visible:ring-offset-2 dark:border-info-500 dark:text-info-400 dark:hover:bg-info-900/40 dark:hover:border-info-400 dark:hover:text-info-300 dark:active:bg-info-900/60 dark:focus-visible:ring-offset-primary-900",
+      "border border-info-600 hover:border-info-600 active:border-info-600 dark:border-info-500 dark:hover:border-info-500 dark:active:border-info-500 bg-transparent hover:bg-info-500/10 active:bg-info-500/20 dark:hover:bg-info-900/40 dark:active:bg-info-900/60 text-info-600 hover:text-info-600 active:text-info-600 dark:text-info-500 dark:hover:text-info-500 dark:active:text-info-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-primary-900 focus-visible:ring-info-600 dark:focus-visible:ring-info-500",
     ghost:
-      "text-info-600 hover:bg-info-50 hover:text-info-700 active:bg-info-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-info-500 focus-visible:ring-offset-2 dark:text-info-400 dark:hover:bg-info-900/40 dark:hover:text-info-300 dark:active:bg-info-900/60 dark:focus-visible:ring-offset-primary-900",
+      "border border-transparent bg-transparent hover:bg-info-500/10 active:bg-info-500/20 dark:hover:bg-info-900/40 dark:active:bg-info-900/60 text-info-600 hover:text-info-600 active:text-info-600 dark:text-info-500 dark:hover:text-info-500 dark:active:text-info-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-primary-900 focus-visible:ring-info-600 dark:focus-visible:ring-info-500",
   },
   warning: {
     solid:
-      "bg-warning-500 text-white hover:bg-warning-600 active:bg-warning-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warning-400 focus-visible:ring-offset-2 dark:text-primary-900 dark:hover:bg-warning-400 dark:active:bg-warning-600 dark:active:text-white dark:focus-visible:ring-offset-primary-900",
+      "border border-warning-600 hover:border-warning-700 active:border-warning-800 dark:border-warning-500 dark:hover:border-warning-600 dark:active:border-warning-700 bg-warning-600 hover:bg-warning-700 active:bg-warning-800 dark:bg-warning-500 dark:hover:bg-warning-600 dark:active:bg-warning-700 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-primary-900 focus-visible:ring-warning-600 dark:focus-visible:ring-warning-500 ",
     outline:
-      "border border-warning-400 text-warning-600 hover:bg-warning-50 hover:border-warning-500 active:bg-warning-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warning-400 focus-visible:ring-offset-2 dark:border-warning-400 dark:text-warning-400 dark:hover:bg-warning-900/40 dark:hover:border-warning-300 dark:hover:text-warning-300 dark:active:bg-warning-900/60  dark:focus-visible:ring-offset-primary-900",
+      "border border-warning-600 hover:border-warning-600 active:border-warning-600 dark:border-warning-500 dark:hover:border-warning-500 dark:active:border-warning-500 bg-transparent hover:bg-warning-500/10 active:bg-warning-500/20 dark:hover:bg-warning-900/40 dark:active:bg-warning-900/60 text-warning-600 hover:text-warning-600 active:text-warning-600 dark:text-warning-500 dark:hover:text-warning-500 dark:active:text-warning-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-primary-900 focus-visible:ring-warning-600 dark:focus-visible:ring-warning-500",
     ghost:
-      "text-warning-600 hover:bg-warning-50 hover:text-warning-700 active:bg-warning-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warning-400 focus-visible:ring-offset-2 dark:text-warning-400 dark:hover:bg-warning-900/40 dark:hover:text-warning-300 dark:active:bg-warning-900/60 dark:focus-visible:ring-offset-primary-900",
+      "border border-transparent bg-transparent hover:bg-warning-500/10 active:bg-warning-500/20 dark:hover:bg-warning-900/40 dark:active:bg-warning-900/60 text-warning-600 hover:text-warning-600 active:text-warning-600 dark:text-warning-500 dark:hover:text-warning-500 dark:active:text-warning-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-primary-900 focus-visible:ring-warning-600 dark:focus-visible:ring-warning-500",
   },
   help: {
     solid:
-      "bg-help-600 text-white hover:bg-help-700 active:bg-help-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-help-500 focus-visible:ring-offset-2 dark:hover:bg-help-500 dark:active:bg-help-700 dark:focus-visible:ring-offset-primary-900",
+      "border border-help-600 hover:border-help-700 active:border-help-800 dark:border-help-500 dark:hover:border-help-600 dark:active:border-help-700 bg-help-600 hover:bg-help-700 active:bg-help-800 dark:bg-help-500 dark:hover:bg-help-600 dark:active:bg-help-700 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-primary-900 focus-visible:ring-help-600 dark:focus-visible:ring-help-500 ",
     outline:
-      "border border-help-500 text-help-600 hover:bg-help-50 hover:border-help-600 active:bg-help-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-help-500 focus-visible:ring-offset-2 dark:border-help-500 dark:text-help-400 dark:hover:bg-help-900/40 dark:hover:border-help-400 dark:hover:text-help-300 dark:active:bg-help-900/60 dark:focus-visible:ring-offset-primary-900",
+      "border border-help-600 hover:border-help-600 active:border-help-600 dark:border-help-500 dark:hover:border-help-500 dark:active:border-help-500 bg-transparent hover:bg-help-500/10 active:bg-help-500/20 dark:hover:bg-help-900/40 dark:active:bg-help-900/60 text-help-600 hover:text-help-600 active:text-help-600 dark:text-help-500 dark:hover:text-help-500 dark:active:text-help-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-primary-900 focus-visible:ring-help-600 dark:focus-visible:ring-help-500",
     ghost:
-      "text-help-600 hover:bg-help-50 hover:text-help-700 active:bg-help-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-help-500 focus-visible:ring-offset-2 dark:text-help-400 dark:hover:bg-help-900/40 dark:hover:text-help-300 dark:active:bg-help-900/60 dark:focus-visible:ring-offset-primary-900",
+      "border border-transparent bg-transparent hover:bg-help-500/10 active:bg-help-500/20 dark:hover:bg-help-900/40 dark:active:bg-help-900/60 text-help-600 hover:text-help-600 active:text-help-600 dark:text-help-500 dark:hover:text-help-500 dark:active:text-help-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-primary-900 focus-visible:ring-help-600 dark:focus-visible:ring-help-500",
   },
   danger: {
     solid:
-      "bg-danger-600 text-white hover:bg-danger-700 active:bg-danger-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger-500 focus-visible:ring-offset-2 dark:hover:bg-danger-500 dark:active:bg-danger-700 dark:focus-visible:ring-offset-primary-900",
+      "border border-danger-600 hover:border-danger-700 active:border-danger-800 dark:border-danger-500 dark:hover:border-danger-600 dark:active:border-danger-700 bg-danger-600 hover:bg-danger-700 active:bg-danger-800 dark:bg-danger-500 dark:hover:bg-danger-600 dark:active:bg-danger-700 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-primary-900 focus-visible:ring-danger-600 dark:focus-visible:ring-danger-500 ",
     outline:
-      "border border-danger-500 text-danger-600 hover:bg-danger-50 hover:border-danger-600 active:bg-danger-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger-500 focus-visible:ring-offset-2 dark:border-danger-500 dark:text-danger-400 dark:hover:bg-danger-900/40 dark:hover:border-danger-400 dark:hover:text-danger-300 dark:active:bg-danger-900/60 dark:focus-visible:ring-offset-primary-900",
+      "border border-danger-600 hover:border-danger-600 active:border-danger-600 dark:border-danger-500 dark:hover:border-danger-500 dark:active:border-danger-500 bg-transparent hover:bg-danger-500/10 active:bg-danger-500/20 dark:hover:bg-danger-900/40 dark:active:bg-danger-900/60 text-danger-600 hover:text-danger-600 active:text-danger-600 dark:text-danger-500 dark:hover:text-danger-500 dark:active:text-danger-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-primary-900 focus-visible:ring-danger-600 dark:focus-visible:ring-danger-500",
     ghost:
-      "text-danger-600 hover:bg-danger-50 hover:text-danger-700 active:bg-danger-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger-500 focus-visible:ring-offset-2 dark:text-danger-400 dark:hover:bg-danger-900/40 dark:hover:text-danger-300 dark:active:bg-danger-900/60 dark:focus-visible:ring-offset-primary-900",
+      "border border-transparent bg-transparent hover:bg-danger-500/10 active:bg-danger-500/20 dark:hover:bg-danger-900/40 dark:active:bg-danger-900/60 text-danger-600 hover:text-danger-600 active:text-danger-600 dark:text-danger-500 dark:hover:text-danger-500 dark:active:text-danger-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-primary-900 focus-visible:ring-danger-600 dark:focus-visible:ring-danger-500",
   },
 };
 
 export const routerLinkActiveClasses: Record<ButtonSeverity, Record<ButtonVariant, string>> = {
   primary: {
-    solid: "bg-accent-800 dark:bg-accent-700 text-white",
-    outline: "bg-accent-600 text-white border-accent-600 dark:bg-accent-500 dark:border-accent-500",
-    ghost: "bg-accent-100 text-accent-700 font-semibold dark:bg-accent-900/50 dark:text-accent-300",
+    solid: "border-accent-800 dark:border-accent-700 bg-accent-800 dark:bg-accent-700",
+    outline: "bg-accent-500/30 dark:bg-accent-900/60",
+    ghost: "bg-accent-500/30 dark:bg-accent-900/60",
   },
   secondary: {
-    solid: "bg-primary-800 dark:bg-primary-700 text-white",
-    outline: "bg-primary-600 text-white border-primary-600 dark:bg-primary-500 dark:border-primary-500",
-    ghost: "bg-primary-100 text-primary-700 font-semibold dark:bg-primary-900/50 dark:text-primary-300",
+    solid: "border-primary-800 dark:border-primary-700 bg-primary-800 dark:bg-primary-700",
+    outline: "bg-primary-500/30 dark:bg-primary-900/60",
+    ghost: "bg-primary-500/30 dark:bg-primary-900/60",
   },
   success: {
-    solid: "bg-success-800 dark:bg-success-700 text-white",
-    outline: "bg-success-600 text-white border-success-600 dark:bg-success-500 dark:border-success-500",
-    ghost: "bg-success-100 text-success-700 font-semibold dark:bg-success-900/50 dark:text-success-300",
+    solid: "border-success-800 dark:border-success-700 bg-success-800 dark:bg-success-700",
+    outline: "bg-success-500/30 dark:bg-success-900/60",
+    ghost: "bg-success-500/30 dark:bg-success-900/60",
   },
   info: {
-    solid: "bg-info-800 dark:bg-info-700 text-white",
-    outline: "bg-info-600 text-white border-info-600 dark:bg-info-500 dark:border-info-500",
-    ghost: "bg-info-100 text-info-700 font-semibold dark:bg-info-900/50 dark:text-info-300",
+    solid: "border-info-800 dark:border-info-700 bg-info-800 dark:bg-info-700",
+    outline: "bg-info-500/30 dark:bg-info-900/60",
+    ghost: "bg-info-500/30 dark:bg-info-900/60",
   },
   warning: {
-    solid: "bg-warning-700 text-white dark:bg-warning-600",
-    outline: "bg-warning-600 text-white border-warning-600 dark:bg-warning-500 dark:border-warning-500",
-    ghost: "bg-warning-100 text-warning-700 font-semibold dark:bg-warning-900/50 dark:text-warning-300",
+    solid: "border-warning-800 dark:border-warning-700 bg-warning-800 dark:bg-warning-700",
+    outline: "bg-warning-500/30 dark:bg-warning-900/60",
+    ghost: "bg-warning-500/30 dark:bg-warning-900/60",
   },
   help: {
-    solid: "bg-help-800 dark:bg-help-700 text-white",
-    outline: "bg-help-600 text-white border-help-600 dark:bg-help-500 dark:border-help-500",
-    ghost: "bg-help-100 text-help-700 font-semibold dark:bg-help-900/50 dark:text-help-300",
+    solid: "border-help-800 dark:border-help-700 bg-help-800 dark:bg-help-700",
+    outline: "bg-help-500/30 dark:bg-help-900/60",
+    ghost: "bg-help-500/30 dark:bg-help-900/60",
   },
   danger: {
-    solid: "bg-danger-800 dark:bg-danger-700 text-white",
-    outline: "bg-danger-600 text-white border-danger-600 dark:bg-danger-500 dark:border-danger-500",
-    ghost: "bg-danger-100 text-danger-700 font-semibold dark:bg-danger-900/50 dark:text-danger-300",
+    solid: "border-danger-800 dark:border-danger-700 bg-danger-800 dark:bg-danger-700",
+    outline: "bg-danger-500/30 dark:bg-danger-900/60",
+    ghost: "bg-danger-500/30 dark:bg-danger-900/60",
   },
 };
 
-export const buttonDisabledBaseClasses = "disabled:opacity-60 disabled:cursor-not-allowed";
+export const buttonDisabledBaseClasses = "disabled:opacity-50 disabled:cursor-not-allowed";
 
 export const linkDisabledBaseClasses =
-  "aria-disabled:opacity-60 aria-disabled:cursor-not-allowed aria-disabled:pointer-events-none";
-
-export const buttonDisabledClasses: Record<ButtonSeverity, Record<ButtonVariant, string>> = {
-  primary: {
-    solid: "disabled:bg-accent-300 dark:disabled:bg-accent-950 dark:disabled:text-accent-600",
-    outline:
-      "disabled:border-accent-200 disabled:text-accent-300 dark:disabled:border-accent-900 dark:disabled:text-accent-800",
-    ghost: "disabled:text-accent-300 dark:disabled:text-accent-800",
-  },
-  secondary: {
-    solid: "disabled:bg-primary-300 dark:disabled:bg-primary-800 dark:disabled:text-primary-500",
-    outline:
-      "disabled:border-primary-200 disabled:text-primary-300 dark:disabled:border-primary-700 dark:disabled:text-primary-600",
-    ghost: "disabled:text-primary-300 dark:disabled:text-primary-600",
-  },
-  success: {
-    solid: "disabled:bg-success-300 dark:disabled:bg-success-950 dark:disabled:text-success-600",
-    outline:
-      "disabled:border-success-200 disabled:text-success-300 dark:disabled:border-success-900 dark:disabled:text-success-800 ",
-    ghost: "disabled:text-success-300 dark:disabled:text-success-800 ",
-  },
-  info: {
-    solid: "disabled:bg-info-300 dark:disabled:bg-info-950 dark:disabled:text-info-600",
-    outline:
-      "disabled:border-info-200 disabled:text-info-300 dark:disabled:border-info-900 dark:disabled:text-info-800",
-    ghost: "disabled:text-info-300 dark:disabled:text-info-800 ",
-  },
-  warning: {
-    solid: "disabled:bg-warning-200 dark:disabled:bg-warning-950 dark:disabled:text-warning-700",
-    outline:
-      "disabled:border-warning-200 disabled:text-warning-300 dark:disabled:border-warning-900 dark:disabled:text-warning-800",
-    ghost: "disabled:text-warning-300 dark:disabled:text-warning-800",
-  },
-  help: {
-    solid: "disabled:bg-help-300 dark:disabled:bg-help-950 dark:disabled:text-help-600",
-    outline:
-      "disabled:border-help-200 disabled:text-help-300 dark:disabled:border-help-900 dark:disabled:text-help-800",
-    ghost: "disabled:text-help-300 dark:disabled:text-help-800",
-  },
-  danger: {
-    solid: "disabled:bg-danger-300 dark:disabled:bg-danger-950 dark:disabled:text-danger-600 ",
-    outline:
-      "disabled:border-danger-200 disabled:text-danger-300 dark:disabled:border-danger-900 dark:disabled:text-danger-800",
-    ghost: "disabled:text-danger-300 dark:disabled:text-danger-800",
-  },
-};
-
-export const linkDisabledClasses: Record<ButtonSeverity, Record<ButtonVariant, string>> = {
-  primary: {
-    solid: "aria-disabled:bg-accent-300 dark:aria-disabled:bg-accent-950 dark:aria-disabled:text-accent-600",
-    outline:
-      "aria-disabled:border-accent-200 aria-disabled:text-accent-300 dark:aria-disabled:border-accent-900 dark:aria-disabled:text-accent-800",
-    ghost: "aria-disabled:text-accent-300 dark:aria-disabled:text-accent-800",
-  },
-  secondary: {
-    solid: "aria-disabled:bg-primary-300 dark:aria-disabled:bg-primary-800 dark:aria-disabled:text-primary-500",
-    outline:
-      "aria-disabled:border-primary-200 aria-disabled:text-primary-300 dark:aria-disabled:border-primary-700 dark:aria-disabled:text-primary-600",
-    ghost: "aria-disabled:text-primary-300 dark:aria-disabled:text-primary-600",
-  },
-  success: {
-    solid: "aria-disabled:bg-success-300 dark:aria-disabled:bg-success-950 dark:aria-disabled:text-success-600",
-    outline:
-      "aria-disabled:border-success-200 aria-disabled:text-success-300 dark:aria-disabled:border-success-900 dark:aria-disabled:text-success-800 ",
-    ghost: "aria-disabled:text-success-300 dark:aria-disabled:text-success-800 ",
-  },
-  info: {
-    solid: "aria-disabled:bg-info-300 dark:aria-disabled:bg-info-950 dark:aria-disabled:text-info-600",
-    outline:
-      "aria-disabled:border-info-200 aria-disabled:text-info-300 dark:aria-disabled:border-info-900 dark:aria-disabled:text-info-800",
-    ghost: "aria-disabled:text-info-300 dark:aria-disabled:text-info-800 ",
-  },
-  warning: {
-    solid: "aria-disabled:bg-warning-200 dark:aria-disabled:bg-warning-950 dark:aria-disabled:text-warning-700",
-    outline:
-      "aria-disabled:border-warning-200 aria-disabled:text-warning-300 dark:aria-disabled:border-warning-900 dark:aria-disabled:text-warning-800",
-    ghost: "aria-disabled:text-warning-300 dark:aria-disabled:text-warning-800",
-  },
-  help: {
-    solid: "aria-disabled:bg-help-300 dark:aria-disabled:bg-help-950 dark:aria-disabled:text-help-600",
-    outline:
-      "aria-disabled:border-help-200 aria-disabled:text-help-300 dark:aria-disabled:border-help-900 dark:aria-disabled:text-help-800",
-    ghost: "aria-disabled:text-help-300 dark:aria-disabled:text-help-800",
-  },
-  danger: {
-    solid: "aria-disabled:bg-danger-300 dark:aria-disabled:bg-danger-950 dark:aria-disabled:text-danger-600 ",
-    outline:
-      "aria-disabled:border-danger-200 aria-disabled:text-danger-300 dark:aria-disabled:border-danger-900 dark:aria-disabled:text-danger-800",
-    ghost: "aria-disabled:text-danger-300 dark:aria-disabled:text-danger-800",
-  },
-};
+  "aria-disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:pointer-events-none";
