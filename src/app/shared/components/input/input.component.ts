@@ -76,7 +76,7 @@ export class InputComponent implements ControlValueAccessor {
     return cn(
       "border outline-none transition-all",
       "bg-white border-primary-300 text-primary-900 placeholder:text-primary-400 dark:bg-primary-800 dark:border-primary-600 dark:text-primary-100 dark:placeholder:text-primary-500 hover:border-primary-400 dark:hover:border-primary-500 focus-visible:outline-none focus-visible:border-accent-500 focus-visible:ring-2 focus-visible:ring-accent-500/20 dark:focus-visible:border-accent-400 dark:focus-visible:ring-accent-400/25",
-      "disabled:bg-primary-100 disabled:border-primary-200 disabled:text-primary-400 disabled:cursor-not-allowed dark:disabled:bg-primary-900 dark:disabled:border-primary-700 dark:disabled:text-primary-600",
+      "disabled:opacity-50 disabled:cursor-not-allowed",
       "read-only:bg-primary-50 read-only:border-primary-200 read-only:text-primary-500 read-only:cursor-default dark:read-only:bg-primary-900/50 dark:read-only:border-primary-700 dark:read-only:text-primary-500",
       this.rounded() ? "rounded-full" : "rounded-sm",
       this.raised() ? "shadow-sm" : "",
