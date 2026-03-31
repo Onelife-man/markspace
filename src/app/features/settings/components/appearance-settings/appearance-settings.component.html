@@ -3,7 +3,7 @@
   <article>
     @if (theme(); as theme) {
       <fieldset>
-        <legend>{{ "SETTINGS.APPEARANCE.LABEL" | translate }}</legend>
+        <legend>{{ "SETTINGS.APPEARANCE.THEME.LABEL" | translate }}</legend>
         @for (mode of ["light", "dark", "auto"]; track mode) {
           <label class="bg-primary-500 dark:bg-primary-500 mr-1 ml-1 transition-colors" [for]="'theme-' + mode">
             <input

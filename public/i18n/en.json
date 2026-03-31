@@ -36,11 +36,8 @@
     },
     "APPEARANCE": {
       "TITLE": "Appearance Settings",
-      "LABEL": "Appearance"
-    },
-    "FONTS": {
-      "TITLE": "Fonts Settings",
-      "LABEL": "Fonts"
+      "THEME": { "LABEL": "Appearance" },
+      "COLOR_PALETTE": { "LABEL": "Color palette" }
     },
     "PAGES": {
       "TITLE": "Pages Settings",
