@@ -13,6 +13,8 @@ import { RouterOutlet } from "@angular/router";
 export class App {
   @HostListener("document:contextmenu", ["$event"])
   protected onContextMenu(event: MouseEvent): void {
+    const isEditableElement = (event.target as HTMLElement).closest("input, textarea, [contenteditable='true']");
+    if (isEditableElement) return;
     event.preventDefault();
   }
 }
