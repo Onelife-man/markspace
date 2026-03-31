@@ -5,9 +5,8 @@ import type { PageSettings } from "../pages";
 
 export type Theme = "light" | "dark" | "auto";
 
-export type SeasonsPalette = "spring" | "summer" | "autumn" | "winter";
-export type MusicPalette = "rock" | "jpop" | "jazz" | "electronic" | "classical" | "metal" | "reggae";
-export type ColorPalette = "default" | SeasonsPalette | MusicPalette;
+// prettier-ignore
+export type ColorPalette = "default"| "pink"| "gray"| "ocean"| "forest"| "rose"|  "sunset"| "midnight"| "earth"| "grape" ;
 export interface ColorPaletteOption {
   label: string;
   value: ColorPalette;
