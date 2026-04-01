@@ -36,7 +36,14 @@
     },
     "APPEARANCE": {
       "TITLE": "Appearance Settings",
-      "THEME": { "LABEL": "Appearance" },
+      "THEME": {
+        "LABEL": "Theme",
+        "OPTIONS": {
+          "LIGHT": "Light",
+          "DARK": "Dark",
+          "AUTO": "System"
+        }
+      },
       "COLOR_PALETTE": { "LABEL": "Color palette" }
     },
     "PAGES": {
