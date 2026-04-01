@@ -1,0 +1,23 @@
+<label [for]="id()">
+  <input
+    class="peer/radio sr-only"
+    type="radio"
+    [attr.aria-checked]="checked()"
+    [attr.aria-disabled]="disabled()"
+    [attr.aria-label]="label() ?? undefined"
+    [checked]="checked()"
+    [disabled]="disabled()"
+    [id]="id()"
+    [name]="name()"
+    [value]="value()"
+    (change)="onChange()"
+  />
+  <div [class]="radioClass()">
+    @if (icon(); as icon) {
+      <svg [lucideIcon]="icon"></svg>
+    }
+    @if (label(); as label) {
+      <span>{{ label }}</span>
+    }
+  </div>
+</label>
