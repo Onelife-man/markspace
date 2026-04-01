@@ -15,9 +15,9 @@
       role="button"
       (click)="collapseGroup()"
     >
-      <div class="flex items-center justify-start gap-x-1">
+      <div class="flex items-center justify-start gap-x-1 overflow-hidden">
         <svg
-          class="transition-transform duration-200"
+          class="shrink-0 grow transition-transform duration-200"
           [class.-rotate-90]="group.collapse"
           [size]="16"
           [strokeWidth]="1"
@@ -25,10 +25,12 @@
         ></svg>
 
         @if (group.isVisibleFolderIcon) {
-          <svg [size]="16" [strokeWidth]="1" lucideFolderClosed></svg>
+          <svg class="shrink-0 grow" [size]="16" [strokeWidth]="1" lucideFolderClosed></svg>
         }
 
-        <h3 class="font-bold">{{ group.title }}</h3>
+        <h3 class="overflow-hidden font-bold text-ellipsis whitespace-nowrap" [title]="group.title">
+          {{ group.title }}
+        </h3>
         @if (isVisibleTotalBookmarks()) {
           <span
             class="bg-primary-100 text-primary-400 dark:bg-primary-700 dark:text-primary-400 rounded-full px-1 text-xs"
