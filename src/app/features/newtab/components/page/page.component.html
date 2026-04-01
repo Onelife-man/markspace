@@ -9,7 +9,7 @@
       title: page.title,
     }"
   >
-    <div class="grid grid-cols-4 gap-2">
+    <div class="grid gap-2" [style]="{ 'grid-template-columns': `repeat(${page.columnsIds.length}, minmax(0, 1fr))` }">
       @for (id of page.columnsIds; track id) {
         <app-column [columnId]="id"></app-column>
       }
