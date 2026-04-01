@@ -13,6 +13,10 @@ export const settingsRoutes: Route[] = [
         path: "appearance",
         loadComponent: () => import("./components/").then(c => c.AppearanceSettingsComponent),
       },
+      {
+        path: "groups",
+        loadComponent: () => import("./components/").then(c => c.GroupsSettingsComponent),
+      },
       { path: "", redirectTo: "language", pathMatch: "full" },
     ],
   },

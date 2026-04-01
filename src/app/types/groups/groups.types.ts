@@ -29,3 +29,18 @@ export interface GroupSettings {
 }
 
 export interface Group extends GroupNode, GroupSettings {}
+
+export interface GroupSizeOptions {
+  label: string;
+  value: IconSize;
+}
+
+export interface GroupTypeOptions {
+  label: string;
+  value: BookmarksDisplayType;
+}
+
+export interface GroupDisplayModeOptions {
+  label: string;
+  value: BookmarksDisplayMode;
+}

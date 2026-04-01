@@ -1,0 +1,98 @@
+@if (groupSettings(); as groupSettings) {
+  <section class="flex flex-col gap-4">
+    <h1 class="text-2xl">{{ "SETTINGS.GROUPS.TITLE" | translate }}</h1>
+
+    <article>
+      <div class="flex items-center gap-2">
+        <label for="collabse-group">{{ "SETTINGS.GROUPS.IS_COLLAPSED.LABEL" | translate }}</label>
+        <input
+          id="collabse-group"
+          name="collapseGroup"
+          type="checkbox"
+          [checked]="groupSettings.collapse"
+          (change)="changeCollapseGroupe($event)"
+        />
+      </div>
+      <p class="text-primary-500 text-sm">{{ "SETTINGS.GROUPS.IS_COLLAPSED.DESCRIPTION" | translate }}</p>
+    </article>
+
+    <article>
+      <div class="flex items-center gap-2">
+        <span>{{ "SETTINGS.GROUPS.ICON_SIZE.LABEL" | translate }}</span>
+        <app-select
+          [defaultValue]="defaultIconSize()"
+          [options]="iconSizeOptions"
+          (selectionChange)="changeBookmarksIconSize($event)"
+        ></app-select>
+      </div>
+    </article>
+
+    <article>
+      <div class="flex items-center gap-2">
+        <span>{{ "SETTINGS.GROUPS.DISPLAY_TYPE.LABEL" | translate }}</span>
+        <app-select
+          [defaultValue]="defaultDisplayType()"
+          [options]="displayTypeOptions"
+          (selectionChange)="changeBookmarksType($event)"
+        ></app-select>
+      </div>
+    </article>
+
+    <article>
+      <div class="flex items-center gap-2">
+        <span>{{ "SETTINGS.GROUPS.DISPLAY_MODE.LABEL" | translate }}</span>
+        <app-select
+          [defaultValue]="defaultDisplayMode()"
+          [options]="displayModeOptions"
+          (selectionChange)="changeBookmarksDisplayMode($event)"
+        ></app-select>
+      </div>
+    </article>
+
+    <article>
+      <div class="flex items-center gap-2">
+        <label for="visible-folder-icon">{{ "SETTINGS.GROUPS.IS_VISIBLE_FOLDER_ICON.LABEL" | translate }}</label>
+        <input
+          id="visible-folder-icon"
+          name="collapseGroup"
+          type="checkbox"
+          [checked]="groupSettings.isVisibleFolderIcon"
+          (change)="changeIsVisibleFolderIcon($event)"
+        />
+      </div>
+      <p class="text-primary-500 text-sm">{{ "SETTINGS.GROUPS.IS_VISIBLE_FOLDER_ICON.DESCRIPTION" | translate }}</p>
+    </article>
+
+    <article>
+      <div class="flex items-center gap-2">
+        <label for="total-bookmarks">{{ "SETTINGS.GROUPS.IS_VISIBLE_TOTAL_BOOKMARKS.LABEL" | translate }}</label>
+        <input
+          id="total-bookmarks"
+          name="collapseGroup"
+          type="checkbox"
+          [checked]="groupSettings.isVisibleTotalBookmarks"
+          (change)="changeIsVisibleTotalBookmarks($event)"
+        />
+      </div>
+      <p class="text-primary-500 text-sm">{{ "SETTINGS.GROUPS.IS_VISIBLE_TOTAL_BOOKMARKS.DESCRIPTION" | translate }}</p>
+    </article>
+
+    <article>
+      <div class="flex items-center gap-2">
+        <label for="total-bookmarks-collapsed">{{
+          "SETTINGS.GROUPS.IS_VISIBLE_TOTAL_BOOKMARKS_WHEN_COLLAPSED.LABEL" | translate
+        }}</label>
+        <input
+          id="total-bookmarks-collapsed"
+          name="collapseGroup"
+          type="checkbox"
+          [checked]="groupSettings.isVisibleTotalBookmarksOnlyIfCollapse"
+          (change)="changeIsVisibleTotalBookmarksOnlyIfCollapse($event)"
+        />
+      </div>
+      <p class="text-primary-500 text-sm">
+        {{ "SETTINGS.GROUPS.IS_VISIBLE_TOTAL_BOOKMARKS_WHEN_COLLAPSED.DESCRIPTION" | translate }}
+      </p>
+    </article>
+  </section>
+}

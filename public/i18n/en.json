@@ -52,7 +52,25 @@
     },
     "GROUPS": {
       "TITLE": "Groups Settings",
-      "LABEL": "Groups"
+      "IS_COLLAPSED": {
+        "LABEL": "Collapse groups",
+        "DESCRIPTION": "If this option is enabled, all groups will be collapsed by default."
+      },
+      "ICON_SIZE": { "LABEL": "Icon size" },
+      "DISPLAY_TYPE": { "LABEL": "Display type" },
+      "DISPLAY_MODE": { "LABEL": "Display mode" },
+      "IS_VISIBLE_FOLDER_ICON": {
+        "LABEL": "Show folder icon",
+        "DESCRIPTION": "If this option is enabled, a folder icon will be shown before the group name."
+      },
+      "IS_VISIBLE_TOTAL_BOOKMARKS": {
+        "LABEL": "Show bookmark count",
+        "DESCRIPTION": "If this option is enabled, the number of bookmarks will be shown after the group name."
+      },
+      "IS_VISIBLE_TOTAL_BOOKMARKS_WHEN_COLLAPSED": {
+        "LABEL": "When group is collapsed",
+        "DESCRIPTION": "If this option is enabled, the bookmark count will only be displayed when the group is collapsed."
+      }
     }
   },
   "DIALOG": {
