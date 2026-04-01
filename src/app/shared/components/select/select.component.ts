@@ -13,12 +13,12 @@ import {
   forwardRef,
   inject,
   ChangeDetectorRef,
-  type OnInit,
   DestroyRef,
   afterNextRender,
   runInInjectionContext,
   Injector,
   booleanAttribute,
+  effect,
 } from "@angular/core";
 import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from "@angular/forms";
 import { LucideChevronDown, LucideSearch, LucideDynamicIcon } from "@lucide/angular";
@@ -39,7 +39,7 @@ import { NgClickOutsideDirective } from "ng-click-outside2";
     },
   ],
 })
-export class SelectComponent<T> implements ControlValueAccessor, OnInit {
+export class SelectComponent<T> implements ControlValueAccessor {
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly destroyRef = inject(DestroyRef);
   private readonly injector = inject(Injector);
@@ -111,11 +111,11 @@ export class SelectComponent<T> implements ControlValueAccessor, OnInit {
 
   constructor() {
     this.destroyRef.onDestroy(() => (this.isDestroyed = true));
-  }
 
-  ngOnInit(): void {
-    const defaultValue = this.defaultValue();
-    this.selectedItem.set(defaultValue ? defaultValue : null);
+    effect(() => {
+      const defaultValue = this.defaultValue();
+      this.selectedItem.set(defaultValue ? defaultValue : null);
+    });
   }
 
   // ---------- Public methods ----------
