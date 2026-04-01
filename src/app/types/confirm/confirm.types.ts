@@ -1,4 +1,4 @@
-import type { LucideIconData } from "lucide-angular";
+import type { LucideIcon } from "@lucide/angular";
 
 export type ConfirmType = "danger" | "success" | "warning" | "info";
 
@@ -10,6 +10,6 @@ export interface ConfirmDialogData {
   cancelText: string;
 }
 
-export interface ConfirmIcons extends Record<ConfirmType, LucideIconData> {
-  close: LucideIconData;
+export interface ConfirmIcons extends Record<ConfirmType, LucideIcon> {
+  close: LucideIcon;
 }

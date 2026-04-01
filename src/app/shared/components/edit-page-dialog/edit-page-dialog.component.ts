@@ -6,12 +6,12 @@ import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
 import { BookmarksFacade } from "@app/domains/bookmarks";
 import type { PagePayload } from "@app/types/context-menu";
 import type { Page } from "@app/types/pages";
+import { LucideX } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";
-import { LucideAngularModule, LucideX } from "lucide-angular";
 
 @Component({
   selector: "app-edit-page-dialog",
-  imports: [TranslatePipe, ButtonComponent, LucideAngularModule, ReactiveFormsModule, InputComponent],
+  imports: [TranslatePipe, ButtonComponent, ReactiveFormsModule, InputComponent],
   templateUrl: "./edit-page-dialog.component.html",
   styleUrl: "./edit-page-dialog.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,

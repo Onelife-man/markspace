@@ -11,7 +11,7 @@
         #menuItem
       >
         @if (item.icon) {
-          <lucide-angular [img]="item.icon" size="16"></lucide-angular>
+          <svg [lucideIcon]="item.icon" [size]="16"></svg>
         } @else {
           <span class="aspect-square w-4"></span>
         }

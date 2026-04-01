@@ -1,5 +1,5 @@
 import type { GroupChild } from "../groups";
-import type { LucideIconData } from "lucide-angular";
+import type { LucideIcon } from "@lucide/angular";
 
 export interface BookmarkPayload {
   id: string;
@@ -35,7 +35,7 @@ export interface ContextMenuPayloadMap {
   bookmark: BookmarkPayload;
 }
 export interface ContextMenuItem<T extends ContextMenuTarget> {
-  icon?: LucideIconData;
+  icon?: LucideIcon;
   key: string;
   action: (payload: ContextMenuPayloadMap[T]) => void;
 }

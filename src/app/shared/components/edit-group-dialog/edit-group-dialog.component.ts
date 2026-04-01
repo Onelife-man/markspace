@@ -5,12 +5,12 @@ import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
 import { FormBuilder, ReactiveFormsModule } from "@angular/forms";
 import { BookmarksFacade } from "@app/domains/bookmarks";
 import type { Group } from "@app/types/groups";
+import { LucideX } from "@lucide/angular";
 import { TranslatePipe, TranslateService } from "@ngx-translate/core";
-import { LucideAngularModule, LucideX } from "lucide-angular";
 
 @Component({
   selector: "app-edit-group-dialog",
-  imports: [TranslatePipe, ButtonComponent, LucideAngularModule, ReactiveFormsModule, InputComponent],
+  imports: [TranslatePipe, ButtonComponent, ReactiveFormsModule, InputComponent],
   templateUrl: "./edit-group-dialog.component.html",
   styleUrl: "./edit-group-dialog.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,

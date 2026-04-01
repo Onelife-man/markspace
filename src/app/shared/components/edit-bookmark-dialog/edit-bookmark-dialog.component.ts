@@ -7,12 +7,12 @@ import { BookmarksFacade } from "@app/domains/bookmarks";
 import type { Bookmark } from "@app/types/bookmarks";
 import type { BookmarkPayload } from "@app/types/context-menu";
 import { getTitleFromUrl, normalizeUrl } from "@app/utils";
+import { LucideX } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";
-import { LucideAngularModule, LucideX } from "lucide-angular";
 
 @Component({
   selector: "app-edit-bookmark-dialog",
-  imports: [LucideAngularModule, ReactiveFormsModule, TranslatePipe, ButtonComponent, InputComponent],
+  imports: [ReactiveFormsModule, TranslatePipe, ButtonComponent, InputComponent],
   templateUrl: "./edit-bookmark-dialog.component.html",
   styleUrl: "./edit-bookmark-dialog.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,

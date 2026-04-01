@@ -4,13 +4,20 @@ import { toObservable, toSignal } from "@angular/core/rxjs-interop";
 import { BookmarksFacade } from "@app/domains/bookmarks";
 import { ContextMenuDirective } from "@app/shared/directives";
 import { cn } from "@app/utils";
+import { LucideChevronDown, LucideEllipsisVertical, LucideFolderClosed } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";
-import { LucideAngularModule, FolderClosed, EllipsisVertical, ChevronDown } from "lucide-angular";
 import { switchMap } from "rxjs";
 
 @Component({
   selector: "app-group",
-  imports: [BookmarkComponent, LucideAngularModule, TranslatePipe, ContextMenuDirective],
+  imports: [
+    BookmarkComponent,
+    TranslatePipe,
+    ContextMenuDirective,
+    LucideChevronDown,
+    LucideFolderClosed,
+    LucideEllipsisVertical,
+  ],
   templateUrl: "./group.component.html",
   styleUrl: "./group.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -23,11 +30,6 @@ export class GroupComponent {
   public readonly isSubGroup = input<boolean>();
 
   private readonly bookmarksFacade = inject(BookmarksFacade);
-  public readonly icons = {
-    FolderClosed,
-    ChevronDown,
-    EllipsisVertical,
-  };
 
   public readonly isChildrenLoaded = signal(false);
 

@@ -5,12 +5,12 @@ import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
 import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
 import { BookmarksFacade } from "@app/domains/bookmarks";
 import type { PagePayload } from "@app/types/context-menu";
+import { LucideX } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";
-import { LucideAngularModule, LucideX } from "lucide-angular";
 
 @Component({
   selector: "app-rename-page-dialog",
-  imports: [TranslatePipe, ButtonComponent, LucideAngularModule, ReactiveFormsModule, InputComponent],
+  imports: [TranslatePipe, ButtonComponent, ReactiveFormsModule, InputComponent],
   templateUrl: "./rename-page-dialog.component.html",
   styleUrl: "./rename-page-dialog.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,

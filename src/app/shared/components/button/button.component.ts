@@ -10,7 +10,7 @@ import {
   type ButtonVariant,
 } from "@app/types/button";
 import { cn } from "@app/utils";
-import { LucideAngularModule, LucideLoaderCircle, type LucideIconData } from "lucide-angular";
+import { LucideDynamicIcon, LucideLoaderCircle, type LucideIcon } from "@lucide/angular";
 import {
   buttonDisabledBaseClasses,
   iconPosClasses,
@@ -47,7 +47,7 @@ import {
  */
 @Component({
   selector: "app-button",
-  imports: [LucideAngularModule, RouterLink, RouterLinkActive, NgTemplateOutlet],
+  imports: [RouterLink, RouterLinkActive, NgTemplateOutlet, LucideDynamicIcon],
   templateUrl: "./button.component.html",
   styleUrl: "./button.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -64,7 +64,7 @@ export class ButtonComponent {
   public readonly loading = input(false, { transform: booleanAttribute });
   public readonly label = input<string>();
   public readonly ariaLabel = input<string>();
-  public readonly icon = input<LucideIconData>();
+  public readonly icon = input<LucideIcon>();
   public readonly severity = input<ButtonSeverity>("primary");
   public readonly variant = input<ButtonVariant>("solid");
   public readonly size = input<ButtonSize>("medium");

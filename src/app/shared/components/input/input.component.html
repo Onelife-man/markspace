@@ -11,5 +11,5 @@
 />
 
 @if (icon(); as icon) {
-  <lucide-angular [class]="iconClass()" [img]="icon" [size]="iconSize()"></lucide-angular>
+  <svg [class]="iconClass()" [lucideIcon]="icon" [size]="iconSize()"></svg>
 }

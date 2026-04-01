@@ -11,12 +11,12 @@ import {
 import { ContextMenuService } from "@app/core/services/context-menu.service";
 import type { ContextMenuPayloadMap, ContextMenuSection, ContextMenuTarget } from "@app/types/context-menu";
 import { cn } from "@app/utils";
+import { LucideDynamicIcon } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";
-import { LucideAngularModule } from "lucide-angular";
 
 @Component({
   selector: "app-context-menu",
-  imports: [TranslatePipe, LucideAngularModule],
+  imports: [TranslatePipe, LucideDynamicIcon],
   templateUrl: "./context-menu.component.html",
   styleUrl: "./context-menu.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,

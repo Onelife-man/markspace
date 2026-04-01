@@ -16,16 +16,16 @@
       (click)="collapseGroup()"
     >
       <div class="flex items-center justify-start gap-x-1">
-        <lucide-icon
+        <svg
           class="transition-transform duration-200"
           [class.-rotate-90]="group.collapse"
-          [img]="icons.ChevronDown"
-          size="16"
-          strokeWidth="1"
-        ></lucide-icon>
+          [size]="16"
+          [strokeWidth]="1"
+          lucideChevronDown
+        ></svg>
 
         @if (group.isVisibleFolderIcon) {
-          <lucide-icon [img]="icons.FolderClosed" size="16" strokeWidth="1"></lucide-icon>
+          <svg [size]="16" [strokeWidth]="1" lucideFolderClosed></svg>
         }
 
         <h3 class="font-bold">{{ group.title }}</h3>
@@ -49,7 +49,7 @@
           }"
           [contextMenuTrigger]="'click'"
         >
-          <lucide-icon [img]="icons.EllipsisVertical" size="16" strokeWidth="1"></lucide-icon>
+          <svg [size]="16" [strokeWidth]="1" lucideEllipsisVertical></svg>
           <span class="sr-only">{{ "CONTEXT_MENU.GROUP.TRIGGER_BUTTON" | translate }}</span>
         </button>
       </div>

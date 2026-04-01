@@ -2,7 +2,7 @@
   class="border-primary-200 bg-primary-200 dark:border-primary-700 dark:bg-primary-700 flex items-center justify-between gap-2 border-b p-3 select-none"
 >
   <h2 class="flex items-center gap-2 font-bold" id="dialog-title">
-    <lucide-angular [class]="XClass()" [img]="icons[data.type]"></lucide-angular>
+    <svg [class]="XClass()" [lucideIcon]="icons[data.type]"></svg>
     {{ data.title }}
   </h2>
   <app-button

@@ -4,12 +4,12 @@ import { DIALOG_DATA, DialogRef } from "@angular/cdk/dialog";
 import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
 import { FormBuilder, ReactiveFormsModule } from "@angular/forms";
 import { BookmarksFacade } from "@app/domains/bookmarks";
+import { LucideX } from "@lucide/angular";
 import { TranslatePipe, TranslateService } from "@ngx-translate/core";
-import { LucideAngularModule, LucideX } from "lucide-angular";
 
 @Component({
   selector: "app-add-group-dialog",
-  imports: [TranslatePipe, ButtonComponent, LucideAngularModule, ReactiveFormsModule, InputComponent],
+  imports: [TranslatePipe, ButtonComponent, ReactiveFormsModule, InputComponent],
   templateUrl: "./add-group-dialog.component.html",
   styleUrl: "./add-group-dialog.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,

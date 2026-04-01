@@ -4,12 +4,12 @@ import { BookmarkDialogService } from "@app/core/services/bookmark-dialog.servic
 import { BookmarksFacade } from "@app/domains/bookmarks";
 import { ButtonComponent } from "@app/shared/components";
 import { ContextMenuDirective } from "@app/shared/directives";
+import { LucidePlus, LucideSettings } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";
-import { LucideAngularModule, LucidePlus, LucideSettings } from "lucide-angular";
 
 @Component({
   selector: "app-navigation",
-  imports: [LucideAngularModule, TranslatePipe, ButtonComponent, ContextMenuDirective],
+  imports: [TranslatePipe, ButtonComponent, ContextMenuDirective],
   templateUrl: "./navigation.component.html",
   styleUrl: "./navigation.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,

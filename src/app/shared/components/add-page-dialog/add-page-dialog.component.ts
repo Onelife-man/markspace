@@ -4,12 +4,12 @@ import { DialogRef } from "@angular/cdk/dialog";
 import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
 import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
 import { BookmarksFacade } from "@app/domains/bookmarks";
+import { LucideX } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";
-import { LucideAngularModule, LucideX } from "lucide-angular";
 
 @Component({
   selector: "app-add-page-dialog",
-  imports: [TranslatePipe, ButtonComponent, LucideAngularModule, ReactiveFormsModule, InputComponent],
+  imports: [TranslatePipe, ButtonComponent, ReactiveFormsModule, InputComponent],
   templateUrl: "./add-page-dialog.component.html",
   styleUrl: "./add-page-dialog.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,

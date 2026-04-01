@@ -3,7 +3,6 @@ import type { ConfirmationService } from "../confirmation.service";
 import type { BookmarksFacade } from "@app/domains/bookmarks";
 import type { ContextMenuSection, GroupPayload } from "@app/types/context-menu";
 import { clearClipboard, copyGroupToClipboard, getClipboard } from "@app/utils";
-import type { TranslateService } from "@ngx-translate/core";
 import {
   LucideClipboardPaste,
   LucideExternalLink,
@@ -13,7 +12,8 @@ import {
   LucidePlus,
   LucideScissors,
   LucideTrash2,
-} from "lucide-angular";
+} from "@lucide/angular";
+import type { TranslateService } from "@ngx-translate/core";
 import { firstValueFrom } from "rxjs";
 
 interface Dependencies {

@@ -5,12 +5,12 @@ import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
 import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
 import { BookmarksFacade } from "@app/domains/bookmarks";
 import { getTitleFromUrl, normalizeUrl } from "@app/utils";
+import { LucideX } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";
-import { LucideAngularModule, LucideX } from "lucide-angular";
 
 @Component({
   selector: "app-add-bookmark-dialog",
-  imports: [TranslatePipe, ButtonComponent, LucideAngularModule, ReactiveFormsModule, InputComponent],
+  imports: [TranslatePipe, ButtonComponent, ReactiveFormsModule, InputComponent],
   templateUrl: "./add-bookmark-dialog.component.html",
   styleUrl: "./add-bookmark-dialog.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,

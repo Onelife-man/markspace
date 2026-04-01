@@ -10,7 +10,7 @@
               [routerLinkActive]="'text-primary-100 before:visible'"
               [routerLinkActiveOptions]="{ exact: true }"
             >
-              <lucide-angular class="list__icon" [img]="item.icon" size="24" strokeWidth="2"></lucide-angular>
+              <svg [lucideIcon]="item.icon" [size]="24" [strokeWidth]="2"></svg>
               <span>{{ item.label | translate }}</span>
             </a>
           </li>

@@ -21,13 +21,13 @@ import {
   booleanAttribute,
 } from "@angular/core";
 import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from "@angular/forms";
+import { LucideChevronDown, LucideSearch, LucideDynamicIcon } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";
-import { LucideAngularModule, ChevronDown, Search } from "lucide-angular";
 import { NgClickOutsideDirective } from "ng-click-outside2";
 
 @Component({
   selector: "app-select",
-  imports: [NgClickOutsideDirective, LucideAngularModule, NgTemplateOutlet, TranslatePipe, NgClass],
+  imports: [NgClickOutsideDirective, NgTemplateOutlet, TranslatePipe, NgClass, LucideDynamicIcon],
   templateUrl: "./select.component.html",
   styleUrl: "./select.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -45,8 +45,8 @@ export class SelectComponent<T> implements ControlValueAccessor, OnInit {
   private readonly injector = inject(Injector);
 
   public readonly icons = {
-    ChevronDown,
-    Search,
+    chevronDown: LucideChevronDown,
+    search: LucideSearch,
   };
 
   public readonly options = input<T[]>([]);

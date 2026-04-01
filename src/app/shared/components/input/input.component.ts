@@ -14,7 +14,7 @@ import { NG_VALUE_ACCESSOR, ReactiveFormsModule, type ControlValueAccessor } fro
 import { formIconSizeClass, formIconSizeMap, formSizeClasses, paddingLeftClasses } from "@app/constants";
 import type { InputAutocomplete, InputSize, InputType } from "@app/types/forms";
 import { cn } from "@app/utils";
-import { LucideAngularModule, type LucideIconData } from "lucide-angular";
+import { type LucideIcon, LucideDynamicIcon } from "@lucide/angular";
 
 /**
  * @class InputComponent
@@ -35,7 +35,7 @@ import { LucideAngularModule, type LucideIconData } from "lucide-angular";
  */
 @Component({
   selector: "app-input",
-  imports: [ReactiveFormsModule, LucideAngularModule],
+  imports: [ReactiveFormsModule, LucideDynamicIcon],
   templateUrl: "./input.component.html",
   styleUrl: "./input.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -57,7 +57,7 @@ export class InputComponent implements ControlValueAccessor {
   public readonly id = input<string>("");
   public readonly type = input<InputType>("text");
   public readonly placeholder = input<string>("");
-  public readonly icon = input<LucideIconData>();
+  public readonly icon = input<LucideIcon>();
   public readonly disabled = input(false);
   public readonly readonly = input(false);
   public readonly autocomplete = input<InputAutocomplete>("off");

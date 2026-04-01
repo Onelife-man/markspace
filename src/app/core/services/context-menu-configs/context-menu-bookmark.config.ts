@@ -3,8 +3,8 @@ import type { ConfirmationService } from "../confirmation.service";
 import type { BookmarksFacade } from "@app/domains/bookmarks";
 import type { BookmarkPayload, ContextMenuSection } from "@app/types/context-menu";
 import { copyBookmarkToClipboard } from "@app/utils";
+import { LucideCopy, LucideExternalLink, LucidePen, LucideScissors, LucideTrash2 } from "@lucide/angular";
 import type { TranslateService } from "@ngx-translate/core";
-import { LucideCopy, LucideExternalLink, LucidePen, LucideScissors, LucideTrash2 } from "lucide-angular";
 
 interface Dependencies {
   facade: BookmarksFacade;

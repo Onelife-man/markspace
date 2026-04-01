@@ -3,11 +3,11 @@ import { DIALOG_DATA, DialogRef } from "@angular/cdk/dialog";
 import { ChangeDetectionStrategy, Component, computed, inject } from "@angular/core";
 import { severityMap, XVariantClass } from "@app/constants";
 import type { ConfirmDialogData, ConfirmIcons } from "@app/types/confirm";
-import { InfoIcon, LucideAngularModule, LucideX, OctagonAlert, TriangleAlert } from "lucide-angular";
+import { LucideInfo, LucideOctagonAlert, LucideTriangleAlert, LucideX, LucideDynamicIcon } from "@lucide/angular";
 
 @Component({
   selector: "app-confirm-dialog",
-  imports: [LucideAngularModule, ButtonComponent],
+  imports: [ButtonComponent, LucideDynamicIcon],
   templateUrl: "./confirm-dialog.component.html",
   styleUrl: "./confirm-dialog.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -25,10 +25,10 @@ export class ConfirmDialogComponent {
 
   protected readonly icons: ConfirmIcons = {
     close: LucideX,
-    warning: TriangleAlert,
-    danger: OctagonAlert,
-    success: InfoIcon,
-    info: InfoIcon,
+    warning: LucideTriangleAlert,
+    danger: LucideOctagonAlert,
+    success: LucideInfo,
+    info: LucideInfo,
   };
 
   protected readonly XClass = computed(() => XVariantClass[this.data.type]);

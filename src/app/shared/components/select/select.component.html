@@ -23,7 +23,7 @@
       } @else {
         <span class="text-primary-500 dark:text-primary-500">{{ "COMMON.SELECT.PLACEHOLDER.SELECT" | translate }}</span>
       }
-      <lucide-icon [img]="icons.ChevronDown" [size]="16" [strokeWidth]="1"></lucide-icon>
+      <svg [lucideIcon]="icons.chevronDown" [size]="16" [strokeWidth]="1"></svg>
     </button>
   } @else {
     <ng-container
@@ -61,12 +61,12 @@
               (keydown)="onKeyDown($event)"
               #filterInput
             />
-            <lucide-icon
+            <svg
               class="absolute top-1/2 right-1 -translate-y-1/2"
-              [img]="icons.Search"
+              [lucideIcon]="icons.search"
               [size]="16"
               [strokeWidth]="1"
-            ></lucide-icon>
+            ></svg>
           </div>
         } @else {
           <ng-container

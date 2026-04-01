@@ -4,13 +4,13 @@ import { toObservable, toSignal } from "@angular/core/rxjs-interop";
 import { BookmarksFacade } from "@app/domains/bookmarks";
 import { ButtonComponent } from "@app/shared/components";
 import { ContextMenuDirective } from "@app/shared/directives";
+import { LucidePlus } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";
-import { LucideAngularModule, LucidePlus } from "lucide-angular";
 import { switchMap } from "rxjs";
 
 @Component({
   selector: "app-column",
-  imports: [GroupComponent, ButtonComponent, LucideAngularModule, TranslatePipe, ContextMenuDirective],
+  imports: [GroupComponent, ButtonComponent, TranslatePipe, ContextMenuDirective],
   templateUrl: "./column.component.html",
   styleUrl: "./column.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
