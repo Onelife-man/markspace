@@ -48,7 +48,10 @@
     },
     "PAGES": {
       "TITLE": "Pages Settings",
-      "LABEL": "Pages"
+      "COLUMNS_COUNT": {
+        "LABEL": "Number of columns",
+        "DESCRIPTION": "The number of columns that will be created on a new page"
+      }
     },
     "GROUPS": {
       "TITLE": "Groups Settings",

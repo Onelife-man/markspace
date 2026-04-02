@@ -26,7 +26,6 @@ export interface GlobalSettings {
   colorPalette: ColorPalette;
   language: Language;
   // pagesListDisplay: PagesListDisplay;
-  columnsCount: number;
   // fontFamily: string;
   // fontSize: number;
   pages: PageSettings;

@@ -23,7 +23,7 @@ export class PagesEffects {
           globalSettings: this.storageService.getGlobalSettings(),
         }).pipe(
           concatMap(({ page, globalSettings }) => {
-            const columnRequests = Array.from({ length: globalSettings.columnsCount }, () =>
+            const columnRequests = Array.from({ length: globalSettings.pages.columnsCount }, () =>
               from(this.bookmarksApiService.addColumn({ parentId: page.id })),
             );
             return forkJoin(columnRequests).pipe(

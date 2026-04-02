@@ -14,6 +14,10 @@ export const settingsRoutes: Route[] = [
         loadComponent: () => import("./components/").then(c => c.AppearanceSettingsComponent),
       },
       {
+        path: "pages",
+        loadComponent: () => import("./components/").then(c => c.PagesSettingsComponent),
+      },
+      {
         path: "groups",
         loadComponent: () => import("./components/").then(c => c.GroupsSettingsComponent),
       },

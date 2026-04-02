@@ -1,0 +1,18 @@
+@if (pageSettings(); as pageSettings) {
+  <section class="flex flex-col gap-4">
+    <h1 class="text-2xl">{{ "SETTINGS.PAGES.TITLE" | translate }}</h1>
+
+    <article>
+      <div class="flex items-center gap-2">
+        <span class="">{{ "SETTINGS.PAGES.COLUMNS_COUNT.LABEL" | translate }}</span>
+        <app-input
+          type="number"
+          [min]="1"
+          [value]="pageSettings.columnsCount.toString()"
+          (valueChange)="changeColumnsCount($event)"
+        ></app-input>
+      </div>
+      <p class="text-primary-500 text-sm">{{ "SETTINGS.PAGES.COLUMNS_COUNT.DESCRIPTION" | translate }}</p>
+    </article>
+  </section>
+}
