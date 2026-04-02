@@ -1,4 +1,9 @@
 <input
+  [attr.max]="max()"
+  [attr.maxlength]="maxLength()"
+  [attr.min]="min()"
+  [attr.minlength]="minLength()"
+  [attr.step]="step()"
   [autocomplete]="autocomplete()"
   [class]="inputClass()"
   [disabled]="isDisabled()"

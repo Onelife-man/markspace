@@ -23,8 +23,13 @@ import { type LucideIcon, LucideDynamicIcon } from "@lucide/angular";
  * @property {string} `value` - The value of the input.
  * @property {string} `id` - The id of the input.
  * @property {InputType} `type` - The type of the input.
+ * @property {number} `min` - The min of the input.
+ * @property {number} `max` - The max of the input.
+ * @property {number} `step` - The step of the input.
+ * @property {number} `minLength` - The minLength of the input.
+ * @property {number} `maxLength` - The maxLength of the input.
  * @property {string} `placeholder` - The placeholder of the input.
- * @property {LucideIconData} `icon` - The icon of the input.
+ * @property {LucideIcon} `icon` - The icon of the input.
  * @property {boolean} `disabled` - Whether the input is disabled.
  * @property {boolean} `readonly` - Whether the input is readonly.
  * @property {InputAutocomplete} `autocomplete` - The autocomplete of the input.
@@ -56,6 +61,11 @@ export class InputComponent implements ControlValueAccessor {
   public readonly value = model<string>("");
   public readonly id = input<string>("");
   public readonly type = input<InputType>("text");
+  public readonly min = input<number>();
+  public readonly max = input<number>();
+  public readonly step = input<number>();
+  public readonly minLength = input<number>();
+  public readonly maxLength = input<number>();
   public readonly placeholder = input<string>("");
   public readonly icon = input<LucideIcon>();
   public readonly disabled = input(false);
