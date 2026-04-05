@@ -12,7 +12,8 @@
         "FILTER": "Search..."
       },
       "ARIA_LABEL": {
-        "FILTER": "Filter options"
+        "FILTER": "Filter options",
+        "CLOSE": "Close dropdown"
       },
       "NO_RESULT": "No results found"
     }

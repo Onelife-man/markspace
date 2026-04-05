@@ -1,8 +1,15 @@
-<div
-  class="relative p-0.5"
-  [class]="isDisabled() ? 'pointer-events-none opacity-60' : ''"
-  (clickOutside)="closeDropdown()"
->
+@if (isOpen()) {
+  <button
+    class="absolute top-0 right-0 bottom-0 left-0 z-10 bg-transparent"
+    type="button"
+    [attr.aria-label]="'COMMON.SELECT.ARIA_LABEL.CLOSE' | translate"
+    (click)="closeDropdown()"
+  >
+    <span class="sr-only">{{ "COMMON.SELECT.ARIA_LABEL.CLOSE" | translate }}</span>
+  </button>
+}
+
+<div [class]="containerClass()">
   <!-- Trigger -->
   @if (!triggerTemplate) {
     <button
@@ -15,7 +22,6 @@
       [attr.aria-expanded]="isOpen()"
       [disabled]="isDisabled()"
       (click)="toggleDropdown()"
-      (keydown)="onKeyDown($event)"
       #trigger
     >
       @if (selectedItem(); as selectedItem) {
@@ -33,7 +39,6 @@
           selectedItem: selectedItem(),
           isOpen: isOpen(),
           toggle: toggleDropdown.bind(this),
-          onKeyDown: onKeyDown.bind(this),
         }
       "
     ></ng-container>
@@ -42,7 +47,7 @@
   <!-- Dropdown panel -->
   @if (isOpen()) {
     <div
-      class="border-primary-500 bg-primary-300 text-primary-700 dark:border-primary-500 dark:bg-primary-700 dark:text-primary-300 absolute top-full right-0 left-0 z-10 m-0.5 max-h-60 min-w-max rounded-sm border border-solid transition-colors"
+      class="border-primary-500 bg-primary-300 text-primary-700 dark:border-primary-500 dark:bg-primary-700 dark:text-primary-300 absolute top-full right-0 left-0 z-20 m-0.5 max-h-60 min-w-max overflow-hidden rounded-sm border border-solid transition-colors"
       role="listbox"
       [attr.aria-multiselectable]="false"
       [id]="dropdownId"
@@ -57,8 +62,7 @@
               [attr.aria-label]="'COMMON.SELECT.ARIA_LABEL.FILTER' | translate"
               [placeholder]="'COMMON.SELECT.PLACEHOLDER.FILTER' | translate"
               [value]="filterText()"
-              (input)="onFilterInput($event.target.value)"
-              (keydown)="onKeyDown($event)"
+              (input)="onFilterInput(filterInput.value)"
               #filterInput
             />
             <svg
@@ -75,7 +79,6 @@
               context: {
                 filterText: filterText(),
                 onFilterInput: onFilterInput.bind(this),
-                onKeyDown: onKeyDown.bind(this),
                 filterPlaceholder: 'COMMON.SELECT.PLACEHOLDER.FILTER' | translate,
               }
             "
@@ -88,16 +91,13 @@
         @for (option of filteredOptions(); track getOptionValue(option)) {
           <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events -->
           <li
-            class="hover:bg-primary-400 dark:hover:bg-primary-600 cursor-pointer bg-transparent px-1 py-0.5 transition-colors select-none"
             role="option"
             [attr.aria-selected]="isSelected(option)"
             [attr.id]="getOptionId($index)"
             [attr.tabindex]="$index === highlightedIndex() ? 0 : -1"
-            [ngClass]="{
-              'bg-primary-400 dark:bg-primary-600': highlightedIndex() === $index,
-              'bg-primary-500 text-primary-100 dark:bg-primary-500 font-bold': isSelected(option),
-            }"
+            [class]="optionClass({ index: $index, option })"
             (click)="selectOption(option)"
+            (pointermove)="onPointerMove({ itemIdx: $index })"
           >
             @if (!optionTemplate) {
               {{ getOptionLabel(option) }}
