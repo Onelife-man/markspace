@@ -25,6 +25,18 @@ import { cn } from "@app/utils";
 import { LucideChevronDown, LucideSearch, LucideDynamicIcon } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";
 
+/**
+ * @class SelectComponent
+ * @selector app-select
+ * @description A custom select component.
+ * @property {T[]} `options` - The options of the select.
+ * @property {T} `defaultValue` - The default value of the select.
+ * @property {string} `optionLabelKey` - The key of the label of the option.
+ * @property {string} `optionValueKey` - The key of the value of the option.
+ * @property {boolean} `disabled` - Whether the select is disabled.
+ * @property {boolean} `filter` - Whether the select is filtered.
+ * @property {EventEmitter<T>} `selectionChange` - Emitted when the select is changed.
+ */
 @Component({
   selector: "app-select",
   imports: [NgTemplateOutlet, TranslatePipe, LucideDynamicIcon, TranslatePipe],
@@ -42,19 +54,6 @@ import { TranslatePipe } from "@ngx-translate/core";
     "(keydown)": "onKeyDown($event)",
   },
 })
-
-/**
- * @class SelectComponent
- * @selector app-select
- * @description A custom select component.
- * @property {T[]} `options` - The options of the select.
- * @property {T} `defaultValue` - The default value of the select.
- * @property {string} `optionLabelKey` - The key of the label of the option.
- * @property {string} `optionValueKey` - The key of the value of the option.
- * @property {boolean} `disabled` - Whether the select is disabled.
- * @property {boolean} `filter` - Whether the select is filtered.
- * @property {EventEmitter<T>} `selectionChange` - Emitted when the select is changed.
- */
 export class SelectComponent<T> implements ControlValueAccessor {
   // ==================== Static ===================================================
   // ==================== Dependencies =============================================
