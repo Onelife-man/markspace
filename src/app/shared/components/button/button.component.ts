@@ -2,6 +2,16 @@ import { NgTemplateOutlet } from "@angular/common";
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, input, output } from "@angular/core";
 import { RouterLink, RouterLinkActive } from "@angular/router";
 import {
+  buttonDisabledBaseClasses,
+  iconPosClasses,
+  iconSizeMap,
+  linkDisabledBaseClasses,
+  routerLinkActiveClasses,
+  sizeClasses,
+  sizeClassesIconOnly,
+  variantClasses,
+} from "@app/constants";
+import {
   type ButtonTarget,
   type ButtonIconPosition,
   type ButtonSeverity,
@@ -11,16 +21,6 @@ import {
 } from "@app/types/button";
 import { cn } from "@app/utils";
 import { LucideDynamicIcon, LucideLoaderCircle, type LucideIcon } from "@lucide/angular";
-import {
-  buttonDisabledBaseClasses,
-  iconPosClasses,
-  iconSizeMap,
-  linkDisabledBaseClasses,
-  routerLinkActiveClasses,
-  sizeClasses,
-  sizeClassesIconOnly,
-  variantClasses,
-} from "src/app/constants";
 
 /**
  * @class ButtonComponent

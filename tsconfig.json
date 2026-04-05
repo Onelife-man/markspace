@@ -20,6 +20,7 @@
       "@app/db": ["./src/app/db/index.ts"],
       "@app/domains/*": ["./src/app/domains/*"],
       "@app/features/*": ["./src/app/features/*"],
+      "@app/migrations": ["./src/app/migrations/index.ts"],
       "@app/shared/*": ["./src/app/shared/*"],
       "@app/types/*": ["./src/app/types/*"],
       "@app/utils": ["./src/app/utils/index.ts"]

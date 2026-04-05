@@ -1,8 +1,8 @@
 import { computed, Injectable, signal } from "@angular/core";
+import { DEFAULT_CACHE_DURATION, DEFAULT_FALLBACK_ICON, MULTI_TENANT_HOSTS } from "@app/constants";
 import { db } from "@app/db";
 import type { FaviconCacheEntry, FaviconOptions } from "@app/types/favicon";
 import { catchError, from, of } from "rxjs";
-import { DEFAULT_CACHE_DURATION, DEFAULT_FALLBACK_ICON, MULTI_TENANT_HOSTS } from "src/app/constants";
 
 @Injectable({
   providedIn: "root",
