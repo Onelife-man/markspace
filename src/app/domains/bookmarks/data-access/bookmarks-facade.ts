@@ -1,6 +1,7 @@
 import { BookmarksDomainActions } from "./+state/bookmarks-domain.actions";
 import { BookmarksActions } from "./+state/bookmarks/bookmarks.actions";
 import { fromBookmarks } from "./+state/bookmarks/bookmarks.reducer";
+import { ColumnsActions } from "./+state/columns/columns.actions";
 import { fromColumns } from "./+state/columns/columns.reducer";
 import { GroupsActions } from "./+state/groups/groups.actions";
 import { fromGroups } from "./+state/groups/groups.reducer";
@@ -81,6 +82,11 @@ export class BookmarksFacade {
 
   public deleteGroup(payload: { id: string }) {
     this.store.dispatch(GroupsActions.deleteGroup(payload));
+  }
+
+  // ---------- COLUMNS ----------
+  public moveColumn(payload: { columnId: string; parentId: string; fromIndex?: number; toIndex?: number }) {
+    this.store.dispatch(ColumnsActions.moveColumn(payload));
   }
 
   // ---------- PAGES ----------

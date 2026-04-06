@@ -1,3 +1,4 @@
+import { ColumnsActions } from "../columns/columns.actions";
 import { PagesActions } from "./pages.actions";
 import type { Page } from "@app/types/pages";
 import { type EntityState, type EntityAdapter, createEntityAdapter } from "@ngrx/entity";
@@ -24,6 +25,16 @@ export const reducer = createReducer(
   on(PagesActions.loadPagesSuccess, (state, action) =>
     adapter.setAll(action.pages, { ...state, loading: false, loaded: true, error: null }),
   ),
+
+  on(ColumnsActions.moveColumnSuccess, (state, action) => {
+    const { columnId, parentId, fromIndex, toIndex } = action;
+    const page = state.entities[parentId];
+    if (!page || fromIndex === undefined || toIndex === undefined) return state;
+    const ids = [...page.columnsIds];
+    ids.splice(fromIndex, 1);
+    ids.splice(toIndex, 0, columnId);
+    return adapter.updateOne({ id: parentId, changes: { columnsIds: ids } }, state);
+  }),
 
   on(PagesActions.addPage, state => ({ ...state, loading: true, error: null })),
   on(PagesActions.addPageSuccess, (state, { page }) => adapter.addOne(page, { ...state, loading: false })),

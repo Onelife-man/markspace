@@ -9,9 +9,17 @@
       title: page.title,
     }"
   >
-    <div class="grid gap-2" [style]="{ 'grid-template-columns': `repeat(${page.columnsIds.length}, minmax(0, 1fr))` }">
+    <div
+      class="grid gap-2"
+      [cdkDropListEnterPredicate]="columnEnterPredicate"
+      [style]="{ 'grid-template-columns': `repeat(${page.columnsIds.length}, minmax(0, 1fr))` }"
+      (cdkDropListDropped)="onColumnDropped($event)"
+      cdkDropList
+      cdkDropListGroup
+      cdkDropListOrientation="horizontal"
+    >
       @for (id of page.columnsIds; track id) {
-        <app-column [columnId]="id"></app-column>
+        <app-column [cdkDragData]="{ type: 'column', id, pageId: page.id }" [columnId]="id" cdkDrag></app-column>
       }
     </div>
   </div>

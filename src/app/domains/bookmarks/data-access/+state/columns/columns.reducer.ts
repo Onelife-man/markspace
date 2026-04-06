@@ -82,6 +82,21 @@ export const reducer = createReducer(
     adapter.setAll(action.columns, { ...state, loading: false, loaded: true, error: null }),
   ),
 
+  on(ColumnsActions.moveColumn, state => ({ ...state, loading: true, error: null })),
+  on(ColumnsActions.moveColumnSuccess, (state, action) => {
+    const { parentId, fromIndex, toIndex } = action;
+    if (toIndex === undefined || fromIndex === undefined || toIndex === undefined) return state;
+    const pageColumns = Object.values(state.entities)
+      .filter((c): c is Column => !!c && c.parentId === parentId)
+      .sort((a, b) => (a?.index ?? 0) - (b?.index ?? 0));
+    const reordered = [...pageColumns];
+    const [moved] = reordered.splice(fromIndex, 1);
+    reordered.splice(toIndex, 0, moved);
+    const updates: Update<Column>[] = reordered.map((col, index) => ({ id: col.id, changes: { index } }));
+    return adapter.updateMany(updates, { ...state, loading: false });
+  }),
+  on(ColumnsActions.moveColumnFailure, (state, { error }) => ({ ...state, loading: false, error })),
+
   on(PagesActions.addPageSuccess, (state, { columns }) => adapter.addMany(columns, state)),
 
   on(PagesActions.duplicatePageSuccess, (state, { columns }) => adapter.addMany(columns, state)),

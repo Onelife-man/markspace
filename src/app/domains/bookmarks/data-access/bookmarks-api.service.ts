@@ -65,6 +65,13 @@ export class BookmarksApiService {
     return await browser.bookmarks.create({ title: `column-${Date.now()}`, parentId: payload.parentId });
   }
 
+  public async moveColumn(payload: { columnId: string; parentId: string; fromIndex?: number; toIndex?: number }) {
+    const { columnId, parentId, fromIndex, toIndex } = payload;
+    const adjustedIndex =
+      fromIndex !== undefined && toIndex !== undefined && toIndex > fromIndex ? toIndex + 1 : toIndex;
+    await browser.bookmarks.move(columnId, { parentId, index: adjustedIndex });
+  }
+
   // ----------PAGES----------
   public async addPage(payload: { title: string }) {
     const root = await this.getAppRoot();

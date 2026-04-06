@@ -2,6 +2,7 @@
 @import "./app/styles/_scroll.css";
 @import "@angular/cdk/overlay-prebuilt.css";
 @import "tailwindcss";
-@import "./app//styles/_themes.css";
+@import "./app/styles/_themes.css";
+@import "./app/styles/_drag-drop.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
