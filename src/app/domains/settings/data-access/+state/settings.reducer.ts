@@ -21,7 +21,15 @@ export const initialState: SettingsState = {
 
 export const reducer = createReducer(
   initialState,
-  on(SettingsActions.loadSettings, state => ({ ...state, loading: true, error: null })),
+  on(
+    SettingsActions.loadSettings,
+    SettingsActions.changeLanguage,
+    SettingsActions.changeTheme,
+    SettingsActions.changeColorPalette,
+    SettingsActions.changeGroupeSettings,
+    state => ({ ...state, loading: true, error: null }),
+  ),
+
   on(SettingsActions.loadSettingsSuccess, (state, action) => ({
     ...state,
     settings: action.settings,
@@ -29,47 +37,42 @@ export const reducer = createReducer(
     loaded: true,
     error: null,
   })),
-  on(SettingsActions.loadSettingsFailure, (state, action) => ({
-    ...state,
-    loading: false,
-    loaded: false,
-    error: action.error,
-  })),
 
-  on(SettingsActions.changeLanguage, state => ({
-    ...state,
-    loading: true,
-    error: null,
-  })),
   on(SettingsActions.changeLanguageSuccess, (state, action) => ({
     ...state,
     settings: { ...state.settings, language: action.language },
     loading: false,
     error: null,
   })),
-  on(SettingsActions.changeLanguageFailure, (state, action) => ({ ...state, loading: false, error: action.error })),
 
-  on(SettingsActions.changeTheme, state => ({
-    ...state,
-    loading: true,
-    error: null,
-  })),
   on(SettingsActions.changeThemeSuccess, (state, action) => ({
     ...state,
     settings: { ...state.settings, theme: action.theme },
     loading: false,
     error: null,
   })),
-  on(SettingsActions.changeThemeFailure, (state, action) => ({ ...state, loading: false, error: action.error })),
 
-  on(SettingsActions.changeColorPalette, state => ({ ...state, loading: true, error: null })),
   on(SettingsActions.changeColorPaletteSuccess, (state, action) => ({
     ...state,
     settings: { ...state.settings, colorPalette: action.colorPalette },
     loading: false,
     error: null,
   })),
-  on(SettingsActions.changeColorPaletteFailure, (state, action) => ({ ...state, loading: false, error: action.error })),
+
+  on(SettingsActions.changeGroupeSettingsSuccess, (state, { groupSettings }) => ({
+    ...state,
+    loading: true,
+    settings: { ...state.settings, groups: groupSettings },
+  })),
+
+  on(
+    SettingsActions.loadSettingsFailure,
+    SettingsActions.changeLanguageFailure,
+    SettingsActions.changeThemeFailure,
+    SettingsActions.changeColorPaletteFailure,
+    SettingsActions.changeGroupeSettingsFailure,
+    (state, action) => ({ ...state, loading: false, loaded: false, error: action.error }),
+  ),
 );
 
 export const settingsFeature = createFeature({

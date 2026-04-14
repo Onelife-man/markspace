@@ -1,6 +1,7 @@
 import { fromSettings } from "./+state";
 import { SettingsActions } from "./+state";
 import { inject, Injectable } from "@angular/core";
+import type { GroupSettings } from "@app/types/groups";
 import type { ColorPalette, Language, Theme } from "@app/types/settings";
 import { Store } from "@ngrx/store";
 
@@ -41,5 +42,9 @@ export class SettingsFacadeService {
 
   public changeColorPalette(payload: { colorPalette: ColorPalette }): void {
     this.store.dispatch(SettingsActions.changeColorPalette({ colorPalette: payload.colorPalette }));
+  }
+
+  public changeGroupSettings(payload: { groupSettings: GroupSettings }): void {
+    this.store.dispatch(SettingsActions.changeGroupeSettings(payload));
   }
 }

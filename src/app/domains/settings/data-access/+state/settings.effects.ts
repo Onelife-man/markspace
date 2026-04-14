@@ -64,4 +64,18 @@ export class SettingsEffects {
       }),
     ),
   );
+
+  changeGroupSettings$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(SettingsActions.changeGroupeSettings),
+      switchMap(async ({ groupSettings }) => {
+        try {
+          this.storageService.updateGlobalSettings({ settings: { groups: groupSettings } });
+          return SettingsActions.changeGroupeSettingsSuccess({ groupSettings });
+        } catch (error) {
+          return SettingsActions.changeGroupeSettingsFailure({ error: (error as Error).message });
+        }
+      }),
+    ),
+  );
 }
