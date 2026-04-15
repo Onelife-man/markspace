@@ -1,7 +1,7 @@
 import { ColumnsActions } from "../columns/columns.actions";
 import { PagesActions } from "./pages.actions";
 import type { Page } from "@app/types/pages";
-import { type EntityState, type EntityAdapter, createEntityAdapter } from "@ngrx/entity";
+import { type EntityState, type EntityAdapter, createEntityAdapter, type Update } from "@ngrx/entity";
 import { createFeature, createReducer, on } from "@ngrx/store";
 
 export const pagesFeatureKey = "pages";
@@ -27,13 +27,14 @@ export const reducer = createReducer(
   ),
 
   on(ColumnsActions.moveColumnSuccess, (state, action) => {
-    const { columnId, parentId, fromIndex, toIndex } = action;
+    const { parentId, parentChildren } = action;
     const page = state.entities[parentId];
-    if (!page || fromIndex === undefined || toIndex === undefined) return state;
-    const ids = [...page.columnsIds];
-    ids.splice(fromIndex, 1);
-    ids.splice(toIndex, 0, columnId);
-    return adapter.updateOne({ id: parentId, changes: { columnsIds: ids } }, state);
+    if (!page) {
+      return state;
+    }
+
+    const columnsIds = parentChildren.map(c => c.id);
+    return adapter.updateOne({ id: parentId, changes: { columnsIds } }, state);
   }),
 
   on(PagesActions.addPage, state => ({ ...state, loading: true, error: null })),
@@ -47,6 +48,21 @@ export const reducer = createReducer(
   on(PagesActions.updatePage, state => ({ ...state, loading: true, error: null })),
   on(PagesActions.updatePageSuccess, (state, { page }) => adapter.updateOne(page, { ...state, loading: false })),
   on(PagesActions.updatePageFailure, (state, { error }) => ({ ...state, loading: false, error })),
+
+  on(PagesActions.movePage, state => ({ ...state, loading: true, error: null })),
+  on(PagesActions.movePageSuccess, (state, action) => {
+    const { parentChildren } = action;
+    const update: Update<Page>[] = [];
+
+    for (const page of parentChildren) {
+      if (state.entities[page.id]) {
+        update.push({ id: page.id, changes: { index: page.index } });
+      }
+    }
+
+    return adapter.updateMany(update, { ...state, loading: false });
+  }),
+  on(PagesActions.movePageFailure, (state, { error }) => ({ ...state, loading: false, error })),
 
   on(PagesActions.deletePage, state => ({ ...state, loading: true, error: null })),
   on(PagesActions.deletePageSuccess, (state, { id }) => adapter.removeOne(id, { ...state, loading: false })),

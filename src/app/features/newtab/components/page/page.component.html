@@ -2,6 +2,7 @@
   <div
     class="h-full px-4 py-0"
     [appContextMenu]="'page'"
+    [attr.data-page-id]="page.id"
     [contextMenuPayload]="{
       id: page.id,
       parentId: page.parentId,
@@ -11,15 +12,12 @@
   >
     <div
       class="grid gap-2"
-      [cdkDropListEnterPredicate]="columnEnterPredicate"
+      [appSortable]="columnSortableOptions"
       [style]="{ 'grid-template-columns': `repeat(${page.columnsIds.length}, minmax(0, 1fr))` }"
-      (cdkDropListDropped)="onColumnDropped($event)"
-      cdkDropList
-      cdkDropListGroup
-      cdkDropListOrientation="horizontal"
+      (sortEnd)="onColumnSorted($event)"
     >
-      @for (id of page.columnsIds; track id) {
-        <app-column [cdkDragData]="{ type: 'column', id, pageId: page.id }" [columnId]="id" cdkDrag></app-column>
+      @for (columnId of page.columnsIds; track columnId) {
+        <app-column [attr.data-id]="columnId" [attr.data-type]="'column'" [columnId]="columnId"></app-column>
       }
     </div>
   </div>

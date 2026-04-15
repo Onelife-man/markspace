@@ -1,14 +1,36 @@
 @if (column(); as column) {
-  <div class="flex flex-col gap-2" role="tree">
-    @for (groupId of column.groupsIds; track groupId) {
-      <app-group [groupId]="groupId"></app-group>
-    }
+  <div class="flex flex-col" role="tree">
+    <div
+      class="column-drag-handle group/handle flex cursor-grab items-center justify-center rounded py-0.5 opacity-0 transition-opacity hover:opacity-100"
+    >
+      <svg
+        class="text-primary-400 group-hover/handle:text-primary-600 dark:group-hover/handle:text-primary-300 transition-colors"
+        [size]="16"
+        [strokeWidth]="1.5"
+        lucideGripVertical
+      ></svg>
+    </div>
 
-    <div class="h-30 opacity-0 transition-opacity hover:opacity-100">
+    <div
+      class="flex min-h-8 flex-1 flex-col gap-2"
+      [appSortable]="groupsSortableOptions"
+      (sortEnd)="onGroupSorted($event)"
+    >
+      @for (groupId of column.groupsIds; track groupId) {
+        <app-group [attr.data-id]="groupId" [attr.data-type]="'group'" [groupId]="groupId"></app-group>
+      }
+    </div>
+
+    <div class="h-30 py-2 opacity-0 transition-opacity hover:opacity-100">
       <app-button
         [appContextMenu]="'column'"
         [ariaLabel]="'CONTEXT_MENU.COLUMN.TRIGGER_BUTTON' | translate"
-        [contextMenuPayload]="{ id: column.id }"
+        [contextMenuPayload]="{
+          id: column.id,
+          parentId: column.parentId,
+          index: column.index,
+          groupsIds: column.groupsIds,
+        }"
         [contextMenuTrigger]="'click'"
         [icon]="icons.plus"
         [severity]="'primary'"

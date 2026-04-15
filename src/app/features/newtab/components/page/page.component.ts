@@ -1,17 +1,16 @@
 import { ColumnComponent } from "../column";
-import { CdkDropListGroup, CdkDrag, CdkDropList, type CdkDragDrop } from "@angular/cdk/drag-drop";
 import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { ActivatedRoute } from "@angular/router";
 import { BookmarksFacade } from "@app/domains/bookmarks";
-import { ContextMenuDirective } from "@app/shared/directives";
-import type { ColumnDragData } from "@app/types/drag-drop";
+import { ContextMenuDirective, SortableDirective } from "@app/shared/directives";
 import { setLastPageId } from "@app/utils";
 import { of, switchMap } from "rxjs";
+import type { Options, SortableEvent } from "sortablejs";
 
 @Component({
   selector: "app-page",
-  imports: [ColumnComponent, ContextMenuDirective, CdkDropListGroup, CdkDrag, CdkDropList],
+  imports: [ColumnComponent, ContextMenuDirective, SortableDirective],
   templateUrl: "./page.component.html",
   styleUrl: "./page.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -34,18 +33,22 @@ export class PageComponent {
     ),
   );
 
-  protected readonly columnEnterPredicate = (drag: CdkDrag<ColumnDragData>): boolean => drag.data.type === "column";
+  protected readonly columnSortableOptions: Options = {
+    group: { name: "columns", pull: false, put: false },
+    handle: ".column-drag-handle",
+    direction: "horizontal",
+  };
 
-  protected onColumnDropped(event: CdkDragDrop<string[]>): void {
-    if (event.previousIndex === event.currentIndex) {
+  protected onColumnSorted(event: SortableEvent): void {
+    const columnId = event.item.dataset["id"];
+    const parentId = event.from.closest("[data-page-id]")?.getAttribute("data-page-id");
+    const fromIndex = event.oldIndex;
+    const toIndex = event.newIndex;
+
+    if (!columnId || !parentId || fromIndex === undefined || toIndex === undefined || fromIndex === toIndex) {
       return;
     }
-    const { id, pageId } = event.item.data as ColumnDragData;
-    this.bookmarksFacade.moveColumn({
-      columnId: id,
-      parentId: pageId,
-      fromIndex: event.previousIndex,
-      toIndex: event.currentIndex,
-    });
+
+    this.bookmarksFacade.moveColumn({ columnId, parentId, fromIndex, toIndex });
   }
 }

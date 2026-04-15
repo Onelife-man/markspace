@@ -55,7 +55,13 @@ export class BookmarksFacade {
     this.store.dispatch(BookmarksActions.updateBookmark(payload));
   }
 
-  public moveBookmark(payload: { bookmarkId: string; oldParentId: string; newParentId: string; index?: number }) {
+  public moveBookmark(payload: {
+    bookmarkId: string;
+    oldParentId: string;
+    newParentId: string;
+    fromIndex: number;
+    toIndex: number;
+  }) {
     this.store.dispatch(BookmarksActions.moveBookmark(payload));
   }
 
@@ -76,7 +82,13 @@ export class BookmarksFacade {
     this.store.dispatch(GroupsActions.copyGroup(payload));
   }
 
-  public moveGroup(payload: { groupId: string; oldParentId: string; newParentId: string; index?: number }) {
+  public moveGroup(payload: {
+    groupId: string;
+    oldParentId: string;
+    newParentId: string;
+    fromIndex: number;
+    toIndex: number;
+  }) {
     this.store.dispatch(GroupsActions.moveGroup(payload));
   }
 
@@ -85,7 +97,7 @@ export class BookmarksFacade {
   }
 
   // ---------- COLUMNS ----------
-  public moveColumn(payload: { columnId: string; parentId: string; fromIndex?: number; toIndex?: number }) {
+  public moveColumn(payload: { columnId: string; parentId: string; fromIndex: number; toIndex: number }) {
     this.store.dispatch(ColumnsActions.moveColumn(payload));
   }
 
@@ -100,6 +112,10 @@ export class BookmarksFacade {
 
   public updatePage(payload: { pageId: string; update: Partial<Page> }) {
     this.store.dispatch(PagesActions.updatePage(payload));
+  }
+
+  public movePage(payload: { pageId: string; fromIndex: number; toIndex: number }) {
+    this.store.dispatch(PagesActions.movePage(payload));
   }
 
   public deletePage(payload: { id: string }) {

@@ -1,4 +1,5 @@
 import type { Bookmark } from "@app/types/bookmarks";
+import type { TreeChild } from "@app/types/sortable";
 import type { Update } from "@ngrx/entity";
 import { createActionGroup, props } from "@ngrx/store";
 
@@ -17,8 +18,20 @@ export const BookmarksActions = createActionGroup({
     "Update Bookmark Success": props<{ bookmark: Update<Bookmark> }>(),
     "Update Bookmark Failure": props<{ error: string }>(),
 
-    "Move Bookmark": props<{ bookmarkId: string; oldParentId: string; newParentId: string; index?: number }>(),
-    "Move Bookmark Success": props<{ bookmark: Update<Bookmark>; oldParentId: string }>(),
+    "Move Bookmark": props<{
+      bookmarkId: string;
+      oldParentId: string;
+      newParentId: string;
+      fromIndex: number;
+      toIndex: number;
+    }>(),
+    "Move Bookmark Success": props<{
+      bookmarkId: string;
+      oldParentId: string;
+      newParentId: string;
+      oldParentChildren: TreeChild[];
+      newParentChildren: TreeChild[];
+    }>(),
     "Move Bookmark Failure": props<{ error: string }>(),
 
     "Delete Bookmark": props<{ id: string }>(),

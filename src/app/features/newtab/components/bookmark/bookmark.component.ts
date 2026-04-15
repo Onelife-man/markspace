@@ -12,6 +12,9 @@ import { switchMap } from "rxjs";
   templateUrl: "./bookmark.component.html",
   styleUrl: "./bookmark.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    class: "block",
+  },
 })
 export class BookmarkComponent {
   public readonly bookmarkId = input.required<string>();

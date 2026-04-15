@@ -2,8 +2,9 @@ import { BookmarksApiService } from "../../bookmarks-api.service";
 import { BookmarksActions } from "./bookmarks.actions";
 import { inject, Injectable } from "@angular/core";
 import { StorageService } from "@app/core/services/storage.service";
+import type { TreeChild } from "@app/types/sortable";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
-import { concatMap, of, from, EMPTY } from "rxjs";
+import { concatMap, of, from, EMPTY, forkJoin } from "rxjs";
 import { map, catchError } from "rxjs/operators";
 
 @Injectable()
@@ -47,15 +48,34 @@ export class BookmarksEffects {
   public moveBookmark$ = createEffect(() =>
     this.actions$.pipe(
       ofType(BookmarksActions.moveBookmark),
-      concatMap(action => {
-        const { bookmarkId: id, oldParentId, newParentId: parentId, index } = action;
-        return from(this.bookmarksApiService.moveBookmark({ id, parentId, index })).pipe(
-          map(() =>
-            BookmarksActions.moveBookmarkSuccess({ bookmark: { id, changes: { parentId, index } }, oldParentId }),
-          ),
+      concatMap(({ bookmarkId: id, oldParentId, newParentId, fromIndex, toIndex }) =>
+        from(this.bookmarksApiService.moveBookmark({ id, oldParentId, newParentId, fromIndex, toIndex })).pipe(
+          concatMap(() => {
+            const parentIds = [...new Set([oldParentId, newParentId])];
+            return forkJoin(parentIds.map(id => from(this.bookmarksApiService.getTreeNode({ id }))));
+          }),
+          map(parentNodes => {
+            const getChildren = (node: browser.bookmarks.BookmarkTreeNode): TreeChild[] =>
+              (node.children ?? []).map(child => ({
+                id: child.id,
+                index: child.index!,
+                type: child.url ? "bookmark" : "group",
+              }));
+
+            const oldParentNode = parentNodes.find(node => node.id === oldParentId)!;
+            const newParentNode = parentNodes.find(node => node.id === newParentId) ?? oldParentNode;
+
+            return BookmarksActions.moveBookmarkSuccess({
+              bookmarkId: id,
+              oldParentId,
+              newParentId,
+              oldParentChildren: getChildren(oldParentNode),
+              newParentChildren: getChildren(newParentNode),
+            });
+          }),
           catchError(error => of(BookmarksActions.moveBookmarkFailure({ error: error.message }))),
-        );
-      }),
+        ),
+      ),
     ),
   );
 

@@ -19,6 +19,9 @@ export interface GroupPayload {
 
 export interface ColumnPayload {
   id: string;
+  parentId: string;
+  index: number;
+  groupsIds: string[];
 }
 
 export interface PagePayload {

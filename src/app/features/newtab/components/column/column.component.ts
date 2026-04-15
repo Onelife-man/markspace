@@ -3,23 +3,73 @@ import { ChangeDetectionStrategy, Component, inject, input } from "@angular/core
 import { toObservable, toSignal } from "@angular/core/rxjs-interop";
 import { BookmarksFacade } from "@app/domains/bookmarks";
 import { ButtonComponent } from "@app/shared/components";
-import { ContextMenuDirective } from "@app/shared/directives";
-import { LucidePlus } from "@lucide/angular";
+import { ContextMenuDirective, SortableDirective } from "@app/shared/directives";
+import { LucidePlus, LucideGripVertical } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";
 import { switchMap } from "rxjs";
+import type { Options, SortableEvent } from "sortablejs";
 
 @Component({
   selector: "app-column",
-  imports: [GroupComponent, ButtonComponent, TranslatePipe, ContextMenuDirective],
+  imports: [
+    GroupComponent,
+    ButtonComponent,
+    TranslatePipe,
+    ContextMenuDirective,
+    LucideGripVertical,
+    SortableDirective,
+  ],
   templateUrl: "./column.component.html",
   styleUrl: "./column.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    class: "bg-inherit",
+  },
 })
 export class ColumnComponent {
+  // ==================== Static ===================================================
+  // ==================== Dependencies =============================================
   private readonly bookmarksFacade = inject(BookmarksFacade);
+  // ==================== Inputs ===================================================
   public readonly columnId = input.required<string>();
+  // ==================== Outputs ==================================================
+  // ==================== View Queries =============================================
+  // ==================== Constants ================================================
   protected icons = { plus: LucidePlus };
+  protected readonly groupsSortableOptions: Options = {
+    group: {
+      name: "tree-nodes",
+      pull: true,
+      put: (to, from, dragEl) => dragEl.dataset["type"] === "group",
+    },
+  };
+  // ==================== State ====================================================
   public readonly column = toSignal(
     toObservable(this.columnId).pipe(switchMap(id => this.bookmarksFacade.columnById$(id))),
   );
+  // ==================== Computed =================================================
+  // ==================== Lifecycle ================================================
+  // ==================== Event Handlers ===========================================
+  // ==================== Methods ==================================================
+  protected onGroupSorted(event: SortableEvent): void {
+    const groupId = event.item.dataset["id"];
+    const fromIndex = event.oldIndex;
+    const toIndex = event.newIndex;
+    const oldParentId = event.from.closest("[data-id]")?.getAttribute("data-id");
+    const newParentId = event.to.closest("[data-id]")?.getAttribute("data-id");
+
+    if (
+      !groupId ||
+      !oldParentId ||
+      !newParentId ||
+      fromIndex === undefined ||
+      toIndex === undefined ||
+      (fromIndex === toIndex && oldParentId === newParentId)
+    ) {
+      return;
+    }
+    this.bookmarksFacade.moveGroup({ groupId, oldParentId, newParentId, fromIndex, toIndex });
+  }
+
+  // ==================== ControlValueAccessor =====================================
 }

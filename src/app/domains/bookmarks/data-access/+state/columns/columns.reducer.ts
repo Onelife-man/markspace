@@ -55,27 +55,27 @@ export const reducer = createReducer(
   }),
 
   on(GroupsActions.moveGroupSuccess, (state, action) => {
-    const movedGroupId = `${action.group.id}`;
-    const newParentId = action.group.changes.parentId;
-    const oldParentColum = state.entities[action.oldParentId];
-    const newParentColumn = newParentId ? state.entities[newParentId] : null;
-    const update: Update<Column>[] = [];
-    if (oldParentColum) {
-      update.push({
-        id: oldParentColum.id,
-        changes: { groupsIds: oldParentColum.groupsIds.filter(groupId => groupId !== movedGroupId) },
-      });
-    }
-    if (newParentColumn) {
-      update.push({
-        id: newParentColumn.id,
-        changes: { groupsIds: [...newParentColumn.groupsIds, movedGroupId] },
-      });
-    }
-    if (update.length === 0) {
+    const { oldParentId, newParentId, oldParentChildren, newParentChildren } = action;
+    const oldParentColumn = state.entities[oldParentId];
+    const newParentColumn = state.entities[newParentId];
+
+    if (!oldParentColumn && !newParentColumn) {
       return state;
     }
-    return adapter.updateMany(update, state);
+
+    const updates: Update<Column>[] = [];
+
+    if (oldParentColumn) {
+      const groupsIds = oldParentChildren.filter(c => c.type === "group").map(c => c.id);
+      updates.push({ id: oldParentId, changes: { groupsIds } });
+    }
+
+    if (newParentColumn && newParentId !== oldParentId) {
+      const groupsIds = newParentChildren.filter(c => c.type === "group").map(c => c.id);
+      updates.push({ id: newParentId, changes: { groupsIds } });
+    }
+
+    return adapter.updateMany(updates, state);
   }),
 
   on(ColumnsActions.loadColumnsSuccess, (state, action) =>
@@ -84,16 +84,16 @@ export const reducer = createReducer(
 
   on(ColumnsActions.moveColumn, state => ({ ...state, loading: true, error: null })),
   on(ColumnsActions.moveColumnSuccess, (state, action) => {
-    const { parentId, fromIndex, toIndex } = action;
-    if (toIndex === undefined || fromIndex === undefined || toIndex === undefined) return state;
-    const pageColumns = Object.values(state.entities)
-      .filter((c): c is Column => !!c && c.parentId === parentId)
-      .sort((a, b) => (a?.index ?? 0) - (b?.index ?? 0));
-    const reordered = [...pageColumns];
-    const [moved] = reordered.splice(fromIndex, 1);
-    reordered.splice(toIndex, 0, moved);
-    const updates: Update<Column>[] = reordered.map((col, index) => ({ id: col.id, changes: { index } }));
-    return adapter.updateMany(updates, { ...state, loading: false });
+    const { parentChildren } = action;
+    const update: Update<Column>[] = [];
+
+    for (const child of parentChildren) {
+      if (state.entities[child.id]) {
+        update.push({ id: child.id, changes: { index: child.index } });
+      }
+    }
+
+    return adapter.updateMany(update, { ...state, loading: false });
   }),
   on(ColumnsActions.moveColumnFailure, (state, { error }) => ({ ...state, loading: false, error })),
 

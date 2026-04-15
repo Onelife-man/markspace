@@ -2,6 +2,7 @@ import type { Bookmark } from "@app/types/bookmarks";
 import type { Column } from "@app/types/columns";
 import type { Group } from "@app/types/groups";
 import type { Page } from "@app/types/pages";
+import type { PageTreeChild } from "@app/types/sortable";
 import type { Update } from "@ngrx/entity";
 import { createActionGroup, props } from "@ngrx/store";
 
@@ -21,6 +22,10 @@ export const PagesActions = createActionGroup({
     "Update Page": props<{ pageId: string; update: Partial<Page> }>(),
     "Update Page Success": props<{ page: Update<Page> }>(),
     "Update Page Failure": props<{ error: string }>(),
+
+    "Move Page": props<{ pageId: string; fromIndex: number; toIndex: number }>(),
+    "Move Page Success": props<{ parentChildren: PageTreeChild[] }>(),
+    "Move Page Failure": props<{ error: string }>(),
 
     "Delete Page": props<{ id: string }>(),
     "Delete Page Success": props<{

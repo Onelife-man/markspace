@@ -1,5 +1,6 @@
 import type { Bookmark } from "@app/types/bookmarks";
 import type { Group } from "@app/types/groups";
+import type { TreeChild } from "@app/types/sortable";
 import { type Update } from "@ngrx/entity";
 import { createActionGroup, props } from "@ngrx/store";
 
@@ -20,8 +21,22 @@ export const GroupsActions = createActionGroup({
     "Copy Group Success": props<{ group: Group; nestedGroups: Group[]; bookmarks: Bookmark[] }>(),
     "Copy Group Failure": props<{ error: string }>(),
 
-    "Move Group": props<{ groupId: string; oldParentId: string; newParentId: string; index?: number }>(),
-    "Move Group Success": props<{ group: Update<Group>; oldParentId: string }>(),
+    "Move Group": props<{
+      groupId: string;
+      oldParentId: string;
+      newParentId: string;
+      fromIndex: number;
+      toIndex: number;
+    }>(),
+    "Move Group Success": props<{
+      groupId: string;
+      oldParentId: string;
+      newParentId: string;
+      // fromIndex: number;
+      // toIndex: number;
+      oldParentChildren: TreeChild[];
+      newParentChildren: TreeChild[];
+    }>(),
     "Move Group Failure": props<{ error: string }>(),
 
     "Delete Group": props<{ id: string }>(),

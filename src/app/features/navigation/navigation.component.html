@@ -1,34 +1,48 @@
-<div class="text-primary-600 dark:bg-primary-800 dark:text-primary-300 m-4 rounded-sm bg-white p-2 shadow-sm">
-  <nav class="flex flex-wrap items-start justify-between">
-    <ul class="flex flex-wrap items-center justify-start gap-2">
-      @if (pages(); as pages) {
-        @for (page of pages; track page.id) {
-          <li class="">
-            <app-button
-              [appContextMenu]="'page'"
-              [contextMenuPayload]="{ id: page.id, parentId: page.parentId, index: page.index, title: page.title }"
-              [contextMenuTrigger]="'contextmenu'"
-              [label]="page.title"
-              [route]="['/', 'newtab', 'page', page.id]"
-              [severity]="'primary'"
-              [variant]="'ghost'"
-            ></app-button>
-          </li>
+<div class="text-primary-600 dark:bg-primary-800 dark:text-primary-300 mx-4 mt-4 rounded-sm bg-white p-2 shadow-sm">
+  <nav class="flex flex-wrap items-center justify-between">
+    <!-- Контейнер для сортованого списку сторінок та кнопки додавання -->
+    <div class="flex flex-wrap items-center gap-2">
+      <!-- Сортований список сторінок (без кнопки) -->
+      <ul
+        class="flex flex-wrap items-center justify-start gap-2"
+        [appSortable]="navigationSortableOptions"
+        (sortEnd)="onPageSorted($event)"
+      >
+        @if (pages(); as pages) {
+          @for (page of pages; track page.id) {
+            <li class="border-2 border-transparent" [attr.data-id]="page.id">
+              <app-button
+                [appContextMenu]="'page'"
+                [contextMenuPayload]="{
+                  id: page.id,
+                  parentId: page.parentId,
+                  index: page.index,
+                  title: page.title,
+                }"
+                [contextMenuTrigger]="'contextmenu'"
+                [label]="page.title"
+                [route]="['/', 'newtab', 'page', page.id]"
+                [severity]="'primary'"
+                [variant]="'ghost'"
+              ></app-button>
+            </li>
+          }
         }
-      }
-      <li class="">
-        <app-button
-          [ariaLabel]="'MENU.CREATE_NEW_PAGE' | translate"
-          [icon]="icons.plus"
-          [severity]="'primary'"
-          [variant]="'solid'"
-          (clicked)="addPage()"
-        ></app-button>
-      </li>
-    </ul>
+      </ul>
 
+      <!-- Кнопка створення нової сторінки (не бере участі в сортуванні) -->
+      <app-button
+        [ariaLabel]="'MENU.CREATE_NEW_PAGE' | translate"
+        [icon]="icons.plus"
+        [severity]="'primary'"
+        [variant]="'solid'"
+        (clicked)="addPage()"
+      ></app-button>
+    </div>
+
+    <!-- Список додаткових дій (налаштування) -->
     <ul class="flex flex-wrap items-center justify-start gap-2">
-      <li class="">
+      <li>
         <app-button
           [ariaLabel]="'MENU.SETTINGS.ROOT' | translate"
           [icon]="icons.settings"

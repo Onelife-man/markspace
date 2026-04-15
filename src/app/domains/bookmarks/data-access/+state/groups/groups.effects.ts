@@ -2,6 +2,7 @@ import { BookmarksApiService } from "../../bookmarks-api.service";
 import { GroupsActions } from "./groups.actions";
 import { inject, Injectable } from "@angular/core";
 import { StorageService } from "@app/core/services/storage.service";
+import type { TreeChild } from "@app/types/sortable";
 import { collectNestedIds, copyGroupAsync } from "@app/utils";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
 import { of, catchError, map, concatMap, forkJoin, from, EMPTY } from "rxjs";
@@ -95,13 +96,32 @@ export class GroupsEffects {
   public moveGroup$ = createEffect(() =>
     this.actions$.pipe(
       ofType(GroupsActions.moveGroup),
-      concatMap(action => {
-        const { groupId: id, oldParentId, newParentId: parentId, index } = action;
-        return from(this.bookmarksApiService.moveGroup({ id, parentId, index })).pipe(
-          map(() => GroupsActions.moveGroupSuccess({ group: { id, changes: { parentId, index } }, oldParentId })),
+      concatMap(({ groupId, oldParentId, newParentId, fromIndex, toIndex }) =>
+        from(this.bookmarksApiService.moveGroup({ groupId, oldParentId, newParentId, fromIndex, toIndex })).pipe(
+          concatMap(() => {
+            const parentIds = [...new Set([oldParentId, newParentId])];
+            return forkJoin(parentIds.map(id => from(this.bookmarksApiService.getTreeNode({ id }))));
+          }),
+          map(parentNodes => {
+            const getChildren = (node: browser.bookmarks.BookmarkTreeNode): TreeChild[] =>
+              (node.children ?? []).map(child => ({
+                id: child.id,
+                index: child.index!,
+                type: child.url ? "bookmark" : "group",
+              }));
+            const oldNode = parentNodes.find(n => n.id === oldParentId)!;
+            const newNode = parentNodes.find(n => n.id === newParentId) ?? oldNode;
+            return GroupsActions.moveGroupSuccess({
+              groupId,
+              oldParentId,
+              newParentId,
+              oldParentChildren: getChildren(oldNode),
+              newParentChildren: getChildren(newNode),
+            });
+          }),
           catchError(error => of(GroupsActions.moveGroupFailure({ error: error.message }))),
-        );
-      }),
+        ),
+      ),
     ),
   );
 

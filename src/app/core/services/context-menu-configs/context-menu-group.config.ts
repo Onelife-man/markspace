@@ -79,6 +79,8 @@ export async function groupContextMenuSections(deps: Dependencies): Promise<Cont
                     bookmarkId: bookmark.id,
                     oldParentId: bookmark.parentId,
                     newParentId: payload.id,
+                    fromIndex: bookmark.index,
+                    toIndex: payload.childIds.length,
                   });
                 } else {
                   deps.facade.createBookmark({ title: bookmark.title, url: bookmark.url, parentId: payload.id });
@@ -105,6 +107,8 @@ export async function groupContextMenuSections(deps: Dependencies): Promise<Cont
                     groupId: group.id,
                     oldParentId: group.parentId,
                     newParentId: payload.id,
+                    fromIndex: group.index,
+                    toIndex: payload.childIds.length,
                   });
                 } else {
                   deps.facade.copyGroup({ groupId: group.id, newParentId: payload.id });

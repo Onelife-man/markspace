@@ -85,8 +85,8 @@ function processNode(payload: {
     case "column": {
       result.columnsNode.push({
         id: node.id,
-        parentId: node.parentId,
-        index: node.index,
+        parentId: node.parentId!,
+        index: node.index!,
         groupsIds: children.map(child => child.id),
       });
 

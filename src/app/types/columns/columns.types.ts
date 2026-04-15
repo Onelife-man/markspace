@@ -1,7 +1,7 @@
 export interface ColumnNode {
   id: string;
-  parentId: string | undefined;
-  index: number | undefined;
+  parentId: string;
+  index: number;
   groupsIds: string[];
 }
 

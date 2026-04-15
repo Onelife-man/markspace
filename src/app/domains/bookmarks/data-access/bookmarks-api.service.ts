@@ -4,6 +4,20 @@ import { Injectable } from "@angular/core";
   providedIn: "root",
 })
 export class BookmarksApiService {
+  private getAdjustedIndex(payload: {
+    oldParentId: string;
+    newParentId: string;
+    fromIndex: number;
+    toIndex: number;
+  }): number | undefined {
+    const { oldParentId, newParentId, fromIndex, toIndex } = payload;
+    if (oldParentId === newParentId) {
+      return toIndex > fromIndex ? toIndex + 1 : toIndex;
+    } else {
+      return toIndex;
+    }
+  }
+
   public async getAppRoot() {
     return (await browser.bookmarks.search({ title: "_markspace_" }))[0];
   }
@@ -29,9 +43,16 @@ export class BookmarksApiService {
     await browser.bookmarks.update(id, { title, url });
   }
 
-  async moveBookmark(payload: { id: string; parentId: string; index?: number }) {
-    const { id, parentId, index } = payload;
-    await browser.bookmarks.move(id, { parentId, index });
+  async moveBookmark(payload: {
+    id: string;
+    oldParentId: string;
+    newParentId: string;
+    fromIndex: number;
+    toIndex: number;
+  }) {
+    const { id, oldParentId, newParentId, fromIndex, toIndex } = payload;
+    const adjustedIndex = this.getAdjustedIndex({ oldParentId, newParentId, fromIndex, toIndex });
+    await browser.bookmarks.move(id, { parentId: newParentId, index: adjustedIndex });
   }
 
   async deleteBookmark(payload: { id: string }) {
@@ -51,9 +72,16 @@ export class BookmarksApiService {
     await browser.bookmarks.update(id, { title: title });
   }
 
-  async moveGroup(payload: { id: string; parentId: string; index?: number }) {
-    const { id, parentId, index } = payload;
-    await browser.bookmarks.move(id, { parentId, index });
+  async moveGroup(payload: {
+    groupId: string;
+    oldParentId: string;
+    newParentId: string;
+    fromIndex: number;
+    toIndex: number;
+  }) {
+    const { groupId, oldParentId, newParentId, fromIndex, toIndex } = payload;
+    const adjustedIndex = this.getAdjustedIndex({ oldParentId, newParentId, fromIndex, toIndex });
+    return await browser.bookmarks.move(groupId, { parentId: newParentId, index: adjustedIndex });
   }
 
   async deleteGroup(payload: { id: string }) {
@@ -65,10 +93,9 @@ export class BookmarksApiService {
     return await browser.bookmarks.create({ title: `column-${Date.now()}`, parentId: payload.parentId });
   }
 
-  public async moveColumn(payload: { columnId: string; parentId: string; fromIndex?: number; toIndex?: number }) {
+  public async moveColumn(payload: { columnId: string; parentId: string; fromIndex: number; toIndex: number }) {
     const { columnId, parentId, fromIndex, toIndex } = payload;
-    const adjustedIndex =
-      fromIndex !== undefined && toIndex !== undefined && toIndex > fromIndex ? toIndex + 1 : toIndex;
+    const adjustedIndex = this.getAdjustedIndex({ oldParentId: parentId, newParentId: parentId, fromIndex, toIndex });
     await browser.bookmarks.move(columnId, { parentId, index: adjustedIndex });
   }
 
@@ -86,6 +113,12 @@ export class BookmarksApiService {
     await browser.bookmarks.update(id, {
       title: title,
     });
+  }
+
+  public async movePage(payload: { pageId: string; fromIndex: number; toIndex: number }) {
+    const { pageId, fromIndex, toIndex } = payload;
+    const adjustedIndex = toIndex > fromIndex ? toIndex + 1 : toIndex;
+    await browser.bookmarks.move(pageId, { index: adjustedIndex });
   }
 
   public async deletePage(payload: { id: string }) {

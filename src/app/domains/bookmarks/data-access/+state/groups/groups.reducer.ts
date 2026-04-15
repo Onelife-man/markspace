@@ -42,28 +42,22 @@ export const reducer = createReducer(
   }),
 
   on(BookmarksActions.moveBookmarkSuccess, (state, action) => {
-    const movedBookmarkId = `${action.bookmark.id}`;
-    const newParentId = action.bookmark.changes.parentId;
-    if (!newParentId) {
-      return state;
+    const { oldParentId, newParentId, oldParentChildren, newParentChildren } = action;
+    const update: Update<Group>[] = [];
+
+    const oldParentGroup = state.entities[oldParentId];
+    if (oldParentGroup) {
+      const childIds: GroupChild[] = oldParentChildren.map(c => ({ id: c.id, type: c.type }));
+      update.push({ id: oldParentGroup.id, changes: { childIds } });
     }
-    const oldParentGroup = state.entities[action.oldParentId];
+
     const newParentGroup = state.entities[newParentId];
-    if (!oldParentGroup || !newParentGroup) {
-      return state;
+    if (newParentGroup && oldParentId !== newParentId) {
+      const childIds: GroupChild[] = newParentChildren.map(c => ({ id: c.id, type: c.type }));
+      update.push({ id: newParentGroup.id, changes: { childIds } });
     }
-    const oldParentGroupChildIds: GroupChild[] = oldParentGroup.childIds.filter(c => c.id !== movedBookmarkId);
-    const newParentGroupChildIds: GroupChild[] = [
-      ...newParentGroup.childIds,
-      { id: movedBookmarkId, type: "bookmark" },
-    ];
-    return adapter.updateMany(
-      [
-        { id: oldParentGroup.id, changes: { childIds: oldParentGroupChildIds } },
-        { id: newParentGroup.id, changes: { childIds: newParentGroupChildIds } },
-      ],
-      { ...state, loading: false },
-    );
+
+    return adapter.updateMany(update, state);
   }),
 
   on(GroupsActions.addGroup, state => ({ ...state, loading: true, error: null })),
@@ -107,29 +101,37 @@ export const reducer = createReducer(
 
   on(GroupsActions.moveGroup, state => ({ ...state, loading: true, error: null })),
   on(GroupsActions.moveGroupSuccess, (state, action) => {
-    const movedGroupId = `${action.group.id}`;
-    const newParentId = action.group.changes.parentId;
-    const oldParentGroup = state.entities[action.oldParentId];
-    const newParentGroup = newParentId ? state.entities[newParentId] : null;
+    const { groupId, oldParentId, newParentId, oldParentChildren, newParentChildren } = action;
     const update: Update<Group>[] = [];
-    if (newParentId) {
-      update.push({ id: movedGroupId, changes: { parentId: newParentId } });
+
+    for (const child of oldParentChildren) {
+      if (state.entities[child.id]) {
+        update.push({ id: child.id, changes: { index: child.index } });
+      }
     }
+
+    if (oldParentId !== newParentId) {
+      for (const child of newParentChildren) {
+        if (state.entities[child.id]) {
+          update.push({ id: child.id, changes: { index: child.index } });
+        }
+      }
+      update.push({ id: groupId, changes: { parentId: newParentId } });
+    }
+
+    const oldParentGroup = state.entities[oldParentId];
+    const newParentGroup = state.entities[newParentId];
+
     if (oldParentGroup) {
-      update.push({
-        id: oldParentGroup.id,
-        changes: { childIds: oldParentGroup.childIds.filter(c => c.id !== movedGroupId) },
-      });
+      const childIds: GroupChild[] = oldParentChildren.map(c => ({ id: c.id, type: c.type }));
+      update.push({ id: oldParentGroup.id, changes: { childIds } });
     }
+
     if (newParentGroup) {
-      update.push({
-        id: newParentGroup.id,
-        changes: { childIds: [...newParentGroup.childIds, { id: movedGroupId, type: "group" }] },
-      });
+      const childIds: GroupChild[] = newParentChildren.map(c => ({ id: c.id, type: c.type }));
+      update.push({ id: newParentGroup.id, changes: { childIds } });
     }
-    if (update.length === 0) {
-      return { ...state, loading: false };
-    }
+
     return adapter.updateMany(update, { ...state, loading: false });
   }),
   on(GroupsActions.moveGroupFailure, (state, { error }) => ({ ...state, loading: false, error })),

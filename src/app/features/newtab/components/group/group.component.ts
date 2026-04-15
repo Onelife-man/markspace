@@ -2,11 +2,12 @@ import { BookmarkComponent } from "../bookmark";
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from "@angular/core";
 import { toObservable, toSignal } from "@angular/core/rxjs-interop";
 import { BookmarksFacade } from "@app/domains/bookmarks";
-import { ContextMenuDirective } from "@app/shared/directives";
+import { ContextMenuDirective, SortableDirective } from "@app/shared/directives";
 import { cn } from "@app/utils";
 import { LucideChevronDown, LucideEllipsisVertical, LucideFolderClosed } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";
 import { switchMap } from "rxjs";
+import type { Options, SortableEvent } from "sortablejs";
 
 @Component({
   selector: "app-group",
@@ -17,6 +18,7 @@ import { switchMap } from "rxjs";
     LucideChevronDown,
     LucideFolderClosed,
     LucideEllipsisVertical,
+    SortableDirective,
   ],
   templateUrl: "./group.component.html",
   styleUrl: "./group.component.css",
@@ -35,6 +37,13 @@ export class GroupComponent {
   // ==================== Outputs ==================================================
   // ==================== View Queries =============================================
   // ==================== Constants ================================================
+  protected readonly childrenSortableOptions: Options = {
+    group: {
+      name: "tree-nodes",
+      pull: true,
+      put: (to, from, dragEl) => dragEl.dataset["type"] === "bookmark" || dragEl.dataset["type"] === "group",
+    },
+  };
   // ==================== State ====================================================
   protected readonly isChildrenLoaded = signal(false);
   // ==================== Computed =================================================
@@ -110,6 +119,33 @@ export class GroupComponent {
       this.isChildrenLoaded.set(true);
     }
     this.bookmarksFacade.updateGroup({ groupId: group.id, update: { collapse: newCollapseValue } });
+  }
+
+  protected onChildSorted(event: SortableEvent): void {
+    const itemType = event.item.dataset["type"];
+    const itemId = event.item.dataset[`id`];
+    const fromIndex = event.oldIndex;
+    const toIndex = event.newIndex;
+    const oldParentId = event.from.closest("[data-id]")?.getAttribute("data-id");
+    const newParentId = event.to.closest("[data-id]")?.getAttribute("data-id");
+
+    if (
+      !itemId ||
+      !itemType ||
+      !oldParentId ||
+      !newParentId ||
+      fromIndex === undefined ||
+      toIndex === undefined ||
+      (fromIndex === toIndex && oldParentId === newParentId)
+    ) {
+      return;
+    }
+
+    if (itemType === "bookmark") {
+      this.bookmarksFacade.moveBookmark({ bookmarkId: itemId, oldParentId, newParentId, fromIndex, toIndex });
+    } else if (itemType === "group") {
+      this.bookmarksFacade.moveGroup({ groupId: itemId, oldParentId, newParentId, fromIndex, toIndex });
+    }
   }
   // ==================== ControlValueAccessor =====================================
 }

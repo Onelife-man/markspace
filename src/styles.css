@@ -3,6 +3,25 @@
 @import "@angular/cdk/overlay-prebuilt.css";
 @import "tailwindcss";
 @import "./app/styles/_themes.css";
-@import "./app/styles/_drag-drop.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
+
+.sortable-ghost {
+  @apply border-accent-400 dark:border-accent-600 rounded border-2 border-dashed bg-transparent opacity-50;
+}
+
+.sortable-ghost > * {
+  @apply pointer-events-none opacity-0;
+}
+
+.sortable-chosen {
+  @apply bg-accent-50 dark:bg-accent-950 border-accent-400 dark:border-accent-600 cursor-grabbing rounded transition-colors duration-100 ease-in-out;
+}
+
+.sortable-fallback {
+  @apply list-none rounded border-2 text-base font-normal;
+}
+
+.sortable-drag {
+  @apply shadow-accent-500/40 dark:shadow-accent-700/40 rotate-1 cursor-grabbing rounded opacity-95 shadow-lg transition-none;
+}

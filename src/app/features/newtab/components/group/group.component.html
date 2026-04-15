@@ -59,20 +59,29 @@
 
     <div [class]="groupContentClasses()">
       <div
+        [appSortable]="childrenSortableOptions"
         [attr.data-bookmarks-display-mode]="group.bookmarksDisplayMode"
         [attr.data-bookmarks-type]="group.bookmarksType"
         [class]="groupContentInnerClasses()"
+        (sortEnd)="onChildSorted($event)"
       >
         @if (!group.collapse || isChildrenLoaded() === true) {
           @for (child of group.childIds; track child.id) {
             @if (child.type === "bookmark") {
               <app-bookmark
+                [attr.data-id]="child.id"
+                [attr.data-type]="'bookmark'"
                 [bookmarkId]="child.id"
                 [displayMode]="group.bookmarksDisplayMode"
                 [iconSize]="group.bookmarksIconSize"
               ></app-bookmark>
             } @else if (child.type === "group") {
-              <app-group [groupId]="child.id" [isSubGroup]="true"></app-group>
+              <app-group
+                [attr.data-id]="child.id"
+                [attr.data-type]="'group'"
+                [groupId]="child.id"
+                [isSubGroup]="true"
+              ></app-group>
             }
           }
         }

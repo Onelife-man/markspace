@@ -44,7 +44,13 @@ export async function columnContextMenuSections(deps: {
                   if (!group) {
                     return;
                   }
-                  deps.facade.moveGroup({ groupId: group.id, oldParentId: group.parentId, newParentId: payload.id });
+                  deps.facade.moveGroup({
+                    groupId: group.id,
+                    oldParentId: group.parentId,
+                    newParentId: payload.id,
+                    fromIndex: group.index,
+                    toIndex: payload.groupsIds.length,
+                  });
                   clearClipboard();
                 },
               },
