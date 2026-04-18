@@ -1,9 +1,10 @@
 import { FaviconComponent } from "../favicon";
-import { ChangeDetectionStrategy, Component, inject, input } from "@angular/core";
+import { ChangeDetectionStrategy, Component, computed, inject, input } from "@angular/core";
 import { toObservable, toSignal } from "@angular/core/rxjs-interop";
 import { BookmarksFacade } from "@app/domains/bookmarks";
 import { ContextMenuDirective } from "@app/shared/directives";
 import type { BookmarksDisplayMode, IconSize } from "@app/types/groups";
+import { isLocalUrl } from "@app/utils";
 import { switchMap } from "rxjs";
 
 @Component({
@@ -25,4 +26,14 @@ export class BookmarkComponent {
   public readonly bookmark = toSignal(
     toObservable(this.bookmarkId).pipe(switchMap(id => this.bookmarksFacade.bookmarkById$(id))),
   );
+
+  protected readonly isLocal = computed(() => isLocalUrl({ url: this.bookmark()?.url ?? "" }));
+
+  protected async onLocalClick(event: MouseEvent): Promise<void> {
+    event.preventDefault();
+    const bookmark = this.bookmark();
+    if (bookmark) {
+      await browser.tabs.create({ url: bookmark.url });
+    }
+  }
 }

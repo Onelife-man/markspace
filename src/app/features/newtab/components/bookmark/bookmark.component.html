@@ -3,10 +3,11 @@
     class="hover:bg-primary-300 hover:text-accent-700 focus-visible:outline-accent-500 dark:hover:bg-primary-700 hover:dark:text-accent-300 dark:focus-visible:outline-accent-500 flex items-center justify-start gap-2 rounded-sm px-2 py-1 -outline-offset-2 hover:underline focus-visible:outline-2"
     [appContextMenu]="'bookmark'"
     [contextMenuPayload]="{ id: bookmark.id, title: bookmark.title, url: bookmark.url }"
-    [href]="bookmark.url"
+    [href]="isLocal() ? null : bookmark.url"
+    [rel]="isLocal() ? null : 'noopener noreferrer'"
+    [target]="isLocal() ? null : '_blank'"
     [title]="bookmark.title"
-    rel="noopener noreferrer"
-    target="_blank"
+    (click)="isLocal() ? onLocalClick($event) : null"
   >
     @if (displayMode() !== "title-only") {
       <app-favicon [alt]="bookmark.title" [size]="iconSize()" [url]="bookmark.url"></app-favicon>
