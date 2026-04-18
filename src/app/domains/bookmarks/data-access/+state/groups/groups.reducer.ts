@@ -137,9 +137,15 @@ export const reducer = createReducer(
   on(GroupsActions.moveGroupFailure, (state, { error }) => ({ ...state, loading: false, error })),
 
   on(GroupsActions.deleteGroup, state => ({ ...state, loading: true, error: null })),
-  on(GroupsActions.deleteGroupSuccess, (state, { id, nestedGroupIds }) =>
-    adapter.removeMany([id, ...nestedGroupIds], { ...state, loading: false }),
-  ),
+  on(GroupsActions.deleteGroupSuccess, (state, action) => {
+    const { id, parentId, nestedGroupIds } = action;
+    const parentGroup = state.entities[parentId];
+    if (parentGroup) {
+      adapter.updateOne({ id: parentId, changes: { childIds: parentGroup.childIds.filter(c => c.id !== id) } }, state);
+    }
+
+    return adapter.removeMany([id, ...nestedGroupIds], { ...state, loading: false });
+  }),
   on(GroupsActions.deleteGroupFailure, (state, { error }) => ({ ...state, loading: false, error })),
 
   on(PagesActions.duplicatePageSuccess, (state, { groups }) => adapter.addMany(groups, state)),

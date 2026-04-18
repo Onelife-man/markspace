@@ -92,7 +92,7 @@ export class BookmarksFacade {
     this.store.dispatch(GroupsActions.moveGroup(payload));
   }
 
-  public deleteGroup(payload: { id: string }) {
+  public deleteGroup(payload: { id: string; parentId: string }) {
     this.store.dispatch(GroupsActions.deleteGroup(payload));
   }
 

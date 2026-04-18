@@ -133,7 +133,14 @@ export class GroupsEffects {
           concatMap(tree => {
             const { nestedGroupIds, nestedBookmarkIds } = collectNestedIds({ node: tree });
             return from(this.bookmarksApiService.deleteGroup({ id: action.id })).pipe(
-              map(() => GroupsActions.deleteGroupSuccess({ id: action.id, nestedGroupIds, nestedBookmarkIds })),
+              map(() =>
+                GroupsActions.deleteGroupSuccess({
+                  id: action.id,
+                  parentId: action.parentId,
+                  nestedGroupIds,
+                  nestedBookmarkIds,
+                }),
+              ),
               catchError(error => of(GroupsActions.deleteGroupFailure({ error: error.message }))),
             );
           }),

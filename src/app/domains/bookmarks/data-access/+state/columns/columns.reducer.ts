@@ -78,6 +78,21 @@ export const reducer = createReducer(
     return adapter.updateMany(updates, state);
   }),
 
+  on(GroupsActions.deleteGroupSuccess, (state, action) => {
+    const { id: groupId, parentId } = action;
+    const parentColumn = state.entities[parentId];
+    if (!parentColumn) {
+      return state;
+    }
+    return adapter.updateOne(
+      {
+        id: parentId,
+        changes: { groupsIds: parentColumn.groupsIds.filter(id => id !== groupId) },
+      },
+      state,
+    );
+  }),
+
   on(ColumnsActions.loadColumnsSuccess, (state, action) =>
     adapter.setAll(action.columns, { ...state, loading: false, loaded: true, error: null }),
   ),

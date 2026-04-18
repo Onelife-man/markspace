@@ -148,7 +148,7 @@ export async function groupContextMenuSections(deps: Dependencies): Promise<Cont
             .subscribe({
               next: isDeleted => {
                 if (isDeleted) {
-                  deps.facade.deleteGroup({ id: payload.id });
+                  deps.facade.deleteGroup({ id: payload.id, parentId: payload.parentId });
                 }
               },
             });
