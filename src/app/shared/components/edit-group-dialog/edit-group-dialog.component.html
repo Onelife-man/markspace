@@ -14,8 +14,8 @@
 
 <main class="">
   <form class="flex flex-col gap-y-2" [formGroup]="form" (ngSubmit)="onSubmit()">
-    <div class="text-primary-600 dark:text-primary-400 px-4 py-6 text-sm leading-relaxed">
-      <div class="flex flex-col">
+    <div class="text-primary-600 dark:text-primary-400 flex flex-col gap-4 px-4 py-6 text-sm leading-relaxed">
+      <article class="flex flex-col">
         <label for="title">{{ "DIALOG.COMMON.LABEL.TITLE" | translate }}</label>
         <app-input
           [formControl]="form.controls.title"
@@ -24,7 +24,43 @@
           cdkFocusInitial
           fluid
         ></app-input>
-      </div>
+      </article>
+
+      <article>
+        <div class="flex items-center gap-2">
+          <span class="whitespace-nowrap">{{ "SETTINGS.GROUPS.ICON_SIZE.LABEL" | translate }}</span>
+          <app-select
+            class="w-full"
+            [defaultValue]="defaultIconSize()"
+            [options]="iconSizeOptions"
+            (selectionChange)="onChangeIconSize($event)"
+          ></app-select>
+        </div>
+      </article>
+
+      <article>
+        <div class="flex items-center gap-2">
+          <span class="whitespace-nowrap">{{ "SETTINGS.GROUPS.DISPLAY_TYPE.LABEL" | translate }}</span>
+          <app-select
+            class="w-full"
+            [defaultValue]="defaultDisplayType()"
+            [options]="displayTypeOptions"
+            (selectionChange)="onChangeDisplayType($event)"
+          ></app-select>
+        </div>
+      </article>
+
+      <article>
+        <div class="flex items-center gap-2">
+          <span class="whitespace-nowrap">{{ "SETTINGS.GROUPS.DISPLAY_MODE.LABEL" | translate }}</span>
+          <app-select
+            class="w-full"
+            [defaultValue]="defaultDisplayMode()"
+            [options]="displayModeOptions"
+            (selectionChange)="onChangeDisplayMode($event)"
+          ></app-select>
+        </div>
+      </article>
     </div>
 
     <div class="border-primary-200 dark:border-primary-700 flex items-center justify-evenly gap-2 border-t p-3">
