@@ -26,6 +26,31 @@ export const reducer = createReducer(
     adapter.setAll(action.pages, { ...state, loading: false, loaded: true, error: null }),
   ),
 
+  on(ColumnsActions.addColumnSuccess, (state, action) => {
+    const { column } = action;
+    const page = state.entities[column.parentId];
+    if (!page) {
+      return state;
+    }
+    return adapter.updateOne({ id: column.parentId, changes: { columnsIds: [...page.columnsIds, column.id] } }, state);
+  }),
+
+  on(ColumnsActions.addColumnsSuccess, (state, action) => {
+    const { columns } = action;
+    if (!columns.length) {
+      return state;
+    }
+    const pageId = columns[0].parentId;
+    const page = state.entities[pageId];
+    if (!page) {
+      return state;
+    }
+    return adapter.updateOne(
+      { id: pageId, changes: { columnsIds: [...page.columnsIds, ...columns.map(c => c.id)] } },
+      state,
+    );
+  }),
+
   on(ColumnsActions.moveColumnSuccess, (state, action) => {
     const { parentId, parentChildren } = action;
     const page = state.entities[parentId];
@@ -35,6 +60,27 @@ export const reducer = createReducer(
 
     const columnsIds = parentChildren.map(c => c.id);
     return adapter.updateOne({ id: parentId, changes: { columnsIds } }, state);
+  }),
+
+  on(ColumnsActions.removeColumnSuccess, (state, action) => {
+    const { pageId, parentChildren } = action;
+    const page = state.entities[pageId];
+    if (!page) {
+      return state;
+    }
+
+    const columnsIds = parentChildren.map(c => c.id);
+    return adapter.updateOne({ id: pageId, changes: { columnsIds } }, state);
+  }),
+
+  on(ColumnsActions.removeLatestColumnsSuccess, (state, action) => {
+    const { pageId, columnsIds } = action;
+    const page = state.entities[pageId];
+    if (!page) {
+      return state;
+    }
+
+    return adapter.updateOne({ id: pageId, changes: { columnsIds } }, state);
   }),
 
   on(PagesActions.addPage, state => ({ ...state, loading: true, error: null })),

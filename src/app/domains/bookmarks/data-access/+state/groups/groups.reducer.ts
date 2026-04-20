@@ -148,6 +148,19 @@ export const reducer = createReducer(
   }),
   on(GroupsActions.deleteGroupFailure, (state, { error }) => ({ ...state, loading: false, error })),
 
+  on(ColumnsActions.removeLatestColumnsSuccess, (state, action) => {
+    const { columns } = action;
+    const update: Update<Group>[] = [];
+
+    for (const [, columnChildren] of columns) {
+      for (const group of columnChildren) {
+        update.push({ id: group.id, changes: { parentId: group.parentId, index: group.index } });
+      }
+    }
+
+    return adapter.updateMany(update, state);
+  }),
+
   on(PagesActions.duplicatePageSuccess, (state, { groups }) => adapter.addMany(groups, state)),
 
   on(PagesActions.deletePageSuccess, (state, { nestedGroupIds }) => adapter.removeMany(nestedGroupIds, state)),

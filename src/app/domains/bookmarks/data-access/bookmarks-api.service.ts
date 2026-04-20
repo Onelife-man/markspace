@@ -7,11 +7,11 @@ export class BookmarksApiService {
   private getAdjustedIndex(payload: {
     oldParentId: string;
     newParentId: string;
-    fromIndex: number;
-    toIndex: number;
+    fromIndex?: number;
+    toIndex?: number;
   }): number | undefined {
     const { oldParentId, newParentId, fromIndex, toIndex } = payload;
-    if (oldParentId === newParentId) {
+    if (oldParentId === newParentId && fromIndex && toIndex) {
       return toIndex > fromIndex ? toIndex + 1 : toIndex;
     } else {
       return toIndex;
@@ -76,8 +76,8 @@ export class BookmarksApiService {
     groupId: string;
     oldParentId: string;
     newParentId: string;
-    fromIndex: number;
-    toIndex: number;
+    fromIndex?: number;
+    toIndex?: number;
   }) {
     const { groupId, oldParentId, newParentId, fromIndex, toIndex } = payload;
     const adjustedIndex = this.getAdjustedIndex({ oldParentId, newParentId, fromIndex, toIndex });
@@ -97,6 +97,16 @@ export class BookmarksApiService {
     const { columnId, parentId, fromIndex, toIndex } = payload;
     const adjustedIndex = this.getAdjustedIndex({ oldParentId: parentId, newParentId: parentId, fromIndex, toIndex });
     await browser.bookmarks.move(columnId, { parentId, index: adjustedIndex });
+  }
+
+  public async deleteColumn(payload: { id: string }) {
+    await browser.bookmarks.removeTree(payload.id);
+  }
+
+  public async deleteColumns(payload: { ids: string[] }) {
+    for (const id of payload.ids) {
+      this.deleteColumn({ id });
+    }
   }
 
   // ----------PAGES----------

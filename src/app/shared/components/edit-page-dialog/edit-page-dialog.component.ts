@@ -2,6 +2,7 @@ import { ButtonComponent } from "../button/button.component";
 import { InputComponent } from "../input/input.component";
 import { DIALOG_DATA, DialogRef } from "@angular/cdk/dialog";
 import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
+import { toSignal } from "@angular/core/rxjs-interop";
 import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
 import { BookmarksFacade } from "@app/domains/bookmarks";
 import type { PagePayload } from "@app/types/context-menu";
@@ -34,10 +35,15 @@ export class EditPageDialogComponent {
   // ==================== Constants ================================================
   protected readonly icons = { close: LucideX };
   // ==================== State ====================================================
+  protected readonly page = toSignal(this.facade.pageById$(this.data.id));
   protected readonly form = this.fb.group({
-    title: this.fb.control(this.data.title, {
+    title: this.fb.control(this.page()?.title, {
       nonNullable: true,
       validators: [Validators.required, Validators.minLength(1)],
+    }),
+    columnsCount: this.fb.control(this.page()?.columnsIds.length ?? 1, {
+      nonNullable: true,
+      validators: [Validators.min(1)],
     }),
   });
   // ==================== Computed =================================================
@@ -48,18 +54,42 @@ export class EditPageDialogComponent {
     this.dialogRef.close();
   }
 
+  protected changeColumnsCount(count: string): void {
+    const columnsCount = parseInt(count, 10);
+    if (isNaN(columnsCount) || columnsCount < 1) {
+      return;
+    }
+
+    this.form.patchValue({ columnsCount });
+  }
+
   protected onSubmit(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
 
-    const value = this.form.getRawValue();
+    const page = this.page();
+    if (!page) {
+      this.dialogRef.close();
+      return;
+    }
+
+    const formRawValue = this.form.getRawValue();
+    console.log("formRawValue", formRawValue);
+    const { title } = formRawValue;
+    const columnsCount = parseInt(`${formRawValue.columnsCount}`, 10);
+
     const update: Partial<Page> = {};
 
-    const title = value.title.trim();
-
     if (title !== this.data.title) update.title = title;
+    if (columnsCount > page.columnsIds.length) {
+      const count = columnsCount - page.columnsIds.length;
+      this.facade.createColumns({ pageId: page.id, count });
+    } else if (columnsCount < page.columnsIds.length) {
+      const count = page.columnsIds.length - columnsCount;
+      this.facade.deleteColumns({ pageId: page.id, count });
+    }
 
     if (Object.keys(update).length > 0) {
       this.facade.updatePage({ pageId: this.data.id, update });

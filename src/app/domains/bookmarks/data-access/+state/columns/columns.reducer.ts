@@ -97,7 +97,21 @@ export const reducer = createReducer(
     adapter.setAll(action.columns, { ...state, loading: false, loaded: true, error: null }),
   ),
 
-  on(ColumnsActions.moveColumn, state => ({ ...state, loading: true, error: null })),
+  on(
+    ColumnsActions.addColumn,
+    ColumnsActions.addColumns,
+    ColumnsActions.moveColumn,
+    ColumnsActions.removeColumn,
+    ColumnsActions.removeLatestColumns,
+    state => ({ ...state, loading: true, error: null }),
+  ),
+
+  on(ColumnsActions.addColumnSuccess, (state, action) => adapter.addOne(action.column, { ...state, loading: false })),
+
+  on(ColumnsActions.addColumnsSuccess, (state, action) =>
+    adapter.addMany(action.columns, { ...state, loading: false }),
+  ),
+
   on(ColumnsActions.moveColumnSuccess, (state, action) => {
     const { parentChildren } = action;
     const update: Update<Column>[] = [];
@@ -110,7 +124,41 @@ export const reducer = createReducer(
 
     return adapter.updateMany(update, { ...state, loading: false });
   }),
-  on(ColumnsActions.moveColumnFailure, (state, { error }) => ({ ...state, loading: false, error })),
+
+  on(ColumnsActions.removeColumnSuccess, (state, action) => {
+    const { columnId, parentChildren } = action;
+    const stateAfterRemove = adapter.removeOne(columnId, { ...state, loading: false });
+    const update: Update<Column>[] = [];
+
+    for (const column of parentChildren) {
+      if (state.entities[column.id]) {
+        update.push({ id: column.id, changes: { index: column.index } });
+      }
+    }
+
+    return adapter.updateMany(update, stateAfterRemove);
+  }),
+
+  on(ColumnsActions.removeLatestColumnsSuccess, (state, action) => {
+    const { columns, deletedColumnsIds } = action;
+    const stateAfterRemove = adapter.removeMany(deletedColumnsIds, { ...state, loading: false });
+    const update: Update<Column>[] = [];
+
+    for (const [columnId, groups] of columns) {
+      update.push({ id: columnId, changes: { groupsIds: groups.map(g => g.id) } });
+    }
+
+    return adapter.updateMany(update, stateAfterRemove);
+  }),
+
+  on(
+    ColumnsActions.addColumnFailure,
+    ColumnsActions.addColumnsFailure,
+    ColumnsActions.moveColumnFailure,
+    ColumnsActions.removeColumnFailure,
+    ColumnsActions.removeLatestColumnsFailure,
+    (state, { error }) => ({ ...state, loading: false, error }),
+  ),
 
   on(PagesActions.addPageSuccess, (state, { columns }) => adapter.addMany(columns, state)),
 
