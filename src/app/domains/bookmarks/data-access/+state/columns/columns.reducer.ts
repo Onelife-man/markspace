@@ -43,15 +43,14 @@ export const reducer = createReducer(
     const parentColumn = state.entities[group.parentId];
     if (!parentColumn) {
       return state;
-    } else {
-      return adapter.updateOne(
-        {
-          id: group.parentId,
-          changes: { groupsIds: [...parentColumn.groupsIds, group.id] },
-        },
-        state,
-      );
     }
+    return adapter.updateOne(
+      {
+        id: group.parentId,
+        changes: { groupsIds: [...parentColumn.groupsIds, group.id] },
+      },
+      state,
+    );
   }),
 
   on(GroupsActions.moveGroupSuccess, (state, action) => {
