@@ -1,4 +1,5 @@
 import { BookmarksActions } from "../bookmarks/bookmarks.actions";
+import { ColumnsActions } from "../columns/columns.actions";
 import { PagesActions } from "../pages/pages.actions";
 import { GroupsActions } from "./groups.actions";
 import type { Group, GroupChild } from "@app/types/groups";
@@ -140,11 +141,14 @@ export const reducer = createReducer(
   on(GroupsActions.deleteGroupSuccess, (state, action) => {
     const { id, parentId, nestedGroupIds } = action;
     const parentGroup = state.entities[parentId];
-    if (parentGroup) {
-      adapter.updateOne({ id: parentId, changes: { childIds: parentGroup.childIds.filter(c => c.id !== id) } }, state);
-    }
+    const updatedState = parentGroup
+      ? adapter.updateOne(
+          { id: parentId, changes: { childIds: parentGroup.childIds.filter(c => c.id !== id) } },
+          { ...state, loading: false },
+        )
+      : { ...state, loading: false };
 
-    return adapter.removeMany([id, ...nestedGroupIds], { ...state, loading: false });
+    return adapter.removeMany([id, ...nestedGroupIds], updatedState);
   }),
   on(GroupsActions.deleteGroupFailure, (state, { error }) => ({ ...state, loading: false, error })),
 
