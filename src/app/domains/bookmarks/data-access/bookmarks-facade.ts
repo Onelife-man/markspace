@@ -97,8 +97,24 @@ export class BookmarksFacade {
   }
 
   // ---------- COLUMNS ----------
+  public createColumn(payload: { pageId: string }) {
+    this.store.dispatch(ColumnsActions.addColumn(payload));
+  }
+
+  public createColumns(payload: { pageId: string; count: number }) {
+    this.store.dispatch(ColumnsActions.addColumns(payload));
+  }
+
   public moveColumn(payload: { columnId: string; parentId: string; fromIndex: number; toIndex: number }) {
     this.store.dispatch(ColumnsActions.moveColumn(payload));
+  }
+
+  public deleteColumn(payload: { columnId: string; pageId: string }) {
+    this.store.dispatch(ColumnsActions.removeColumn(payload));
+  }
+
+  public deleteColumns(payload: { pageId: string; count: number }) {
+    this.store.dispatch(ColumnsActions.removeLatestColumns(payload));
   }
 
   // ---------- PAGES ----------
