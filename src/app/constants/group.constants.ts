@@ -1,4 +1,20 @@
-import type { GroupDisplayModeOptions, GroupSettings, GroupSizeOptions, GroupTypeOptions } from "@app/types/groups";
+import type {
+  GroupDisplayModeOptions,
+  GroupSettings,
+  GroupSizeOptions,
+  GroupTypeOptions,
+  IconSize,
+} from "@app/types/groups";
+
+export const bookmarkSizeClasses: Record<IconSize, string> = {
+  16: "grid grid-cols-[repeat(auto-fill,minmax(min(60px,100%),1fr))] gap-1",
+  32: "grid grid-cols-[repeat(auto-fill,minmax(min(60px,100%),1fr))] gap-1",
+  48: "grid grid-cols-[repeat(auto-fill,minmax(min(60px,100%),1fr))] gap-1",
+  64: "grid grid-cols-[repeat(auto-fill,minmax(min(64px,100%),1fr))] gap-1",
+  96: "grid grid-cols-[repeat(auto-fill,minmax(min(96px,100%),1fr))] gap-1",
+  128: "grid grid-cols-[repeat(auto-fill,minmax(min(128px,100%),1fr))] gap-1",
+  256: "grid grid-cols-[repeat(auto-fill,minmax(min(256px,100%),1fr))] gap-1",
+};
 
 export const BOOKMARKS_ICON_SIZE_OPTIONS: GroupSizeOptions[] = [
   { label: "16x16", value: 16 },

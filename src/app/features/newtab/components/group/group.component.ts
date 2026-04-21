@@ -1,6 +1,7 @@
 import { BookmarkComponent } from "../bookmark";
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from "@angular/core";
 import { toObservable, toSignal } from "@angular/core/rxjs-interop";
+import { bookmarkSizeClasses } from "@app/constants";
 import { BookmarksFacade } from "@app/domains/bookmarks";
 import { ContextMenuDirective, SortableDirective } from "@app/shared/directives";
 import { cn } from "@app/utils";
@@ -91,8 +92,8 @@ export class GroupComponent {
     }
     return cn(
       "overflow-hidden",
+      group.bookmarksType === "grid" ? bookmarkSizeClasses[group.bookmarksIconSize] : "",
       {
-        "grid grid-cols-[repeat(auto-fill,minmax(60px,1fr))] gap-1": group.bookmarksType === "grid",
         "flex flex-wrap gap-1": group.bookmarksType === "cloud",
       },
       "min-h-0",
