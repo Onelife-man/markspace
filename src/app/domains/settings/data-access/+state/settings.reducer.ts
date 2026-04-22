@@ -61,7 +61,7 @@ export const reducer = createReducer(
 
   on(SettingsActions.changeGroupSettingsSuccess, (state, { groupSettings }) => ({
     ...state,
-    loading: true,
+    loading: false,
     settings: { ...state.settings, groups: groupSettings },
   })),
 
