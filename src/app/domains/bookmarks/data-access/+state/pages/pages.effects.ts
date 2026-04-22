@@ -92,13 +92,18 @@ export class PagesEffects {
         if (update.title) {
           return forkJoin({
             page: this.bookmarksApiService.updatePage({ id: pageId, title: update.title }),
-            settings: this.storageService.updatePageOverride({ pageId, settings: update }),
+            settings: this.storageService.updatePageOverride({
+              pageId,
+              settings: { columnsCount: update.columnsCount },
+            }),
           }).pipe(
             map(() => PagesActions.updatePageSuccess({ page: { id: pageId, changes: update } })),
             catchError(error => of(PagesActions.updatePageFailure({ error: error.message }))),
           );
         } else {
-          return from(this.storageService.updatePageOverride({ pageId, settings: update })).pipe(
+          return from(
+            this.storageService.updatePageOverride({ pageId, settings: { columnsCount: update.columnsCount } }),
+          ).pipe(
             map(() => PagesActions.updatePageSuccess({ page: { id: pageId, changes: update } })),
             catchError(error => of(PagesActions.updatePageFailure({ error: error.message }))),
           );
