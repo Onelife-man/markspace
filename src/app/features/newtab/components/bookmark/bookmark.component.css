@@ -1,35 +1,29 @@
+@reference "tailwindcss";
+@reference "../../../../../styles.css";
+
 [data-bookmarks-type="grid"] > :host,
 [data-bookmarks-type="cloud"] > :host {
-  display: inline-block;
-  max-width: 100%;
+  @apply inline-block max-w-full;
 }
 
 [data-bookmarks-type="grid"] > :host,
 [data-bookmarks-type="cloud"][data-bookmarks-display-mode="icon-and-title"] > :host,
 [data-bookmarks-type="cloud"][data-bookmarks-display-mode="title-only"] > :host {
-  flex: 1 0 auto;
+  @apply shrink grow-0 basis-auto;
 }
 
 [data-bookmarks-type="grid"] > :host > a {
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 1/1;
-  padding: 4px;
-  border: 1px solid var(--color-gray-700);
+  @apply border-primary-300 dark:border-primary-700 aspect-square flex-col items-center justify-center border p-1;
 }
 
 [data-bookmarks-type="grid"] > :host > a > #title {
-  width: 100%;
-  text-align: center;
+  @apply w-full text-center;
 }
 
 [data-bookmarks-type="cloud"] > :host > a {
-  justify-content: center;
-  width: 100%;
-  border: 1px solid var(--color-gray-700);
+  @apply border-primary-300 dark:border-primary-700 w-full justify-center border;
 }
 
 [data-bookmarks-type="cloud"] > :host > a > #title {
-  white-space: inherit;
+  @apply whitespace-normal;
 }
