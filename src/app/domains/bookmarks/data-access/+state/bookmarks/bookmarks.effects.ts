@@ -79,24 +79,24 @@ export class BookmarksEffects {
     ),
   );
 
-  public deleteBookmark$ = createEffect(() =>
+  public removeBookmark$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(BookmarksActions.deleteBookmark),
+      ofType(BookmarksActions.removeBookmark),
       concatMap(action => {
-        return from(this.bookmarksApiService.deleteBookmark({ id: action.id })).pipe(
-          map(() => BookmarksActions.deleteBookmarkSuccess({ id: action.id })),
-          catchError(error => of(BookmarksActions.deleteBookmarkFailure({ error: error.message }))),
+        return from(this.bookmarksApiService.removeBookmark({ id: action.id })).pipe(
+          map(() => BookmarksActions.removeBookmarkSuccess({ id: action.id })),
+          catchError(error => of(BookmarksActions.removeBookmarkFailure({ error: error.message }))),
         );
       }),
     ),
   );
 
-  public deleteBookmarkSuccess$ = createEffect(
+  public removeBookmarkSuccess$ = createEffect(
     () =>
       this.actions$.pipe(
-        ofType(BookmarksActions.deleteBookmarkSuccess),
+        ofType(BookmarksActions.removeBookmarkSuccess),
         concatMap(action =>
-          from(this.storageService.deleteBookmarkOverride({ bookmarkId: action.id })).pipe(catchError(() => EMPTY)),
+          from(this.storageService.removeBookmarkOverride({ bookmarkId: action.id })).pipe(catchError(() => EMPTY)),
         ),
       ),
     { dispatch: false },

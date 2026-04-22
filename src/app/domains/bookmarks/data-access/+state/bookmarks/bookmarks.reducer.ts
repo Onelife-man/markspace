@@ -23,13 +23,9 @@ export const initialState: State = adapter.getInitialState({
 
 export const reducer = createReducer(
   initialState,
-  // on(BookmarksActions.loadBookmarks, state => ({ ...state, loading: true, error: null })),
   on(BookmarksActions.loadBookmarksSuccess, (state, action) =>
     adapter.setAll(action.bookmarks, { ...state, loading: false, loaded: true }),
   ),
-  // on(BookmarksActions.loadBookmarksFailure, (state, { error }) =>
-  //   adapter.setAll([], { ...state, loading: false, loaded: false, error }),
-  // ),
 
   on(BookmarksActions.addBookmark, state => ({ ...state, loading: true, error: null })),
   on(BookmarksActions.addBookmarkSuccess, (state, action) =>
@@ -67,11 +63,11 @@ export const reducer = createReducer(
   }),
   on(BookmarksActions.moveBookmarkFailure, (state, { error }) => ({ ...state, loading: false, error })),
 
-  on(BookmarksActions.deleteBookmark, state => ({ ...state, loading: true, error: null })),
-  on(BookmarksActions.deleteBookmarkSuccess, (state, action) =>
+  on(BookmarksActions.removeBookmark, state => ({ ...state, loading: true, error: null })),
+  on(BookmarksActions.removeBookmarkSuccess, (state, action) =>
     adapter.removeOne(action.id, { ...state, loading: false }),
   ),
-  on(BookmarksActions.deleteBookmarkFailure, (state, { error }) => ({ ...state, loading: false, error })),
+  on(BookmarksActions.removeBookmarkFailure, (state, { error }) => ({ ...state, loading: false, error })),
 
   on(GroupsActions.copyGroupSuccess, (state, { bookmarks }) => adapter.addMany(bookmarks, state)),
 
@@ -95,11 +91,11 @@ export const reducer = createReducer(
     return adapter.updateMany(update, state);
   }),
 
-  on(GroupsActions.deleteGroupSuccess, (state, { nestedBookmarkIds }) => adapter.removeMany(nestedBookmarkIds, state)),
+  on(GroupsActions.removeGroupSuccess, (state, { nestedBookmarkIds }) => adapter.removeMany(nestedBookmarkIds, state)),
 
   on(PagesActions.duplicatePageSuccess, (state, { bookmarks }) => adapter.addMany(bookmarks, state)),
 
-  on(PagesActions.deletePageSuccess, (state, { nestedBookmarkIds }) => adapter.removeMany(nestedBookmarkIds, state)),
+  on(PagesActions.removePageSuccess, (state, { nestedBookmarkIds }) => adapter.removeMany(nestedBookmarkIds, state)),
 );
 
 export const bookmarksFeature = createFeature({

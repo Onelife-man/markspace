@@ -114,9 +114,9 @@ export class StorageService {
   }
 
   /**
-   * Delete overrides settings
+   * Remove overrides settings
    */
-  public async deleteOverrides(payload: {
+  public async removeOverrides(payload: {
     pageIds?: string[];
     columnIds?: string[];
     groupIds?: string[];
@@ -187,7 +187,7 @@ export class StorageService {
   /**
    * Delete settings for a specific bookmark
    */
-  public async deleteBookmarkOverride(payload: { bookmarkId: string }): Promise<void> {
+  public async removeBookmarkOverride(payload: { bookmarkId: string }): Promise<void> {
     const overridesSettings = await this.getOverridesSettings();
     const deleted = delete overridesSettings.bookmarks[payload.bookmarkId];
     if (deleted) {

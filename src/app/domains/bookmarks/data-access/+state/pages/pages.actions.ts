@@ -27,13 +27,13 @@ export const PagesActions = createActionGroup({
     "Move Page Success": props<{ parentChildren: PageTreeChild[] }>(),
     "Move Page Failure": props<{ error: string }>(),
 
-    "Delete Page": props<{ id: string }>(),
-    "Delete Page Success": props<{
+    "Remove Page": props<{ id: string }>(),
+    "Remove Page Success": props<{
       id: string;
       nestedColumnIds: string[];
       nestedGroupIds: string[];
       nestedBookmarkIds: string[];
     }>(),
-    "Delete Page Failure": props<{ error: string }>(),
+    "Remove Page Failure": props<{ error: string }>(),
   },
 });

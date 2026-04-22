@@ -83,7 +83,7 @@ export async function groupContextMenuSections(deps: Dependencies): Promise<Cont
                     toIndex: payload.childIds.length,
                   });
                 } else {
-                  deps.facade.createBookmark({ title: bookmark.title, url: bookmark.url, parentId: payload.id });
+                  deps.facade.addBookmark({ title: bookmark.title, url: bookmark.url, parentId: payload.id });
                 }
                 clearClipboard();
               },
@@ -148,7 +148,7 @@ export async function groupContextMenuSections(deps: Dependencies): Promise<Cont
             .subscribe({
               next: isDeleted => {
                 if (isDeleted) {
-                  deps.facade.deleteGroup({ id: payload.id, parentId: payload.parentId });
+                  deps.facade.removeGroup({ id: payload.id, parentId: payload.parentId });
                 }
               },
             });

@@ -131,18 +131,18 @@ export class PagesEffects {
     ),
   );
 
-  public deletePage$ = createEffect(() =>
+  public removePage$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(PagesActions.deletePage),
+      ofType(PagesActions.removePage),
       concatMap(action =>
         from(this.bookmarksApiService.getTreeNode({ id: action.id })).pipe(
           concatMap(treeNode => {
             const { nestedColumnIds, nestedBookmarkIds, nestedGroupIds } = collectPageNestedIds({ node: treeNode });
-            return from(this.bookmarksApiService.deletePage({ id: action.id })).pipe(
+            return from(this.bookmarksApiService.removePage({ id: action.id })).pipe(
               map(() =>
-                PagesActions.deletePageSuccess({ id: action.id, nestedColumnIds, nestedGroupIds, nestedBookmarkIds }),
+                PagesActions.removePageSuccess({ id: action.id, nestedColumnIds, nestedGroupIds, nestedBookmarkIds }),
               ),
-              catchError(error => of(PagesActions.deletePageFailure({ error: error.message }))),
+              catchError(error => of(PagesActions.removePageFailure({ error: error.message }))),
             );
           }),
         ),
@@ -150,14 +150,14 @@ export class PagesEffects {
     ),
   );
 
-  public deletePageSuccess$ = createEffect(
+  public removePageSuccess$ = createEffect(
     () =>
       this.actions$.pipe(
-        ofType(PagesActions.deletePageSuccess),
+        ofType(PagesActions.removePageSuccess),
         concatMap(action => {
           clearLastPageIdIfCurrent({ pageId: action.id });
           return from(
-            this.storageService.deleteOverrides({
+            this.storageService.removeOverrides({
               pageIds: [action.id],
               columnIds: action.nestedColumnIds,
               groupIds: action.nestedGroupIds,

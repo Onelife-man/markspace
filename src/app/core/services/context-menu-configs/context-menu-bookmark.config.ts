@@ -72,7 +72,7 @@ export async function bookmarkContextMenuSections(deps: Dependencies): Promise<C
             .subscribe({
               next: isDeleted => {
                 if (isDeleted) {
-                  deps.facade.deleteBookmark({ bookmarkId: payload.id });
+                  deps.facade.removeBookmark({ bookmarkId: payload.id });
                 }
               },
             });

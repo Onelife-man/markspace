@@ -39,13 +39,13 @@ export const GroupsActions = createActionGroup({
     }>(),
     "Move Group Failure": props<{ error: string }>(),
 
-    "Delete Group": props<{ id: string; parentId: string }>(),
-    "Delete Group Success": props<{
+    "Remove Group": props<{ id: string; parentId: string }>(),
+    "Remove Group Success": props<{
       id: string;
       parentId: string;
       nestedGroupIds: string[];
       nestedBookmarkIds: string[];
     }>(),
-    "Delete Group Failure": props<{ error: string }>(),
+    "Remove Group Failure": props<{ error: string }>(),
   },
 });

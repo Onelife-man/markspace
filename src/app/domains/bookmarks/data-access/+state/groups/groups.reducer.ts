@@ -137,8 +137,8 @@ export const reducer = createReducer(
   }),
   on(GroupsActions.moveGroupFailure, (state, { error }) => ({ ...state, loading: false, error })),
 
-  on(GroupsActions.deleteGroup, state => ({ ...state, loading: true, error: null })),
-  on(GroupsActions.deleteGroupSuccess, (state, action) => {
+  on(GroupsActions.removeGroup, state => ({ ...state, loading: true, error: null })),
+  on(GroupsActions.removeGroupSuccess, (state, action) => {
     const { id, parentId, nestedGroupIds } = action;
     const parentGroup = state.entities[parentId];
     const updatedState = parentGroup
@@ -150,7 +150,7 @@ export const reducer = createReducer(
 
     return adapter.removeMany([id, ...nestedGroupIds], updatedState);
   }),
-  on(GroupsActions.deleteGroupFailure, (state, { error }) => ({ ...state, loading: false, error })),
+  on(GroupsActions.removeGroupFailure, (state, { error }) => ({ ...state, loading: false, error })),
 
   on(ColumnsActions.removeLatestColumnsSuccess, (state, action) => {
     const { columns } = action;
@@ -167,7 +167,7 @@ export const reducer = createReducer(
 
   on(PagesActions.duplicatePageSuccess, (state, { groups }) => adapter.addMany(groups, state)),
 
-  on(PagesActions.deletePageSuccess, (state, { nestedGroupIds }) => adapter.removeMany(nestedGroupIds, state)),
+  on(PagesActions.removePageSuccess, (state, { nestedGroupIds }) => adapter.removeMany(nestedGroupIds, state)),
 );
 
 export const groupsFeature = createFeature({

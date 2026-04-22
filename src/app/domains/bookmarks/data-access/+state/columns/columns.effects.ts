@@ -78,7 +78,7 @@ export class ColumnsEffects {
     this.actions$.pipe(
       ofType(ColumnsActions.removeColumn),
       concatMap(({ columnId, pageId }) =>
-        from(this.bookmarksApiService.deleteColumn({ id: columnId })).pipe(
+        from(this.bookmarksApiService.removeColumn({ id: columnId })).pipe(
           concatMap(() =>
             from(this.bookmarksApiService.getTreeNode({ id: pageId })).pipe(
               map(pageNode => {
@@ -134,7 +134,7 @@ export class ColumnsEffects {
 
             return move$.pipe(
               concatMap(() =>
-                from(this.bookmarksApiService.deleteColumns({ ids: deletedColumnsNodes.map(c => c.id) })).pipe(
+                from(this.bookmarksApiService.removeColumns({ ids: deletedColumnsNodes.map(c => c.id) })).pipe(
                   concatMap(() =>
                     from(this.bookmarksApiService.getTreeNode({ id: pageId })).pipe(
                       map(updatedPageNode => {

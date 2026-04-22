@@ -85,10 +85,10 @@ export class EditPageDialogComponent {
     if (title !== this.data.title) update.title = title;
     if (columnsCount > 0 && columnsCount > page.columnsIds.length) {
       const count = columnsCount - page.columnsIds.length;
-      this.facade.createColumns({ pageId: page.id, count });
+      this.facade.addColumns({ pageId: page.id, count });
     } else if (columnsCount > 0 && columnsCount < page.columnsIds.length) {
       const count = page.columnsIds.length - columnsCount;
-      this.facade.deleteColumns({ pageId: page.id, count });
+      this.facade.removeColumns({ pageId: page.id, count });
     }
 
     if (Object.keys(update).length > 0) {

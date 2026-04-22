@@ -6,9 +6,7 @@ import { createActionGroup, props } from "@ngrx/store";
 export const BookmarksActions = createActionGroup({
   source: "Bookmarks/API",
   events: {
-    // "Load Bookmarks": props<{ bookmarks: Bookmark[] }>(),
     "Load Bookmarks Success": props<{ bookmarks: Bookmark[] }>(),
-    // "Load Bookmarks Failure": props<{ error: string }>(),
 
     "Add Bookmark": props<{ title: string; url: string; parentId: string }>(),
     "Add Bookmark Success": props<{ bookmark: Bookmark }>(),
@@ -34,8 +32,8 @@ export const BookmarksActions = createActionGroup({
     }>(),
     "Move Bookmark Failure": props<{ error: string }>(),
 
-    "Delete Bookmark": props<{ id: string }>(),
-    "Delete Bookmark Success": props<{ id: string }>(),
-    "Delete Bookmark Failure": props<{ error: string }>(),
+    "Remove Bookmark": props<{ id: string }>(),
+    "Remove Bookmark Success": props<{ id: string }>(),
+    "Remove Bookmark Failure": props<{ error: string }>(),
   },
 });

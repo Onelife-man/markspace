@@ -55,7 +55,7 @@ export class AddBookmarkDialogComponent {
     const isLocalFile = isLocalUrl({ url });
     const title = value.title.trim() || (isLocalFile ? generateTitleFromUrl({ url }) : await getTitleFromUrl({ url }));
 
-    this.facade.createBookmark({ parentId: this.data.parentId, title, url });
+    this.facade.addBookmark({ parentId: this.data.parentId, title, url });
     this.dialogRef.close();
   }
 }

@@ -47,7 +47,7 @@ export class BookmarksFacadeService {
   }
 
   // ---------- BOOKMARKS ----------
-  public createBookmark(payload: { title: string; url: string; parentId: string }) {
+  public addBookmark(payload: { title: string; url: string; parentId: string }) {
     this.store.dispatch(BookmarksActions.addBookmark(payload));
   }
 
@@ -65,12 +65,12 @@ export class BookmarksFacadeService {
     this.store.dispatch(BookmarksActions.moveBookmark(payload));
   }
 
-  public deleteBookmark(payload: { bookmarkId: string }) {
-    this.store.dispatch(BookmarksActions.deleteBookmark({ id: payload.bookmarkId }));
+  public removeBookmark(payload: { bookmarkId: string }) {
+    this.store.dispatch(BookmarksActions.removeBookmark({ id: payload.bookmarkId }));
   }
 
   // ---------- GROUPS ----------
-  public createGroup(payload: { title: string; parentId: string }) {
+  public addGroup(payload: { title: string; parentId: string }) {
     this.store.dispatch(GroupsActions.addGroup(payload));
   }
 
@@ -92,16 +92,16 @@ export class BookmarksFacadeService {
     this.store.dispatch(GroupsActions.moveGroup(payload));
   }
 
-  public deleteGroup(payload: { id: string; parentId: string }) {
-    this.store.dispatch(GroupsActions.deleteGroup(payload));
+  public removeGroup(payload: { id: string; parentId: string }) {
+    this.store.dispatch(GroupsActions.removeGroup(payload));
   }
 
   // ---------- COLUMNS ----------
-  public createColumn(payload: { pageId: string }) {
+  public addColumn(payload: { pageId: string }) {
     this.store.dispatch(ColumnsActions.addColumn(payload));
   }
 
-  public createColumns(payload: { pageId: string; count: number }) {
+  public addColumns(payload: { pageId: string; count: number }) {
     this.store.dispatch(ColumnsActions.addColumns(payload));
   }
 
@@ -109,16 +109,16 @@ export class BookmarksFacadeService {
     this.store.dispatch(ColumnsActions.moveColumn(payload));
   }
 
-  public deleteColumn(payload: { columnId: string; pageId: string }) {
+  public removeColumn(payload: { columnId: string; pageId: string }) {
     this.store.dispatch(ColumnsActions.removeColumn(payload));
   }
 
-  public deleteColumns(payload: { pageId: string; count: number }) {
+  public removeColumns(payload: { pageId: string; count: number }) {
     this.store.dispatch(ColumnsActions.removeLatestColumns(payload));
   }
 
   // ---------- PAGES ----------
-  public createPage(payload: { title: string }) {
+  public addPage(payload: { title: string }) {
     this.store.dispatch(PagesActions.addPage(payload));
   }
 
@@ -134,7 +134,7 @@ export class BookmarksFacadeService {
     this.store.dispatch(PagesActions.movePage(payload));
   }
 
-  public deletePage(payload: { id: string }) {
-    this.store.dispatch(PagesActions.deletePage(payload));
+  public removePage(payload: { id: string }) {
+    this.store.dispatch(PagesActions.removePage(payload));
   }
 }

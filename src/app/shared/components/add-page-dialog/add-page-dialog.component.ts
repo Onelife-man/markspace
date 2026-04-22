@@ -51,7 +51,7 @@ export class AddPageDialogComponent {
     const value = this.form.getRawValue();
     const title = value.title.trim();
 
-    this.facade.createPage({ title });
+    this.facade.addPage({ title });
     this.dialogRef.close();
   }
 }

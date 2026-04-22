@@ -54,7 +54,7 @@ export class AddGroupDialogComponent {
 
     const title = value.title.trim() || this.translateService.instant("DIALOG.GROUP.WITHOUT_NAME");
 
-    this.facade.createGroup({ title, parentId: this.data.parentId });
+    this.facade.addGroup({ title, parentId: this.data.parentId });
     this.dialogRef.close();
   }
 }

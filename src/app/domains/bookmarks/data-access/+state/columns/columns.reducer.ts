@@ -77,7 +77,7 @@ export const reducer = createReducer(
     return adapter.updateMany(updates, state);
   }),
 
-  on(GroupsActions.deleteGroupSuccess, (state, action) => {
+  on(GroupsActions.removeGroupSuccess, (state, action) => {
     const { id: groupId, parentId } = action;
     const parentColumn = state.entities[parentId];
     if (!parentColumn) {
@@ -163,7 +163,7 @@ export const reducer = createReducer(
 
   on(PagesActions.duplicatePageSuccess, (state, { columns }) => adapter.addMany(columns, state)),
 
-  on(PagesActions.deletePageSuccess, (state, { nestedColumnIds }) => adapter.removeMany(nestedColumnIds, state)),
+  on(PagesActions.removePageSuccess, (state, { nestedColumnIds }) => adapter.removeMany(nestedColumnIds, state)),
 );
 
 export const columnsFeature = createFeature({

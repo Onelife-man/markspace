@@ -125,38 +125,38 @@ export class GroupsEffects {
     ),
   );
 
-  public deleteGroup$ = createEffect(() =>
+  public removeGroup$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(GroupsActions.deleteGroup),
+      ofType(GroupsActions.removeGroup),
       concatMap(action =>
         from(this.bookmarksApiService.getTreeNode({ id: action.id })).pipe(
           concatMap(tree => {
             const { nestedGroupIds, nestedBookmarkIds } = collectNestedIds({ node: tree });
-            return from(this.bookmarksApiService.deleteGroup({ id: action.id })).pipe(
+            return from(this.bookmarksApiService.removeGroup({ id: action.id })).pipe(
               map(() =>
-                GroupsActions.deleteGroupSuccess({
+                GroupsActions.removeGroupSuccess({
                   id: action.id,
                   parentId: action.parentId,
                   nestedGroupIds,
                   nestedBookmarkIds,
                 }),
               ),
-              catchError(error => of(GroupsActions.deleteGroupFailure({ error: error.message }))),
+              catchError(error => of(GroupsActions.removeGroupFailure({ error: error.message }))),
             );
           }),
-          catchError(error => of(GroupsActions.deleteGroupFailure({ error: error.message }))),
+          catchError(error => of(GroupsActions.removeGroupFailure({ error: error.message }))),
         ),
       ),
     ),
   );
 
-  public deleteGroupSuccess$ = createEffect(
+  public removeGroupSuccess$ = createEffect(
     () =>
       this.actions$.pipe(
-        ofType(GroupsActions.deleteGroupSuccess),
+        ofType(GroupsActions.removeGroupSuccess),
         concatMap(({ id, nestedGroupIds, nestedBookmarkIds }) =>
           from(
-            this.storageService.deleteOverrides({ groupIds: [id, ...nestedGroupIds], bookmarkIds: nestedBookmarkIds }),
+            this.storageService.removeOverrides({ groupIds: [id, ...nestedGroupIds], bookmarkIds: nestedBookmarkIds }),
           ).pipe(catchError(() => EMPTY)),
         ),
       ),

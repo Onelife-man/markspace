@@ -55,7 +55,7 @@ export class BookmarksApiService {
     await browser.bookmarks.move(id, { parentId: newParentId, index: adjustedIndex });
   }
 
-  async deleteBookmark(payload: { id: string }) {
+  async removeBookmark(payload: { id: string }) {
     await browser.bookmarks.remove(payload.id);
   }
 
@@ -84,7 +84,7 @@ export class BookmarksApiService {
     return await browser.bookmarks.move(groupId, { parentId: newParentId, index: adjustedIndex });
   }
 
-  async deleteGroup(payload: { id: string }) {
+  async removeGroup(payload: { id: string }) {
     await browser.bookmarks.removeTree(payload.id);
   }
 
@@ -99,13 +99,13 @@ export class BookmarksApiService {
     await browser.bookmarks.move(columnId, { parentId, index: adjustedIndex });
   }
 
-  public async deleteColumn(payload: { id: string }) {
+  public async removeColumn(payload: { id: string }) {
     await browser.bookmarks.removeTree(payload.id);
   }
 
-  public async deleteColumns(payload: { ids: string[] }) {
+  public async removeColumns(payload: { ids: string[] }) {
     for (const id of payload.ids) {
-      this.deleteColumn({ id });
+      this.removeColumn({ id });
     }
   }
 
@@ -131,7 +131,7 @@ export class BookmarksApiService {
     await browser.bookmarks.move(pageId, { index: adjustedIndex });
   }
 
-  public async deletePage(payload: { id: string }) {
+  public async removePage(payload: { id: string }) {
     await browser.bookmarks.removeTree(payload.id);
   }
 }

@@ -110,9 +110,9 @@ export const reducer = createReducer(
   }),
   on(PagesActions.movePageFailure, (state, { error }) => ({ ...state, loading: false, error })),
 
-  on(PagesActions.deletePage, state => ({ ...state, loading: true, error: null })),
-  on(PagesActions.deletePageSuccess, (state, { id }) => adapter.removeOne(id, { ...state, loading: false })),
-  on(PagesActions.deletePageFailure, (state, { error }) => ({ ...state, loading: false, error })),
+  on(PagesActions.removePage, state => ({ ...state, loading: true, error: null })),
+  on(PagesActions.removePageSuccess, (state, { id }) => adapter.removeOne(id, { ...state, loading: false })),
+  on(PagesActions.removePageFailure, (state, { error }) => ({ ...state, loading: false, error })),
 );
 
 export const pagesFeature = createFeature({
