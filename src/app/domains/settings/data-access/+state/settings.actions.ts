@@ -21,8 +21,8 @@ export const SettingsActions = createActionGroup({
     "Change Color Palette Success": props<{ colorPalette: ColorPalette }>(),
     "Change Color Palette Failure": props<{ error: string }>(),
 
-    "Change Groupe Settings": props<{ groupSettings: GroupSettings }>(),
-    "Change Groupe Settings Success": props<{ groupSettings: GroupSettings }>(),
-    "Change Groupe Settings Failure": props<{ error: string }>(),
+    "Change Group Settings": props<{ groupSettings: GroupSettings }>(),
+    "Change Group Settings Success": props<{ groupSettings: GroupSettings }>(),
+    "Change Group Settings Failure": props<{ error: string }>(),
   },
 });

@@ -49,7 +49,7 @@ export class GroupsSettingsComponent {
   // ==================== Lifecycle ================================================
   // ==================== Event Handlers ===========================================
   // ==================== Methods ==================================================
-  protected changeCollapseGroupe(event: Event) {
+  protected changeCollapseGroup(event: Event) {
     const isChecked = (event.target as HTMLInputElement).checked;
     const settings = this.groupSettings();
     if (!settings) {

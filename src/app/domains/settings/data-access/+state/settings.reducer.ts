@@ -26,7 +26,7 @@ export const reducer = createReducer(
     SettingsActions.changeLanguage,
     SettingsActions.changeTheme,
     SettingsActions.changeColorPalette,
-    SettingsActions.changeGroupeSettings,
+    SettingsActions.changeGroupSettings,
     state => ({ ...state, loading: true, error: null }),
   ),
 
@@ -59,7 +59,7 @@ export const reducer = createReducer(
     error: null,
   })),
 
-  on(SettingsActions.changeGroupeSettingsSuccess, (state, { groupSettings }) => ({
+  on(SettingsActions.changeGroupSettingsSuccess, (state, { groupSettings }) => ({
     ...state,
     loading: true,
     settings: { ...state.settings, groups: groupSettings },
@@ -70,7 +70,7 @@ export const reducer = createReducer(
     SettingsActions.changeLanguageFailure,
     SettingsActions.changeThemeFailure,
     SettingsActions.changeColorPaletteFailure,
-    SettingsActions.changeGroupeSettingsFailure,
+    SettingsActions.changeGroupSettingsFailure,
     (state, action) => ({ ...state, loading: false, loaded: false, error: action.error }),
   ),
 );

@@ -67,13 +67,13 @@ export class SettingsEffects {
 
   changeGroupSettings$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(SettingsActions.changeGroupeSettings),
+      ofType(SettingsActions.changeGroupSettings),
       switchMap(async ({ groupSettings }) => {
         try {
           this.storageService.updateGlobalSettings({ settings: { groups: groupSettings } });
-          return SettingsActions.changeGroupeSettingsSuccess({ groupSettings });
+          return SettingsActions.changeGroupSettingsSuccess({ groupSettings });
         } catch (error) {
-          return SettingsActions.changeGroupeSettingsFailure({ error: (error as Error).message });
+          return SettingsActions.changeGroupSettingsFailure({ error: (error as Error).message });
         }
       }),
     ),

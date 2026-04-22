@@ -45,6 +45,6 @@ export class SettingsFacadeService {
   }
 
   public changeGroupSettings(payload: { groupSettings: GroupSettings }): void {
-    this.store.dispatch(SettingsActions.changeGroupeSettings(payload));
+    this.store.dispatch(SettingsActions.changeGroupSettings(payload));
   }
 }
