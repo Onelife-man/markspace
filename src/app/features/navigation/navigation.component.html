@@ -1,8 +1,6 @@
 <div class="text-primary-600 dark:bg-primary-800 dark:text-primary-300 mx-4 mt-4 rounded-sm bg-white p-2 shadow-sm">
-  <nav class="flex flex-wrap items-center justify-between">
-    <!-- Контейнер для сортованого списку сторінок та кнопки додавання -->
+  <nav class="flex flex-wrap items-center justify-between gap-2">
     <div class="flex flex-wrap items-center gap-2">
-      <!-- Сортований список сторінок (без кнопки) -->
       <ul
         class="flex flex-wrap items-center justify-start gap-2"
         [appSortable]="navigationSortableOptions"
@@ -10,7 +8,7 @@
       >
         @if (pages(); as pages) {
           @for (page of pages; track page.id) {
-            <li class="border-2 border-transparent" [attr.data-id]="page.id">
+            <li class="page-item border-2 border-transparent" [attr.data-id]="page.id">
               <app-button
                 [appContextMenu]="'page'"
                 [contextMenuPayload]="{
@@ -28,19 +26,16 @@
             </li>
           }
         }
+        <app-button
+          [ariaLabel]="'MENU.CREATE_NEW_PAGE' | translate"
+          [icon]="icons.plus"
+          [severity]="'primary'"
+          [variant]="'solid'"
+          (clicked)="addPage()"
+        ></app-button>
       </ul>
-
-      <!-- Кнопка створення нової сторінки (не бере участі в сортуванні) -->
-      <app-button
-        [ariaLabel]="'MENU.CREATE_NEW_PAGE' | translate"
-        [icon]="icons.plus"
-        [severity]="'primary'"
-        [variant]="'solid'"
-        (clicked)="addPage()"
-      ></app-button>
     </div>
 
-    <!-- Список додаткових дій (налаштування) -->
     <ul class="flex flex-wrap items-center justify-start gap-2">
       <li>
         <app-button

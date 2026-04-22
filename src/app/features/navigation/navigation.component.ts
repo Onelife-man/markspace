@@ -24,6 +24,7 @@ export class NavigationComponent {
   protected readonly navigationSortableOptions: Options = {
     group: { name: "navigation", pull: false, put: false },
     direction: "horizontal",
+    draggable: ".page-item",
   };
 
   public readonly pages = toSignal(this.bookmarksFacade.pages$, { initialValue: [] });
