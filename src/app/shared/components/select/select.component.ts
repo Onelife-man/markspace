@@ -117,7 +117,9 @@ export class SelectComponent<T> implements ControlValueAccessor {
   }
   protected optionClass(payload: { index: number; option: T }): string {
     return cn("cursor-pointer bg-transparent px-1 py-0.5 transition-colors select-none", {
-      "bg-accent-300 text-accent-100 dark:bg-accent-500 font-bold": this.isSelected(payload.option),
+      "bg-accent-400/50 text-accent-700 dark:bg-accent-600/50 dark:text-accent-100 font-bold": this.isSelected(
+        payload.option,
+      ),
       "bg-accent-400 dark:bg-accent-600": this.highlightedIndex() === payload.index,
     });
   }
