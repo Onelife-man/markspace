@@ -83,10 +83,10 @@ export class EditPageDialogComponent {
     const update: Partial<Page> = {};
 
     if (title !== this.data.title) update.title = title;
-    if (columnsCount > page.columnsIds.length) {
+    if (columnsCount > 0 && columnsCount > page.columnsIds.length) {
       const count = columnsCount - page.columnsIds.length;
       this.facade.createColumns({ pageId: page.id, count });
-    } else if (columnsCount < page.columnsIds.length) {
+    } else if (columnsCount > 0 && columnsCount < page.columnsIds.length) {
       const count = page.columnsIds.length - columnsCount;
       this.facade.deleteColumns({ pageId: page.id, count });
     }
