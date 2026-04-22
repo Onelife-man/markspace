@@ -2,7 +2,7 @@ import { BookmarkComponent } from "../bookmark";
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from "@angular/core";
 import { toObservable, toSignal } from "@angular/core/rxjs-interop";
 import { bookmarkSizeClasses } from "@app/constants";
-import { BookmarksFacade } from "@app/domains/bookmarks";
+import { BookmarksFacadeService } from "@app/domains/bookmarks";
 import { ContextMenuDirective, SortableDirective } from "@app/shared/directives";
 import { cn } from "@app/utils";
 import { LucideChevronDown, LucideEllipsisVertical, LucideFolderClosed } from "@lucide/angular";
@@ -31,7 +31,7 @@ import type { Options, SortableEvent } from "sortablejs";
 export class GroupComponent {
   // ==================== Static ===================================================
   // ==================== Dependencies =============================================
-  private readonly bookmarksFacade = inject(BookmarksFacade);
+  private readonly bookmarksFacade = inject(BookmarksFacadeService);
   // ==================== Inputs ===================================================
   public readonly groupId = input.required<string>();
   public readonly isSubGroup = input<boolean>();

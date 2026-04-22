@@ -7,7 +7,7 @@ import {
   pageContextMenuSections,
 } from "./context-menu-configs";
 import { inject, Injectable } from "@angular/core";
-import { BookmarksFacade } from "@app/domains/bookmarks";
+import { BookmarksFacadeService } from "@app/domains/bookmarks";
 import type { ContextMenuConfig } from "@app/types/context-menu";
 import { TranslateService } from "@ngx-translate/core";
 
@@ -15,7 +15,7 @@ import { TranslateService } from "@ngx-translate/core";
   providedIn: "root",
 })
 export class ContextMenuService {
-  protected readonly bookmarksFacade = inject(BookmarksFacade);
+  protected readonly bookmarksFacade = inject(BookmarksFacadeService);
   protected readonly confirmationService = inject(ConfirmationService);
   protected readonly translateService = inject(TranslateService);
   protected readonly dialogService = inject(BookmarkDialogService);

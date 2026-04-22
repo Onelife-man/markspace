@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { BookmarkDialogService } from "@app/core/services/bookmark-dialog.service";
-import { BookmarksFacade } from "@app/domains/bookmarks";
+import { BookmarksFacadeService } from "@app/domains/bookmarks";
 import { ButtonComponent } from "@app/shared/components";
 import { ContextMenuDirective, SortableDirective } from "@app/shared/directives";
 import { LucidePlus, LucideSettings } from "@lucide/angular";
@@ -17,7 +17,7 @@ import type { Options, SortableEvent } from "sortablejs";
   host: { class: "block p-0.5" },
 })
 export class NavigationComponent {
-  private readonly bookmarksFacade = inject(BookmarksFacade);
+  private readonly bookmarksFacade = inject(BookmarksFacadeService);
   private readonly bookmarkDialogService = inject(BookmarkDialogService);
 
   protected readonly icons = { plus: LucidePlus, settings: LucideSettings };

@@ -3,7 +3,7 @@ import { InputComponent } from "../input/input.component";
 import { DIALOG_DATA, DialogRef } from "@angular/cdk/dialog";
 import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
 import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
-import { BookmarksFacade } from "@app/domains/bookmarks";
+import { BookmarksFacadeService } from "@app/domains/bookmarks";
 import type { PagePayload } from "@app/types/context-menu";
 import { LucideX } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";
@@ -26,7 +26,7 @@ export class RenamePageDialogComponent {
   private readonly dialogRef = inject(DialogRef);
   private readonly data: PagePayload = inject(DIALOG_DATA);
   private readonly fb = inject(FormBuilder);
-  private readonly facade = inject(BookmarksFacade);
+  private readonly facade = inject(BookmarksFacadeService);
   // ==================== Inputs ===================================================
   // ==================== Outputs ==================================================
   // ==================== View Queries =============================================

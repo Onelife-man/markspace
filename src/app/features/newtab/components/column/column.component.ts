@@ -1,7 +1,7 @@
 import { GroupComponent } from "../group";
 import { ChangeDetectionStrategy, Component, inject, input } from "@angular/core";
 import { toObservable, toSignal } from "@angular/core/rxjs-interop";
-import { BookmarksFacade } from "@app/domains/bookmarks";
+import { BookmarksFacadeService } from "@app/domains/bookmarks";
 import { ButtonComponent } from "@app/shared/components";
 import { ContextMenuDirective, SortableDirective } from "@app/shared/directives";
 import { LucidePlus, LucideGripVertical } from "@lucide/angular";
@@ -29,7 +29,7 @@ import type { Options, SortableEvent } from "sortablejs";
 export class ColumnComponent {
   // ==================== Static ===================================================
   // ==================== Dependencies =============================================
-  private readonly bookmarksFacade = inject(BookmarksFacade);
+  private readonly bookmarksFacade = inject(BookmarksFacadeService);
   // ==================== Inputs ===================================================
   public readonly columnId = input.required<string>();
   // ==================== Outputs ==================================================

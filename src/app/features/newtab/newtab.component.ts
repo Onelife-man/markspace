@@ -1,7 +1,7 @@
 import { NavigationComponent } from "../navigation";
 import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
 import { RouterOutlet } from "@angular/router";
-import { BookmarksFacade } from "@app/domains/bookmarks";
+import { BookmarksFacadeService } from "@app/domains/bookmarks";
 
 @Component({
   selector: "app-newtab",
@@ -12,7 +12,7 @@ import { BookmarksFacade } from "@app/domains/bookmarks";
   host: { class: "h-full flex flex-col" },
 })
 export class NewtabComponent {
-  private readonly bookmarksFacade = inject(BookmarksFacade);
+  private readonly bookmarksFacade = inject(BookmarksFacadeService);
 
   constructor() {
     this.bookmarksFacade.initWholeStore();

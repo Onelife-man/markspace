@@ -1,13 +1,13 @@
 import type { BookmarkDialogService } from "../bookmark-dialog.service";
 import type { ConfirmationService } from "../confirmation.service";
-import type { BookmarksFacade } from "@app/domains/bookmarks";
+import type { BookmarksFacadeService } from "@app/domains/bookmarks";
 import type { BookmarkPayload, ContextMenuSection } from "@app/types/context-menu";
 import { copyBookmarkToClipboard } from "@app/utils";
 import { LucideCopy, LucideExternalLink, LucidePen, LucideScissors, LucideTrash2 } from "@lucide/angular";
 import type { TranslateService } from "@ngx-translate/core";
 
 interface Dependencies {
-  facade: BookmarksFacade;
+  facade: BookmarksFacadeService;
   confirmationService: ConfirmationService;
   translateService: TranslateService;
   dialogService: BookmarkDialogService;

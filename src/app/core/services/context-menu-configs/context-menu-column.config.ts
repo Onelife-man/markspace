@@ -1,12 +1,12 @@
 import type { BookmarkDialogService } from "../bookmark-dialog.service";
-import type { BookmarksFacade } from "@app/domains/bookmarks";
+import type { BookmarksFacadeService } from "@app/domains/bookmarks";
 import type { ColumnPayload, ContextMenuItem, ContextMenuSection } from "@app/types/context-menu";
 import { clearClipboard, getClipboard } from "@app/utils";
 import { LucideClipboardPaste, LucideFolderPlus } from "@lucide/angular";
 import { firstValueFrom } from "rxjs";
 
 export async function columnContextMenuSections(deps: {
-  facade: BookmarksFacade;
+  facade: BookmarksFacadeService;
   dialogService: BookmarkDialogService;
 }): Promise<ContextMenuSection<"column">[]> {
   const clipboard = await getClipboard();

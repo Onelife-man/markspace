@@ -1,4 +1,4 @@
-export { BookmarksFacade } from "./bookmarks-facade";
+export { BookmarksFacadeService } from "./bookmarks-facade.service";
 
 export { BookmarksDomainEffects } from "./+state/bookmarks-domain.effects";
 export { bookmarksDomainFeature } from "./+state/bookmarks-domain.reducer";

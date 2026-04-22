@@ -1,7 +1,7 @@
 import { FaviconComponent } from "../favicon";
 import { ChangeDetectionStrategy, Component, computed, inject, input } from "@angular/core";
 import { toObservable, toSignal } from "@angular/core/rxjs-interop";
-import { BookmarksFacade } from "@app/domains/bookmarks";
+import { BookmarksFacadeService } from "@app/domains/bookmarks";
 import { ContextMenuDirective } from "@app/shared/directives";
 import type { BookmarksDisplayMode, IconSize } from "@app/types/groups";
 import { isLocalUrl } from "@app/utils";
@@ -21,7 +21,7 @@ export class BookmarkComponent {
   public readonly bookmarkId = input.required<string>();
   public readonly iconSize = input<IconSize>(16);
   public readonly displayMode = input<BookmarksDisplayMode>("icon-and-title");
-  private readonly bookmarksFacade = inject(BookmarksFacade);
+  private readonly bookmarksFacade = inject(BookmarksFacadeService);
 
   public readonly bookmark = toSignal(
     toObservable(this.bookmarkId).pipe(switchMap(id => this.bookmarksFacade.bookmarkById$(id))),

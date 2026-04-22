@@ -1,6 +1,6 @@
 import type { BookmarkDialogService } from "../bookmark-dialog.service";
 import type { ConfirmationService } from "../confirmation.service";
-import type { BookmarksFacade } from "@app/domains/bookmarks";
+import type { BookmarksFacadeService } from "@app/domains/bookmarks";
 import type { ContextMenuSection, GroupPayload } from "@app/types/context-menu";
 import { clearClipboard, copyGroupToClipboard, getClipboard } from "@app/utils";
 import {
@@ -17,7 +17,7 @@ import type { TranslateService } from "@ngx-translate/core";
 import { firstValueFrom } from "rxjs";
 
 interface Dependencies {
-  facade: BookmarksFacade;
+  facade: BookmarksFacadeService;
   confirmationService: ConfirmationService;
   translateService: TranslateService;
   dialogService: BookmarkDialogService;

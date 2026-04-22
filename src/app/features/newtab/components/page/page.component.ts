@@ -2,7 +2,7 @@ import { ColumnComponent } from "../column";
 import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { ActivatedRoute } from "@angular/router";
-import { BookmarksFacade } from "@app/domains/bookmarks";
+import { BookmarksFacadeService } from "@app/domains/bookmarks";
 import { ContextMenuDirective, SortableDirective } from "@app/shared/directives";
 import { setLastPageId } from "@app/utils";
 import { of, switchMap } from "rxjs";
@@ -18,7 +18,7 @@ import type { Options, SortableEvent } from "sortablejs";
 })
 export class PageComponent {
   private readonly route = inject(ActivatedRoute);
-  private readonly bookmarksFacade = inject(BookmarksFacade);
+  private readonly bookmarksFacade = inject(BookmarksFacadeService);
 
   public readonly page = toSignal(
     this.route.paramMap.pipe(

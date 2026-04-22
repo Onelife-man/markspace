@@ -10,7 +10,7 @@ import {
   BOOKMARKS_DISPLAY_TYPE_OPTIONS,
   BOOKMARKS_ICON_SIZE_OPTIONS,
 } from "@app/constants";
-import { BookmarksFacade } from "@app/domains/bookmarks";
+import { BookmarksFacadeService } from "@app/domains/bookmarks";
 import type { GroupPayload } from "@app/types/context-menu";
 import type { Group, GroupDisplayModeOptions, GroupSizeOptions, GroupTypeOptions } from "@app/types/groups";
 import { LucideX } from "@lucide/angular";
@@ -35,7 +35,7 @@ export class EditGroupDialogComponent {
   private readonly dialogRef = inject(DialogRef);
   private readonly data: GroupPayload = inject(DIALOG_DATA);
   private readonly fb = inject(FormBuilder);
-  private readonly facade = inject(BookmarksFacade);
+  private readonly facade = inject(BookmarksFacadeService);
   private readonly translateService = inject(TranslateService);
   // ==================== Outputs ==================================================
   // ==================== View Queries =============================================

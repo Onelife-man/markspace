@@ -13,12 +13,12 @@ import type { Column } from "@app/types/columns";
 import type { Group } from "@app/types/groups";
 import type { Page } from "@app/types/pages";
 import { Store } from "@ngrx/store";
-import { firstValueFrom, map, Observable } from "rxjs";
+import { firstValueFrom, map, type Observable } from "rxjs";
 
 @Injectable({
   providedIn: "root",
 })
-export class BookmarksFacade {
+export class BookmarksFacadeService {
   private readonly store = inject(Store);
 
   public readonly pages$ = this.store.select(fromPages.selectAll);
