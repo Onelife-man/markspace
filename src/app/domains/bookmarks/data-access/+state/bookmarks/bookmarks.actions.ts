@@ -32,8 +32,8 @@ export const BookmarksActions = createActionGroup({
     }>(),
     "Move Bookmark Failure": props<{ error: string }>(),
 
-    "Remove Bookmark": props<{ bookmarkId: string }>(),
-    "Remove Bookmark Success": props<{ bookmarkId: string }>(),
+    "Remove Bookmark": props<{ bookmarkId: string; groupId: string }>(),
+    "Remove Bookmark Success": props<{ bookmarkId: string; groupId: string }>(),
     "Remove Bookmark Failure": props<{ error: string }>(),
   },
 });

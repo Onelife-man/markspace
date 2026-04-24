@@ -3,6 +3,7 @@ import type { LucideIcon } from "@lucide/angular";
 
 export interface BookmarkPayload {
   id: string;
+  parentId: string;
   title: string;
   url: string;
 }

@@ -68,9 +68,9 @@ export class BookmarksFacadeService {
     this.store.dispatch(BookmarksActions.moveBookmark({ bookmarkId, oldGroupId, newGroupId, fromIndex, toIndex }));
   }
 
-  public removeBookmark(payload: { bookmarkId: string }) {
-    const { bookmarkId } = payload;
-    this.store.dispatch(BookmarksActions.removeBookmark({ bookmarkId }));
+  public removeBookmark(payload: { bookmarkId: string; groupId: string }) {
+    const { bookmarkId, groupId } = payload;
+    this.store.dispatch(BookmarksActions.removeBookmark({ bookmarkId, groupId }));
   }
 
   // ---------- GROUPS ----------

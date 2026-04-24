@@ -61,6 +61,17 @@ export const reducer = createReducer(
     return adapter.updateMany(update, state);
   }),
 
+  on(BookmarksActions.removeBookmarkSuccess, (state, action) => {
+    const { bookmarkId, groupId } = action;
+    const parentGroup = state.entities[groupId];
+    if (!parentGroup) {
+      return state;
+    }
+
+    const childIds = parentGroup.childIds.filter(c => c.id !== bookmarkId);
+    return adapter.updateOne({ id: groupId, changes: { childIds } }, state);
+  }),
+
   on(GroupsActions.addGroup, state => ({ ...state, loading: true, error: null })),
   on(GroupsActions.addGroupSuccess, (state, { group }) => {
     const stateWithNewGroup = adapter.addOne(group, { ...state, loading: false });

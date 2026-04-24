@@ -51,7 +51,7 @@ export async function bookmarkContextMenuSections(deps: Dependencies): Promise<C
         icon: LucidePen,
         action: (payload: BookmarkPayload) => {
           const { id, title, url } = payload;
-          deps.dialogService.openEditBookmarkDialog({ id, title, url });
+          deps.dialogService.openEditBookmarkDialog({ id, title, url, parentId: payload.parentId });
         },
       },
     ],
@@ -72,7 +72,7 @@ export async function bookmarkContextMenuSections(deps: Dependencies): Promise<C
             .subscribe({
               next: isDeleted => {
                 if (isDeleted) {
-                  deps.facade.removeBookmark({ bookmarkId: payload.id });
+                  deps.facade.removeBookmark({ bookmarkId: payload.id, groupId: payload.parentId });
                 }
               },
             });

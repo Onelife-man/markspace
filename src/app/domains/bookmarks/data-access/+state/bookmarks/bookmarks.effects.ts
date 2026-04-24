@@ -81,9 +81,9 @@ export class BookmarksEffects {
   public removeBookmark$ = createEffect(() =>
     this.actions$.pipe(
       ofType(BookmarksActions.removeBookmark),
-      concatMap(({ bookmarkId }) => {
+      concatMap(({ bookmarkId, groupId }) => {
         return from(this.bookmarksApiService.removeBookmark({ bookmarkId })).pipe(
-          map(() => BookmarksActions.removeBookmarkSuccess({ bookmarkId })),
+          map(() => BookmarksActions.removeBookmarkSuccess({ bookmarkId, groupId })),
           catchError(error => of(BookmarksActions.removeBookmarkFailure({ error: error.message }))),
         );
       }),
