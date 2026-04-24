@@ -1,14 +1,17 @@
 import { BookmarksApiService } from "../../bookmarks-api.service";
 import { ColumnsActions, type ReassignedGroup } from "./columns.actions";
 import { inject, Injectable } from "@angular/core";
+import { StorageService } from "@app/core/services/storage.service";
 import type { SortableColumnChild } from "@app/types/sortable";
+import { collectNestedIds } from "@app/utils";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
-import { catchError, concatMap, forkJoin, from, map, of } from "rxjs";
+import { catchError, concatMap, EMPTY, forkJoin, from, map, of } from "rxjs";
 
 @Injectable()
 export class ColumnsEffects {
   private readonly actions$ = inject(Actions);
   private readonly bookmarksApiService = inject(BookmarksApiService);
+  private readonly storageService = inject(StorageService);
 
   public addColumn$ = createEffect(() =>
     this.actions$.pipe(
@@ -86,7 +89,14 @@ export class ColumnsEffects {
                   id: child.id,
                   index: child.index!,
                 }));
-                return ColumnsActions.removeColumnSuccess({ columnId, pageId, pageColumns });
+                const { nestedGroupIds, nestedBookmarkIds } = collectNestedIds({ node: pageNode });
+                return ColumnsActions.removeColumnSuccess({
+                  columnId,
+                  pageId,
+                  pageColumns,
+                  nestedGroupIds,
+                  nestedBookmarkIds,
+                });
               }),
               catchError(error => of(ColumnsActions.removeColumnFailure({ error: error.message }))),
             ),
@@ -94,6 +104,23 @@ export class ColumnsEffects {
         ),
       ),
     ),
+  );
+
+  public removeColumnSuccess$ = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType(ColumnsActions.removeColumnSuccess),
+        concatMap(({ columnId, nestedGroupIds, nestedBookmarkIds }) =>
+          from(
+            this.storageService.removeOverrides({
+              columnIds: [columnId],
+              groupIds: nestedGroupIds,
+              bookmarkIds: nestedBookmarkIds,
+            }),
+          ).pipe(catchError(() => EMPTY)),
+        ),
+      ),
+    { dispatch: false },
   );
 
   public removeLatestColumns$ = createEffect(() =>
@@ -170,5 +197,16 @@ export class ColumnsEffects {
         ),
       ),
     ),
+  );
+
+  public removeLatestColumnsSuccess$ = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType(ColumnsActions.removeLatestColumnsSuccess),
+        concatMap(({ deletedColumnsIds }) =>
+          from(this.storageService.removeOverrides({ columnIds: deletedColumnsIds })),
+        ),
+      ),
+    { dispatch: false },
   );
 }

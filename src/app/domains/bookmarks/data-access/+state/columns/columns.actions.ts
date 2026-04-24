@@ -30,6 +30,8 @@ export const ColumnsActions = createActionGroup({
       columnId: string;
       pageId: string;
       pageColumns: SortableColumnChild[];
+      nestedGroupIds: string[];
+      nestedBookmarkIds: string[];
     }>(),
     "Remove Column Failure": props<{ error: string }>(),
 
