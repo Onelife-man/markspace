@@ -8,7 +8,7 @@ export const BookmarksActions = createActionGroup({
   events: {
     "Load Bookmarks Success": props<{ bookmarks: Bookmark[] }>(),
 
-    "Add Bookmark": props<{ title: string; url: string; parentId: string }>(),
+    "Add Bookmark": props<{ title: string; url: string; groupId: string }>(),
     "Add Bookmark Success": props<{ bookmark: Bookmark }>(),
     "Add Bookmark Failure": props<{ error: string }>(),
 
@@ -18,22 +18,22 @@ export const BookmarksActions = createActionGroup({
 
     "Move Bookmark": props<{
       bookmarkId: string;
-      oldParentId: string;
-      newParentId: string;
+      oldGroupId: string;
+      newGroupId: string;
       fromIndex: number;
       toIndex: number;
     }>(),
     "Move Bookmark Success": props<{
       bookmarkId: string;
-      oldParentId: string;
-      newParentId: string;
-      oldParentChildren: SortableGroupChild[];
-      newParentChildren: SortableGroupChild[];
+      oldGroupId: string;
+      newGroupId: string;
+      oldGroupChildren: SortableGroupChild[];
+      newGroupChildren: SortableGroupChild[];
     }>(),
     "Move Bookmark Failure": props<{ error: string }>(),
 
-    "Remove Bookmark": props<{ id: string }>(),
-    "Remove Bookmark Success": props<{ id: string }>(),
+    "Remove Bookmark": props<{ bookmarkId: string }>(),
+    "Remove Bookmark Success": props<{ bookmarkId: string }>(),
     "Remove Bookmark Failure": props<{ error: string }>(),
   },
 });

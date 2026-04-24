@@ -43,18 +43,18 @@ export const reducer = createReducer(
   }),
 
   on(BookmarksActions.moveBookmarkSuccess, (state, action) => {
-    const { oldParentId, newParentId, oldParentChildren, newParentChildren } = action;
+    const { oldGroupId, newGroupId, oldGroupChildren, newGroupChildren } = action;
     const update: Update<Group>[] = [];
 
-    const oldParentGroup = state.entities[oldParentId];
+    const oldParentGroup = state.entities[oldGroupId];
     if (oldParentGroup) {
-      const childIds: GroupChild[] = oldParentChildren.map(c => ({ id: c.id, type: c.type }));
+      const childIds: GroupChild[] = oldGroupChildren.map(c => ({ id: c.id, type: c.type }));
       update.push({ id: oldParentGroup.id, changes: { childIds } });
     }
 
-    const newParentGroup = state.entities[newParentId];
-    if (newParentGroup && oldParentId !== newParentId) {
-      const childIds: GroupChild[] = newParentChildren.map(c => ({ id: c.id, type: c.type }));
+    const newParentGroup = state.entities[newGroupId];
+    if (newParentGroup && oldGroupId !== newGroupId) {
+      const childIds: GroupChild[] = newGroupChildren.map(c => ({ id: c.id, type: c.type }));
       update.push({ id: newParentGroup.id, changes: { childIds } });
     }
 
@@ -139,24 +139,24 @@ export const reducer = createReducer(
 
   on(GroupsActions.removeGroup, state => ({ ...state, loading: true, error: null })),
   on(GroupsActions.removeGroupSuccess, (state, action) => {
-    const { id, parentId, nestedGroupIds } = action;
+    const { groupId, parentId, nestedGroupIds } = action;
     const parentGroup = state.entities[parentId];
     const updatedState = parentGroup
       ? adapter.updateOne(
-          { id: parentId, changes: { childIds: parentGroup.childIds.filter(c => c.id !== id) } },
+          { id: parentId, changes: { childIds: parentGroup.childIds.filter(c => c.id !== groupId) } },
           { ...state, loading: false },
         )
       : { ...state, loading: false };
 
-    return adapter.removeMany([id, ...nestedGroupIds], updatedState);
+    return adapter.removeMany([groupId, ...nestedGroupIds], updatedState);
   }),
   on(GroupsActions.removeGroupFailure, (state, { error }) => ({ ...state, loading: false, error })),
 
   on(ColumnsActions.removeLatestColumnsSuccess, (state, action) => {
-    const { columns } = action;
+    const { reassignedGroups } = action;
     const update: Update<Group>[] = [];
 
-    for (const [, columnChildren] of columns) {
+    for (const [, columnChildren] of reassignedGroups) {
       for (const group of columnChildren) {
         update.push({ id: group.id, changes: { parentId: group.columnId, index: group.index } });
       }

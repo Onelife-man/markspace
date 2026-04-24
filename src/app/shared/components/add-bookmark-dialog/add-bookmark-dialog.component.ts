@@ -4,6 +4,7 @@ import { DIALOG_DATA, DialogRef } from "@angular/cdk/dialog";
 import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
 import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
 import { BookmarksFacadeService } from "@app/domains/bookmarks";
+import type { AddBookmarkDialogData } from "@app/types/dialog";
 import { generateTitleFromUrl, getTitleFromUrl, isLocalUrl, normalizeUrl } from "@app/utils";
 import { LucideX } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";
@@ -24,7 +25,7 @@ export class AddBookmarkDialogComponent {
   // ==================== Static ===================================================
   // ==================== Dependencies =============================================
   private readonly dialogRef = inject(DialogRef);
-  private readonly data: { parentId: string } = inject(DIALOG_DATA);
+  private readonly data: AddBookmarkDialogData = inject(DIALOG_DATA);
   private readonly fb = inject(FormBuilder);
   private readonly facade = inject(BookmarksFacadeService);
   // ==================== Inputs ===================================================
@@ -55,7 +56,7 @@ export class AddBookmarkDialogComponent {
     const isLocalFile = isLocalUrl({ url });
     const title = value.title.trim() || (isLocalFile ? generateTitleFromUrl({ url }) : await getTitleFromUrl({ url }));
 
-    this.facade.addBookmark({ parentId: this.data.parentId, title, url });
+    this.facade.addBookmark({ groupId: this.data.groupId, title, url });
     this.dialogRef.close();
   }
 }

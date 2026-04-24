@@ -21,15 +21,15 @@ export const ColumnsActions = createActionGroup({
     "Add Columns Success": props<{ columns: Column[] }>(),
     "Add Columns Failure": props<{ error: string }>(),
 
-    "Move Column": props<{ columnId: string; parentId: string; fromIndex: number; toIndex: number }>(),
-    "Move Column Success": props<{ columnId: string; parentId: string; parentChildren: SortableColumnChild[] }>(),
+    "Move Column": props<{ columnId: string; pageId: string; fromIndex: number; toIndex: number }>(),
+    "Move Column Success": props<{ columnId: string; pageId: string; pageColumns: SortableColumnChild[] }>(),
     "Move Column Failure": props<{ error: string }>(),
 
     "Remove Column": props<{ columnId: string; pageId: string }>(),
     "Remove Column Success": props<{
       columnId: string;
       pageId: string;
-      parentChildren: SortableColumnChild[];
+      pageColumns: SortableColumnChild[];
     }>(),
     "Remove Column Failure": props<{ error: string }>(),
 
@@ -41,7 +41,7 @@ export const ColumnsActions = createActionGroup({
       pageId: string;
       columnsIds: string[];
       deletedColumnsIds: string[];
-      columns: Map<string, ReassignedGroup[]>;
+      reassignedGroups: Map<string, ReassignedGroup[]>;
     }>(),
     "Remove Latest Columns Failure": props<{ error: string }>(),
   },

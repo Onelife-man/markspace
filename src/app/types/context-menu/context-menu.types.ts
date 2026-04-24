@@ -3,8 +3,6 @@ import type { LucideIcon } from "@lucide/angular";
 
 export interface BookmarkPayload {
   id: string;
-  // parentId: string;
-  // index: number;
   title: string;
   url: string;
 }
@@ -19,7 +17,6 @@ export interface GroupPayload {
 
 export interface ColumnPayload {
   id: string;
-  parentId: string;
   index: number;
   groupsIds: string[];
 }

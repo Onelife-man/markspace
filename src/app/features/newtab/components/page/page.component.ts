@@ -41,14 +41,14 @@ export class PageComponent {
 
   protected onColumnSorted(event: SortableEvent): void {
     const columnId = event.item.dataset["id"];
-    const parentId = event.from.closest("[data-page-id]")?.getAttribute("data-page-id");
+    const pageId = event.from.closest("[data-page-id]")?.getAttribute("data-page-id");
     const fromIndex = event.oldIndex;
     const toIndex = event.newIndex;
 
-    if (!columnId || !parentId || fromIndex === undefined || toIndex === undefined || fromIndex === toIndex) {
+    if (!columnId || !pageId || fromIndex === undefined || toIndex === undefined || fromIndex === toIndex) {
       return;
     }
 
-    this.bookmarksFacade.moveColumn({ columnId, parentId, fromIndex, toIndex });
+    this.bookmarksFacade.moveColumn({ columnId, pageId, fromIndex, toIndex });
   }
 }

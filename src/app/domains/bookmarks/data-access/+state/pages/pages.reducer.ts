@@ -52,24 +52,24 @@ export const reducer = createReducer(
   }),
 
   on(ColumnsActions.moveColumnSuccess, (state, action) => {
-    const { parentId, parentChildren } = action;
-    const page = state.entities[parentId];
-    if (!page) {
-      return state;
-    }
-
-    const columnsIds = parentChildren.map(c => c.id);
-    return adapter.updateOne({ id: parentId, changes: { columnsIds } }, state);
-  }),
-
-  on(ColumnsActions.removeColumnSuccess, (state, action) => {
-    const { pageId, parentChildren } = action;
+    const { pageId, pageColumns } = action;
     const page = state.entities[pageId];
     if (!page) {
       return state;
     }
 
-    const columnsIds = parentChildren.map(c => c.id);
+    const columnsIds = pageColumns.map(c => c.id);
+    return adapter.updateOne({ id: pageId, changes: { columnsIds } }, state);
+  }),
+
+  on(ColumnsActions.removeColumnSuccess, (state, action) => {
+    const { pageId, pageColumns } = action;
+    const page = state.entities[pageId];
+    if (!page) {
+      return state;
+    }
+
+    const columnsIds = pageColumns.map(c => c.id);
     return adapter.updateOne({ id: pageId, changes: { columnsIds } }, state);
   }),
 
@@ -97,10 +97,10 @@ export const reducer = createReducer(
 
   on(PagesActions.movePage, state => ({ ...state, loading: true, error: null })),
   on(PagesActions.movePageSuccess, (state, action) => {
-    const { parentChildren } = action;
+    const { pageColumns } = action;
     const update: Update<Page>[] = [];
 
-    for (const page of parentChildren) {
+    for (const page of pageColumns) {
       if (state.entities[page.id]) {
         update.push({ id: page.id, changes: { index: page.index } });
       }
@@ -111,7 +111,7 @@ export const reducer = createReducer(
   on(PagesActions.movePageFailure, (state, { error }) => ({ ...state, loading: false, error })),
 
   on(PagesActions.removePage, state => ({ ...state, loading: true, error: null })),
-  on(PagesActions.removePageSuccess, (state, { id }) => adapter.removeOne(id, { ...state, loading: false })),
+  on(PagesActions.removePageSuccess, (state, { pageId }) => adapter.removeOne(pageId, { ...state, loading: false })),
   on(PagesActions.removePageFailure, (state, { error }) => ({ ...state, loading: false, error })),
 );
 

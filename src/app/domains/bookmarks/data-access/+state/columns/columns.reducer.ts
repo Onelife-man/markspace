@@ -78,7 +78,7 @@ export const reducer = createReducer(
   }),
 
   on(GroupsActions.removeGroupSuccess, (state, action) => {
-    const { id: groupId, parentId } = action;
+    const { groupId, parentId } = action;
     const parentColumn = state.entities[parentId];
     if (!parentColumn) {
       return state;
@@ -112,10 +112,10 @@ export const reducer = createReducer(
   ),
 
   on(ColumnsActions.moveColumnSuccess, (state, action) => {
-    const { parentChildren } = action;
+    const { pageColumns } = action;
     const update: Update<Column>[] = [];
 
-    for (const child of parentChildren) {
+    for (const child of pageColumns) {
       if (state.entities[child.id]) {
         update.push({ id: child.id, changes: { index: child.index } });
       }
@@ -125,11 +125,11 @@ export const reducer = createReducer(
   }),
 
   on(ColumnsActions.removeColumnSuccess, (state, action) => {
-    const { columnId, parentChildren } = action;
+    const { columnId, pageColumns } = action;
     const stateAfterRemove = adapter.removeOne(columnId, { ...state, loading: false });
     const update: Update<Column>[] = [];
 
-    for (const column of parentChildren) {
+    for (const column of pageColumns) {
       if (state.entities[column.id]) {
         update.push({ id: column.id, changes: { index: column.index } });
       }
@@ -139,11 +139,11 @@ export const reducer = createReducer(
   }),
 
   on(ColumnsActions.removeLatestColumnsSuccess, (state, action) => {
-    const { columns, deletedColumnsIds } = action;
+    const { reassignedGroups, deletedColumnsIds } = action;
     const stateAfterRemove = adapter.removeMany(deletedColumnsIds, { ...state, loading: false });
     const update: Update<Column>[] = [];
 
-    for (const [columnId, groups] of columns) {
+    for (const [columnId, groups] of reassignedGroups) {
       update.push({ id: columnId, changes: { groupsIds: groups.map(g => g.id) } });
     }
 

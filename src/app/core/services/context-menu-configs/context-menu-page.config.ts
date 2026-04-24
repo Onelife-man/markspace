@@ -46,7 +46,7 @@ export async function pageContextMenuSections(deps: Dependencies): Promise<Conte
             .subscribe({
               next: isDeleted => {
                 if (isDeleted) {
-                  deps.facade.removePage({ id: payload.id });
+                  deps.facade.removePage({ pageId: payload.id });
                 }
               },
             }),

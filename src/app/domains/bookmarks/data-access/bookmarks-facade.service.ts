@@ -47,39 +47,46 @@ export class BookmarksFacadeService {
   }
 
   // ---------- BOOKMARKS ----------
-  public addBookmark(payload: { title: string; url: string; parentId: string }) {
-    this.store.dispatch(BookmarksActions.addBookmark(payload));
+  public addBookmark(payload: { title: string; url: string; groupId: string }) {
+    const { title, url, groupId } = payload;
+    this.store.dispatch(BookmarksActions.addBookmark({ title, url, groupId }));
   }
 
   public updateBookmark(payload: { bookmarkId: string; update: Partial<Bookmark> }) {
-    this.store.dispatch(BookmarksActions.updateBookmark(payload));
+    const { bookmarkId, update } = payload;
+    this.store.dispatch(BookmarksActions.updateBookmark({ bookmarkId, update }));
   }
 
   public moveBookmark(payload: {
     bookmarkId: string;
-    oldParentId: string;
-    newParentId: string;
+    oldGroupId: string;
+    newGroupId: string;
     fromIndex: number;
     toIndex: number;
   }) {
-    this.store.dispatch(BookmarksActions.moveBookmark(payload));
+    const { bookmarkId, oldGroupId, newGroupId, fromIndex, toIndex } = payload;
+    this.store.dispatch(BookmarksActions.moveBookmark({ bookmarkId, oldGroupId, newGroupId, fromIndex, toIndex }));
   }
 
   public removeBookmark(payload: { bookmarkId: string }) {
-    this.store.dispatch(BookmarksActions.removeBookmark({ id: payload.bookmarkId }));
+    const { bookmarkId } = payload;
+    this.store.dispatch(BookmarksActions.removeBookmark({ bookmarkId }));
   }
 
   // ---------- GROUPS ----------
   public addGroup(payload: { title: string; parentId: string }) {
-    this.store.dispatch(GroupsActions.addGroup(payload));
+    const { title, parentId } = payload;
+    this.store.dispatch(GroupsActions.addGroup({ title, parentId }));
   }
 
   public updateGroup(payload: { groupId: string; update: Partial<Group> }) {
-    this.store.dispatch(GroupsActions.updateGroup(payload));
+    const { groupId, update } = payload;
+    this.store.dispatch(GroupsActions.updateGroup({ groupId, update }));
   }
 
   public copyGroup(payload: { groupId: string; newParentId: string; index?: number }) {
-    this.store.dispatch(GroupsActions.copyGroup(payload));
+    const { groupId, newParentId } = payload;
+    this.store.dispatch(GroupsActions.copyGroup({ groupId, newParentId }));
   }
 
   public moveGroup(payload: {
@@ -89,52 +96,64 @@ export class BookmarksFacadeService {
     fromIndex: number;
     toIndex: number;
   }) {
-    this.store.dispatch(GroupsActions.moveGroup(payload));
+    const { groupId, oldParentId, newParentId, fromIndex, toIndex } = payload;
+    this.store.dispatch(GroupsActions.moveGroup({ groupId, oldParentId, newParentId, fromIndex, toIndex }));
   }
 
-  public removeGroup(payload: { id: string; parentId: string }) {
-    this.store.dispatch(GroupsActions.removeGroup(payload));
+  public removeGroup(payload: { groupId: string; parentId: string }) {
+    const { groupId, parentId } = payload;
+    this.store.dispatch(GroupsActions.removeGroup({ groupId, parentId }));
   }
 
   // ---------- COLUMNS ----------
   public addColumn(payload: { pageId: string }) {
-    this.store.dispatch(ColumnsActions.addColumn(payload));
+    const { pageId } = payload;
+    this.store.dispatch(ColumnsActions.addColumn({ pageId }));
   }
 
   public addColumns(payload: { pageId: string; count: number }) {
-    this.store.dispatch(ColumnsActions.addColumns(payload));
+    const { pageId, count } = payload;
+    this.store.dispatch(ColumnsActions.addColumns({ pageId, count }));
   }
 
-  public moveColumn(payload: { columnId: string; parentId: string; fromIndex: number; toIndex: number }) {
-    this.store.dispatch(ColumnsActions.moveColumn(payload));
+  public moveColumn(payload: { columnId: string; pageId: string; fromIndex: number; toIndex: number }) {
+    const { columnId, pageId, fromIndex, toIndex } = payload;
+    this.store.dispatch(ColumnsActions.moveColumn({ columnId, pageId, fromIndex, toIndex }));
   }
 
   public removeColumn(payload: { columnId: string; pageId: string }) {
-    this.store.dispatch(ColumnsActions.removeColumn(payload));
+    const { columnId, pageId } = payload;
+    this.store.dispatch(ColumnsActions.removeColumn({ columnId, pageId }));
   }
 
   public removeColumns(payload: { pageId: string; count: number }) {
-    this.store.dispatch(ColumnsActions.removeLatestColumns(payload));
+    const { pageId, count } = payload;
+    this.store.dispatch(ColumnsActions.removeLatestColumns({ pageId, count }));
   }
 
   // ---------- PAGES ----------
   public addPage(payload: { title: string }) {
-    this.store.dispatch(PagesActions.addPage(payload));
+    const { title } = payload;
+    this.store.dispatch(PagesActions.addPage({ title }));
   }
 
   public duplicatePage(payload: { pageId: string }) {
-    this.store.dispatch(PagesActions.duplicatePage(payload));
+    const { pageId } = payload;
+    this.store.dispatch(PagesActions.duplicatePage({ pageId }));
   }
 
   public updatePage(payload: { pageId: string; update: Partial<Page> }) {
-    this.store.dispatch(PagesActions.updatePage(payload));
+    const { pageId, update } = payload;
+    this.store.dispatch(PagesActions.updatePage({ pageId, update }));
   }
 
   public movePage(payload: { pageId: string; fromIndex: number; toIndex: number }) {
-    this.store.dispatch(PagesActions.movePage(payload));
+    const { pageId, fromIndex, toIndex } = payload;
+    this.store.dispatch(PagesActions.movePage({ pageId, fromIndex, toIndex }));
   }
 
-  public removePage(payload: { id: string }) {
-    this.store.dispatch(PagesActions.removePage(payload));
+  public removePage(payload: { pageId: string }) {
+    const { pageId } = payload;
+    this.store.dispatch(PagesActions.removePage({ pageId }));
   }
 }

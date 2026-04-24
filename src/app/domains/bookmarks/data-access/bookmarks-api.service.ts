@@ -33,30 +33,30 @@ export class BookmarksApiService {
 
   // ----------BOOKMARKS----------
 
-  public async addBookmark(payload: { title: string; url: string; parentId: string }) {
-    const { title, url, parentId } = payload;
+  public async addBookmark(payload: { title: string; url: string; groupId: string }) {
+    const { title, url, groupId: parentId } = payload;
     return await browser.bookmarks.create({ title, url, parentId });
   }
 
-  async updateBookmark(payload: { id: string; title?: string; url?: string }) {
-    const { id, title, url } = payload;
-    await browser.bookmarks.update(id, { title, url });
+  async updateBookmark(payload: { bookmarkId: string; title?: string; url?: string }) {
+    const { bookmarkId, title, url } = payload;
+    await browser.bookmarks.update(bookmarkId, { title, url });
   }
 
   async moveBookmark(payload: {
-    id: string;
-    oldParentId: string;
-    newParentId: string;
+    bookmarkId: string;
+    oldGroupId: string;
+    newGroupId: string;
     fromIndex: number;
     toIndex: number;
   }) {
-    const { id, oldParentId, newParentId, fromIndex, toIndex } = payload;
+    const { bookmarkId, oldGroupId: oldParentId, newGroupId: newParentId, fromIndex, toIndex } = payload;
     const adjustedIndex = this.getAdjustedIndex({ oldParentId, newParentId, fromIndex, toIndex });
-    await browser.bookmarks.move(id, { parentId: newParentId, index: adjustedIndex });
+    await browser.bookmarks.move(bookmarkId, { parentId: newParentId, index: adjustedIndex });
   }
 
-  async removeBookmark(payload: { id: string }) {
-    await browser.bookmarks.remove(payload.id);
+  async removeBookmark(payload: { bookmarkId: string }) {
+    await browser.bookmarks.remove(payload.bookmarkId);
   }
 
   // ----------GROUPS----------
@@ -67,9 +67,9 @@ export class BookmarksApiService {
     });
   }
 
-  async updateGroup(payload: { id: string; title: string }) {
-    const { id, title } = payload;
-    await browser.bookmarks.update(id, { title: title });
+  async updateGroup(payload: { groupId: string; title: string }) {
+    const { groupId, title } = payload;
+    await browser.bookmarks.update(groupId, { title: title });
   }
 
   async moveGroup(payload: {
@@ -84,28 +84,28 @@ export class BookmarksApiService {
     return await browser.bookmarks.move(groupId, { parentId: newParentId, index: adjustedIndex });
   }
 
-  async removeGroup(payload: { id: string }) {
-    await browser.bookmarks.removeTree(payload.id);
+  async removeGroup(payload: { groupId: string }) {
+    await browser.bookmarks.removeTree(payload.groupId);
   }
 
   // ----------COLUMNS----------
-  public async addColumn(payload: { parentId: string }) {
-    return await browser.bookmarks.create({ title: `column-${Date.now()}`, parentId: payload.parentId });
+  public async addColumn(payload: { pageId: string }) {
+    return await browser.bookmarks.create({ title: `column-${Date.now()}`, parentId: payload.pageId });
   }
 
-  public async moveColumn(payload: { columnId: string; parentId: string; fromIndex: number; toIndex: number }) {
-    const { columnId, parentId, fromIndex, toIndex } = payload;
+  public async moveColumn(payload: { columnId: string; pageId: string; fromIndex: number; toIndex: number }) {
+    const { columnId, pageId: parentId, fromIndex, toIndex } = payload;
     const adjustedIndex = this.getAdjustedIndex({ oldParentId: parentId, newParentId: parentId, fromIndex, toIndex });
     await browser.bookmarks.move(columnId, { parentId, index: adjustedIndex });
   }
 
-  public async removeColumn(payload: { id: string }) {
-    await browser.bookmarks.removeTree(payload.id);
+  public async removeColumn(payload: { columnId: string }) {
+    await browser.bookmarks.removeTree(payload.columnId);
   }
 
-  public async removeColumns(payload: { ids: string[] }) {
-    for (const id of payload.ids) {
-      this.removeColumn({ id });
+  public async removeColumns(payload: { columnIds: string[] }) {
+    for (const columnId of payload.columnIds) {
+      this.removeColumn({ columnId });
     }
   }
 
@@ -118,9 +118,9 @@ export class BookmarksApiService {
     });
   }
 
-  public async updatePage(payload: { id: string; title?: string }) {
-    const { id, title } = payload;
-    await browser.bookmarks.update(id, {
+  public async updatePage(payload: { pageId: string; title?: string }) {
+    const { pageId, title } = payload;
+    await browser.bookmarks.update(pageId, {
       title: title,
     });
   }
@@ -131,7 +131,7 @@ export class BookmarksApiService {
     await browser.bookmarks.move(pageId, { index: adjustedIndex });
   }
 
-  public async removePage(payload: { id: string }) {
-    await browser.bookmarks.removeTree(payload.id);
+  public async removePage(payload: { pageId: string }) {
+    await browser.bookmarks.removeTree(payload.pageId);
   }
 }

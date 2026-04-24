@@ -41,22 +41,22 @@ export const reducer = createReducer(
 
   on(BookmarksActions.moveBookmark, state => ({ ...state, loading: true, error: null })),
   on(BookmarksActions.moveBookmarkSuccess, (state, action) => {
-    const { bookmarkId, oldParentId, newParentId, oldParentChildren, newParentChildren } = action;
+    const { bookmarkId, oldGroupId, newGroupId, oldGroupChildren, newGroupChildren } = action;
     const update: Update<Bookmark>[] = [];
 
-    for (const child of oldParentChildren) {
+    for (const child of oldGroupChildren) {
       if (state.entities[child.id]) {
         update.push({ id: child.id, changes: { index: child.index } });
       }
     }
 
-    if (oldParentId !== newParentId) {
-      for (const child of newParentChildren) {
+    if (oldGroupId !== newGroupId) {
+      for (const child of newGroupChildren) {
         if (state.entities[child.id]) {
           update.push({ id: child.id, changes: { index: child.index } });
         }
       }
-      update.push({ id: bookmarkId, changes: { parentId: newParentId } });
+      update.push({ id: bookmarkId, changes: { parentId: newGroupId } });
     }
 
     return adapter.updateMany(update, { ...state, loading: false });
@@ -65,7 +65,7 @@ export const reducer = createReducer(
 
   on(BookmarksActions.removeBookmark, state => ({ ...state, loading: true, error: null })),
   on(BookmarksActions.removeBookmarkSuccess, (state, action) =>
-    adapter.removeOne(action.id, { ...state, loading: false }),
+    adapter.removeOne(action.bookmarkId, { ...state, loading: false }),
   ),
   on(BookmarksActions.removeBookmarkFailure, (state, { error }) => ({ ...state, loading: false, error })),
 

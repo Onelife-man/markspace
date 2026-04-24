@@ -4,6 +4,7 @@ import { DIALOG_DATA, DialogRef } from "@angular/cdk/dialog";
 import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
 import { FormBuilder, ReactiveFormsModule } from "@angular/forms";
 import { BookmarksFacadeService } from "@app/domains/bookmarks";
+import type { AddGroupDialogData } from "@app/types/dialog";
 import { LucideX } from "@lucide/angular";
 import { TranslatePipe, TranslateService } from "@ngx-translate/core";
 
@@ -24,7 +25,7 @@ export class AddGroupDialogComponent {
   // ==================== Dependencies =============================================
   // ==================== Inputs ===================================================
   private readonly dialogRef = inject(DialogRef);
-  private readonly data: { parentId: string } = inject(DIALOG_DATA);
+  private readonly data: AddGroupDialogData = inject(DIALOG_DATA);
   private readonly fb = inject(FormBuilder);
   private readonly facade = inject(BookmarksFacadeService);
   private readonly translateService = inject(TranslateService);

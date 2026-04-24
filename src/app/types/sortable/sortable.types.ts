@@ -8,3 +8,8 @@ export interface SortableColumnChild {
   id: string;
   index: number;
 }
+
+export interface SortablePageChild {
+  id: string;
+  index: number;
+}

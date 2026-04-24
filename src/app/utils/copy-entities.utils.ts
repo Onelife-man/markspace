@@ -70,7 +70,7 @@ interface CopyPageResult {
 
 export async function copyBookmarkAsync(payload: CopyBookmarkPayload): Promise<Bookmark> {
   const { title, url, parentId } = payload.bookmark;
-  const newBookmark = await payload.services.bookmarksApiService.addBookmark({ title, url, parentId });
+  const newBookmark = await payload.services.bookmarksApiService.addBookmark({ title, url, groupId: parentId });
   return {
     id: newBookmark.id,
     parentId: newBookmark.parentId!,
@@ -130,7 +130,7 @@ export async function copyGroupAsync(payload: CopyGroupPayload): Promise<CopyGro
 export async function copyColumnAsync(payload: CopyColumnPayload): Promise<CopyColumnResult> {
   const { sourceNode, parentId, groupDefaultSettings, groupsOverrides } = payload;
   const { bookmarksApiService, storageService } = payload.services;
-  const newColumnNode = await bookmarksApiService.addColumn({ parentId });
+  const newColumnNode = await bookmarksApiService.addColumn({ pageId: parentId });
 
   const groupsIds: string[] = [];
   const groups: Group[] = [];

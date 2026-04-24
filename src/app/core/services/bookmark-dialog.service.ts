@@ -10,6 +10,7 @@ import {
   RenamePageDialogComponent,
 } from "@app/shared/components";
 import type { BookmarkPayload, GroupPayload, PagePayload } from "@app/types/context-menu";
+import type { AddBookmarkDialogData, AddGroupDialogData } from "@app/types/dialog";
 import type { Observable } from "rxjs";
 
 const baseConfig = {
@@ -26,23 +27,20 @@ const baseConfig = {
 export class BookmarkDialogService {
   private readonly dialog = inject(Dialog);
 
-  public openAddBookmarkDialog(payload: { parentId: string }): Observable<void | undefined> {
-    const { parentId } = payload;
-    const config: DialogConfig<{ parentId: string }, DialogRef<void, unknown>> = { data: { parentId }, ...baseConfig };
+  public openAddBookmarkDialog(payload: AddBookmarkDialogData): Observable<void | undefined> {
+    const config: DialogConfig<AddBookmarkDialogData, DialogRef<void, unknown>> = { data: payload, ...baseConfig };
     const dialogRef = this.dialog.open(AddBookmarkDialogComponent, config);
     return dialogRef.closed;
   }
 
   public openEditBookmarkDialog(payload: BookmarkPayload): Observable<void | undefined> {
-    const { id, title, url } = payload;
-    const config: DialogConfig<BookmarkPayload, DialogRef<void, unknown>> = { data: { id, title, url }, ...baseConfig };
+    const config: DialogConfig<BookmarkPayload, DialogRef<void, unknown>> = { data: payload, ...baseConfig };
     const dialogRef = this.dialog.open(EditBookmarkDialogComponent, config);
     return dialogRef.closed;
   }
 
-  public openAddGroupDialog(payload: { parentId: string }): Observable<void | undefined> {
-    const { parentId } = payload;
-    const config: DialogConfig<{ parentId: string }, DialogRef<void, unknown>> = { data: { parentId }, ...baseConfig };
+  public openAddGroupDialog(payload: AddGroupDialogData): Observable<void | undefined> {
+    const config: DialogConfig<AddGroupDialogData, DialogRef<void, unknown>> = { data: payload, ...baseConfig };
     const dialogRef = this.dialog.open(AddGroupDialogComponent, config);
     return dialogRef.closed;
   }

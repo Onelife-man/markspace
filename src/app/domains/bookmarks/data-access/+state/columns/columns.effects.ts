@@ -14,7 +14,7 @@ export class ColumnsEffects {
     this.actions$.pipe(
       ofType(ColumnsActions.addColumn),
       concatMap(({ pageId }) =>
-        from(this.bookmarksApiService.addColumn({ parentId: pageId })).pipe(
+        from(this.bookmarksApiService.addColumn({ pageId })).pipe(
           map(column =>
             ColumnsActions.addColumnSuccess({
               column: {
@@ -36,7 +36,7 @@ export class ColumnsEffects {
       ofType(ColumnsActions.addColumns),
       concatMap(({ pageId, count }) => {
         const columnRequests = Array.from({ length: count }, () =>
-          from(this.bookmarksApiService.addColumn({ parentId: pageId })),
+          from(this.bookmarksApiService.addColumn({ pageId })),
         );
         return forkJoin(columnRequests).pipe(
           map(columnsNode =>
@@ -58,15 +58,15 @@ export class ColumnsEffects {
   public moveColumn$ = createEffect(() =>
     this.actions$.pipe(
       ofType(ColumnsActions.moveColumn),
-      concatMap(({ columnId, parentId, fromIndex, toIndex }) =>
-        from(this.bookmarksApiService.moveColumn({ columnId, parentId, fromIndex, toIndex })).pipe(
-          concatMap(() => from(this.bookmarksApiService.getTreeNode({ id: parentId }))),
+      concatMap(({ columnId, pageId, fromIndex, toIndex }) =>
+        from(this.bookmarksApiService.moveColumn({ columnId, pageId, fromIndex, toIndex })).pipe(
+          concatMap(() => from(this.bookmarksApiService.getTreeNode({ id: pageId }))),
           map(parentNode => {
-            const parentChildren: SortableColumnChild[] = (parentNode.children ?? []).map(child => ({
+            const pageColumns: SortableColumnChild[] = (parentNode.children ?? []).map(child => ({
               id: child.id,
               index: child.index!,
             }));
-            return ColumnsActions.moveColumnSuccess({ columnId, parentId, parentChildren });
+            return ColumnsActions.moveColumnSuccess({ columnId, pageId, pageColumns });
           }),
           catchError(error => of(ColumnsActions.moveColumnFailure({ error: error.message }))),
         ),
@@ -78,15 +78,15 @@ export class ColumnsEffects {
     this.actions$.pipe(
       ofType(ColumnsActions.removeColumn),
       concatMap(({ columnId, pageId }) =>
-        from(this.bookmarksApiService.removeColumn({ id: columnId })).pipe(
+        from(this.bookmarksApiService.removeColumn({ columnId })).pipe(
           concatMap(() =>
             from(this.bookmarksApiService.getTreeNode({ id: pageId })).pipe(
               map(pageNode => {
-                const parentChildren: SortableColumnChild[] = (pageNode.children ?? []).map(child => ({
+                const pageColumns: SortableColumnChild[] = (pageNode.children ?? []).map(child => ({
                   id: child.id,
                   index: child.index!,
                 }));
-                return ColumnsActions.removeColumnSuccess({ columnId, pageId, parentChildren });
+                return ColumnsActions.removeColumnSuccess({ columnId, pageId, pageColumns });
               }),
               catchError(error => of(ColumnsActions.removeColumnFailure({ error: error.message }))),
             ),
@@ -134,16 +134,16 @@ export class ColumnsEffects {
 
             return move$.pipe(
               concatMap(() =>
-                from(this.bookmarksApiService.removeColumns({ ids: deletedColumnsNodes.map(c => c.id) })).pipe(
+                from(this.bookmarksApiService.removeColumns({ columnIds: deletedColumnsNodes.map(c => c.id) })).pipe(
                   concatMap(() =>
                     from(this.bookmarksApiService.getTreeNode({ id: pageId })).pipe(
                       map(updatedPageNode => {
-                        const columns = new Map<string, ReassignedGroup[]>();
+                        const reassignedGroups = new Map<string, ReassignedGroup[]>();
                         const columnsIds: string[] = [];
 
                         for (const columnNode of updatedPageNode.children ?? []) {
                           columnsIds.push(columnNode.id);
-                          columns.set(
+                          reassignedGroups.set(
                             columnNode.id,
                             (columnNode.children ?? []).map(groupNode => ({
                               id: groupNode.id,
@@ -154,7 +154,7 @@ export class ColumnsEffects {
                         }
 
                         return ColumnsActions.removeLatestColumnsSuccess({
-                          columns,
+                          reassignedGroups,
                           columnsIds,
                           deletedColumnsIds: deletedColumnsNodes.map(c => c.id),
                           pageId,

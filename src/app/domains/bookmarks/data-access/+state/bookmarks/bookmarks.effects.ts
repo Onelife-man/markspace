@@ -17,8 +17,8 @@ export class BookmarksEffects {
     this.actions$.pipe(
       ofType(BookmarksActions.addBookmark),
       concatMap(action => {
-        const { title, url, parentId } = action;
-        return from(this.bookmarksApiService.addBookmark({ title, url, parentId })).pipe(
+        const { title, url, groupId } = action;
+        return from(this.bookmarksApiService.addBookmark({ title, url, groupId })).pipe(
           map(result => {
             const { id, title, url, parentId, index } = result;
             return BookmarksActions.addBookmarkSuccess({
@@ -34,11 +34,10 @@ export class BookmarksEffects {
   public updateBookmark$ = createEffect(() =>
     this.actions$.pipe(
       ofType(BookmarksActions.updateBookmark),
-      concatMap(action => {
-        const id = action.bookmarkId;
-        const { title, url } = action.update;
-        return from(this.bookmarksApiService.updateBookmark({ id, title, url })).pipe(
-          map(() => BookmarksActions.updateBookmarkSuccess({ bookmark: { id: id, changes: action.update } })),
+      concatMap(({ bookmarkId, update }) => {
+        const { title, url } = update;
+        return from(this.bookmarksApiService.updateBookmark({ bookmarkId, title, url })).pipe(
+          map(() => BookmarksActions.updateBookmarkSuccess({ bookmark: { id: bookmarkId, changes: update } })),
           catchError(error => of(BookmarksActions.updateBookmarkFailure({ error: error.message }))),
         );
       }),
@@ -48,10 +47,10 @@ export class BookmarksEffects {
   public moveBookmark$ = createEffect(() =>
     this.actions$.pipe(
       ofType(BookmarksActions.moveBookmark),
-      concatMap(({ bookmarkId: id, oldParentId, newParentId, fromIndex, toIndex }) =>
-        from(this.bookmarksApiService.moveBookmark({ id, oldParentId, newParentId, fromIndex, toIndex })).pipe(
+      concatMap(({ bookmarkId, oldGroupId, newGroupId, fromIndex, toIndex }) =>
+        from(this.bookmarksApiService.moveBookmark({ bookmarkId, oldGroupId, newGroupId, fromIndex, toIndex })).pipe(
           concatMap(() => {
-            const parentIds = [...new Set([oldParentId, newParentId])];
+            const parentIds = [...new Set([oldGroupId, newGroupId])];
             return forkJoin(parentIds.map(id => from(this.bookmarksApiService.getTreeNode({ id }))));
           }),
           map(parentNodes => {
@@ -62,15 +61,15 @@ export class BookmarksEffects {
                 type: child.url ? "bookmark" : "group",
               }));
 
-            const oldParentNode = parentNodes.find(node => node.id === oldParentId)!;
-            const newParentNode = parentNodes.find(node => node.id === newParentId) ?? oldParentNode;
+            const oldParentNode = parentNodes.find(node => node.id === oldGroupId)!;
+            const newParentNode = parentNodes.find(node => node.id === newGroupId) ?? oldParentNode;
 
             return BookmarksActions.moveBookmarkSuccess({
-              bookmarkId: id,
-              oldParentId,
-              newParentId,
-              oldParentChildren: getChildren(oldParentNode),
-              newParentChildren: getChildren(newParentNode),
+              bookmarkId,
+              oldGroupId,
+              newGroupId,
+              oldGroupChildren: getChildren(oldParentNode),
+              newGroupChildren: getChildren(newParentNode),
             });
           }),
           catchError(error => of(BookmarksActions.moveBookmarkFailure({ error: error.message }))),
@@ -82,9 +81,9 @@ export class BookmarksEffects {
   public removeBookmark$ = createEffect(() =>
     this.actions$.pipe(
       ofType(BookmarksActions.removeBookmark),
-      concatMap(action => {
-        return from(this.bookmarksApiService.removeBookmark({ id: action.id })).pipe(
-          map(() => BookmarksActions.removeBookmarkSuccess({ id: action.id })),
+      concatMap(({ bookmarkId }) => {
+        return from(this.bookmarksApiService.removeBookmark({ bookmarkId })).pipe(
+          map(() => BookmarksActions.removeBookmarkSuccess({ bookmarkId })),
           catchError(error => of(BookmarksActions.removeBookmarkFailure({ error: error.message }))),
         );
       }),
@@ -96,7 +95,9 @@ export class BookmarksEffects {
       this.actions$.pipe(
         ofType(BookmarksActions.removeBookmarkSuccess),
         concatMap(action =>
-          from(this.storageService.removeBookmarkOverride({ bookmarkId: action.id })).pipe(catchError(() => EMPTY)),
+          from(this.storageService.removeBookmarkOverride({ bookmarkId: action.bookmarkId })).pipe(
+            catchError(() => EMPTY),
+          ),
         ),
       ),
     { dispatch: false },

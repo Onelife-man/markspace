@@ -3,7 +3,7 @@ import { PagesActions } from "./pages.actions";
 import { inject, Injectable } from "@angular/core";
 import { StorageService } from "@app/core/services/storage.service";
 import type { Column } from "@app/types/columns";
-import type { SortableColumnChild } from "@app/types/sortable";
+import type { SortablePageChild } from "@app/types/sortable";
 import { clearLastPageIdIfCurrent, collectPageNestedIds, copyPageAsync } from "@app/utils";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
 import { catchError, concatMap, EMPTY, forkJoin, from, map, of } from "rxjs";
@@ -17,15 +17,14 @@ export class PagesEffects {
   public addPage$ = createEffect(() =>
     this.actions$.pipe(
       ofType(PagesActions.addPage),
-      concatMap(action => {
-        const { title } = action;
+      concatMap(({ title }) => {
         return forkJoin({
           page: this.bookmarksApiService.addPage({ title }),
           globalSettings: this.storageService.getGlobalSettings(),
         }).pipe(
           concatMap(({ page, globalSettings }) => {
             const columnRequests = Array.from({ length: globalSettings.pages.columnsCount }, () =>
-              from(this.bookmarksApiService.addColumn({ parentId: page.id })),
+              from(this.bookmarksApiService.addColumn({ pageId: page.id })),
             );
             return forkJoin(columnRequests).pipe(
               map(columnResults => {
@@ -91,7 +90,7 @@ export class PagesEffects {
         const { pageId, update } = action;
         if (update.title) {
           return forkJoin({
-            page: this.bookmarksApiService.updatePage({ id: pageId, title: update.title }),
+            page: this.bookmarksApiService.updatePage({ pageId, title: update.title }),
             settings: this.storageService.updatePageOverride({
               pageId,
               settings: { columnsCount: update.columnsCount },
@@ -119,11 +118,11 @@ export class PagesEffects {
         from(this.bookmarksApiService.movePage({ pageId, fromIndex, toIndex })).pipe(
           concatMap(() => from(this.bookmarksApiService.getAppRoot())),
           map(root => {
-            const parentChildren: SortableColumnChild[] = (root.children ?? []).map(child => ({
+            const pageColumns: SortablePageChild[] = (root.children ?? []).map(child => ({
               id: child.id,
               index: child.index!,
             }));
-            return PagesActions.movePageSuccess({ parentChildren });
+            return PagesActions.movePageSuccess({ pageColumns });
           }),
           catchError(error => of(PagesActions.movePageFailure({ error: error.message }))),
         ),
@@ -134,14 +133,12 @@ export class PagesEffects {
   public removePage$ = createEffect(() =>
     this.actions$.pipe(
       ofType(PagesActions.removePage),
-      concatMap(action =>
-        from(this.bookmarksApiService.getTreeNode({ id: action.id })).pipe(
+      concatMap(({ pageId }) =>
+        from(this.bookmarksApiService.getTreeNode({ id: pageId })).pipe(
           concatMap(treeNode => {
             const { nestedColumnIds, nestedBookmarkIds, nestedGroupIds } = collectPageNestedIds({ node: treeNode });
-            return from(this.bookmarksApiService.removePage({ id: action.id })).pipe(
-              map(() =>
-                PagesActions.removePageSuccess({ id: action.id, nestedColumnIds, nestedGroupIds, nestedBookmarkIds }),
-              ),
+            return from(this.bookmarksApiService.removePage({ pageId })).pipe(
+              map(() => PagesActions.removePageSuccess({ pageId, nestedColumnIds, nestedGroupIds, nestedBookmarkIds })),
               catchError(error => of(PagesActions.removePageFailure({ error: error.message }))),
             );
           }),
@@ -154,14 +151,14 @@ export class PagesEffects {
     () =>
       this.actions$.pipe(
         ofType(PagesActions.removePageSuccess),
-        concatMap(action => {
-          clearLastPageIdIfCurrent({ pageId: action.id });
+        concatMap(({ pageId, nestedColumnIds, nestedGroupIds, nestedBookmarkIds }) => {
+          clearLastPageIdIfCurrent({ pageId: pageId });
           return from(
             this.storageService.removeOverrides({
-              pageIds: [action.id],
-              columnIds: action.nestedColumnIds,
-              groupIds: action.nestedGroupIds,
-              bookmarkIds: action.nestedBookmarkIds,
+              pageIds: [pageId],
+              columnIds: nestedColumnIds,
+              groupIds: nestedGroupIds,
+              bookmarkIds: nestedBookmarkIds,
             }),
           ).pipe(catchError(() => EMPTY));
         }),

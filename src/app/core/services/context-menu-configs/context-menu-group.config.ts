@@ -44,7 +44,7 @@ export async function groupContextMenuSections(deps: Dependencies): Promise<Cont
       {
         key: "CONTEXT_MENU.GROUP.ADD_BOOKMARK",
         icon: LucidePlus,
-        action: (payload: GroupPayload) => deps.dialogService.openAddBookmarkDialog({ parentId: payload.id }),
+        action: (payload: GroupPayload) => deps.dialogService.openAddBookmarkDialog({ groupId: payload.id }),
       },
       {
         key: "CONTEXT_MENU.GROUP.ADD_GROUP",
@@ -77,13 +77,13 @@ export async function groupContextMenuSections(deps: Dependencies): Promise<Cont
                 if (isRemove) {
                   deps.facade.moveBookmark({
                     bookmarkId: bookmark.id,
-                    oldParentId: bookmark.parentId,
-                    newParentId: payload.id,
+                    oldGroupId: bookmark.parentId,
+                    newGroupId: payload.id,
                     fromIndex: bookmark.index,
                     toIndex: payload.childIds.length,
                   });
                 } else {
-                  deps.facade.addBookmark({ title: bookmark.title, url: bookmark.url, parentId: payload.id });
+                  deps.facade.addBookmark({ title: bookmark.title, url: bookmark.url, groupId: payload.id });
                 }
                 clearClipboard();
               },
@@ -148,7 +148,7 @@ export async function groupContextMenuSections(deps: Dependencies): Promise<Cont
             .subscribe({
               next: isDeleted => {
                 if (isDeleted) {
-                  deps.facade.removeGroup({ id: payload.id, parentId: payload.parentId });
+                  deps.facade.removeGroup({ groupId: payload.id, parentId: payload.parentId });
                 }
               },
             });

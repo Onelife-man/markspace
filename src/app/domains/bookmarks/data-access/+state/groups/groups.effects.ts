@@ -16,8 +16,7 @@ export class GroupsEffects {
   public addGroup$ = createEffect(() =>
     this.actions$.pipe(
       ofType(GroupsActions.addGroup),
-      concatMap(action => {
-        const { title, parentId } = action;
+      concatMap(({ title, parentId }) => {
         return forkJoin({
           group: this.bookmarksApiService.addGroup({ title, parentId }),
           settings: this.storageService.getDefaultGroupSettings(),
@@ -44,11 +43,10 @@ export class GroupsEffects {
   public updateGroup$ = createEffect(() =>
     this.actions$.pipe(
       ofType(GroupsActions.updateGroup),
-      concatMap(action => {
-        const { groupId, update } = action;
+      concatMap(({ groupId, update }) => {
         if (update.title !== undefined) {
           return forkJoin({
-            group: this.bookmarksApiService.updateGroup({ id: groupId, title: update.title }),
+            group: this.bookmarksApiService.updateGroup({ groupId, title: update.title }),
             settings: this.storageService.updateGroupOverride({ groupId, settings: update }),
           }).pipe(
             map(() => GroupsActions.updateGroupSuccess({ group: { id: groupId, changes: update } })),
@@ -67,9 +65,9 @@ export class GroupsEffects {
   public copyGroup$ = createEffect(() =>
     this.actions$.pipe(
       ofType(GroupsActions.copyGroup),
-      concatMap(action =>
+      concatMap(({ groupId, newParentId }) =>
         forkJoin({
-          sourceTree: from(this.bookmarksApiService.getTreeNode({ id: action.groupId })),
+          sourceTree: from(this.bookmarksApiService.getTreeNode({ id: groupId })),
           groupsOverrides: from(this.storageService.getGroupsOverrides()),
           groupDefaultSettings: from(this.storageService.getDefaultGroupSettings()),
         }).pipe(
@@ -77,7 +75,7 @@ export class GroupsEffects {
             from(
               copyGroupAsync({
                 sourceNode: sourceTree,
-                newParentId: action.newParentId,
+                newParentId,
                 groupsOverrides,
                 groupDefaultSettings,
                 services: { bookmarksApiService: this.bookmarksApiService, storageService: this.storageService },
@@ -128,19 +126,12 @@ export class GroupsEffects {
   public removeGroup$ = createEffect(() =>
     this.actions$.pipe(
       ofType(GroupsActions.removeGroup),
-      concatMap(action =>
-        from(this.bookmarksApiService.getTreeNode({ id: action.id })).pipe(
+      concatMap(({ groupId, parentId }) =>
+        from(this.bookmarksApiService.getTreeNode({ id: groupId })).pipe(
           concatMap(tree => {
             const { nestedGroupIds, nestedBookmarkIds } = collectNestedIds({ node: tree });
-            return from(this.bookmarksApiService.removeGroup({ id: action.id })).pipe(
-              map(() =>
-                GroupsActions.removeGroupSuccess({
-                  id: action.id,
-                  parentId: action.parentId,
-                  nestedGroupIds,
-                  nestedBookmarkIds,
-                }),
-              ),
+            return from(this.bookmarksApiService.removeGroup({ groupId })).pipe(
+              map(() => GroupsActions.removeGroupSuccess({ groupId, parentId, nestedGroupIds, nestedBookmarkIds })),
               catchError(error => of(GroupsActions.removeGroupFailure({ error: error.message }))),
             );
           }),
@@ -154,9 +145,12 @@ export class GroupsEffects {
     () =>
       this.actions$.pipe(
         ofType(GroupsActions.removeGroupSuccess),
-        concatMap(({ id, nestedGroupIds, nestedBookmarkIds }) =>
+        concatMap(({ groupId, nestedGroupIds, nestedBookmarkIds }) =>
           from(
-            this.storageService.removeOverrides({ groupIds: [id, ...nestedGroupIds], bookmarkIds: nestedBookmarkIds }),
+            this.storageService.removeOverrides({
+              groupIds: [groupId, ...nestedGroupIds],
+              bookmarkIds: nestedBookmarkIds,
+            }),
           ).pipe(catchError(() => EMPTY)),
         ),
       ),

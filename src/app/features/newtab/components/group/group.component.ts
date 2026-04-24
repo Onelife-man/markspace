@@ -143,7 +143,13 @@ export class GroupComponent {
     }
 
     if (itemType === "bookmark") {
-      this.bookmarksFacade.moveBookmark({ bookmarkId: itemId, oldParentId, newParentId, fromIndex, toIndex });
+      this.bookmarksFacade.moveBookmark({
+        bookmarkId: itemId,
+        oldGroupId: oldParentId,
+        newGroupId: newParentId,
+        fromIndex,
+        toIndex,
+      });
     } else if (itemType === "group") {
       this.bookmarksFacade.moveGroup({ groupId: itemId, oldParentId, newParentId, fromIndex, toIndex });
     }

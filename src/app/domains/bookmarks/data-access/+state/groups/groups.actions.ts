@@ -17,7 +17,7 @@ export const GroupsActions = createActionGroup({
     "Update Group Success": props<{ group: Update<Group> }>(),
     "Update Group Failure": props<{ error: string }>(),
 
-    "Copy Group": props<{ groupId: string; newParentId: string; index?: number }>(),
+    "Copy Group": props<{ groupId: string; newParentId: string }>(),
     "Copy Group Success": props<{ group: Group; nestedGroups: Group[]; bookmarks: Bookmark[] }>(),
     "Copy Group Failure": props<{ error: string }>(),
 
@@ -32,16 +32,14 @@ export const GroupsActions = createActionGroup({
       groupId: string;
       oldParentId: string;
       newParentId: string;
-      // fromIndex: number;
-      // toIndex: number;
       oldParentChildren: SortableGroupChild[];
       newParentChildren: SortableGroupChild[];
     }>(),
     "Move Group Failure": props<{ error: string }>(),
 
-    "Remove Group": props<{ id: string; parentId: string }>(),
+    "Remove Group": props<{ groupId: string; parentId: string }>(),
     "Remove Group Success": props<{
-      id: string;
+      groupId: string;
       parentId: string;
       nestedGroupIds: string[];
       nestedBookmarkIds: string[];
