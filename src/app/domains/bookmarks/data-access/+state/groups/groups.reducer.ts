@@ -158,7 +158,7 @@ export const reducer = createReducer(
 
     for (const [, columnChildren] of columns) {
       for (const group of columnChildren) {
-        update.push({ id: group.id, changes: { parentId: group.parentId, index: group.index } });
+        update.push({ id: group.id, changes: { parentId: group.columnId, index: group.index } });
       }
     }
 

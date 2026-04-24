@@ -2,7 +2,7 @@ import { BookmarksApiService } from "../../bookmarks-api.service";
 import { BookmarksActions } from "./bookmarks.actions";
 import { inject, Injectable } from "@angular/core";
 import { StorageService } from "@app/core/services/storage.service";
-import type { TreeChild } from "@app/types/sortable";
+import type { SortableGroupChild } from "@app/types/sortable";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
 import { concatMap, of, from, EMPTY, forkJoin } from "rxjs";
 import { map, catchError } from "rxjs/operators";
@@ -55,7 +55,7 @@ export class BookmarksEffects {
             return forkJoin(parentIds.map(id => from(this.bookmarksApiService.getTreeNode({ id }))));
           }),
           map(parentNodes => {
-            const getChildren = (node: browser.bookmarks.BookmarkTreeNode): TreeChild[] =>
+            const getChildren = (node: browser.bookmarks.BookmarkTreeNode): SortableGroupChild[] =>
               (node.children ?? []).map(child => ({
                 id: child.id,
                 index: child.index!,

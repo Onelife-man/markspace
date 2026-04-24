@@ -1,10 +1,10 @@
 import type { Column } from "@app/types/columns";
-import type { PageTreeChild } from "@app/types/sortable";
+import type { SortableColumnChild } from "@app/types/sortable";
 import { createActionGroup, props } from "@ngrx/store";
 
-export interface ColumnChild {
+export interface ReassignedGroup {
   id: string;
-  parentId: string;
+  columnId: string;
   index: number;
 }
 
@@ -22,14 +22,14 @@ export const ColumnsActions = createActionGroup({
     "Add Columns Failure": props<{ error: string }>(),
 
     "Move Column": props<{ columnId: string; parentId: string; fromIndex: number; toIndex: number }>(),
-    "Move Column Success": props<{ columnId: string; parentId: string; parentChildren: PageTreeChild[] }>(),
+    "Move Column Success": props<{ columnId: string; parentId: string; parentChildren: SortableColumnChild[] }>(),
     "Move Column Failure": props<{ error: string }>(),
 
     "Remove Column": props<{ columnId: string; pageId: string }>(),
     "Remove Column Success": props<{
       columnId: string;
       pageId: string;
-      parentChildren: PageTreeChild[];
+      parentChildren: SortableColumnChild[];
     }>(),
     "Remove Column Failure": props<{ error: string }>(),
 
@@ -41,7 +41,7 @@ export const ColumnsActions = createActionGroup({
       pageId: string;
       columnsIds: string[];
       deletedColumnsIds: string[];
-      columns: Map<string, ColumnChild[]>;
+      columns: Map<string, ReassignedGroup[]>;
     }>(),
     "Remove Latest Columns Failure": props<{ error: string }>(),
   },

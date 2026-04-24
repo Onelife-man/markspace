@@ -1,7 +1,7 @@
 import { BookmarksApiService } from "../../bookmarks-api.service";
-import { ColumnsActions, type ColumnChild } from "./columns.actions";
+import { ColumnsActions, type ReassignedGroup } from "./columns.actions";
 import { inject, Injectable } from "@angular/core";
-import type { PageTreeChild } from "@app/types/sortable";
+import type { SortableColumnChild } from "@app/types/sortable";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
 import { catchError, concatMap, forkJoin, from, map, of } from "rxjs";
 
@@ -62,7 +62,7 @@ export class ColumnsEffects {
         from(this.bookmarksApiService.moveColumn({ columnId, parentId, fromIndex, toIndex })).pipe(
           concatMap(() => from(this.bookmarksApiService.getTreeNode({ id: parentId }))),
           map(parentNode => {
-            const parentChildren: PageTreeChild[] = (parentNode.children ?? []).map(child => ({
+            const parentChildren: SortableColumnChild[] = (parentNode.children ?? []).map(child => ({
               id: child.id,
               index: child.index!,
             }));
@@ -82,7 +82,7 @@ export class ColumnsEffects {
           concatMap(() =>
             from(this.bookmarksApiService.getTreeNode({ id: pageId })).pipe(
               map(pageNode => {
-                const parentChildren: PageTreeChild[] = (pageNode.children ?? []).map(child => ({
+                const parentChildren: SortableColumnChild[] = (pageNode.children ?? []).map(child => ({
                   id: child.id,
                   index: child.index!,
                 }));
@@ -138,7 +138,7 @@ export class ColumnsEffects {
                   concatMap(() =>
                     from(this.bookmarksApiService.getTreeNode({ id: pageId })).pipe(
                       map(updatedPageNode => {
-                        const columns = new Map<string, ColumnChild[]>();
+                        const columns = new Map<string, ReassignedGroup[]>();
                         const columnsIds: string[] = [];
 
                         for (const columnNode of updatedPageNode.children ?? []) {
@@ -148,7 +148,7 @@ export class ColumnsEffects {
                             (columnNode.children ?? []).map(groupNode => ({
                               id: groupNode.id,
                               index: groupNode.index!,
-                              parentId: columnNode.id,
+                              columnId: columnNode.id,
                             })),
                           );
                         }

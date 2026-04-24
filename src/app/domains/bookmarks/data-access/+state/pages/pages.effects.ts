@@ -3,7 +3,7 @@ import { PagesActions } from "./pages.actions";
 import { inject, Injectable } from "@angular/core";
 import { StorageService } from "@app/core/services/storage.service";
 import type { Column } from "@app/types/columns";
-import type { PageTreeChild } from "@app/types/sortable";
+import type { SortableColumnChild } from "@app/types/sortable";
 import { clearLastPageIdIfCurrent, collectPageNestedIds, copyPageAsync } from "@app/utils";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
 import { catchError, concatMap, EMPTY, forkJoin, from, map, of } from "rxjs";
@@ -119,7 +119,7 @@ export class PagesEffects {
         from(this.bookmarksApiService.movePage({ pageId, fromIndex, toIndex })).pipe(
           concatMap(() => from(this.bookmarksApiService.getAppRoot())),
           map(root => {
-            const parentChildren: PageTreeChild[] = (root.children ?? []).map(child => ({
+            const parentChildren: SortableColumnChild[] = (root.children ?? []).map(child => ({
               id: child.id,
               index: child.index!,
             }));

@@ -1,6 +1,6 @@
 import type { Bookmark } from "@app/types/bookmarks";
 import type { Group } from "@app/types/groups";
-import type { TreeChild } from "@app/types/sortable";
+import type { SortableGroupChild } from "@app/types/sortable";
 import { type Update } from "@ngrx/entity";
 import { createActionGroup, props } from "@ngrx/store";
 
@@ -34,8 +34,8 @@ export const GroupsActions = createActionGroup({
       newParentId: string;
       // fromIndex: number;
       // toIndex: number;
-      oldParentChildren: TreeChild[];
-      newParentChildren: TreeChild[];
+      oldParentChildren: SortableGroupChild[];
+      newParentChildren: SortableGroupChild[];
     }>(),
     "Move Group Failure": props<{ error: string }>(),
 

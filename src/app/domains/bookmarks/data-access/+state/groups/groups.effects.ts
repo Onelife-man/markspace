@@ -2,7 +2,7 @@ import { BookmarksApiService } from "../../bookmarks-api.service";
 import { GroupsActions } from "./groups.actions";
 import { inject, Injectable } from "@angular/core";
 import { StorageService } from "@app/core/services/storage.service";
-import type { TreeChild } from "@app/types/sortable";
+import type { SortableGroupChild } from "@app/types/sortable";
 import { collectNestedIds, copyGroupAsync } from "@app/utils";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
 import { of, catchError, map, concatMap, forkJoin, from, EMPTY } from "rxjs";
@@ -103,7 +103,7 @@ export class GroupsEffects {
             return forkJoin(parentIds.map(id => from(this.bookmarksApiService.getTreeNode({ id }))));
           }),
           map(parentNodes => {
-            const getChildren = (node: browser.bookmarks.BookmarkTreeNode): TreeChild[] =>
+            const getChildren = (node: browser.bookmarks.BookmarkTreeNode): SortableGroupChild[] =>
               (node.children ?? []).map(child => ({
                 id: child.id,
                 index: child.index!,
