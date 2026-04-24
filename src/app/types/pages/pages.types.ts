@@ -6,9 +6,9 @@ export interface PageNode {
   columnsIds: string[];
 }
 
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface PageSettings {
   // backgroundColor: string;
-  columnsCount: number;
 }
 
 export interface Page extends PageNode, PageSettings {}

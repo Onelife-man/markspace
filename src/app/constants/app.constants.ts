@@ -25,6 +25,7 @@ export const GLOBAL_SETTINGS: GlobalSettings = {
   theme: "auto",
   colorPalette: "default",
   language: "en",
+  columnsCount: 4,
   pages: DEFAULT_PAGE_SETTINGS,
   columns: {},
   groups: DEFAULT_GROUP_SETTINGS,

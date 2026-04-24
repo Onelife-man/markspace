@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject, signal, type OnInit } from "@angular/core";
-import { DEFAULT_PAGE_SETTINGS } from "@app/constants";
+import { GLOBAL_SETTINGS } from "@app/constants";
 import { StorageService } from "@app/core/services/storage.service";
 import { InputComponent } from "@app/shared/components";
-import type { PageSettings } from "@app/types/pages";
+import type { GlobalSettings } from "@app/types/settings";
 import { TranslatePipe } from "@ngx-translate/core";
 
 @Component({
@@ -21,12 +21,12 @@ export class PagesSettingsComponent implements OnInit {
   // ==================== View Queries =============================================
   // ==================== Constants ================================================
   // ==================== State ====================================================
-  protected readonly pageSettings = signal<PageSettings>(DEFAULT_PAGE_SETTINGS);
+  protected readonly globalSettings = signal<GlobalSettings>(GLOBAL_SETTINGS);
   // ==================== Computed =================================================
   // ==================== Lifecycle ================================================
   async ngOnInit(): Promise<void> {
-    const pageSettings = await this.storageService.getDefaultPageSettings();
-    this.pageSettings.set(pageSettings);
+    const globalSettings = await this.storageService.getGlobalSettings();
+    this.globalSettings.set(globalSettings);
   }
   // ==================== Event Handlers ===========================================
   // ==================== Methods ==================================================
@@ -35,8 +35,6 @@ export class PagesSettingsComponent implements OnInit {
     if (isNaN(columnsCount) || columnsCount < 1) {
       return;
     }
-    const newSettings: PageSettings = { ...this.pageSettings(), columnsCount };
-    this.pageSettings.set(newSettings);
-    this.storageService.updateGlobalSettings({ settings: { pages: newSettings } });
+    this.storageService.updateGlobalSettings({ settings: { columnsCount } });
   }
 }

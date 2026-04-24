@@ -1,4 +1,4 @@
-@if (pageSettings(); as pageSettings) {
+@if (globalSettings(); as globalSettings) {
   <section class="flex flex-col gap-4">
     <h1 class="text-2xl">{{ "SETTINGS.PAGES.TITLE" | translate }}</h1>
 
@@ -8,7 +8,7 @@
         <app-input
           type="number"
           [min]="1"
-          [value]="pageSettings.columnsCount.toString()"
+          [value]="globalSettings.columnsCount.toString()"
           (valueChange)="changeColumnsCount($event)"
         ></app-input>
       </div>

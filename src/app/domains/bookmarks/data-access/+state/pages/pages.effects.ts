@@ -23,7 +23,7 @@ export class PagesEffects {
           globalSettings: this.storageService.getGlobalSettings(),
         }).pipe(
           concatMap(({ page, globalSettings }) => {
-            const columnRequests = Array.from({ length: globalSettings.pages.columnsCount }, () =>
+            const columnRequests = Array.from({ length: globalSettings.columnsCount }, () =>
               from(this.bookmarksApiService.addColumn({ pageId: page.id })),
             );
             return forkJoin(columnRequests).pipe(
@@ -88,25 +88,25 @@ export class PagesEffects {
       ofType(PagesActions.updatePage),
       concatMap(action => {
         const { pageId, update } = action;
-        if (update.title) {
-          return forkJoin({
-            page: this.bookmarksApiService.updatePage({ pageId, title: update.title }),
-            settings: this.storageService.updatePageOverride({
-              pageId,
-              settings: { columnsCount: update.columnsCount },
-            }),
-          }).pipe(
-            map(() => PagesActions.updatePageSuccess({ page: { id: pageId, changes: update } })),
-            catchError(error => of(PagesActions.updatePageFailure({ error: error.message }))),
-          );
-        } else {
-          return from(
-            this.storageService.updatePageOverride({ pageId, settings: { columnsCount: update.columnsCount } }),
-          ).pipe(
-            map(() => PagesActions.updatePageSuccess({ page: { id: pageId, changes: update } })),
-            catchError(error => of(PagesActions.updatePageFailure({ error: error.message }))),
-          );
-        }
+        // if (update.title) {
+        return forkJoin({
+          page: this.bookmarksApiService.updatePage({ pageId, title: update.title }),
+          // settings: this.storageService.updatePageOverride({
+          //   pageId,
+          //   settings: { columnsCount: update.columnsCount },
+          // }),
+        }).pipe(
+          map(() => PagesActions.updatePageSuccess({ page: { id: pageId, changes: update } })),
+          catchError(error => of(PagesActions.updatePageFailure({ error: error.message }))),
+        );
+        // } else {
+        //   return from(
+        //     this.storageService.updatePageOverride({ pageId, settings: { columnsCount: update.columnsCount } }),
+        //   ).pipe(
+        //     map(() => PagesActions.updatePageSuccess({ page: { id: pageId, changes: update } })),
+        //     catchError(error => of(PagesActions.updatePageFailure({ error: error.message }))),
+        //   );
+        // }
       }),
     ),
   );
