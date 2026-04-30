@@ -1,5 +1,14 @@
 import { NgTemplateOutlet } from "@angular/common";
-import { booleanAttribute, ChangeDetectionStrategy, Component, computed, input, output } from "@angular/core";
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  ContentChild,
+  input,
+  output,
+  TemplateRef,
+} from "@angular/core";
 import { RouterLink, RouterLinkActive } from "@angular/router";
 import {
   buttonDisabledBaseClasses,
@@ -44,6 +53,7 @@ import { LucideDynamicIcon, LucideLoaderCircle, type LucideIcon } from "@lucide/
  * @property {EventEmitter<void>} `clicked` - Emitted when the button is clicked.
  * @property {EventEmitter<void>} `focused` - Emitted when the button is focused.
  * @property {EventEmitter<void>} `blurred` - Emitted when the button is blurred.
+ * @property {TemplateRef<unknown>} `templateRef` - The template of the button.
  */
 @Component({
   selector: "app-button",
@@ -77,6 +87,7 @@ export class ButtonComponent {
   public readonly focused = output<void>();
   public readonly blurred = output<void>();
   // ==================== View Queries =============================================
+  @ContentChild("templateRef") templateRef?: TemplateRef<unknown>;
   // ==================== State ====================================================
   // ==================== Computed =================================================
   public readonly computedLabel = computed(() => this.ariaLabel() ?? this.label());

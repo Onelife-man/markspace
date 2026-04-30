@@ -13,8 +13,12 @@
     #rla="routerLinkActive"
     routerLinkActive
   >
-    <ng-container *ngTemplateOutlet="iconTemplate"></ng-container>
-    <ng-container *ngTemplateOutlet="labelTemplate"></ng-container>
+    @if (templateRef) {
+      <ng-container *ngTemplateOutlet="templateRef"></ng-container>
+    } @else {
+      <ng-container *ngTemplateOutlet="iconTemplate"></ng-container>
+      <ng-container *ngTemplateOutlet="labelTemplate"></ng-container>
+    }
   </a>
 } @else {
   <button
@@ -26,8 +30,12 @@
     (click)="clicked.emit()"
     (focus)="focused.emit()"
   >
-    <ng-container *ngTemplateOutlet="iconTemplate"></ng-container>
-    <ng-container *ngTemplateOutlet="labelTemplate"></ng-container>
+    @if (templateRef) {
+      <ng-container *ngTemplateOutlet="templateRef"></ng-container>
+    } @else {
+      <ng-container *ngTemplateOutlet="iconTemplate"></ng-container>
+      <ng-container *ngTemplateOutlet="labelTemplate"></ng-container>
+    }
   </button>
 }
 
