@@ -12,6 +12,7 @@ export class MigrationInitializerService {
   async runMigrationsIfNeeded(): Promise<void> {
     const savedVersion = await this.getSavedVersion();
     if (savedVersion === SETTINGS_VERSION) {
+      console.info(`[Migration] Settings are already at v${SETTINGS_VERSION}. Skipping migrations...`);
       return;
     }
     console.info(`[Migration] Saved version: ${savedVersion}, current: ${SETTINGS_VERSION}. Running migrations...`);
