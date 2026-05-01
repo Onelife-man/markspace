@@ -21,7 +21,6 @@ export class FaviconComponent {
   public url = input.required<string>();
   public size = input.required<IconSize>();
   public alt = input<string>("Favicon");
-  public customClass = input<string>();
 
   public faviconSrc = toSignal(
     toObservable(this.url).pipe(
