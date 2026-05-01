@@ -17,7 +17,7 @@ export class SortableDirective implements AfterViewInit, OnDestroy {
     this.sortable = Sortable.create(this.elementRef.nativeElement, {
       sort: true,
       animation: 150,
-      delay: 50,
+      delay: 150,
       forceFallback: true,
       fallbackOnBody: true,
       ...this.options(),
