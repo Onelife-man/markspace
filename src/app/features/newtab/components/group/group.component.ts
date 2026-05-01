@@ -109,7 +109,6 @@ export class GroupComponent {
     });
   }
   // ==================== Event Handlers ===========================================
-  // ==================== Methods ==================================================
   protected collapseGroup() {
     const group = this.group();
     if (!group) {
@@ -154,5 +153,7 @@ export class GroupComponent {
       this.bookmarksFacade.moveGroup({ groupId: itemId, oldParentId, newParentId, fromIndex, toIndex });
     }
   }
+  // ==================== Methods ==================================================
+
   // ==================== ControlValueAccessor =====================================
 }

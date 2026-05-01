@@ -7,7 +7,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 .sortable-ghost {
-  @apply border-accent-400 dark:border-accent-600 rounded border-2 border-dashed bg-transparent opacity-50;
+  @apply outline-accent-400 dark:outline-accent-600 rounded bg-transparent opacity-50 outline-2 -outline-offset-2 outline-dashed;
 }
 
 .sortable-ghost > * {
@@ -15,13 +15,13 @@
 }
 
 .sortable-chosen {
-  @apply bg-accent-50 dark:bg-accent-950 border-accent-400 dark:border-accent-600 cursor-grabbing rounded transition-colors duration-100 ease-in-out;
+  @apply bg-accent-50 dark:bg-accent-950 outline-accent-400 dark:outline-accent-600 cursor-grabbing rounded outline-2 -outline-offset-2 transition-colors duration-100 ease-in-out;
 }
 
 .sortable-fallback {
-  @apply list-none rounded border-2 text-base font-normal;
+  @apply outline-accent-400 dark:outline-accent-600 list-none rounded text-base font-normal outline-2 -outline-offset-2;
 }
 
 .sortable-drag {
-  @apply shadow-accent-500/40 dark:shadow-accent-700/40 rotate-1 cursor-grabbing rounded opacity-95 shadow-lg transition-none;
+  @apply shadow-accent-500/40 dark:shadow-accent-700/40 outline-accent-400 dark:outline-accent-600 rotate-1 cursor-grabbing rounded opacity-95 shadow-lg transition-none;
 }

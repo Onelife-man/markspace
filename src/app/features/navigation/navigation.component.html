@@ -8,7 +8,7 @@
       >
         @if (pages(); as pages) {
           @for (page of pages; track page.id) {
-            <li class="page-item border-2 border-transparent" [attr.data-id]="page.id">
+            <li class="page-item" [attr.data-id]="page.id">
               <app-button
                 [appContextMenu]="'page'"
                 [contextMenuPayload]="{
