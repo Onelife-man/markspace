@@ -11,6 +11,9 @@ import { switchMap } from "rxjs";
   templateUrl: "./favicon.component.html",
   styleUrl: "./favicon.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    class: "shrink-0",
+  },
 })
 export class FaviconComponent {
   private faviconService = inject(FaviconService);
