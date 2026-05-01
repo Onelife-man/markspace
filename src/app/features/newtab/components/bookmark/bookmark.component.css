@@ -1,15 +1,13 @@
 @reference "tailwindcss";
 @reference "../../../../../styles.css";
 
-[data-bookmarks-type="grid"] > :host,
-[data-bookmarks-type="cloud"] > :host {
-  @apply inline-block max-w-full;
+[data-bookmarks-type="list"] > :host {
+  @apply block;
 }
 
 [data-bookmarks-type="grid"] > :host,
-[data-bookmarks-type="cloud"][data-bookmarks-display-mode="icon-and-title"] > :host,
-[data-bookmarks-type="cloud"][data-bookmarks-display-mode="title-only"] > :host {
-  @apply shrink grow-0 basis-auto;
+[data-bookmarks-type="cloud"] > :host {
+  @apply inline-block max-w-full shrink grow basis-auto;
 }
 
 [data-bookmarks-type="grid"] > :host > a {
