@@ -1,1 +1,121 @@
-<p>popup works!</p>
+@if (isLoading()) {
+  <ng-container [ngTemplateOutlet]="loader" />
+} @else {
+  <ng-container [ngTemplateOutlet]="content" />
+}
+
+<ng-template #loader>
+  <div class="flex min-h-120 w-95 items-center justify-center">
+    <div
+      class="border-accent-600 dark:border-accent-600 border-t-accent-400 dark:border-t-accent-400 h-10 w-10 animate-spin rounded-full border-4"
+    ></div>
+  </div>
+</ng-template>
+
+<ng-template #content>
+  <div class="flex min-h-120 w-95 flex-col">
+    <!-- HEADER -->
+    <header
+      class="border-primary-200 dark:border-primary-700 bg-primary-200 dark:bg-primary-700 flex items-center gap-2 border-b p-3"
+    >
+      <div class="flex h-5 w-5 shrink-0 items-center justify-center">
+        @if (faviconUrl(); as faviconUrl) {
+          <img class="block rounded-sm" alt="" [src]="faviconUrl" height="16" width="16" />
+        } @else {
+          <div class="bg-primary-100 dark:bg-primary-800 h-5 w-5 rounded-sm"></div>
+        }
+      </div>
+      <div class="flex-1 overflow-hidden">
+        <p
+          class="text-primary-900 dark:text-primary-100 mb-0.5 overflow-hidden text-xs font-medium text-ellipsis whitespace-nowrap"
+        >
+          {{ currentTab()?.title }}
+        </p>
+        <p
+          class="text-primary-600 dark:text-primary-400 overflow-hidden text-[0.688rem] text-ellipsis whitespace-nowrap"
+        >
+          {{ currentTab()?.url }}
+        </p>
+      </div>
+    </header>
+
+    <!-- BODY -->
+    <div class="flex flex-1 flex-col gap-3 p-3">
+      @if (form; as form) {
+        <form class="flex flex-col gap-1" [formGroup]="form">
+          <div class="flex flex-col gap-1">
+            <label
+              class="text-primary-500 dark:text-primary-500 text-xs font-semibold tracking-wider uppercase"
+              for="bm-title"
+              >{{ "POPUP.FORM.LABEL.TITLE" | translate }}</label
+            >
+            <app-input
+              [autocomplete]="'off'"
+              [formControl]="form.controls.title"
+              [id]="'bm-title'"
+              [placeholder]="'POPUP.FORM.PLACEHOLDER.TITLE' | translate"
+              [size]="'small'"
+              [type]="'text'"
+              fluid
+            ></app-input>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label
+              class="text-primary-500 dark:text-primary-500 text-xs font-semibold tracking-wider uppercase"
+              for="bm-url"
+              >{{ "POPUP.FORM.LABEL.URL" | translate }}</label
+            >
+            <app-input
+              [autocomplete]="'off'"
+              [formControl]="form.controls.url"
+              [id]="'bm-url'"
+              [placeholder]="'POPUP.FORM.PLACEHOLDER.URL' | translate"
+              [size]="'small'"
+              [type]="'text'"
+              fluid
+            ></app-input>
+            @if (form.controls.url.touched && form.controls.url.hasError("required")) {
+              <p class="text-danger-600 dark:text-danger-400 text-xs">
+                {{ "POPUP.FORM.ERROR.URL.REQUIRED" | translate }}
+              </p>
+            }
+          </div>
+        </form>
+      }
+
+      <div class="flex flex-1 flex-col gap-1">
+        <span class="text-primary-500 dark:text-primary-500 text-xs font-semibold tracking-wider uppercase">{{
+          "POPUP.ACTION.SAVE_TO" | translate
+        }}</span>
+        <app-location-picker
+          [columns]="columns()"
+          [groups]="groups()"
+          [initialSelection]="initialSelection()"
+          [pages]="pages()"
+          (selectionChange)="onLocationChange({ selection: $event })"
+        ></app-location-picker>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="border-primary-200 dark:border-primary-700 flex items-center justify-end gap-2 border-t p-3">
+      <app-button
+        [label]="'COMMON.BUTTON.CANCEL' | translate"
+        [severity]="'secondary'"
+        [type]="'button'"
+        [variant]="'outline'"
+        (clicked)="onCancel()"
+      ></app-button>
+
+      <app-button
+        [disabled]="!canSave()"
+        [label]="'COMMON.BUTTON.SAVE_BOOKMARK' | translate"
+        [severity]="'primary'"
+        [type]="'button'"
+        [variant]="'solid'"
+        (clicked)="saveBookmark()"
+      ></app-button>
+    </footer>
+  </div>
+</ng-template>

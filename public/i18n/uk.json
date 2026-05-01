@@ -4,6 +4,8 @@
       "CONFIRM": "Підтвердити",
       "CANCEL": "Скасувати",
       "SAVE": "Зберегти",
+      "SAVE_BOOKMARK": "Зберегти закладку",
+      "CHANGE": "Змінити",
       "DELETE": "Видалити"
     },
     "SELECT": {
@@ -147,6 +149,54 @@
       "RENAME": "Перейменувати сторінку",
       "EDIT": "Редагувати сторінку",
       "DELETE": "Видалити сторінку"
+    }
+  },
+  "POPUP": {
+    "FORM": {
+      "LABEL": {
+        "TITLE": "Назва",
+        "URL": "URL"
+      },
+      "PLACEHOLDER": {
+        "TITLE": "назва",
+        "URL": "url"
+      },
+      "ERROR": {
+        "URL": {
+          "REQUIRED": "URL є обов'язковим"
+        }
+      }
+    },
+    "ACTION": {
+      "SAVE_TO": "Зберегти в"
+    },
+    "LOCATION_PICKER": {
+      "ENTITY": {
+        "COLUMN": "Стовпець {{ index }}",
+        "GROUPS_COUNT": "{{ count }} груп"
+      },
+
+      "SELECT": {
+        "PAGE": "Виберіть сторінку",
+        "COLUMN": "Виберіть стовпець",
+        "GROUP": "Виберіть групу"
+      },
+
+      "LIST": {
+        "PAGES": "Сторінки",
+        "COLUMNS": "Стовпці",
+        "GROUPS": "Групи"
+      },
+
+      "EMPTY": {
+        "PAGES": "Ще немає сторінок",
+        "COLUMNS": "У цій сторінці немає стовпців",
+        "GROUPS": "Немає груп"
+      },
+
+      "ACTION": {
+        "OPEN_SUB_GROUP": "Відкрити підгрупу"
+      }
     }
   }
 }

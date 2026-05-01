@@ -16,4 +16,4 @@ export { groupsFeature } from "./+state/groups/groups.reducer";
 export { BookmarksEffects } from "./+state/bookmarks/bookmarks.effects";
 export { bookmarksFeature } from "./+state/bookmarks/bookmarks.reducer";
 
-export { type BookmarksApiService } from "./bookmarks-api.service";
+export { BookmarksApiService } from "./bookmarks-api.service";
