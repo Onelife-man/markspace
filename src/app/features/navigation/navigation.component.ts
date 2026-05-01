@@ -14,7 +14,7 @@ import type { Options, SortableEvent } from "sortablejs";
   templateUrl: "./navigation.component.html",
   styleUrl: "./navigation.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: "block p-0.5" },
+  host: { class: "block" },
 })
 export class NavigationComponent {
   private readonly bookmarksFacade = inject(BookmarksFacadeService);
