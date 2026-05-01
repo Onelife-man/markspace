@@ -1,3 +1,10 @@
 <div [style]="{ maxWidth: size() + 'px', maxHeight: size() + 'px', aspectRatio: '1 / 1' }">
-  <img [alt]="alt()" [class]="customClass()" [height]="size()" [src]="faviconSrc()" [width]="size()" loading="lazy" />
+  <img
+    class="block object-contain"
+    [alt]="alt()"
+    [height]="size()"
+    [src]="faviconSrc()"
+    [width]="size()"
+    loading="lazy"
+  />
 </div>
