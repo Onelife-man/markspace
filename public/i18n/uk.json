@@ -198,5 +198,10 @@
         "OPEN_SUB_GROUP": "Відкрити підгрупу"
       }
     }
+  },
+  "BOOKMARK_SEARCH": {
+    "PLACEHOLDER": {
+      "SEARCH": "Пошук закладок"
+    }
   }
 }

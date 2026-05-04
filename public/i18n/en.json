@@ -198,5 +198,10 @@
         "OPEN_SUB_GROUP": "Open sub-group"
       }
     }
+  },
+  "BOOKMARK_SEARCH": {
+    "PLACEHOLDER": {
+      "SEARCH": "Search bookmarks"
+    }
   }
 }

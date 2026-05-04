@@ -38,6 +38,10 @@ export class BookmarksFacadeService {
     return this.store.select(fromBookmarks.selectEntities).pipe(map(entities => entities[id]));
   }
 
+  public bookmarksByQuery$(payload: { query: string }) {
+    return this.store.select(fromBookmarks.selectBookmarksBySearchQuery(payload.query));
+  }
+
   public async getBookmarksByGroupId(payload: { bookmarkIds: string[] }) {
     return await firstValueFrom(this.store.select(fromBookmarks.selectBookmarks(payload.bookmarkIds)));
   }

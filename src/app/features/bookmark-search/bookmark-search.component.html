@@ -1,0 +1,21 @@
+<app-input
+  [icon]="icons.search"
+  [id]="'bookmark-search'"
+  [placeholder]="'BOOKMARK_SEARCH.PLACEHOLDER.SEARCH' | translate"
+  [type]="'text'"
+  (blurred)="closeResults()"
+  (focused)="openResults()"
+  (valueChange)="onQueryChange($event)"
+  rounded
+></app-input>
+
+@if (isActive() && results().length >= 1) {
+  <div
+    class="bg-primary-200 dark:bg-primary-700 border-primary-300 dark:border-primary-600 absolute right-0 z-50 mt-1 max-h-80 w-full overflow-y-auto rounded-sm border shadow-md"
+    (mousedown)="$event.preventDefault()"
+  >
+    @for (bookmark of results(); track bookmark.url) {
+      <app-bookmark [bookmarkId]="bookmark.id"></app-bookmark>
+    }
+  </div>
+}

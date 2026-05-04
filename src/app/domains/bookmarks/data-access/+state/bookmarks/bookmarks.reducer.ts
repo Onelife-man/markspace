@@ -101,10 +101,28 @@ export const reducer = createReducer(
 export const bookmarksFeature = createFeature({
   name: bookmarksFeatureKey,
   reducer,
-  extraSelectors: ({ selectBookmarksState, selectEntities }) => ({
-    ...adapter.getSelectors(selectBookmarksState),
-    selectBookmarks: (ids: string[]) => createSelector(selectEntities, bookmarks => ids.map(id => bookmarks[id])),
-  }),
+  extraSelectors: ({ selectBookmarksState, selectEntities }) => {
+    const selectors = adapter.getSelectors(selectBookmarksState);
+
+    return {
+      ...selectors,
+      selectBookmarks: (ids: string[]) => createSelector(selectEntities, bookmarks => ids.map(id => bookmarks[id])),
+      selectBookmarksBySearchQuery: (query: string) =>
+        createSelector(selectors.selectAll, bookmarks => {
+          const normalizedQuery = query.trim().toLowerCase();
+
+          if (!normalizedQuery) {
+            return [];
+          }
+
+          return bookmarks.filter(
+            bookmark =>
+              bookmark.title.toLowerCase().includes(normalizedQuery) ||
+              bookmark.url.toLowerCase().includes(normalizedQuery),
+          );
+        }),
+    };
+  },
 });
 
 export const fromBookmarks = {
@@ -116,4 +134,5 @@ export const fromBookmarks = {
   selectLoaded: bookmarksFeature.selectLoaded,
   selectError: bookmarksFeature.selectError,
   selectBookmarks: bookmarksFeature.selectBookmarks,
+  selectBookmarksBySearchQuery: bookmarksFeature.selectBookmarksBySearchQuery,
 };
