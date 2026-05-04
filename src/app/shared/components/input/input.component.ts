@@ -8,6 +8,7 @@ import {
   inject,
   input,
   model,
+  output,
   signal,
 } from "@angular/core";
 import { NG_VALUE_ACCESSOR, ReactiveFormsModule, type ControlValueAccessor } from "@angular/forms";
@@ -37,6 +38,9 @@ import { type LucideIcon, LucideDynamicIcon } from "@lucide/angular";
  * @property {boolean} `raised` - Whether the input is raised.
  * @property {boolean} `rounded` - Whether the input is rounded.
  * @property {boolean} `fluid` - Whether the input is fluid.
+ * @property {EventEmitter<string>} `valueChange` - Emitted when the value of the input changes.
+ * @property {EventEmitter<void>} `focused` - Emitted when the input is focused.
+ * @property {EventEmitter<void>} `blurred` - Emitted when the input is blurred.
  */
 @Component({
   selector: "app-input",
@@ -76,6 +80,8 @@ export class InputComponent implements ControlValueAccessor {
   public readonly rounded = input(false, { transform: booleanAttribute });
   public readonly fluid = input(false, { transform: booleanAttribute });
   // ==================== Outputs ==================================================
+  public readonly focused = output<void>();
+  public readonly blurred = output<void>();
   // ==================== View Queries =============================================
   // ==================== Constants ================================================
   // ==================== State ====================================================

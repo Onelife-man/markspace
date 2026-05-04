@@ -12,6 +12,8 @@
   [readonly]="readonly()"
   [type]="type()"
   [value]="value()"
+  (blur)="blurred.emit()"
+  (focus)="focused.emit()"
   (input)="onChange($event)"
 />
 
