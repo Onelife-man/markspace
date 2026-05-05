@@ -3,4 +3,5 @@ export enum StorageKey {
   OVERRIDES_SETTINGS = "overridesSettings",
   SETTINGS_VERSION = "settingsVersion",
   LAST_PAGE_ID = "lastPageId",
+  LATEST_SELECTION = "latestSelection",
 }

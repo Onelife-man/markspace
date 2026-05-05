@@ -8,6 +8,7 @@ import { type ColumnNode } from "@app/types/columns";
 import { type GroupNode } from "@app/types/groups";
 import { type PageNode } from "@app/types/pages";
 import { type LocationSelection } from "@app/types/popup";
+import { StorageKey } from "@app/types/storage";
 import { flattenBookmarks } from "@app/utils";
 import { TranslatePipe } from "@ngx-translate/core";
 import { forkJoin } from "rxjs";
@@ -17,7 +18,7 @@ type Form = FormGroup<{
   url: FormControl<string>;
 }>;
 
-const STORAGE_KEY = "latestSelection";
+const STORAGE_KEY = StorageKey.LATEST_SELECTION;
 
 @Component({
   selector: "app-popup",
