@@ -27,19 +27,30 @@ export const reducer = createReducer(
     adapter.setAll(action.bookmarks, { ...state, loading: false, loaded: true }),
   ),
 
-  on(BookmarksActions.addBookmark, state => ({ ...state, loading: true, error: null })),
+  on(
+    BookmarksActions.addBookmark,
+    BookmarksActions.updateBookmark,
+    BookmarksActions.moveBookmark,
+    BookmarksActions.removeBookmark,
+    state => ({ ...state, loading: true, error: null }),
+  ),
+
+  on(
+    BookmarksActions.addBookmarkFailure,
+    BookmarksActions.updateBookmarkFailure,
+    BookmarksActions.moveBookmarkFailure,
+    BookmarksActions.removeBookmarkFailure,
+    (state, { error }) => ({ ...state, loading: false, error }),
+  ),
+
   on(BookmarksActions.addBookmarkSuccess, (state, action) =>
     adapter.addOne(action.bookmark, { ...state, loading: false }),
   ),
-  on(BookmarksActions.addBookmarkFailure, (state, { error }) => ({ ...state, loading: false, error })),
 
-  on(BookmarksActions.updateBookmark, state => ({ ...state, loading: true, error: null })),
   on(BookmarksActions.updateBookmarkSuccess, (state, action) =>
     adapter.updateOne(action.bookmark, { ...state, loading: false }),
   ),
-  on(BookmarksActions.updateBookmarkFailure, (state, { error }) => ({ ...state, loading: false, error })),
 
-  on(BookmarksActions.moveBookmark, state => ({ ...state, loading: true, error: null })),
   on(BookmarksActions.moveBookmarkSuccess, (state, action) => {
     const { bookmarkId, oldGroupId, newGroupId, oldGroupChildren, newGroupChildren } = action;
     const update: Update<Bookmark>[] = [];
@@ -61,13 +72,10 @@ export const reducer = createReducer(
 
     return adapter.updateMany(update, { ...state, loading: false });
   }),
-  on(BookmarksActions.moveBookmarkFailure, (state, { error }) => ({ ...state, loading: false, error })),
 
-  on(BookmarksActions.removeBookmark, state => ({ ...state, loading: true, error: null })),
   on(BookmarksActions.removeBookmarkSuccess, (state, action) =>
     adapter.removeOne(action.bookmarkId, { ...state, loading: false }),
   ),
-  on(BookmarksActions.removeBookmarkFailure, (state, { error }) => ({ ...state, loading: false, error })),
 
   on(GroupsActions.copyGroupSuccess, (state, { bookmarks }) => adapter.addMany(bookmarks, state)),
 
