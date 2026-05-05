@@ -22,9 +22,6 @@ export const initialState: State = adapter.getInitialState({
 
 export const reducer = createReducer(
   initialState,
-  on(PagesActions.loadPagesSuccess, (state, action) =>
-    adapter.setAll(action.pages, { ...state, loading: false, loaded: true, error: null }),
-  ),
 
   on(ColumnsActions.addColumnSuccess, (state, action) => {
     const { column } = action;
@@ -83,19 +80,34 @@ export const reducer = createReducer(
     return adapter.updateOne({ id: pageId, changes: { columnsIds } }, state);
   }),
 
-  on(PagesActions.addPage, state => ({ ...state, loading: true, error: null })),
+  on(PagesActions.loadPagesSuccess, (state, action) =>
+    adapter.setAll(action.pages, { ...state, loading: false, loaded: true, error: null }),
+  ),
+
+  on(
+    PagesActions.addPage,
+    PagesActions.duplicatePage,
+    PagesActions.updatePage,
+    PagesActions.movePage,
+    PagesActions.removePage,
+    state => ({ ...state, loading: true, error: null }),
+  ),
+
+  on(
+    PagesActions.addPageFailure,
+    PagesActions.duplicatePageFailure,
+    PagesActions.updatePageFailure,
+    PagesActions.movePageFailure,
+    PagesActions.removePageFailure,
+    (state, { error }) => ({ ...state, loading: false, error }),
+  ),
+
   on(PagesActions.addPageSuccess, (state, { page }) => adapter.addOne(page, { ...state, loading: false })),
-  on(PagesActions.addPageFailure, (state, { error }) => ({ ...state, loading: false, error })),
 
-  on(PagesActions.duplicatePage, state => ({ ...state, loading: true, error: null })),
   on(PagesActions.duplicatePageSuccess, (state, { page }) => adapter.addOne(page, { ...state, loading: false })),
-  on(PagesActions.duplicatePageFailure, (state, { error }) => ({ ...state, loading: false, error })),
 
-  on(PagesActions.updatePage, state => ({ ...state, loading: true, error: null })),
   on(PagesActions.updatePageSuccess, (state, { page }) => adapter.updateOne(page, { ...state, loading: false })),
-  on(PagesActions.updatePageFailure, (state, { error }) => ({ ...state, loading: false, error })),
 
-  on(PagesActions.movePage, state => ({ ...state, loading: true, error: null })),
   on(PagesActions.movePageSuccess, (state, action) => {
     const { pageColumns } = action;
     const update: Update<Page>[] = [];
@@ -108,11 +120,8 @@ export const reducer = createReducer(
 
     return adapter.updateMany(update, { ...state, loading: false });
   }),
-  on(PagesActions.movePageFailure, (state, { error }) => ({ ...state, loading: false, error })),
 
-  on(PagesActions.removePage, state => ({ ...state, loading: true, error: null })),
   on(PagesActions.removePageSuccess, (state, { pageId }) => adapter.removeOne(pageId, { ...state, loading: false })),
-  on(PagesActions.removePageFailure, (state, { error }) => ({ ...state, loading: false, error })),
 );
 
 export const pagesFeature = createFeature({
