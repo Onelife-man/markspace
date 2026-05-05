@@ -4,35 +4,40 @@ import { BookmarkDialogService } from "@app/core/services/bookmark-dialog.servic
 import { BookmarksFacadeService } from "@app/domains/bookmarks";
 import { ButtonComponent } from "@app/shared/components";
 import { ContextMenuDirective, SortableDirective } from "@app/shared/directives";
-import { LucidePlus, LucideSettings } from "@lucide/angular";
+import { LucidePlus } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";
 import type { Options, SortableEvent } from "sortablejs";
 
 @Component({
-  selector: "app-navigation",
-  imports: [TranslatePipe, ButtonComponent, ContextMenuDirective, SortableDirective],
-  templateUrl: "./navigation.component.html",
-  styleUrl: "./navigation.component.css",
+  selector: "app-page-nav",
+  imports: [SortableDirective, ContextMenuDirective, ButtonComponent, TranslatePipe],
+  templateUrl: "./page-nav.component.html",
+  styleUrl: "./page-nav.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: "block" },
 })
-export class NavigationComponent {
+export class PageNavComponent {
+  // ==================== Static ===================================================
+  // ==================== Dependencies =============================================
   private readonly bookmarksFacade = inject(BookmarksFacadeService);
   private readonly bookmarkDialogService = inject(BookmarkDialogService);
-
-  protected readonly icons = { plus: LucidePlus, settings: LucideSettings };
+  // ==================== Inputs ===================================================
+  // ==================== Outputs ==================================================
+  // ==================== View Queries =============================================
+  // ==================== Constants ================================================
+  protected readonly icons = { plus: LucidePlus };
   protected readonly navigationSortableOptions: Options = {
     group: { name: "navigation", pull: false, put: false },
     direction: "horizontal",
     draggable: ".page-item",
   };
-
+  // ==================== State ====================================================
+  // ==================== Computed =================================================
   public readonly pages = toSignal(this.bookmarksFacade.pages$, { initialValue: [] });
-
+  // ==================== Lifecycle ================================================
+  // ==================== Event Handlers ===========================================
   public addPage() {
     this.bookmarkDialogService.openAddPageDialog();
   }
-
   protected onPageSorted(event: SortableEvent): void {
     const pageId = event.item.dataset["id"];
     const fromIndex = event.oldIndex;
@@ -43,4 +48,6 @@ export class NavigationComponent {
     }
     this.bookmarksFacade.movePage({ pageId, fromIndex, toIndex });
   }
+  // ==================== Methods ==================================================
+  // ==================== ControlValueAccessor =====================================
 }

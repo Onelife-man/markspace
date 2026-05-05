@@ -1,0 +1,35 @@
+<nav class="flex flex-wrap items-center gap-2">
+  <ul
+    class="flex flex-wrap items-center justify-start gap-2"
+    [appSortable]="navigationSortableOptions"
+    (sortEnd)="onPageSorted($event)"
+  >
+    @if (pages(); as pages) {
+      @for (page of pages; track page.id) {
+        <li class="page-item" [attr.data-id]="page.id">
+          <app-button
+            [appContextMenu]="'page'"
+            [contextMenuPayload]="{
+              id: page.id,
+              parentId: page.parentId,
+              index: page.index,
+              title: page.title,
+            }"
+            [contextMenuTrigger]="'contextmenu'"
+            [label]="page.title"
+            [route]="['/', 'newtab', 'page', page.id]"
+            [severity]="'primary'"
+            [variant]="'ghost'"
+          ></app-button>
+        </li>
+      }
+    }
+    <app-button
+      [ariaLabel]="'MENU.CREATE_NEW_PAGE' | translate"
+      [icon]="icons.plus"
+      [severity]="'primary'"
+      [variant]="'solid'"
+      (clicked)="addPage()"
+    ></app-button>
+  </ul>
+</nav>

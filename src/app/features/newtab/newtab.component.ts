@@ -1,11 +1,11 @@
-import { NavigationComponent } from "../navigation";
+import { HeaderComponent } from "./components";
 import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
 import { RouterOutlet } from "@angular/router";
 import { BookmarksFacadeService } from "@app/domains/bookmarks";
 
 @Component({
   selector: "app-newtab",
-  imports: [NavigationComponent, RouterOutlet],
+  imports: [RouterOutlet, HeaderComponent],
   templateUrl: "./newtab.component.html",
   styleUrl: "./newtab.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
