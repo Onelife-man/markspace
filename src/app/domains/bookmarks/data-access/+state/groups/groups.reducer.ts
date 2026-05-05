@@ -24,9 +24,6 @@ export const initialState: State = adapter.getInitialState({
 
 export const reducer = createReducer(
   initialState,
-  on(GroupsActions.loadGroupsSuccess, (state, action) =>
-    adapter.setAll(action.groups, { ...state, loading: false, loaded: true, error: null }),
-  ),
 
   on(BookmarksActions.addBookmarkSuccess, (state, { bookmark }) => {
     const parentGroup = state.entities[bookmark.parentId];
@@ -72,7 +69,28 @@ export const reducer = createReducer(
     return adapter.updateOne({ id: groupId, changes: { childIds } }, state);
   }),
 
-  on(GroupsActions.addGroup, state => ({ ...state, loading: true, error: null })),
+  on(GroupsActions.loadGroupsSuccess, (state, action) =>
+    adapter.setAll(action.groups, { ...state, loading: false, loaded: true, error: null }),
+  ),
+
+  on(
+    GroupsActions.addGroup,
+    GroupsActions.updateGroup,
+    GroupsActions.copyGroup,
+    GroupsActions.moveGroup,
+    GroupsActions.removeGroup,
+    state => ({ ...state, loading: true, error: null }),
+  ),
+
+  on(
+    GroupsActions.addGroupFailure,
+    GroupsActions.updateGroupFailure,
+    GroupsActions.copyGroupFailure,
+    GroupsActions.moveGroupFailure,
+    GroupsActions.removeGroupFailure,
+    (state, { error }) => ({ ...state, loading: false, error }),
+  ),
+
   on(GroupsActions.addGroupSuccess, (state, { group }) => {
     const stateWithNewGroup = adapter.addOne(group, { ...state, loading: false });
     const parentGroup = stateWithNewGroup.entities[group.parentId];
@@ -87,13 +105,9 @@ export const reducer = createReducer(
       stateWithNewGroup,
     );
   }),
-  on(GroupsActions.addGroupFailure, (state, { error }) => ({ ...state, loading: false, error })),
 
-  on(GroupsActions.updateGroup, state => ({ ...state, loading: true, error: null })),
   on(GroupsActions.updateGroupSuccess, (state, { group }) => adapter.updateOne(group, { ...state, loading: false })),
-  on(GroupsActions.updateGroupFailure, (state, { error }) => ({ ...state, loading: false, error })),
 
-  on(GroupsActions.copyGroup, state => ({ ...state, loading: true, error: null })),
   on(GroupsActions.copyGroupSuccess, (state, action) => {
     const { group, nestedGroups } = action;
     const stateWithCopiesGroups = adapter.addMany([group, ...nestedGroups], { ...state, loading: false });
@@ -109,9 +123,7 @@ export const reducer = createReducer(
       stateWithCopiesGroups,
     );
   }),
-  on(GroupsActions.copyGroupFailure, (state, { error }) => ({ ...state, loading: false, error })),
 
-  on(GroupsActions.moveGroup, state => ({ ...state, loading: true, error: null })),
   on(GroupsActions.moveGroupSuccess, (state, action) => {
     const { groupId, oldParentId, newParentId, oldParentChildren, newParentChildren } = action;
     const update: Update<Group>[] = [];
@@ -146,9 +158,7 @@ export const reducer = createReducer(
 
     return adapter.updateMany(update, { ...state, loading: false });
   }),
-  on(GroupsActions.moveGroupFailure, (state, { error }) => ({ ...state, loading: false, error })),
 
-  on(GroupsActions.removeGroup, state => ({ ...state, loading: true, error: null })),
   on(GroupsActions.removeGroupSuccess, (state, action) => {
     const { groupId, parentId, nestedGroupIds } = action;
     const parentGroup = state.entities[parentId];
@@ -161,7 +171,6 @@ export const reducer = createReducer(
 
     return adapter.removeMany([groupId, ...nestedGroupIds], updatedState);
   }),
-  on(GroupsActions.removeGroupFailure, (state, { error }) => ({ ...state, loading: false, error })),
 
   on(ColumnsActions.removeLatestColumnsSuccess, (state, action) => {
     const { reassignedGroups } = action;
