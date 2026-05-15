@@ -8,7 +8,7 @@ import { fromGroups } from "./+state/groups/groups.reducer";
 import { PagesActions } from "./+state/pages/pages.actions";
 import { fromPages } from "./+state/pages/pages.reducer";
 import { inject, Injectable } from "@angular/core";
-import type { Bookmark } from "@app/types/bookmarks";
+import type { Bookmark, FullBookmarkSettings } from "@app/types/bookmarks";
 import type { Column } from "@app/types/columns";
 import type { Group } from "@app/types/groups";
 import type { Page } from "@app/types/pages";
@@ -51,9 +51,14 @@ export class BookmarksFacadeService {
   }
 
   // ---------- BOOKMARKS ----------
-  public addBookmark(payload: { title: string; url: string; groupId: string }) {
-    const { title, url, groupId } = payload;
-    this.store.dispatch(BookmarksActions.addBookmark({ title, url, groupId }));
+  public addBookmark(payload: {
+    title: string;
+    url: string;
+    groupId: string;
+    settings: Partial<FullBookmarkSettings>;
+  }) {
+    const { title, url, groupId, settings } = payload;
+    this.store.dispatch(BookmarksActions.addBookmark({ title, url, groupId, settings }));
   }
 
   public updateBookmark(payload: { bookmarkId: string; update: Partial<Bookmark> }) {

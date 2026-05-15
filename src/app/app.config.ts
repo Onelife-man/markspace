@@ -3,7 +3,10 @@ import { APP_DEFAULT_LANGUAGE } from "./constants";
 import { AppInitializerService, initializeSettingsSync } from "./core/initializers";
 import { LoggingEffects } from "./domains/logging";
 import { SettingsEffects, settingsFeature } from "./domains/settings";
+import { registerLocaleData } from "@angular/common";
 import { provideHttpClient } from "@angular/common/http";
+import localeEn from "@angular/common/locales/en";
+import localeUk from "@angular/common/locales/uk";
 import {
   type ApplicationConfig,
   provideBrowserGlobalErrorListeners,
@@ -11,6 +14,7 @@ import {
   provideAppInitializer,
   inject,
   provideEnvironmentInitializer,
+  LOCALE_ID,
 } from "@angular/core";
 import { provideRouter, withHashLocation } from "@angular/router";
 import { provideEffects } from "@ngrx/effects";
@@ -18,6 +22,9 @@ import { provideState, provideStore } from "@ngrx/store";
 import { provideStoreDevtools } from "@ngrx/store-devtools";
 import { provideTranslateService } from "@ngx-translate/core";
 import { provideTranslateHttpLoader } from "@ngx-translate/http-loader";
+
+registerLocaleData(localeUk);
+registerLocaleData(localeEn);
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -39,5 +46,6 @@ export const appConfig: ApplicationConfig = {
     AppInitializerService,
     provideAppInitializer(() => inject(AppInitializerService).appInit()),
     provideEnvironmentInitializer(() => initializeSettingsSync()),
+    { provide: LOCALE_ID, useValue: "en-US" },
   ],
 };

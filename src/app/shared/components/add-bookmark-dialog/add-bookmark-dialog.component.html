@@ -13,8 +13,14 @@
 </header>
 
 <main class="">
-  <form class="flex flex-col gap-y-2" [formGroup]="form" (ngSubmit)="onSubmit()">
-    <div class="text-primary-600 dark:text-primary-400 px-4 py-6 text-sm leading-relaxed">
+  <form
+    class="flex max-h-(--form-max-height) flex-col gap-y-2 overflow-hidden"
+    [formGroup]="form"
+    (ngSubmit)="onSubmit()"
+  >
+    <div
+      class="text-primary-600 dark:text-primary-400 flex flex-col gap-2 overflow-y-auto px-4 py-6 text-sm leading-relaxed"
+    >
       <div class="flex flex-col">
         <label for="title">{{ "DIALOG.COMMON.LABEL.TITLE" | translate }}</label>
         <app-input
@@ -35,6 +41,56 @@
           fluid
         ></app-input>
       </div>
+      <div class="flex items-center gap-2">
+        <label for="rss">{{ "DIALOG.COMMON.LABEL.IS_RSS" | translate }}</label>
+        <input id="rss" type="checkbox" [formControl]="form.controls.isRss" />
+      </div>
+      @if (form.controls.isRss.value === true) {
+        <div class="flex flex-col">
+          <label for="max-items">{{ "DIALOG.COMMON.LABEL.RSS_MAX_ITEMS" | translate }}</label>
+          <app-input
+            [formControl]="form.controls.maxItems"
+            [id]="'max-items'"
+            [placeholder]="'DIALOG.COMMON.PLACEHOLDER.RSS_MAX_ITEMS' | translate"
+            [type]="'number'"
+            fluid
+          ></app-input>
+        </div>
+        <div class="flex flex-col">
+          <label for="rss-display-type">{{ "DIALOG.COMMON.LABEL.RSS_DISPLAY_TYPE" | translate }}</label>
+          <app-select
+            [defaultValue]="defaultDisplayType"
+            [options]="displayTypeOptions"
+            (selectionChange)="onChangeDisplayType($event)"
+          ></app-select>
+        </div>
+        @if (form.controls.displayType.value === "card" || form.controls.displayType.value === "detailed-list") {
+          <div class="flex items-center gap-2">
+            <label for="rss-show-description">{{ "DIALOG.COMMON.LABEL.RSS_SHOW_DESCRIPTION" | translate }}</label>
+            <input id="rss-show-description" type="checkbox" [formControl]="form.controls.showDescription" />
+          </div>
+        }
+        @if (form.controls.displayType.value === "card" || form.controls.displayType.value === "detailed-list") {
+          <div class="flex items-center gap-2">
+            <label for="rss-show-image">{{ "DIALOG.COMMON.LABEL.RSS_SHOW_IMAGE" | translate }}</label>
+            <input id="rss-show-image" type="checkbox" [formControl]="form.controls.showImage" />
+          </div>
+        }
+        <div class="flex items-center gap-2">
+          <label for="rss-show-date">{{ "DIALOG.COMMON.LABEL.RSS_SHOW_DATE" | translate }}</label>
+          <input id="rss-show-date" type="checkbox" [formControl]="form.controls.showDate" />
+        </div>
+        @if (form.controls.displayType.value === "grid") {
+          <div class="flex flex-col">
+            <label for="rss-display-type">{{ "DIALOG.COMMON.LABEL.RSS_IMAGE_SIZE" | translate }}</label>
+            <app-select
+              [defaultValue]="defaultRssImageSize()"
+              [options]="imageSizeOptions"
+              (selectionChange)="onChangeRssImageSize($event)"
+            ></app-select>
+          </div>
+        }
+      }
     </div>
 
     <div class="border-primary-200 dark:border-primary-700 flex items-center justify-evenly gap-2 border-t p-3">

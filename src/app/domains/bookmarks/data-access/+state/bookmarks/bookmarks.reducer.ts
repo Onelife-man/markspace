@@ -125,8 +125,9 @@ export const bookmarksFeature = createFeature({
 
           return bookmarks.filter(
             bookmark =>
-              bookmark.title.toLowerCase().includes(normalizedQuery) ||
-              bookmark.url.toLowerCase().includes(normalizedQuery),
+              (bookmark.title.toLowerCase().includes(normalizedQuery) ||
+                bookmark.url.toLowerCase().includes(normalizedQuery)) &&
+              !bookmark.isRss,
           );
         }),
     };

@@ -1,0 +1,7 @@
+@if (bookmark(); as bookmark) {
+  @if (bookmark.isRss) {
+    <app-rss [bookmark]="bookmark"></app-rss>
+  } @else {
+    <app-bookmark [bookmark]="bookmark" [displayMode]="displayMode()" [iconSize]="iconSize()"></app-bookmark>
+  }
+}

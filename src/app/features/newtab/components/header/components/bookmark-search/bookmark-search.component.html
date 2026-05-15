@@ -15,7 +15,7 @@
     (mousedown)="$event.preventDefault()"
   >
     @for (bookmark of results(); track bookmark.url) {
-      <app-bookmark [bookmarkId]="bookmark.id"></app-bookmark>
+      <app-bookmark-container [bookmarkId]="bookmark.id"></app-bookmark-container>
     }
   </div>
 }

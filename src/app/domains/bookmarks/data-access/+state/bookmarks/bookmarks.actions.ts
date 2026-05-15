@@ -1,4 +1,4 @@
-import type { Bookmark } from "@app/types/bookmarks";
+import type { Bookmark, FullBookmarkSettings } from "@app/types/bookmarks";
 import type { SortableGroupChild } from "@app/types/sortable";
 import type { Update } from "@ngrx/entity";
 import { createActionGroup, props } from "@ngrx/store";
@@ -8,8 +8,8 @@ export const BookmarksActions = createActionGroup({
   events: {
     "Load Bookmarks Success": props<{ bookmarks: Bookmark[] }>(),
 
-    "Add Bookmark": props<{ title: string; url: string; groupId: string }>(),
-    "Add Bookmark Success": props<{ bookmark: Bookmark }>(),
+    "Add Bookmark": props<{ title: string; url: string; groupId: string; settings: Partial<FullBookmarkSettings> }>(),
+    "Add Bookmark Success": props<{ bookmark: Bookmark; settings: FullBookmarkSettings }>(),
     "Add Bookmark Failure": props<{ error: string }>(),
 
     "Update Bookmark": props<{ bookmarkId: string; update: Partial<Bookmark> }>(),

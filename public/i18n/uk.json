@@ -83,11 +83,23 @@
     "COMMON": {
       "LABEL": {
         "TITLE": "Назва",
-        "URL": "URL"
+        "URL": "URL",
+        "IS_RSS": "RSS",
+        "RSS_MAX_ITEMS": "Кількість статей для відображення",
+        "RSS_DISPLAY_TYPE": "Тип відображення",
+        "LIST": "Список",
+        "DETAILED_LIST": "Детальний список",
+        "CARD": "Картка",
+        "GRID": "Сітка",
+        "RSS_SHOW_DESCRIPTION": "Показувати опис якщо є",
+        "RSS_SHOW_IMAGE": "Показувати зображення якщо є",
+        "RSS_SHOW_DATE": "Показувати дату якщо є",
+        "RSS_IMAGE_SIZE": "Розмір зображення"
       },
       "PLACEHOLDER": {
         "TITLE": "назва",
-        "URL": "url"
+        "URL": "url",
+        "RSS_MAX_ITEMS": "10"
       }
     },
     "BOOKMARK": {
@@ -203,5 +215,9 @@
     "PLACEHOLDER": {
       "SEARCH": "Пошук закладок"
     }
+  },
+  "RSS": {
+    "NO_FEED": "Немає доступних RSS-каналів.",
+    "NO_ITEM": "Немає доступних RSS-елементів."
   }
 }

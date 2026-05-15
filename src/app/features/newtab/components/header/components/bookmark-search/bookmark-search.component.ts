@@ -1,7 +1,7 @@
+import { BookmarkContainerComponent } from "../../../bookmark-container";
 import { ChangeDetectionStrategy, Component, inject, signal } from "@angular/core";
 import { toObservable, toSignal } from "@angular/core/rxjs-interop";
 import { BookmarksFacadeService } from "@app/domains/bookmarks";
-import { BookmarkComponent } from "@app/features/newtab/components/bookmark";
 import { InputComponent } from "@app/shared/components";
 import { LucideSearch } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";
@@ -9,7 +9,7 @@ import { switchMap } from "rxjs";
 
 @Component({
   selector: "app-bookmark-search",
-  imports: [InputComponent, TranslatePipe, BookmarkComponent],
+  imports: [InputComponent, TranslatePipe, BookmarkContainerComponent],
   templateUrl: "./bookmark-search.component.html",
   styleUrl: "./bookmark-search.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,

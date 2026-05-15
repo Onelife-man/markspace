@@ -1,7 +1,8 @@
+import { DEFAULT_BOOKMARK_SETTINGS } from "@app/constants";
 import type { BookmarksEventsService } from "@app/core/services/bookmarks-events.service";
 import type { StorageService } from "@app/core/services/storage.service";
 import type { BookmarksApiService } from "@app/domains/bookmarks/data-access/index";
-import type { Bookmark } from "@app/types/bookmarks";
+import type { Bookmark, FullBookmarkSettings } from "@app/types/bookmarks";
 import type { Column } from "@app/types/columns";
 import type { Group, GroupChild, GroupSettings } from "@app/types/groups";
 import type { Page, PageSettings } from "@app/types/pages";
@@ -9,12 +10,14 @@ import type { GlobalSettings, GroupsOverrideSettings, OverridesSettings } from "
 
 interface CopyBookmarkPayload {
   bookmark: {
+    id: string;
     title: string;
     url: string;
     parentId: string;
   };
   services: {
     bookmarksApiService: BookmarksApiService;
+    storageService: StorageService;
     bookmarksEventService: BookmarksEventsService;
   };
 }
@@ -74,17 +77,26 @@ interface CopyPageResult {
 }
 
 export async function copyBookmarkAsync(payload: CopyBookmarkPayload): Promise<Bookmark> {
-  const { title, url, parentId } = payload.bookmark;
-  const { bookmarksApiService, bookmarksEventService } = payload.services;
+  const { id, title, url, parentId } = payload.bookmark;
+  const { bookmarksApiService, storageService, bookmarksEventService } = payload.services;
   bookmarksEventService.registerInternalCreate();
   const newBookmark = await bookmarksApiService.addBookmark({ title, url, groupId: parentId });
-  
+  const overriddenSettings = (await storageService.getBookmarksOverrides())[id];
+
+  const inheritedSettings: FullBookmarkSettings = { ...DEFAULT_BOOKMARK_SETTINGS, ...overriddenSettings };
+  await storageService.updateBookmarkOverride({
+    bookmarkId: newBookmark.id,
+    settings: overriddenSettings,
+  });
+
   return {
     id: newBookmark.id,
     parentId: newBookmark.parentId!,
     index: newBookmark.index!,
     title: newBookmark.title!,
     url: newBookmark.url!,
+    isRss: inheritedSettings.isRss,
+    rssMaxItems: inheritedSettings.rssMaxItems,
   };
 }
 
@@ -104,9 +116,9 @@ export async function copyGroupAsync(payload: CopyGroupPayload): Promise<CopyGro
   const bookmarks: Bookmark[] = [];
   for (const child of sourceNode.children ?? []) {
     if (child.url) {
-      const { title, url } = child;
+      const { id, title, url } = child;
       const newBookmark = await copyBookmarkAsync({
-        bookmark: { title, url, parentId: newGroupNode.id },
+        bookmark: { id, title, url, parentId: newGroupNode.id },
         services: { bookmarksApiService, storageService, bookmarksEventService },
       });
       bookmarks.push(newBookmark);

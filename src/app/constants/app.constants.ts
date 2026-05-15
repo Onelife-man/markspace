@@ -1,3 +1,4 @@
+import { DEFAULT_BOOKMARK_SETTINGS } from "./bookmark.constants";
 import { DEFAULT_GROUP_SETTINGS } from "./group.constants";
 import { DEFAULT_PAGE_SETTINGS } from "./page.constants";
 import type { ColorPaletteOption, GlobalSettings, Language, LanguageOption } from "@app/types/settings";
@@ -29,7 +30,7 @@ export const GLOBAL_SETTINGS: GlobalSettings = {
   pages: DEFAULT_PAGE_SETTINGS,
   columns: {},
   groups: DEFAULT_GROUP_SETTINGS,
-  bookmarks: {},
+  bookmarks: DEFAULT_BOOKMARK_SETTINGS,
 };
 
 export const APP_LANGUAGES_WITH_LABEL: LanguageOption[] = [

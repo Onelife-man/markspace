@@ -1,8 +1,10 @@
 import { Injectable } from "@angular/core";
 import { APP_LANGUAGES, GLOBAL_SETTINGS } from "@app/constants";
+import type { FullBookmarkSettings } from "@app/types/bookmarks";
 import type { GroupSettings } from "@app/types/groups";
 import type { PageSettings } from "@app/types/pages";
 import type {
+  BookmarksOverrideSettings,
   GlobalSettings,
   GroupsOverrideSettings,
   Language,
@@ -88,6 +90,19 @@ export class StorageService {
   public async getDefaultGroupSettings(): Promise<GroupSettings> {
     const globalSettings = await this.getGlobalSettings();
     return globalSettings.groups;
+  }
+
+  // ============================================================================
+  // GLOBAL SETTINGS - BOOKMARKS
+  // ============================================================================
+
+  /**
+   * Get default settings for bookmarks
+   */
+
+  public async getDefaultBookmarkSettings(): Promise<FullBookmarkSettings> {
+    const globalSettings = await this.getGlobalSettings();
+    return globalSettings.bookmarks;
   }
 
   //! ============================================================================
@@ -183,6 +198,29 @@ export class StorageService {
   // ============================================================================
   // OVERRIDES SETTINGS - BOOKMARKS
   // ============================================================================
+
+  /**
+   * Get all setting overrides for bookmarks
+   */
+  public async getBookmarksOverrides(): Promise<BookmarksOverrideSettings> {
+    const overridesSettings = await this.getOverridesSettings();
+    return overridesSettings.bookmarks ?? {};
+  }
+
+  /**
+   * Update settings for a specific group
+   */
+  public async updateBookmarkOverride(payload: {
+    bookmarkId: string;
+    settings: Partial<FullBookmarkSettings>;
+  }): Promise<void> {
+    const overridesSettings = await this.getOverridesSettings();
+    overridesSettings.bookmarks[payload.bookmarkId] = {
+      ...overridesSettings.bookmarks[payload.bookmarkId],
+      ...payload.settings,
+    };
+    await this.setOverridesSettings({ settings: overridesSettings });
+  }
 
   /**
    * Delete settings for a specific bookmark

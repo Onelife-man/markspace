@@ -68,13 +68,13 @@
         @if (!group.collapse || isChildrenLoaded() === true) {
           @for (child of group.childIds; track child.id) {
             @if (child.type === "bookmark") {
-              <app-bookmark
+              <app-bookmark-container
                 [attr.data-id]="child.id"
                 [attr.data-type]="'bookmark'"
                 [bookmarkId]="child.id"
                 [displayMode]="group.bookmarksDisplayMode"
                 [iconSize]="group.bookmarksIconSize"
-              ></app-bookmark>
+              ></app-bookmark-container>
             } @else if (child.type === "group") {
               <app-group
                 [attr.data-id]="child.id"

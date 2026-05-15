@@ -55,12 +55,7 @@ export async function bookmarkContextMenuSections(deps: Dependencies): Promise<C
         icon: LucidePen,
         action: (payload: BookmarkPayload) => {
           const { bookmark } = payload;
-          deps.dialogService.openEditBookmarkDialog({
-            id: bookmark.id,
-            title: bookmark.title,
-            url: bookmark.url,
-            parentId: bookmark.parentId,
-          });
+          deps.dialogService.openEditBookmarkDialog(bookmark);
         },
       },
     ],

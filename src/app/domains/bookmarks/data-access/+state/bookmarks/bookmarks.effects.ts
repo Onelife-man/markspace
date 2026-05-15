@@ -20,12 +20,23 @@ export class BookmarksEffects {
       ofType(BookmarksActions.addBookmark),
       concatMap(action => {
         this.bookmarksEventsService.registerInternalCreate();
-        const { title, url, groupId } = action;
-        return from(this.bookmarksApiService.addBookmark({ title, url, groupId })).pipe(
-          map(result => {
-            const { id, title, url, parentId, index } = result;
+        const { title, url, groupId, settings } = action;
+        return forkJoin({
+          bookmark: this.bookmarksApiService.addBookmark({ title, url, groupId }),
+          defaultSettings: this.storageService.getDefaultBookmarkSettings(),
+        }).pipe(
+          map(({ bookmark, defaultSettings }) => {
             return BookmarksActions.addBookmarkSuccess({
-              bookmark: { id, title, url: url!, parentId: parentId!, index: index! },
+              bookmark: {
+                id: bookmark.id,
+                title: bookmark.title,
+                url: bookmark.url!,
+                parentId: bookmark.parentId!,
+                index: bookmark.index!,
+                ...defaultSettings,
+                ...settings,
+              },
+              settings: { ...defaultSettings, ...settings },
             });
           }),
           catchError(error => {
@@ -37,13 +48,29 @@ export class BookmarksEffects {
     ),
   );
 
+  public addBookmarkSuccess$ = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType(BookmarksActions.addBookmarkSuccess),
+        concatMap(({ bookmark, settings }) =>
+          from(this.storageService.updateBookmarkOverride({ bookmarkId: bookmark.id, settings })).pipe(
+            catchError(() => EMPTY),
+          ),
+        ),
+      ),
+    { dispatch: false },
+  );
+
   public updateBookmark$ = createEffect(() =>
     this.actions$.pipe(
       ofType(BookmarksActions.updateBookmark),
       concatMap(({ bookmarkId, update }) => {
         this.bookmarksEventsService.registerInternalCreate();
         const { title, url } = update;
-        return from(this.bookmarksApiService.updateBookmark({ bookmarkId, title, url })).pipe(
+        return forkJoin({
+          bookmark: this.bookmarksApiService.updateBookmark({ bookmarkId, title, url }),
+          settings: this.storageService.updateBookmarkOverride({ bookmarkId, settings: update }),
+        }).pipe(
           map(() => BookmarksActions.updateBookmarkSuccess({ bookmark: { id: bookmarkId, changes: update } })),
           catchError(error => {
             this.bookmarksEventsService.cancelInternalCreate();

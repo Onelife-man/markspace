@@ -74,16 +74,17 @@ export async function groupContextMenuSections(deps: Dependencies): Promise<Cont
                 if (!bookmark) {
                   return;
                 }
+                const { id, parentId, index, title, url, ...settings } = bookmark;
                 if (isRemove) {
                   deps.facade.moveBookmark({
-                    bookmarkId: bookmark.id,
-                    oldGroupId: bookmark.parentId,
+                    bookmarkId: id,
+                    oldGroupId: parentId,
                     newGroupId: payload.id,
-                    fromIndex: bookmark.index,
+                    fromIndex: index,
                     toIndex: payload.childIds.length,
                   });
                 } else {
-                  deps.facade.addBookmark({ title: bookmark.title, url: bookmark.url, groupId: payload.id });
+                  deps.facade.addBookmark({ title, url, groupId: payload.id, settings });
                 }
                 clearClipboard();
               },

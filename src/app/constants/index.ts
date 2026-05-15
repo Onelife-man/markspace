@@ -6,3 +6,4 @@ export * from "./confirm.constants";
 export * from "./forms.constants";
 export * from "./radio.constants";
 export * from "./page.constants";
+export * from "./bookmark.constants";

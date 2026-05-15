@@ -1,4 +1,4 @@
-import { BookmarkComponent } from "../bookmark";
+import { BookmarkContainerComponent } from "../bookmark-container";
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from "@angular/core";
 import { toObservable, toSignal } from "@angular/core/rxjs-interop";
 import { bookmarkSizeClasses } from "@app/constants";
@@ -13,7 +13,7 @@ import type { Options, SortableEvent } from "sortablejs";
 @Component({
   selector: "app-group",
   imports: [
-    BookmarkComponent,
+    BookmarkContainerComponent,
     TranslatePipe,
     ContextMenuDirective,
     LucideChevronDown,

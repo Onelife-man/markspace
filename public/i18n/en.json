@@ -83,11 +83,23 @@
     "COMMON": {
       "LABEL": {
         "TITLE": "Title",
-        "URL": "URL"
+        "URL": "URL",
+        "IS_RSS": "RSS",
+        "RSS_MAX_ITEMS": "Number of articles to display",
+        "RSS_DISPLAY_TYPE": "Display type",
+        "LIST": "List",
+        "DETAILED_LIST": "Detailed list",
+        "CARD": "Card",
+        "GRID": "Grid",
+        "RSS_SHOW_DESCRIPTION": "Show description if available",
+        "RSS_SHOW_IMAGE": "Show image if available",
+        "RSS_SHOW_DATE": "Show date if available",
+        "RSS_IMAGE_SIZE": "Image size"
       },
       "PLACEHOLDER": {
         "TITLE": "title",
-        "URL": "url"
+        "URL": "url",
+        "RSS_MAX_ITEMS": "10"
       }
     },
     "BOOKMARK": {
@@ -203,5 +215,9 @@
     "PLACEHOLDER": {
       "SEARCH": "Search bookmarks"
     }
+  },
+  "RSS": {
+    "NO_FEED": "No RSS feed available.",
+    "NO_ITEM": "No RSS items available."
   }
 }

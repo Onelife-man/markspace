@@ -9,7 +9,8 @@ import {
   EditPageDialogComponent,
   RenamePageDialogComponent,
 } from "@app/shared/components";
-import type { BookmarkPayload, GroupPayload, PagePayload } from "@app/types/context-menu";
+import type { Bookmark } from "@app/types/bookmarks";
+import type { GroupPayload, PagePayload } from "@app/types/context-menu";
 import type { AddBookmarkDialogData, AddGroupDialogData } from "@app/types/dialog";
 import type { Observable } from "rxjs";
 
@@ -33,8 +34,8 @@ export class BookmarkDialogService {
     return dialogRef.closed;
   }
 
-  public openEditBookmarkDialog(payload: BookmarkPayload): Observable<void | undefined> {
-    const config: DialogConfig<BookmarkPayload, DialogRef<void, unknown>> = { data: payload, ...baseConfig };
+  public openEditBookmarkDialog(payload: Bookmark): Observable<void | undefined> {
+    const config: DialogConfig<Bookmark, DialogRef<void, unknown>> = { data: payload, ...baseConfig };
     const dialogRef = this.dialog.open(EditBookmarkDialogComponent, config);
     return dialogRef.closed;
   }
