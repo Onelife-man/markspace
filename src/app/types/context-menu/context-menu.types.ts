@@ -1,11 +1,9 @@
+import type { Bookmark } from "../bookmarks";
 import type { GroupChild } from "../groups";
 import type { LucideIcon } from "@lucide/angular";
 
 export interface BookmarkPayload {
-  id: string;
-  parentId: string;
-  title: string;
-  url: string;
+  bookmark: Bookmark;
 }
 
 export interface GroupPayload {

@@ -20,7 +20,8 @@ export async function bookmarkContextMenuSections(deps: Dependencies): Promise<C
         key: "CONTEXT_MENU.BOOKMARK.OPEN_IN_NEW_TAB",
         icon: LucideExternalLink,
         action: (payload: BookmarkPayload) => {
-          window.open(payload.url, "_blank", "noopener,noreferrer");
+          const { bookmark } = payload;
+          window.open(bookmark.url, "_blank", "noopener,noreferrer");
         },
       },
     ],
@@ -29,29 +30,37 @@ export async function bookmarkContextMenuSections(deps: Dependencies): Promise<C
         key: "CONTEXT_MENU.BOOKMARK.CUT",
         icon: LucideScissors,
         action: (payload: BookmarkPayload) => {
-          copyBookmarkToClipboard({ bookmarkId: payload.id, action: "cut" });
+          const { bookmark } = payload;
+          copyBookmarkToClipboard({ bookmarkId: bookmark.id, action: "cut" });
         },
       },
       {
         key: "CONTEXT_MENU.BOOKMARK.COPY",
         icon: LucideCopy,
         action: (payload: BookmarkPayload) => {
-          copyBookmarkToClipboard({ bookmarkId: payload.id, action: "copy" });
+          const { bookmark } = payload;
+          copyBookmarkToClipboard({ bookmarkId: bookmark.id, action: "copy" });
         },
       },
       {
         key: "CONTEXT_MENU.BOOKMARK.COPY_URL",
         icon: LucideCopy,
         action: (payload: BookmarkPayload) => {
-          navigator.clipboard.writeText(payload.url);
+          const { bookmark } = payload;
+          navigator.clipboard.writeText(bookmark.url);
         },
       },
       {
         key: "CONTEXT_MENU.BOOKMARK.EDIT",
         icon: LucidePen,
         action: (payload: BookmarkPayload) => {
-          const { id, title, url } = payload;
-          deps.dialogService.openEditBookmarkDialog({ id, title, url, parentId: payload.parentId });
+          const { bookmark } = payload;
+          deps.dialogService.openEditBookmarkDialog({
+            id: bookmark.id,
+            title: bookmark.title,
+            url: bookmark.url,
+            parentId: bookmark.parentId,
+          });
         },
       },
     ],
@@ -60,11 +69,12 @@ export async function bookmarkContextMenuSections(deps: Dependencies): Promise<C
         key: "CONTEXT_MENU.BOOKMARK.DELETE",
         icon: LucideTrash2,
         action: (payload: BookmarkPayload) => {
+          const { bookmark } = payload;
           deps.confirmationService
             .confirm({
               type: "danger",
               message: deps.translateService.instant("CONFIRMATION.BOOKMARK.DELETE", {
-                title: payload.title,
+                title: bookmark.title,
               }),
               confirmText: deps.translateService.instant("COMMON.BUTTON.DELETE"),
               cancelText: deps.translateService.instant("COMMON.BUTTON.CANCEL"),
@@ -72,7 +82,7 @@ export async function bookmarkContextMenuSections(deps: Dependencies): Promise<C
             .subscribe({
               next: isDeleted => {
                 if (isDeleted) {
-                  deps.facade.removeBookmark({ bookmarkId: payload.id, groupId: payload.parentId });
+                  deps.facade.removeBookmark({ bookmarkId: bookmark.id, groupId: bookmark.parentId });
                 }
               },
             });
