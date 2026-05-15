@@ -12,8 +12,12 @@ browser.bookmarks.getTree().then(tree => {
 });
 
 browser.runtime.onMessage.addListener(message => {
-  if (message.type === "FETCH_PAGE_TITLE") {
+  switch (message.type) {
+    case "FETCH_PAGE_TITLE":
     return fetchPageTitle({ url: message.url });
+
+    default:
+      break;
   }
   return new Promise(() => null);
 });
