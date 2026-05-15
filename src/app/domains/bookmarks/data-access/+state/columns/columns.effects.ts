@@ -1,6 +1,7 @@
 import { BookmarksApiService } from "../../bookmarks-api.service";
 import { ColumnsActions, type ReassignedGroup } from "./columns.actions";
 import { inject, Injectable } from "@angular/core";
+import { BookmarksEventsService } from "@app/core/services/bookmarks-events.service";
 import { StorageService } from "@app/core/services/storage.service";
 import type { SortableColumnChild } from "@app/types/sortable";
 import { collectNestedIds } from "@app/utils";
@@ -11,13 +12,15 @@ import { catchError, concatMap, EMPTY, forkJoin, from, map, of } from "rxjs";
 export class ColumnsEffects {
   private readonly actions$ = inject(Actions);
   private readonly bookmarksApiService = inject(BookmarksApiService);
+  private readonly bookmarksEventsService = inject(BookmarksEventsService);
   private readonly storageService = inject(StorageService);
 
   public addColumn$ = createEffect(() =>
     this.actions$.pipe(
       ofType(ColumnsActions.addColumn),
-      concatMap(({ pageId }) =>
-        from(this.bookmarksApiService.addColumn({ pageId })).pipe(
+      concatMap(({ pageId }) => {
+        this.bookmarksEventsService.registerInternalCreate();
+        return from(this.bookmarksApiService.addColumn({ pageId })).pipe(
           map(column =>
             ColumnsActions.addColumnSuccess({
               column: {
@@ -28,9 +31,12 @@ export class ColumnsEffects {
               },
             }),
           ),
-          catchError(error => of(ColumnsActions.addColumnFailure({ error: error.message }))),
-        ),
-      ),
+          catchError(error => {
+            this.bookmarksEventsService.cancelInternalCreate();
+            return of(ColumnsActions.addColumnFailure({ error: error.message }));
+          }),
+        );
+      }),
     ),
   );
 
@@ -38,9 +44,10 @@ export class ColumnsEffects {
     this.actions$.pipe(
       ofType(ColumnsActions.addColumns),
       concatMap(({ pageId, count }) => {
-        const columnRequests = Array.from({ length: count }, () =>
-          from(this.bookmarksApiService.addColumn({ pageId })),
-        );
+        const columnRequests = Array.from({ length: count }, () => {
+          this.bookmarksEventsService.registerInternalCreate();
+          return from(this.bookmarksApiService.addColumn({ pageId }));
+        });
         return forkJoin(columnRequests).pipe(
           map(columnsNode =>
             ColumnsActions.addColumnsSuccess({
@@ -52,7 +59,10 @@ export class ColumnsEffects {
               })),
             }),
           ),
-          catchError(error => of(ColumnsActions.addColumnsFailure({ error: error.message }))),
+          catchError(error => {
+            this.bookmarksEventsService.cancelInternalCreate();
+            return of(ColumnsActions.addColumnsFailure({ error: error.message }));
+          }),
         );
       }),
     ),
@@ -61,8 +71,9 @@ export class ColumnsEffects {
   public moveColumn$ = createEffect(() =>
     this.actions$.pipe(
       ofType(ColumnsActions.moveColumn),
-      concatMap(({ columnId, pageId, fromIndex, toIndex }) =>
-        from(this.bookmarksApiService.moveColumn({ columnId, pageId, fromIndex, toIndex })).pipe(
+      concatMap(({ columnId, pageId, fromIndex, toIndex }) => {
+        this.bookmarksEventsService.registerInternalCreate();
+        return from(this.bookmarksApiService.moveColumn({ columnId, pageId, fromIndex, toIndex })).pipe(
           concatMap(() => from(this.bookmarksApiService.getTreeNode({ id: pageId }))),
           map(parentNode => {
             const pageColumns: SortableColumnChild[] = (parentNode.children ?? []).map(child => ({
@@ -71,17 +82,21 @@ export class ColumnsEffects {
             }));
             return ColumnsActions.moveColumnSuccess({ columnId, pageId, pageColumns });
           }),
-          catchError(error => of(ColumnsActions.moveColumnFailure({ error: error.message }))),
-        ),
-      ),
+          catchError(error => {
+            this.bookmarksEventsService.cancelInternalCreate();
+            return of(ColumnsActions.moveColumnFailure({ error: error.message }));
+          }),
+        );
+      }),
     ),
   );
 
   public removeColumn$ = createEffect(() =>
     this.actions$.pipe(
       ofType(ColumnsActions.removeColumn),
-      concatMap(({ columnId, pageId }) =>
-        from(this.bookmarksApiService.removeColumn({ columnId })).pipe(
+      concatMap(({ columnId, pageId }) => {
+        this.bookmarksEventsService.registerInternalCreate();
+        return from(this.bookmarksApiService.removeColumn({ columnId })).pipe(
           concatMap(() =>
             from(this.bookmarksApiService.getTreeNode({ id: pageId })).pipe(
               map(pageNode => {
@@ -98,11 +113,14 @@ export class ColumnsEffects {
                   nestedBookmarkIds,
                 });
               }),
-              catchError(error => of(ColumnsActions.removeColumnFailure({ error: error.message }))),
+              catchError(error => {
+                this.bookmarksEventsService.cancelInternalCreate();
+                return of(ColumnsActions.removeColumnFailure({ error: error.message }));
+              }),
             ),
           ),
-        ),
-      ),
+        );
+      }),
     ),
   );
 
@@ -133,7 +151,7 @@ export class ColumnsEffects {
             const deletedColumnsNodes = columnsNodes.splice(-count);
             const remainingColumnIds = columnsNodes.map(c => c.id);
 
-            const moveRequests: ReturnType<typeof from>[] = [];
+            const moveRequests: ReturnType<typeof from<Promise<browser.bookmarks.BookmarkTreeNode>>>[] = [];
             let targetIndex = 0;
             const maxTargetIndex = remainingColumnIds.length - 1;
 
@@ -150,6 +168,7 @@ export class ColumnsEffects {
                     }),
                   ),
                 );
+                this.bookmarksEventsService.registerInternalCreate();
 
                 if (maxTargetIndex >= 0) {
                   targetIndex = targetIndex < maxTargetIndex ? targetIndex + 1 : 0;
@@ -160,8 +179,10 @@ export class ColumnsEffects {
             const move$ = moveRequests.length > 0 ? forkJoin(moveRequests) : of([]);
 
             return move$.pipe(
-              concatMap(() =>
-                from(this.bookmarksApiService.removeColumns({ columnIds: deletedColumnsNodes.map(c => c.id) })).pipe(
+              concatMap(() => {
+                return from(
+                  this.bookmarksApiService.removeColumns({ columnIds: deletedColumnsNodes.map(c => c.id) }),
+                ).pipe(
                   concatMap(() =>
                     from(this.bookmarksApiService.getTreeNode({ id: pageId })).pipe(
                       map(updatedPageNode => {
@@ -187,11 +208,16 @@ export class ColumnsEffects {
                           pageId,
                         });
                       }),
-                      catchError(error => of(ColumnsActions.removeLatestColumnsFailure({ error: error.message }))),
+                      catchError(error => {
+                        Array.from({ length: moveRequests.length }).forEach(() =>
+                          this.bookmarksEventsService.cancelInternalCreate(),
+                        );
+                        return of(ColumnsActions.removeLatestColumnsFailure({ error: error.message }));
+                      }),
                     ),
                   ),
-                ),
-              ),
+                );
+              }),
             );
           }),
         ),

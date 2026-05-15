@@ -1,7 +1,7 @@
 import { BookmarksApiService } from "../../bookmarks-api.service";
-import { BookmarksEventsService } from "../../bookmarks-events.service";
 import { BookmarksActions } from "./bookmarks.actions";
 import { inject, Injectable } from "@angular/core";
+import { BookmarksEventsService } from "@app/core/services/bookmarks-events.service";
 import { StorageService } from "@app/core/services/storage.service";
 import type { SortableGroupChild } from "@app/types/sortable";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
@@ -121,63 +121,5 @@ export class BookmarksEffects {
         ),
       ),
     { dispatch: false },
-  );
-
-  public onCreated$ = createEffect(() =>
-    this.bookmarksEventsService.created$.pipe(
-      map(({ bookmarkNode }) => {
-        const { id, title, url, parentId, index } = bookmarkNode;
-        return BookmarksActions.addBookmarkSuccess({
-          bookmark: { id, title, url: url!, parentId: parentId!, index: index! },
-        });
-      }),
-    ),
-  );
-
-  public onUpdated$ = createEffect(() =>
-    this.bookmarksEventsService.updated$.pipe(
-      map(({ id, changeInfo }) => {
-        const { title, url } = changeInfo;
-        return BookmarksActions.updateBookmarkSuccess({ bookmark: { id, changes: { title, url } } });
-      }),
-    ),
-  );
-
-  public onRemoved$ = createEffect(() =>
-    this.bookmarksEventsService.removed$.pipe(
-      map(({ id, removeInfo }) => {
-        const { parentId } = removeInfo;
-        return BookmarksActions.removeBookmarkSuccess({ bookmarkId: id, groupId: parentId });
-      }),
-    ),
-  );
-
-  public onMoved$ = createEffect(() =>
-    this.bookmarksEventsService.moved$.pipe(
-      concatMap(({ id, moveInfo: { oldParentId, parentId } }) => {
-        const parentIds = [...new Set([oldParentId, parentId])];
-        return forkJoin(parentIds.map(id => from(this.bookmarksApiService.getTreeNode({ id })))).pipe(
-          map(parentNodes => {
-            const getChildren = (node: browser.bookmarks.BookmarkTreeNode): SortableGroupChild[] =>
-              (node.children ?? []).map(child => ({
-                id: child.id,
-                index: child.index!,
-                type: child.url ? "bookmark" : "group",
-              }));
-
-            const oldParentNode = parentNodes.find(node => node.id === oldParentId)!;
-            const newParentNode = parentNodes.find(node => node.id === parentId) ?? oldParentNode;
-
-            return BookmarksActions.moveBookmarkSuccess({
-              bookmarkId: id,
-              oldGroupId: oldParentId,
-              newGroupId: parentId,
-              oldGroupChildren: getChildren(oldParentNode),
-              newGroupChildren: getChildren(newParentNode),
-            });
-          }),
-        );
-      }),
-    ),
   );
 }

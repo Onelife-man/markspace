@@ -1,3 +1,4 @@
+import type { BookmarksEventsService } from "@app/core/services/bookmarks-events.service";
 import type { StorageService } from "@app/core/services/storage.service";
 import type { BookmarksApiService } from "@app/domains/bookmarks/data-access/index";
 import type { Bookmark } from "@app/types/bookmarks";
@@ -14,6 +15,7 @@ interface CopyBookmarkPayload {
   };
   services: {
     bookmarksApiService: BookmarksApiService;
+    bookmarksEventService: BookmarksEventsService;
   };
 }
 
@@ -25,6 +27,7 @@ interface CopyGroupPayload {
   services: {
     bookmarksApiService: BookmarksApiService;
     storageService: StorageService;
+    bookmarksEventService: BookmarksEventsService;
   };
 }
 
@@ -36,6 +39,7 @@ interface CopyColumnPayload {
   services: {
     bookmarksApiService: BookmarksApiService;
     storageService: StorageService;
+    bookmarksEventService: BookmarksEventsService;
   };
 }
 
@@ -46,6 +50,7 @@ interface CopyPagePayload {
   services: {
     bookmarksApiService: BookmarksApiService;
     storageService: StorageService;
+    bookmarksEventService: BookmarksEventsService;
   };
 }
 
@@ -70,7 +75,10 @@ interface CopyPageResult {
 
 export async function copyBookmarkAsync(payload: CopyBookmarkPayload): Promise<Bookmark> {
   const { title, url, parentId } = payload.bookmark;
-  const newBookmark = await payload.services.bookmarksApiService.addBookmark({ title, url, groupId: parentId });
+  const { bookmarksApiService, bookmarksEventService } = payload.services;
+  bookmarksEventService.registerInternalCreate();
+  const newBookmark = await bookmarksApiService.addBookmark({ title, url, groupId: parentId });
+  
   return {
     id: newBookmark.id,
     parentId: newBookmark.parentId!,
@@ -82,7 +90,8 @@ export async function copyBookmarkAsync(payload: CopyBookmarkPayload): Promise<B
 
 export async function copyGroupAsync(payload: CopyGroupPayload): Promise<CopyGroupResult> {
   const { sourceNode, newParentId, groupsOverrides, groupDefaultSettings } = payload;
-  const { bookmarksApiService, storageService } = payload.services;
+  const { bookmarksApiService, storageService, bookmarksEventService } = payload.services;
+  bookmarksEventService.registerInternalCreate();
   const newGroupNode = await bookmarksApiService.addGroup({ title: sourceNode.title, parentId: newParentId });
   const overriddenSettings = groupsOverrides[sourceNode.id];
   const inheritedSettings: GroupSettings = { ...groupDefaultSettings, ...overriddenSettings };
@@ -98,7 +107,7 @@ export async function copyGroupAsync(payload: CopyGroupPayload): Promise<CopyGro
       const { title, url } = child;
       const newBookmark = await copyBookmarkAsync({
         bookmark: { title, url, parentId: newGroupNode.id },
-        services: { bookmarksApiService },
+        services: { bookmarksApiService, storageService, bookmarksEventService },
       });
       bookmarks.push(newBookmark);
       childIds.push({ id: newBookmark.id, type: "bookmark" });
@@ -108,7 +117,7 @@ export async function copyGroupAsync(payload: CopyGroupPayload): Promise<CopyGro
         newParentId: newGroupNode.id,
         groupsOverrides,
         groupDefaultSettings,
-        services: { bookmarksApiService, storageService },
+        services: { bookmarksApiService, storageService, bookmarksEventService },
       });
       nestedGroups.push(result.group, ...result.nestedGroups);
       bookmarks.push(...result.bookmarks);
@@ -129,7 +138,8 @@ export async function copyGroupAsync(payload: CopyGroupPayload): Promise<CopyGro
 
 export async function copyColumnAsync(payload: CopyColumnPayload): Promise<CopyColumnResult> {
   const { sourceNode, parentId, groupDefaultSettings, groupsOverrides } = payload;
-  const { bookmarksApiService, storageService } = payload.services;
+  const { bookmarksApiService, storageService, bookmarksEventService } = payload.services;
+  bookmarksEventService.registerInternalCreate();
   const newColumnNode = await bookmarksApiService.addColumn({ pageId: parentId });
 
   const groupsIds: string[] = [];
@@ -144,7 +154,7 @@ export async function copyColumnAsync(payload: CopyColumnPayload): Promise<CopyC
         newParentId: newColumnNode.id,
         groupsOverrides,
         groupDefaultSettings,
-        services: { bookmarksApiService, storageService },
+        services: { bookmarksApiService, storageService, bookmarksEventService },
       });
       groups.push(result.group, ...result.nestedGroups);
       bookmarks.push(...result.bookmarks);
@@ -162,7 +172,8 @@ export async function copyColumnAsync(payload: CopyColumnPayload): Promise<CopyC
 
 export async function copyPageAsync(payload: CopyPagePayload): Promise<CopyPageResult> {
   const { sourceNode, globalSettings, overridesSettings } = payload;
-  const { bookmarksApiService, storageService } = payload.services;
+  const { bookmarksApiService, storageService, bookmarksEventService } = payload.services;
+  bookmarksEventService.registerInternalCreate();
   const newPage = await bookmarksApiService.addPage({ title: `${sourceNode.title} (copy)` });
   const overriddenSettings = overridesSettings.pages[sourceNode.id];
   const inheritedSettings: PageSettings = { ...globalSettings.pages, ...overriddenSettings };
@@ -183,7 +194,7 @@ export async function copyPageAsync(payload: CopyPagePayload): Promise<CopyPageR
         parentId: newPage.id,
         groupDefaultSettings: globalSettings.groups,
         groupsOverrides: overridesSettings.groups,
-        services: { bookmarksApiService, storageService },
+        services: { bookmarksApiService, storageService, bookmarksEventService },
       });
       columns.push(result.column);
       groups.push(...result.groups);

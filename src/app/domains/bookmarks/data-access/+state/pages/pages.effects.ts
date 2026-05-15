@@ -1,6 +1,7 @@
 import { BookmarksApiService } from "../../bookmarks-api.service";
 import { PagesActions } from "./pages.actions";
 import { inject, Injectable } from "@angular/core";
+import { BookmarksEventsService } from "@app/core/services/bookmarks-events.service";
 import { StorageService } from "@app/core/services/storage.service";
 import type { Column } from "@app/types/columns";
 import type { SortablePageChild } from "@app/types/sortable";
@@ -12,20 +13,23 @@ import { catchError, concatMap, EMPTY, forkJoin, from, map, of } from "rxjs";
 export class PagesEffects {
   private readonly actions$ = inject(Actions);
   private readonly bookmarksApiService = inject(BookmarksApiService);
+  private readonly bookmarksEventsService = inject(BookmarksEventsService);
   private readonly storageService = inject(StorageService);
 
   public addPage$ = createEffect(() =>
     this.actions$.pipe(
       ofType(PagesActions.addPage),
       concatMap(({ title }) => {
+        this.bookmarksEventsService.registerInternalCreate();
         return forkJoin({
           page: this.bookmarksApiService.addPage({ title }),
           globalSettings: this.storageService.getGlobalSettings(),
         }).pipe(
           concatMap(({ page, globalSettings }) => {
-            const columnRequests = Array.from({ length: globalSettings.columnsCount }, () =>
-              from(this.bookmarksApiService.addColumn({ pageId: page.id })),
-            );
+            const columnRequests = Array.from({ length: globalSettings.columnsCount }, () => {
+              this.bookmarksEventsService.registerInternalCreate();
+              return from(this.bookmarksApiService.addColumn({ pageId: page.id }));
+            });
             return forkJoin(columnRequests).pipe(
               map(columnResults => {
                 const columns: Column[] = columnResults.map(c => ({
@@ -46,8 +50,17 @@ export class PagesEffects {
                   columns,
                 });
               }),
-              catchError(error => of(PagesActions.addPageFailure({ error: error.message }))),
+              catchError(error => {
+                Array.from({ length: globalSettings.columnsCount }).forEach(() =>
+                  this.bookmarksEventsService.cancelInternalCreate(),
+                );
+                return of(PagesActions.addPageFailure({ error: error.message }));
+              }),
             );
+          }),
+          catchError(error => {
+            this.bookmarksEventsService.cancelInternalCreate();
+            return of(PagesActions.addPageFailure({ error: error.message }));
           }),
         );
       }),
@@ -69,12 +82,15 @@ export class PagesEffects {
                 sourceNode: sourceTree,
                 globalSettings,
                 overridesSettings,
-                services: { bookmarksApiService: this.bookmarksApiService, storageService: this.storageService },
+                services: {
+                  bookmarksApiService: this.bookmarksApiService,
+                  storageService: this.storageService,
+                  bookmarksEventService: this.bookmarksEventsService,
+                },
               }),
             ),
           ),
           map(({ page, columns, groups, bookmarks }) => {
-            console.log(page);
             return PagesActions.duplicatePageSuccess({ page, columns, groups, bookmarks });
           }),
           catchError(error => of(PagesActions.duplicatePageFailure({ error: error.message }))),
@@ -89,15 +105,20 @@ export class PagesEffects {
       concatMap(action => {
         const { pageId, update } = action;
         // if (update.title) {
+        this.bookmarksEventsService.registerInternalCreate();
         return forkJoin({
           page: this.bookmarksApiService.updatePage({ pageId, title: update.title }),
+          // TODO: чи потрібно оновлювати налаштування?
           // settings: this.storageService.updatePageOverride({
           //   pageId,
           //   settings: { columnsCount: update.columnsCount },
           // }),
         }).pipe(
           map(() => PagesActions.updatePageSuccess({ page: { id: pageId, changes: update } })),
-          catchError(error => of(PagesActions.updatePageFailure({ error: error.message }))),
+          catchError(error => {
+            this.bookmarksEventsService.cancelInternalCreate();
+            return of(PagesActions.updatePageFailure({ error: error.message }));
+          }),
         );
         // } else {
         //   return from(
@@ -114,8 +135,9 @@ export class PagesEffects {
   public movePage$ = createEffect(() =>
     this.actions$.pipe(
       ofType(PagesActions.movePage),
-      concatMap(({ pageId, fromIndex, toIndex }) =>
-        from(this.bookmarksApiService.movePage({ pageId, fromIndex, toIndex })).pipe(
+      concatMap(({ pageId, fromIndex, toIndex }) => {
+        this.bookmarksEventsService.registerInternalCreate();
+        return from(this.bookmarksApiService.movePage({ pageId, fromIndex, toIndex })).pipe(
           concatMap(() => from(this.bookmarksApiService.getAppRoot())),
           map(root => {
             const pageColumns: SortablePageChild[] = (root.children ?? []).map(child => ({
@@ -124,9 +146,12 @@ export class PagesEffects {
             }));
             return PagesActions.movePageSuccess({ pageColumns });
           }),
-          catchError(error => of(PagesActions.movePageFailure({ error: error.message }))),
-        ),
-      ),
+          catchError(error => {
+            this.bookmarksEventsService.cancelInternalCreate();
+            return of(PagesActions.movePageFailure({ error: error.message }));
+          }),
+        );
+      }),
     ),
   );
 
@@ -137,9 +162,13 @@ export class PagesEffects {
         from(this.bookmarksApiService.getTreeNode({ id: pageId })).pipe(
           concatMap(treeNode => {
             const { nestedColumnIds, nestedBookmarkIds, nestedGroupIds } = collectPageNestedIds({ node: treeNode });
+            this.bookmarksEventsService.registerInternalCreate();
             return from(this.bookmarksApiService.removePage({ pageId })).pipe(
               map(() => PagesActions.removePageSuccess({ pageId, nestedColumnIds, nestedGroupIds, nestedBookmarkIds })),
-              catchError(error => of(PagesActions.removePageFailure({ error: error.message }))),
+              catchError(error => {
+                this.bookmarksEventsService.cancelInternalCreate();
+                return of(PagesActions.removePageFailure({ error: error.message }));
+              }),
             );
           }),
         ),

@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import type { ID } from "@app/types/common";
-import { filter, fromEventPattern, Observable } from "rxjs";
+import { debounceTime, filter, fromEventPattern, merge, Observable, share } from "rxjs";
 
 function fromBrowserEvents<T>(payload: {
   addHandler: (handler: (...args: unknown[]) => void) => void;
@@ -29,59 +29,43 @@ export class BookmarksEventsService {
     }
   }
 
-  public readonly created$ = fromBrowserEvents({
+  private readonly created$ = fromBrowserEvents({
     addHandler: h => browser.bookmarks.onCreated.addListener(h),
     removeHandler: h => browser.bookmarks.onCreated.removeListener(h),
     project: (id, bookmarkNode) => ({ id: id as ID, bookmarkNode: bookmarkNode as browser.bookmarks.BookmarkTreeNode }),
-  }).pipe(
-    filter(() => {
-      if (this.pendingInternalCreates > 0) {
-        this.pendingInternalCreates--;
-        return false;
-      }
-      return true;
-    }),
-  );
+  });
 
-  public readonly updated$ = fromBrowserEvents({
+  private readonly updated$ = fromBrowserEvents({
     addHandler: h => browser.bookmarks.onChanged.addListener(h),
     removeHandler: h => browser.bookmarks.onChanged.removeListener(h),
     project: (id, changeInfo) => ({ id: id as ID, changeInfo: changeInfo as browser.bookmarks._OnChangedChangeInfo }),
-  }).pipe(
-    filter(() => {
-      if (this.pendingInternalCreates > 0) {
-        this.pendingInternalCreates--;
-        return false;
-      }
-      return true;
-    }),
-  );
+  });
 
-  public readonly removed$ = fromBrowserEvents({
+  private readonly removed$ = fromBrowserEvents({
     addHandler: h => browser.bookmarks.onRemoved.addListener(h),
     removeHandler: h => browser.bookmarks.onRemoved.removeListener(h),
     project: (id, removeInfo) => ({ id: id as ID, removeInfo: removeInfo as browser.bookmarks._OnRemovedRemoveInfo }),
-  }).pipe(
-    filter(() => {
-      if (this.pendingInternalCreates > 0) {
-        this.pendingInternalCreates--;
-        return false;
-      }
-      return true;
-    }),
-  );
+  });
 
-  public readonly moved$ = fromBrowserEvents({
+  private readonly moved$ = fromBrowserEvents({
     addHandler: h => browser.bookmarks.onMoved.addListener(h),
     removeHandler: h => browser.bookmarks.onMoved.removeListener(h),
     project: (id, moveInfo) => ({ id: id as ID, moveInfo: moveInfo as browser.bookmarks._OnMovedMoveInfo }),
-  }).pipe(
+  });
+
+  private readonly anyChange$ = merge(this.created$, this.updated$, this.removed$, this.moved$).pipe(
     filter(() => {
       if (this.pendingInternalCreates > 0) {
         this.pendingInternalCreates--;
+        console.log("skipping internal change");
         return false;
       }
+      console.log("emitting change");
       return true;
     }),
+    debounceTime(300),
+    share(),
   );
+
+  public readonly externalChange$ = this.anyChange$;
 }

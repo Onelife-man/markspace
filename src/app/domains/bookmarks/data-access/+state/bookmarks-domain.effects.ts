@@ -7,6 +7,7 @@ import { PagesActions } from "./pages/pages.actions";
 import { fromPages } from "./pages/pages.reducer";
 import { inject, Injectable } from "@angular/core";
 import { Router } from "@angular/router";
+import { BookmarksEventsService } from "@app/core/services/bookmarks-events.service";
 import { StorageService } from "@app/core/services/storage.service";
 import type { Bookmark } from "@app/types/bookmarks";
 import type { Column } from "@app/types/columns";
@@ -15,12 +16,13 @@ import type { Page } from "@app/types/pages";
 import { flattenBookmarks, getLastPageId } from "@app/utils";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
 import { Store } from "@ngrx/store";
-import { concatMap, from, switchMap, take, tap } from "rxjs";
+import { concatMap, from, map, switchMap, take, tap } from "rxjs";
 
 @Injectable()
 export class BookmarksDomainEffects {
   private readonly actions$ = inject(Actions);
   private readonly bookmarksApiService = inject(BookmarksApiService);
+  private readonly bookmarksEventsService = inject(BookmarksEventsService);
   private readonly store = inject(Store);
   private readonly storageService = inject(StorageService);
   private readonly router = inject(Router);
@@ -88,5 +90,9 @@ export class BookmarksDomainEffects {
     {
       dispatch: false,
     },
+  );
+
+  public onExternalChange$ = createEffect(() =>
+    this.bookmarksEventsService.externalChange$.pipe(map(() => BookmarksDomainActions.initWholeStore())),
   );
 }
