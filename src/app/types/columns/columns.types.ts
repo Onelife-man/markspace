@@ -8,4 +8,4 @@ export interface ColumnNode {
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface ColumnSettings {}
 
-export interface Column extends ColumnNode, ColumnSettings {}
+export type Column = ColumnNode & ColumnSettings;

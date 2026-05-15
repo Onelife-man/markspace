@@ -11,4 +11,4 @@ export interface PageSettings {
   // backgroundColor: string;
 }
 
-export interface Page extends PageNode, PageSettings {}
+export type Page = PageNode & PageSettings;

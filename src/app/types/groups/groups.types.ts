@@ -28,7 +28,7 @@ export interface GroupSettings {
   isVisibleTotalBookmarksOnlyIfCollapse: boolean;
 }
 
-export interface Group extends GroupNode, GroupSettings {}
+export type Group = GroupNode & GroupSettings;
 
 export interface GroupSizeOptions {
   label: string;
