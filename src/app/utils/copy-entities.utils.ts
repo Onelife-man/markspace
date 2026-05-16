@@ -95,8 +95,7 @@ export async function copyBookmarkAsync(payload: CopyBookmarkPayload): Promise<B
     index: newBookmark.index!,
     title: newBookmark.title!,
     url: newBookmark.url!,
-    isRss: inheritedSettings.isRss,
-    rssMaxItems: inheritedSettings.rssMaxItems,
+    ...inheritedSettings,
   };
 }
 
