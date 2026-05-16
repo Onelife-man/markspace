@@ -1,4 +1,4 @@
-import type { BookmarkSettings } from "../bookmarks";
+import type { FullBookmarkSettings } from "../bookmarks";
 import type { ColumnSettings } from "../columns";
 import type { GroupSettings } from "../groups";
 import type { PageSettings } from "../pages";
@@ -32,13 +32,13 @@ export interface GlobalSettings {
   pages: PageSettings;
   columns: ColumnSettings;
   groups: GroupSettings;
-  bookmarks: BookmarkSettings;
+  bookmarks: FullBookmarkSettings;
 }
 
 export type PagesOverrideSettings = Record<string, PageSettings>;
 export type ColumnsOverrideSettings = Record<string, ColumnSettings>;
 export type GroupsOverrideSettings = Record<string, GroupSettings>;
-export type BookmarksOverrideSettings = Record<string, BookmarkSettings>;
+export type BookmarksOverrideSettings = Record<string, FullBookmarkSettings>;
 
 export interface OverridesSettings {
   pages: PagesOverrideSettings;
