@@ -80,14 +80,19 @@ export async function copyBookmarkAsync(payload: CopyBookmarkPayload): Promise<B
   const { id, title, url, parentId } = payload.bookmark;
   const { bookmarksApiService, storageService, bookmarksEventService } = payload.services;
   bookmarksEventService.registerInternalCreate();
-  const newBookmark = await bookmarksApiService.addBookmark({ title, url, groupId: parentId });
+  let newBookmark: browser.bookmarks.BookmarkTreeNode;
+  try {
+    newBookmark = await bookmarksApiService.addBookmark({ title, url, groupId: parentId });
+  } catch (error) {
+    bookmarksEventService.cancelInternalCreate();
+    throw error;
+  }
   const overriddenSettings = (await storageService.getBookmarksOverrides())[id];
 
   const inheritedSettings: FullBookmarkSettings = { ...DEFAULT_BOOKMARK_SETTINGS, ...overriddenSettings };
-  await storageService.updateBookmarkOverride({
-    bookmarkId: newBookmark.id,
-    settings: overriddenSettings,
-  });
+  if (overriddenSettings) {
+    await storageService.updateBookmarkOverride({ bookmarkId: newBookmark.id, settings: overriddenSettings });
+  }
 
   return {
     id: newBookmark.id,
@@ -103,7 +108,13 @@ export async function copyGroupAsync(payload: CopyGroupPayload): Promise<CopyGro
   const { sourceNode, newParentId, groupsOverrides, groupDefaultSettings } = payload;
   const { bookmarksApiService, storageService, bookmarksEventService } = payload.services;
   bookmarksEventService.registerInternalCreate();
-  const newGroupNode = await bookmarksApiService.addGroup({ title: sourceNode.title, parentId: newParentId });
+  let newGroupNode: browser.bookmarks.BookmarkTreeNode;
+  try {
+    newGroupNode = await bookmarksApiService.addGroup({ title: sourceNode.title, parentId: newParentId });
+  } catch (error) {
+    bookmarksEventService.cancelInternalCreate();
+    throw error;
+  }
   const overriddenSettings = groupsOverrides[sourceNode.id];
   const inheritedSettings: GroupSettings = { ...groupDefaultSettings, ...overriddenSettings };
   if (overriddenSettings) {
@@ -151,7 +162,13 @@ export async function copyColumnAsync(payload: CopyColumnPayload): Promise<CopyC
   const { sourceNode, parentId, groupDefaultSettings, groupsOverrides } = payload;
   const { bookmarksApiService, storageService, bookmarksEventService } = payload.services;
   bookmarksEventService.registerInternalCreate();
-  const newColumnNode = await bookmarksApiService.addColumn({ pageId: parentId });
+  let newColumnNode: browser.bookmarks.BookmarkTreeNode;
+  try {
+    newColumnNode = await bookmarksApiService.addColumn({ pageId: parentId });
+  } catch (error) {
+    bookmarksEventService.cancelInternalCreate();
+    throw error;
+  }
 
   const groupsIds: string[] = [];
   const groups: Group[] = [];
@@ -185,7 +202,13 @@ export async function copyPageAsync(payload: CopyPagePayload): Promise<CopyPageR
   const { sourceNode, globalSettings, overridesSettings } = payload;
   const { bookmarksApiService, storageService, bookmarksEventService } = payload.services;
   bookmarksEventService.registerInternalCreate();
-  const newPage = await bookmarksApiService.addPage({ title: `${sourceNode.title} (copy)` });
+  let newPage: browser.bookmarks.BookmarkTreeNode;
+  try {
+    newPage = await bookmarksApiService.addPage({ title: `${sourceNode.title} (copy)` });
+  } catch (error) {
+    bookmarksEventService.cancelInternalCreate();
+    throw error;
+  }
   const overriddenSettings = overridesSettings.pages[sourceNode.id];
   const inheritedSettings: PageSettings = { ...globalSettings.pages, ...overriddenSettings };
   if (overriddenSettings) {
