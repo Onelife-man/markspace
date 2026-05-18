@@ -60,7 +60,7 @@ export class ColumnsEffects {
             }),
           ),
           catchError(error => {
-            this.bookmarksEventsService.cancelInternalCreate();
+            Array.from({ length: count }).forEach(() => this.bookmarksEventsService.cancelInternalCreate());
             return of(ColumnsActions.addColumnsFailure({ error: error.message }));
           }),
         );
@@ -74,14 +74,18 @@ export class ColumnsEffects {
       concatMap(({ columnId, pageId, fromIndex, toIndex }) => {
         this.bookmarksEventsService.registerInternalCreate();
         return from(this.bookmarksApiService.moveColumn({ columnId, pageId, fromIndex, toIndex })).pipe(
-          concatMap(() => from(this.bookmarksApiService.getTreeNode({ id: pageId }))),
-          map(parentNode => {
-            const pageColumns: SortableColumnChild[] = (parentNode.children ?? []).map(child => ({
-              id: child.id,
-              index: child.index!,
-            }));
-            return ColumnsActions.moveColumnSuccess({ columnId, pageId, pageColumns });
-          }),
+          concatMap(() =>
+            from(this.bookmarksApiService.getTreeNode({ id: pageId })).pipe(
+              map(parentNode => {
+                const pageColumns: SortableColumnChild[] = (parentNode.children ?? []).map(child => ({
+                  id: child.id,
+                  index: child.index!,
+                }));
+                return ColumnsActions.moveColumnSuccess({ columnId, pageId, pageColumns });
+              }),
+              catchError(error => of(ColumnsActions.moveColumnFailure({ error: error.message }))),
+            ),
+          ),
           catchError(error => {
             this.bookmarksEventsService.cancelInternalCreate();
             return of(ColumnsActions.moveColumnFailure({ error: error.message }));
@@ -113,12 +117,13 @@ export class ColumnsEffects {
                   nestedBookmarkIds,
                 });
               }),
-              catchError(error => {
-                this.bookmarksEventsService.cancelInternalCreate();
-                return of(ColumnsActions.removeColumnFailure({ error: error.message }));
-              }),
+              catchError(error => of(ColumnsActions.removeColumnFailure({ error: error.message }))),
             ),
           ),
+          catchError(error => {
+            this.bookmarksEventsService.cancelInternalCreate();
+            return of(ColumnsActions.removeColumnFailure({ error: error.message }));
+          }),
         );
       }),
     ),
@@ -180,6 +185,9 @@ export class ColumnsEffects {
 
             return move$.pipe(
               concatMap(() => {
+                Array.from({ length: deletedColumnsNodes.length }).forEach(() =>
+                  this.bookmarksEventsService.registerInternalCreate(),
+                );
                 return from(
                   this.bookmarksApiService.removeColumns({ columnIds: deletedColumnsNodes.map(c => c.id) }),
                 ).pipe(
@@ -208,18 +216,24 @@ export class ColumnsEffects {
                           pageId,
                         });
                       }),
-                      catchError(error => {
-                        Array.from({ length: moveRequests.length }).forEach(() =>
-                          this.bookmarksEventsService.cancelInternalCreate(),
-                        );
-                        return of(ColumnsActions.removeLatestColumnsFailure({ error: error.message }));
-                      }),
+                      catchError(error => of(ColumnsActions.removeLatestColumnsFailure({ error: error.message }))),
                     ),
                   ),
+                  catchError(error => {
+                    Array.from({ length: deletedColumnsNodes.length }).forEach(() =>
+                      this.bookmarksEventsService.cancelInternalCreate(),
+                    );
+                    return of(ColumnsActions.removeLatestColumnsFailure({ error: error.message }));
+                  }),
                 );
+              }),
+              catchError(error => {
+                moveRequests.forEach(() => this.bookmarksEventsService.cancelInternalCreate());
+                return of(ColumnsActions.removeLatestColumnsFailure({ error: error.message }));
               }),
             );
           }),
+          catchError(error => of(ColumnsActions.removeLatestColumnsFailure({ error: error.message }))),
         ),
       ),
     ),
@@ -230,7 +244,7 @@ export class ColumnsEffects {
       this.actions$.pipe(
         ofType(ColumnsActions.removeLatestColumnsSuccess),
         concatMap(({ deletedColumnsIds }) =>
-          from(this.storageService.removeOverrides({ columnIds: deletedColumnsIds })),
+          from(this.storageService.removeOverrides({ columnIds: deletedColumnsIds })).pipe(catchError(() => EMPTY)),
         ),
       ),
     { dispatch: false },

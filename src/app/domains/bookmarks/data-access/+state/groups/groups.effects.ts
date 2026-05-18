@@ -116,24 +116,26 @@ export class GroupsEffects {
         return from(this.bookmarksApiService.moveGroup({ groupId, oldParentId, newParentId, fromIndex, toIndex })).pipe(
           concatMap(() => {
             const parentIds = [...new Set([oldParentId, newParentId])];
-            return forkJoin(parentIds.map(id => from(this.bookmarksApiService.getTreeNode({ id }))));
-          }),
-          map(parentNodes => {
-            const getChildren = (node: browser.bookmarks.BookmarkTreeNode): SortableGroupChild[] =>
-              (node.children ?? []).map(child => ({
-                id: child.id,
-                index: child.index!,
-                type: child.url ? "bookmark" : "group",
-              }));
-            const oldNode = parentNodes.find(n => n.id === oldParentId)!;
-            const newNode = parentNodes.find(n => n.id === newParentId) ?? oldNode;
-            return GroupsActions.moveGroupSuccess({
-              groupId,
-              oldParentId,
-              newParentId,
-              oldParentChildren: getChildren(oldNode),
-              newParentChildren: getChildren(newNode),
-            });
+            return forkJoin(parentIds.map(id => from(this.bookmarksApiService.getTreeNode({ id })))).pipe(
+              map(parentNodes => {
+                const getChildren = (node: browser.bookmarks.BookmarkTreeNode): SortableGroupChild[] =>
+                  (node.children ?? []).map(child => ({
+                    id: child.id,
+                    index: child.index!,
+                    type: child.url ? "bookmark" : "group",
+                  }));
+                const oldNode = parentNodes.find(n => n.id === oldParentId)!;
+                const newNode = parentNodes.find(n => n.id === newParentId) ?? oldNode;
+                return GroupsActions.moveGroupSuccess({
+                  groupId,
+                  oldParentId,
+                  newParentId,
+                  oldParentChildren: getChildren(oldNode),
+                  newParentChildren: getChildren(newNode),
+                });
+              }),
+              catchError(error => of(GroupsActions.moveGroupFailure({ error: error.message }))),
+            );
           }),
           catchError(error => {
             this.bookmarksEventsService.cancelInternalCreate();
@@ -154,13 +156,13 @@ export class GroupsEffects {
             this.bookmarksEventsService.registerInternalCreate();
             return from(this.bookmarksApiService.removeGroup({ groupId })).pipe(
               map(() => GroupsActions.removeGroupSuccess({ groupId, parentId, nestedGroupIds, nestedBookmarkIds })),
-              catchError(error => of(GroupsActions.removeGroupFailure({ error: error.message }))),
+              catchError(error => {
+                this.bookmarksEventsService.cancelInternalCreate();
+                return of(GroupsActions.removeGroupFailure({ error: error.message }));
+              }),
             );
           }),
-          catchError(error => {
-            this.bookmarksEventsService.cancelInternalCreate();
-            return of(GroupsActions.removeGroupFailure({ error: error.message }));
-          }),
+          catchError(error => of(GroupsActions.removeGroupFailure({ error: error.message }))),
         ),
       ),
     ),

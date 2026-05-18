@@ -91,26 +91,28 @@ export class BookmarksEffects {
         ).pipe(
           concatMap(() => {
             const parentIds = [...new Set([oldGroupId, newGroupId])];
-            return forkJoin(parentIds.map(id => from(this.bookmarksApiService.getTreeNode({ id }))));
-          }),
-          map(parentNodes => {
-            const getChildren = (node: browser.bookmarks.BookmarkTreeNode): SortableGroupChild[] =>
-              (node.children ?? []).map(child => ({
-                id: child.id,
-                index: child.index!,
-                type: child.url ? "bookmark" : "group",
-              }));
+            return forkJoin(parentIds.map(id => from(this.bookmarksApiService.getTreeNode({ id })))).pipe(
+              map(parentNodes => {
+                const getChildren = (node: browser.bookmarks.BookmarkTreeNode): SortableGroupChild[] =>
+                  (node.children ?? []).map(child => ({
+                    id: child.id,
+                    index: child.index!,
+                    type: child.url ? "bookmark" : "group",
+                  }));
 
-            const oldParentNode = parentNodes.find(node => node.id === oldGroupId)!;
-            const newParentNode = parentNodes.find(node => node.id === newGroupId) ?? oldParentNode;
+                const oldParentNode = parentNodes.find(node => node.id === oldGroupId)!;
+                const newParentNode = parentNodes.find(node => node.id === newGroupId) ?? oldParentNode;
 
-            return BookmarksActions.moveBookmarkSuccess({
-              bookmarkId,
-              oldGroupId,
-              newGroupId,
-              oldGroupChildren: getChildren(oldParentNode),
-              newGroupChildren: getChildren(newParentNode),
-            });
+                return BookmarksActions.moveBookmarkSuccess({
+                  bookmarkId,
+                  oldGroupId,
+                  newGroupId,
+                  oldGroupChildren: getChildren(oldParentNode),
+                  newGroupChildren: getChildren(newParentNode),
+                });
+              }),
+              catchError(error => of(BookmarksActions.moveBookmarkFailure({ error: error.message }))),
+            );
           }),
           catchError(error => {
             this.bookmarksEventsService.cancelInternalCreate();

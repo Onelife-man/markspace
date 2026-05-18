@@ -88,11 +88,13 @@ export class PagesEffects {
                   bookmarksEventService: this.bookmarksEventsService,
                 },
               }),
+            ).pipe(
+              map(({ page, columns, groups, bookmarks }) => {
+                return PagesActions.duplicatePageSuccess({ page, columns, groups, bookmarks });
+              }),
+              catchError(error => of(PagesActions.duplicatePageFailure({ error: error.message }))),
             ),
           ),
-          map(({ page, columns, groups, bookmarks }) => {
-            return PagesActions.duplicatePageSuccess({ page, columns, groups, bookmarks });
-          }),
           catchError(error => of(PagesActions.duplicatePageFailure({ error: error.message }))),
         ),
       ),
@@ -138,14 +140,18 @@ export class PagesEffects {
       concatMap(({ pageId, fromIndex, toIndex }) => {
         this.bookmarksEventsService.registerInternalCreate();
         return from(this.bookmarksApiService.movePage({ pageId, fromIndex, toIndex })).pipe(
-          concatMap(() => from(this.bookmarksApiService.getAppRoot())),
-          map(root => {
-            const pageColumns: SortablePageChild[] = (root.children ?? []).map(child => ({
-              id: child.id,
-              index: child.index!,
-            }));
-            return PagesActions.movePageSuccess({ pageColumns });
-          }),
+          concatMap(() =>
+            from(this.bookmarksApiService.getAppRoot()).pipe(
+              map(root => {
+                const pageColumns: SortablePageChild[] = (root.children ?? []).map(child => ({
+                  id: child.id,
+                  index: child.index!,
+                }));
+                return PagesActions.movePageSuccess({ pageColumns });
+              }),
+              catchError(error => of(PagesActions.movePageFailure({ error: error.message }))),
+            ),
+          ),
           catchError(error => {
             this.bookmarksEventsService.cancelInternalCreate();
             return of(PagesActions.movePageFailure({ error: error.message }));
@@ -171,6 +177,7 @@ export class PagesEffects {
               }),
             );
           }),
+          catchError(error => of(PagesActions.removePageFailure({ error: error.message }))),
         ),
       ),
     ),
