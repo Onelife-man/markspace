@@ -11,7 +11,7 @@ export class BookmarksApiService {
     toIndex?: number;
   }): number | undefined {
     const { oldParentId, newParentId, fromIndex, toIndex } = payload;
-    if (oldParentId === newParentId && fromIndex && toIndex) {
+    if (oldParentId === newParentId && fromIndex !== undefined && toIndex !== undefined) {
       return toIndex > fromIndex ? toIndex + 1 : toIndex;
     } else {
       return toIndex;
