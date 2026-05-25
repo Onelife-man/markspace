@@ -135,7 +135,7 @@ export class PagesEffects {
             from(this.bookmarksApiService.getAppRootTree()).pipe(
               map(root =>
                 PagesActions.movePageSuccess({
-                  updatedPages: (root[0].children || []).map(p => ({ id: p.id, changes: { index: p.index! } })),
+                  updatedPages: (root.children || []).map(p => ({ id: p.id, changes: { index: p.index! } })),
                 }),
               ),
               catchError(error => of(PagesActions.movePageFailure({ error: error.message }))),

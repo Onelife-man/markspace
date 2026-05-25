@@ -31,7 +31,7 @@ export class BookmarksDomainEffects {
     this.actions$.pipe(
       ofType(BookmarksDomainActions.initWholeStore),
       switchMap(async () => {
-        const rootTree = (await this.bookmarksApiService.getAppRootTree())[0];
+        const rootTree = await this.bookmarksApiService.getAppRootTree();
 
         const { pagesNode, columnsNode, groupsNode, bookmarksNode } = flattenBookmarks({ rootTree });
 

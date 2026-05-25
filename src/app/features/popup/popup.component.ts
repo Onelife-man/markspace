@@ -127,7 +127,7 @@ export class PopupComponent {
   }
 
   private async getBookmarks() {
-    const rootTree = (await this.bookmarksApiService.getAppRootTree())[0];
+    const rootTree = await this.bookmarksApiService.getAppRootTree();
     return flattenBookmarks({ rootTree });
   }
 

@@ -22,9 +22,9 @@ export class BookmarksApiService {
     return (await browser.bookmarks.search({ title: "_markspace_" }))[0];
   }
 
-  public async getAppRootTree() {
+  public async getAppRootTree(): Promise<browser.bookmarks.BookmarkTreeNode> {
     const root = await this.getAppRoot();
-    return browser.bookmarks.getSubTree(root.id);
+    return (await browser.bookmarks.getSubTree(root.id))[0];
   }
 
   public async getTreeNode(payload: { id: string }): Promise<browser.bookmarks.BookmarkTreeNode> {
