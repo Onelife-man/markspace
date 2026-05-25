@@ -1,19 +1,8 @@
-import type { BookmarkNode } from "@app/types/bookmarks";
-import type { ColumnNode } from "@app/types/columns";
-import type { GroupChild, GroupNode } from "@app/types/groups";
-import type { PageNode } from "@app/types/pages";
+import type { EntityNodes, EntityType } from "@app/types/common";
+import type { GroupChild } from "@app/types/groups";
 
-type NodeType = "page" | "column" | "group" | "bookmark";
-
-interface Result {
-  pagesNode: PageNode[];
-  columnsNode: ColumnNode[];
-  groupsNode: GroupNode[];
-  bookmarksNode: BookmarkNode[];
-}
-
-export function flattenBookmarks(payload: { rootTree: browser.bookmarks.BookmarkTreeNode }): Result {
-  const result: Result = {
+export function flattenBookmarks(payload: { rootTree: browser.bookmarks.BookmarkTreeNode }): EntityNodes {
+  const result: EntityNodes = {
     pagesNode: [],
     columnsNode: [],
     groupsNode: [],
@@ -26,7 +15,7 @@ export function flattenBookmarks(payload: { rootTree: browser.bookmarks.Bookmark
   }
 
   for (const child of children) {
-    processNode({ node: child, expectedType: "page", result });
+    mapNodeToEntities({ node: child, expectedType: "page", result });
   }
 
   return result;
@@ -40,10 +29,10 @@ function isFolderNode(node: browser.bookmarks.BookmarkTreeNode): boolean {
   return !node.url && Boolean(node.children);
 }
 
-function processNode(payload: {
+export function mapNodeToEntities(payload: {
   node: browser.bookmarks.BookmarkTreeNode;
-  expectedType: NodeType;
-  result: Result;
+  expectedType: EntityType;
+  result: EntityNodes;
 }): void {
   const { node, expectedType, result } = payload;
 
@@ -79,7 +68,7 @@ function processNode(payload: {
         columnsIds: children.map(child => child.id),
       });
 
-      children.forEach(child => processNode({ node: child, expectedType: "column", result: result }));
+      children.forEach(child => mapNodeToEntities({ node: child, expectedType: "column", result: result }));
       break;
     }
     case "column": {
@@ -90,7 +79,7 @@ function processNode(payload: {
         groupsIds: children.map(child => child.id),
       });
 
-      children.forEach(child => processNode({ node: child, expectedType: "group", result: result }));
+      children.forEach(child => mapNodeToEntities({ node: child, expectedType: "group", result: result }));
       break;
     }
 
@@ -110,9 +99,13 @@ function processNode(payload: {
 
       children.forEach(child => {
         const childType = isBookmarkNode(child) ? "bookmark" : "group";
-        processNode({ node: child, expectedType: childType, result });
+        mapNodeToEntities({ node: child, expectedType: childType, result });
       });
       break;
     }
   }
+}
+
+export function uniqueId<T extends { id: string }>(items: T[]): T[] {
+  return Array.from(new Map(items.map(item => [item.id, item])).values());
 }

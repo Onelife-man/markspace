@@ -1,9 +1,11 @@
 import type { Bookmark } from "../bookmarks";
+import type { EntityType } from "../common";
 import type { GroupChild } from "../groups";
 import type { LucideIcon } from "@lucide/angular";
 
 export interface BookmarkPayload {
   bookmark: Bookmark;
+  parentType: EntityType;
 }
 
 export interface GroupPayload {
@@ -11,12 +13,16 @@ export interface GroupPayload {
   parentId: string;
   index: number;
   title: string;
+  entityType: EntityType;
+  parentType: EntityType;
   childIds: GroupChild[];
 }
 
 export interface ColumnPayload {
   id: string;
   index: number;
+  entityType: EntityType;
+  parentType: EntityType;
   groupsIds: string[];
 }
 

@@ -30,16 +30,16 @@ export async function bookmarkContextMenuSections(deps: Dependencies): Promise<C
         key: "CONTEXT_MENU.BOOKMARK.CUT",
         icon: LucideScissors,
         action: (payload: BookmarkPayload) => {
-          const { bookmark } = payload;
-          copyBookmarkToClipboard({ bookmarkId: bookmark.id, action: "cut" });
+          const { bookmark, parentType } = payload;
+          copyBookmarkToClipboard({ bookmarkId: bookmark.id, action: "cut", oldParentType: parentType });
         },
       },
       {
         key: "CONTEXT_MENU.BOOKMARK.COPY",
         icon: LucideCopy,
         action: (payload: BookmarkPayload) => {
-          const { bookmark } = payload;
-          copyBookmarkToClipboard({ bookmarkId: bookmark.id, action: "copy" });
+          const { bookmark, parentType } = payload;
+          copyBookmarkToClipboard({ bookmarkId: bookmark.id, action: "copy", oldParentType: parentType });
         },
       },
       {

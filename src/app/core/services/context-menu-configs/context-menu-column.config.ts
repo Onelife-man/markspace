@@ -50,6 +50,8 @@ export async function columnContextMenuSections(deps: {
                     newParentId: payload.id,
                     fromIndex: group.index,
                     toIndex: payload.groupsIds.length,
+                    oldParentType: clipboard.oldParentType,
+                    newParentType: payload.entityType,
                   });
                   clearClipboard();
                 },

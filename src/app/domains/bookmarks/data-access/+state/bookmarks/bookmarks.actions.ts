@@ -1,5 +1,5 @@
 import type { Bookmark, FullBookmarkSettings } from "@app/types/bookmarks";
-import type { SortableGroupChild } from "@app/types/sortable";
+import type { Group } from "@app/types/groups";
 import type { Update } from "@ngrx/entity";
 import { createActionGroup, props } from "@ngrx/store";
 
@@ -8,8 +8,8 @@ export const BookmarksActions = createActionGroup({
   events: {
     "Load Bookmarks Success": props<{ bookmarks: Bookmark[] }>(),
 
-    "Add Bookmark": props<{ title: string; url: string; groupId: string; settings: Partial<FullBookmarkSettings> }>(),
-    "Add Bookmark Success": props<{ bookmark: Bookmark; settings: FullBookmarkSettings }>(),
+    "Add Bookmark": props<{ title: string; url: string; groupId: string; settings: FullBookmarkSettings }>(),
+    "Add Bookmark Success": props<{ bookmark: Bookmark }>(),
     "Add Bookmark Failure": props<{ error: string }>(),
 
     "Update Bookmark": props<{ bookmarkId: string; update: Partial<Bookmark> }>(),
@@ -23,17 +23,15 @@ export const BookmarksActions = createActionGroup({
       fromIndex: number;
       toIndex: number;
     }>(),
-    "Move Bookmark Success": props<{
-      bookmarkId: string;
-      oldGroupId: string;
-      newGroupId: string;
-      oldGroupChildren: SortableGroupChild[];
-      newGroupChildren: SortableGroupChild[];
-    }>(),
+    "Move Bookmark Success": props<{ updatedGroups: Update<Group>[]; updatedBookmarks: Update<Bookmark>[] }>(),
     "Move Bookmark Failure": props<{ error: string }>(),
 
     "Remove Bookmark": props<{ bookmarkId: string; groupId: string }>(),
-    "Remove Bookmark Success": props<{ bookmarkId: string; groupId: string }>(),
+    "Remove Bookmark Success": props<{
+      removedBookmarkId: string;
+      updatedGroups: Update<Group>[];
+      bookmarkSiblings: Update<Bookmark>[];
+    }>(),
     "Remove Bookmark Failure": props<{ error: string }>(),
   },
 });

@@ -8,6 +8,8 @@
       index: group.index,
       title: group.title,
       childIds: group.childIds,
+      entityType: 'group',
+      parentType: isSubGroup() ? 'group' : 'column',
     }"
   >
     <button
@@ -48,6 +50,8 @@
             index: group.index,
             title: group.title,
             childIds: group.childIds,
+            entityType: 'group',
+            parentType: isSubGroup() ? 'group' : 'column',
           }"
           [contextMenuTrigger]="'click'"
         >

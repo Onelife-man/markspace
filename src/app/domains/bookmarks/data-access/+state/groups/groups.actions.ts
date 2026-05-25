@@ -1,6 +1,7 @@
 import type { Bookmark } from "@app/types/bookmarks";
+import type { Column } from "@app/types/columns";
+import type { EntityType } from "@app/types/common";
 import type { Group } from "@app/types/groups";
-import type { SortableGroupChild } from "@app/types/sortable";
 import { type Update } from "@ngrx/entity";
 import { createActionGroup, props } from "@ngrx/store";
 
@@ -27,22 +28,23 @@ export const GroupsActions = createActionGroup({
       newParentId: string;
       fromIndex: number;
       toIndex: number;
+      oldParentType: EntityType;
+      newParentType: EntityType;
     }>(),
     "Move Group Success": props<{
-      groupId: string;
-      oldParentId: string;
-      newParentId: string;
-      oldParentChildren: SortableGroupChild[];
-      newParentChildren: SortableGroupChild[];
+      updatedColumns: Update<Column>[];
+      updatedGroups: Update<Group>[];
+      updatedBookmarks: Update<Bookmark>[];
     }>(),
     "Move Group Failure": props<{ error: string }>(),
 
-    "Remove Group": props<{ groupId: string; parentId: string }>(),
+    "Remove Group": props<{ groupId: string; parentId: string; parentType: EntityType }>(),
     "Remove Group Success": props<{
-      groupId: string;
-      parentId: string;
-      nestedGroupIds: string[];
-      nestedBookmarkIds: string[];
+      removedGroupIds: string[];
+      removedBookmarkIds: string[];
+      updatedColumn?: Update<Column>;
+      updatedGroups: Update<Group>[];
+      updatedBookmarks: Update<Bookmark>[];
     }>(),
     "Remove Group Failure": props<{ error: string }>(),
   },

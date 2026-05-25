@@ -1,10 +1,11 @@
 import { BookmarksApiService } from "../../bookmarks-api.service";
+import { BookmarksDeepCopyService } from "../../bookmarks-deep-copy.service";
 import { GroupsActions } from "./groups.actions";
 import { inject, Injectable } from "@angular/core";
 import { BookmarksEventsService } from "@app/core/services/bookmarks-events.service";
 import { StorageService } from "@app/core/services/storage.service";
-import type { SortableGroupChild } from "@app/types/sortable";
-import { collectNestedIds, copyGroupAsync } from "@app/utils";
+import type { EntityNodes } from "@app/types/common";
+import { mapNodeToEntities, uniqueId } from "@app/utils";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
 import { of, catchError, map, concatMap, forkJoin, from, EMPTY } from "rxjs";
 
@@ -14,6 +15,7 @@ export class GroupsEffects {
   private readonly bookmarksApiService = inject(BookmarksApiService);
   private readonly bookmarksEventsService = inject(BookmarksEventsService);
   private readonly storageService = inject(StorageService);
+  private readonly bookmarksDeepCopyService = inject(BookmarksDeepCopyService);
 
   public addGroup$ = createEffect(() =>
     this.actions$.pipe(
@@ -31,8 +33,7 @@ export class GroupsEffects {
                 parentId: group.parentId!,
                 index: group.index!,
                 title: group.title!,
-                childIds:
-                  group.children?.map(child => ({ id: child.id, type: child.url ? "bookmark" : "group" })) || [],
+                childIds: [],
                 ...settings,
               },
             }),
@@ -81,21 +82,16 @@ export class GroupsEffects {
       concatMap(({ groupId, newParentId }) =>
         forkJoin({
           sourceTree: from(this.bookmarksApiService.getTreeNode({ id: groupId })),
-          groupsOverrides: from(this.storageService.getGroupsOverrides()),
-          groupDefaultSettings: from(this.storageService.getDefaultGroupSettings()),
+          globalSettings: from(this.storageService.getGlobalSettings()),
+          overridesSettings: from(this.storageService.getOverridesSettings()),
         }).pipe(
-          concatMap(({ sourceTree, groupsOverrides, groupDefaultSettings }) =>
+          concatMap(({ sourceTree, globalSettings, overridesSettings }) =>
             from(
-              copyGroupAsync({
+              this.bookmarksDeepCopyService.copyGroup({
                 sourceNode: sourceTree,
                 newParentId,
-                groupsOverrides,
-                groupDefaultSettings,
-                services: {
-                  bookmarksApiService: this.bookmarksApiService,
-                  storageService: this.storageService,
-                  bookmarksEventService: this.bookmarksEventsService,
-                },
+                globalSettings,
+                overridesSettings,
               }),
             ),
           ),
@@ -111,27 +107,37 @@ export class GroupsEffects {
   public moveGroup$ = createEffect(() =>
     this.actions$.pipe(
       ofType(GroupsActions.moveGroup),
-      concatMap(({ groupId, oldParentId, newParentId, fromIndex, toIndex }) => {
+      concatMap(({ groupId, oldParentId, newParentId, fromIndex, toIndex, oldParentType, newParentType }) => {
         this.bookmarksEventsService.registerInternalCreate();
         return from(this.bookmarksApiService.moveGroup({ groupId, oldParentId, newParentId, fromIndex, toIndex })).pipe(
           concatMap(() => {
-            const parentIds = [...new Set([oldParentId, newParentId])];
-            return forkJoin(parentIds.map(id => from(this.bookmarksApiService.getTreeNode({ id })))).pipe(
-              map(parentNodes => {
-                const getChildren = (node: browser.bookmarks.BookmarkTreeNode): SortableGroupChild[] =>
-                  (node.children ?? []).map(child => ({
-                    id: child.id,
-                    index: child.index!,
-                    type: child.url ? "bookmark" : "group",
-                  }));
-                const oldNode = parentNodes.find(n => n.id === oldParentId)!;
-                const newNode = parentNodes.find(n => n.id === newParentId) ?? oldNode;
+            const result: EntityNodes = { bookmarksNode: [], groupsNode: [], columnsNode: [], pagesNode: [] };
+            if (oldParentId === newParentId) {
+              return from(this.bookmarksApiService.getTreeNode({ id: newParentId })).pipe(
+                map(newParent => {
+                  mapNodeToEntities({ node: newParent, expectedType: newParentType, result });
+                  return GroupsActions.moveGroupSuccess({
+                    updatedColumns: result.columnsNode.map(c => ({ id: c.id, changes: c })),
+                    updatedGroups: result.groupsNode.map(g => ({ id: g.id, changes: g })),
+                    updatedBookmarks: result.bookmarksNode.map(b => ({ id: b.id, changes: b })),
+                  });
+                }),
+                catchError(error => of(GroupsActions.moveGroupFailure({ error: error.message }))),
+              );
+            }
+
+            return forkJoin({
+              oldParent: from(this.bookmarksApiService.getTreeNode({ id: oldParentId })),
+              newParent: from(this.bookmarksApiService.getTreeNode({ id: newParentId })),
+            }).pipe(
+              map(({ newParent, oldParent }) => {
+                mapNodeToEntities({ node: newParent, expectedType: newParentType, result });
+                mapNodeToEntities({ node: oldParent, expectedType: oldParentType, result });
+
                 return GroupsActions.moveGroupSuccess({
-                  groupId,
-                  oldParentId,
-                  newParentId,
-                  oldParentChildren: getChildren(oldNode),
-                  newParentChildren: getChildren(newNode),
+                  updatedColumns: uniqueId(result.columnsNode).map(c => ({ id: c.id, changes: c })),
+                  updatedGroups: uniqueId(result.groupsNode).map(g => ({ id: g.id, changes: g })),
+                  updatedBookmarks: uniqueId(result.bookmarksNode).map(b => ({ id: b.id, changes: b })),
                 });
               }),
               catchError(error => of(GroupsActions.moveGroupFailure({ error: error.message }))),
@@ -149,13 +155,40 @@ export class GroupsEffects {
   public removeGroup$ = createEffect(() =>
     this.actions$.pipe(
       ofType(GroupsActions.removeGroup),
-      concatMap(({ groupId, parentId }) =>
-        from(this.bookmarksApiService.getTreeNode({ id: groupId })).pipe(
-          concatMap(tree => {
-            const { nestedGroupIds, nestedBookmarkIds } = collectNestedIds({ node: tree });
+      concatMap(action => {
+        const { groupId, parentId, parentType } = action;
+        return from(this.bookmarksApiService.getTreeNode({ id: groupId })).pipe(
+          concatMap(groupNode => {
+            const nodesForRemoval: EntityNodes = { bookmarksNode: [], groupsNode: [], columnsNode: [], pagesNode: [] };
+            mapNodeToEntities({ node: groupNode, expectedType: "group", result: nodesForRemoval });
+            const removedBookmarkIds = nodesForRemoval.bookmarksNode.map(b => b.id);
+            const removedGroupIds = nodesForRemoval.groupsNode.map(g => g.id);
+
             this.bookmarksEventsService.registerInternalCreate();
             return from(this.bookmarksApiService.removeGroup({ groupId })).pipe(
-              map(() => GroupsActions.removeGroupSuccess({ groupId, parentId, nestedGroupIds, nestedBookmarkIds })),
+              concatMap(() =>
+                from(this.bookmarksApiService.getTreeNode({ id: parentId })).pipe(
+                  map(parentNode => {
+                    const updatedNodes: EntityNodes = {
+                      bookmarksNode: [],
+                      groupsNode: [],
+                      columnsNode: [],
+                      pagesNode: [],
+                    };
+                    mapNodeToEntities({ node: parentNode, expectedType: parentType, result: updatedNodes });
+                    const updatedColumn = updatedNodes.columnsNode[0];
+
+                    return GroupsActions.removeGroupSuccess({
+                      removedBookmarkIds,
+                      removedGroupIds,
+                      updatedBookmarks: updatedNodes.bookmarksNode.map(b => ({ id: b.id, changes: b })),
+                      updatedGroups: updatedNodes.groupsNode.map(g => ({ id: g.id, changes: g })),
+                      updatedColumn: updatedColumn ? { id: updatedColumn.id, changes: updatedColumn } : undefined,
+                    });
+                  }),
+                  catchError(error => of(GroupsActions.removeGroupFailure({ error: error.message }))),
+                ),
+              ),
               catchError(error => {
                 this.bookmarksEventsService.cancelInternalCreate();
                 return of(GroupsActions.removeGroupFailure({ error: error.message }));
@@ -163,8 +196,8 @@ export class GroupsEffects {
             );
           }),
           catchError(error => of(GroupsActions.removeGroupFailure({ error: error.message }))),
-        ),
-      ),
+        );
+      }),
     ),
   );
 
@@ -172,11 +205,11 @@ export class GroupsEffects {
     () =>
       this.actions$.pipe(
         ofType(GroupsActions.removeGroupSuccess),
-        concatMap(({ groupId, nestedGroupIds, nestedBookmarkIds }) =>
+        concatMap(({ removedBookmarkIds, removedGroupIds }) =>
           from(
             this.storageService.removeOverrides({
-              groupIds: [groupId, ...nestedGroupIds],
-              bookmarkIds: nestedBookmarkIds,
+              groupIds: removedGroupIds,
+              bookmarkIds: removedBookmarkIds,
             }),
           ).pipe(catchError(() => EMPTY)),
         ),

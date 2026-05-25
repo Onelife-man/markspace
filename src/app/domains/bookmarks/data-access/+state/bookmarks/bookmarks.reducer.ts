@@ -1,8 +1,9 @@
+import { ColumnsActions } from "../columns/columns.actions";
 import { GroupsActions } from "../groups/groups.actions";
 import { PagesActions } from "../pages/pages.actions";
 import { BookmarksActions } from "./bookmarks.actions";
 import type { Bookmark } from "@app/types/bookmarks";
-import { type EntityState, type EntityAdapter, createEntityAdapter, type Update } from "@ngrx/entity";
+import { type EntityState, type EntityAdapter, createEntityAdapter } from "@ngrx/entity";
 import { createFeature, createReducer, createSelector, on } from "@ngrx/store";
 
 export const bookmarksFeatureKey = "bookmarks";
@@ -51,55 +52,30 @@ export const reducer = createReducer(
     adapter.updateOne(action.bookmark, { ...state, loading: false }),
   ),
 
-  on(BookmarksActions.moveBookmarkSuccess, (state, action) => {
-    const { bookmarkId, oldGroupId, newGroupId, oldGroupChildren, newGroupChildren } = action;
-    const update: Update<Bookmark>[] = [];
-
-    for (const child of oldGroupChildren) {
-      if (state.entities[child.id]) {
-        update.push({ id: child.id, changes: { index: child.index } });
-      }
-    }
-
-    if (oldGroupId !== newGroupId) {
-      for (const child of newGroupChildren) {
-        if (state.entities[child.id]) {
-          update.push({ id: child.id, changes: { index: child.index } });
-        }
-      }
-      update.push({ id: bookmarkId, changes: { parentId: newGroupId } });
-    }
-
-    return adapter.updateMany(update, { ...state, loading: false });
-  }),
-
-  on(BookmarksActions.removeBookmarkSuccess, (state, action) =>
-    adapter.removeOne(action.bookmarkId, { ...state, loading: false }),
+  on(BookmarksActions.moveBookmarkSuccess, (state, action) =>
+    adapter.updateMany(action.updatedBookmarks, { ...state, loading: false }),
   ),
+
+  on(BookmarksActions.removeBookmarkSuccess, (state, action) => {
+    const { removedBookmarkId, bookmarkSiblings } = action;
+    const stateAfterRemove = adapter.removeOne(removedBookmarkId, { ...state, loading: false });
+    return adapter.updateMany(bookmarkSiblings, stateAfterRemove);
+  }),
 
   on(GroupsActions.copyGroupSuccess, (state, { bookmarks }) => adapter.addMany(bookmarks, state)),
 
-  on(GroupsActions.moveGroupSuccess, (state, action) => {
-    const { oldParentId, newParentId, oldParentChildren, newParentChildren } = action;
-    const update: Update<Bookmark>[] = [];
+  on(GroupsActions.moveGroupSuccess, (state, action) => adapter.updateMany(action.updatedBookmarks, state)),
 
-    for (const child of oldParentChildren) {
-      if (state.entities[child.id]) {
-        update.push({ id: child.id, changes: { index: child.index } });
-      }
+  on(GroupsActions.removeGroupSuccess, (state, action) => {
+    const { removedBookmarkIds, updatedBookmarks } = action;
+    const stateAfterRemove = adapter.removeMany(removedBookmarkIds, state);
+    if (updatedBookmarks.length === 0) {
+      return stateAfterRemove;
     }
-
-    if (oldParentId !== newParentId) {
-      for (const child of newParentChildren) {
-        if (state.entities[child.id]) {
-          update.push({ id: child.id, changes: { index: child.index } });
-        }
-      }
-    }
-    return adapter.updateMany(update, state);
+    return adapter.updateMany(updatedBookmarks, stateAfterRemove);
   }),
 
-  on(GroupsActions.removeGroupSuccess, (state, { nestedBookmarkIds }) => adapter.removeMany(nestedBookmarkIds, state)),
+  on(ColumnsActions.removeColumnSuccess, (state, action) => adapter.removeMany(action.removedBookmarkIds, state)),
 
   on(PagesActions.duplicatePageSuccess, (state, { bookmarks }) => adapter.addMany(bookmarks, state)),
 

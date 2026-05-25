@@ -56,12 +56,18 @@ export async function groupContextMenuSections(deps: Dependencies): Promise<Cont
       {
         key: "CONTEXT_MENU.GROUP.CUT",
         icon: LucideScissors,
-        action: (payload: GroupPayload) => copyGroupToClipboard({ groupId: payload.id, action: "cut" }),
+        action: async (payload: GroupPayload) => {
+          const { id, parentType } = payload;
+          copyGroupToClipboard({ groupId: id, action: "cut", oldParentType: parentType });
+        },
       },
       {
         key: "CONTEXT_MENU.GROUP.COPY",
         icon: LucideFolders,
-        action: (payload: GroupPayload) => copyGroupToClipboard({ groupId: payload.id, action: "copy" }),
+        action: async (payload: GroupPayload) => {
+          const { id, parentType } = payload;
+          copyGroupToClipboard({ groupId: id, action: "copy", oldParentType: parentType });
+        },
       },
       ...(hasBookmark
         ? [
@@ -110,6 +116,8 @@ export async function groupContextMenuSections(deps: Dependencies): Promise<Cont
                     newParentId: payload.id,
                     fromIndex: group.index,
                     toIndex: payload.childIds.length,
+                    oldParentType: clipboard.oldParentType,
+                    newParentType: payload.entityType,
                   });
                 } else {
                   deps.facade.copyGroup({ groupId: group.id, newParentId: payload.id });
@@ -130,14 +138,15 @@ export async function groupContextMenuSections(deps: Dependencies): Promise<Cont
         key: "CONTEXT_MENU.GROUP.DELETE",
         icon: LucideTrash2,
         action: (payload: GroupPayload) => {
+          const { id, title, childIds, parentId, parentType } = payload;
           const message =
             payload.childIds.length > 0
               ? deps.translateService.instant("CONFIRMATION.GROUP.DELETE_WITH_CHILDREN", {
-                  count: payload.childIds.length,
-                  title: payload.title,
+                  count: childIds.length,
+                  title: title,
                 })
               : deps.translateService.instant("CONFIRMATION.GROUP.DELETE", {
-                  title: payload.title,
+                  title: title,
                 });
 
           return deps.confirmationService
@@ -149,7 +158,7 @@ export async function groupContextMenuSections(deps: Dependencies): Promise<Cont
             .subscribe({
               next: isDeleted => {
                 if (isDeleted) {
-                  deps.facade.removeGroup({ groupId: payload.id, parentId: payload.parentId });
+                  deps.facade.removeGroup({ groupId: id, parentId, parentType });
                 }
               },
             });
