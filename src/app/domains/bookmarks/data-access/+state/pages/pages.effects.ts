@@ -1,11 +1,12 @@
 import { BookmarksApiService } from "../../bookmarks-api.service";
+import { BookmarksDeepCopyService } from "../../bookmarks-deep-copy.service";
 import { PagesActions } from "./pages.actions";
 import { inject, Injectable } from "@angular/core";
 import { BookmarksEventsService } from "@app/core/services/bookmarks-events.service";
 import { StorageService } from "@app/core/services/storage.service";
 import type { Column } from "@app/types/columns";
-import type { SortablePageChild } from "@app/types/sortable";
-import { clearLastPageIdIfCurrent, collectPageNestedIds, copyPageAsync } from "@app/utils";
+import type { EntityNodes } from "@app/types/common";
+import { clearLastPageIdIfCurrent, mapNodeToEntities } from "@app/utils";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
 import { catchError, concatMap, EMPTY, forkJoin, from, map, of } from "rxjs";
 
@@ -15,6 +16,7 @@ export class PagesEffects {
   private readonly bookmarksApiService = inject(BookmarksApiService);
   private readonly bookmarksEventsService = inject(BookmarksEventsService);
   private readonly storageService = inject(StorageService);
+  private readonly bookmarksDeepCopyService = inject(BookmarksDeepCopyService);
 
   public addPage$ = createEffect(() =>
     this.actions$.pipe(
@@ -78,15 +80,10 @@ export class PagesEffects {
         }).pipe(
           concatMap(({ sourceTree, globalSettings, overridesSettings }) =>
             from(
-              copyPageAsync({
+              this.bookmarksDeepCopyService.copyPage({
                 sourceNode: sourceTree,
                 globalSettings,
                 overridesSettings,
-                services: {
-                  bookmarksApiService: this.bookmarksApiService,
-                  storageService: this.storageService,
-                  bookmarksEventService: this.bookmarksEventsService,
-                },
               }),
             ).pipe(
               map(({ page, columns, groups, bookmarks }) => {
@@ -106,30 +103,24 @@ export class PagesEffects {
       ofType(PagesActions.updatePage),
       concatMap(action => {
         const { pageId, update } = action;
-        // if (update.title) {
-        this.bookmarksEventsService.registerInternalCreate();
-        return forkJoin({
-          page: this.bookmarksApiService.updatePage({ pageId, title: update.title }),
-          // TODO: чи потрібно оновлювати налаштування?
-          // settings: this.storageService.updatePageOverride({
-          //   pageId,
-          //   settings: { columnsCount: update.columnsCount },
-          // }),
-        }).pipe(
-          map(() => PagesActions.updatePageSuccess({ page: { id: pageId, changes: update } })),
-          catchError(error => {
-            this.bookmarksEventsService.cancelInternalCreate();
-            return of(PagesActions.updatePageFailure({ error: error.message }));
-          }),
-        );
-        // } else {
-        //   return from(
-        //     this.storageService.updatePageOverride({ pageId, settings: { columnsCount: update.columnsCount } }),
-        //   ).pipe(
-        //     map(() => PagesActions.updatePageSuccess({ page: { id: pageId, changes: update } })),
-        //     catchError(error => of(PagesActions.updatePageFailure({ error: error.message }))),
-        //   );
-        // }
+        if (update.title) {
+          this.bookmarksEventsService.registerInternalCreate();
+          return forkJoin({
+            page: this.bookmarksApiService.updatePage({ pageId, title: update.title }),
+            settings: this.storageService.updatePageOverride({ pageId, settings: update }),
+          }).pipe(
+            map(() => PagesActions.updatePageSuccess({ page: { id: pageId, changes: update } })),
+            catchError(error => {
+              this.bookmarksEventsService.cancelInternalCreate();
+              return of(PagesActions.updatePageFailure({ error: error.message }));
+            }),
+          );
+        } else {
+          return from(this.storageService.updatePageOverride({ pageId, settings: update })).pipe(
+            map(() => PagesActions.updatePageSuccess({ page: { id: pageId, changes: update } })),
+            catchError(error => of(PagesActions.updatePageFailure({ error: error.message }))),
+          );
+        }
       }),
     ),
   );
@@ -141,14 +132,12 @@ export class PagesEffects {
         this.bookmarksEventsService.registerInternalCreate();
         return from(this.bookmarksApiService.movePage({ pageId, fromIndex, toIndex })).pipe(
           concatMap(() =>
-            from(this.bookmarksApiService.getAppRoot()).pipe(
-              map(root => {
-                const pageColumns: SortablePageChild[] = (root.children ?? []).map(child => ({
-                  id: child.id,
-                  index: child.index!,
-                }));
-                return PagesActions.movePageSuccess({ pageColumns });
-              }),
+            from(this.bookmarksApiService.getAppRootTree()).pipe(
+              map(root =>
+                PagesActions.movePageSuccess({
+                  updatedPages: (root[0].children || []).map(p => ({ id: p.id, changes: { index: p.index! } })),
+                }),
+              ),
               catchError(error => of(PagesActions.movePageFailure({ error: error.message }))),
             ),
           ),
@@ -167,7 +156,12 @@ export class PagesEffects {
       concatMap(({ pageId }) =>
         from(this.bookmarksApiService.getTreeNode({ id: pageId })).pipe(
           concatMap(treeNode => {
-            const { nestedColumnIds, nestedBookmarkIds, nestedGroupIds } = collectPageNestedIds({ node: treeNode });
+            const result: EntityNodes = { pagesNode: [], columnsNode: [], groupsNode: [], bookmarksNode: [] };
+            mapNodeToEntities({ node: treeNode, expectedType: "page", result });
+            const nestedColumnIds = result.columnsNode.map(c => c.id);
+            const nestedGroupIds = result.groupsNode.map(g => g.id);
+            const nestedBookmarkIds = result.bookmarksNode.map(b => b.id);
+
             this.bookmarksEventsService.registerInternalCreate();
             return from(this.bookmarksApiService.removePage({ pageId })).pipe(
               map(() => PagesActions.removePageSuccess({ pageId, nestedColumnIds, nestedGroupIds, nestedBookmarkIds })),

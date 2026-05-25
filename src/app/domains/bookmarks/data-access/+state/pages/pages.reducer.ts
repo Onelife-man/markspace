@@ -1,7 +1,7 @@
 import { ColumnsActions } from "../columns/columns.actions";
 import { PagesActions } from "./pages.actions";
 import type { Page } from "@app/types/pages";
-import { type EntityState, type EntityAdapter, createEntityAdapter, type Update } from "@ngrx/entity";
+import { type EntityState, type EntityAdapter, createEntityAdapter } from "@ngrx/entity";
 import { createFeature, createReducer, on } from "@ngrx/store";
 
 export const pagesFeatureKey = "pages";
@@ -82,18 +82,9 @@ export const reducer = createReducer(
 
   on(PagesActions.updatePageSuccess, (state, { page }) => adapter.updateOne(page, { ...state, loading: false })),
 
-  on(PagesActions.movePageSuccess, (state, action) => {
-    const { pageColumns } = action;
-    const update: Update<Page>[] = [];
-
-    for (const page of pageColumns) {
-      if (state.entities[page.id]) {
-        update.push({ id: page.id, changes: { index: page.index } });
-      }
-    }
-
-    return adapter.updateMany(update, { ...state, loading: false });
-  }),
+  on(PagesActions.movePageSuccess, (state, action) =>
+    adapter.updateMany(action.updatedPages, { ...state, loading: false }),
+  ),
 
   on(PagesActions.removePageSuccess, (state, { pageId }) => adapter.removeOne(pageId, { ...state, loading: false })),
 );
