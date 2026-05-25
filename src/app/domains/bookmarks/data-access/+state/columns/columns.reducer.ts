@@ -2,7 +2,7 @@ import { GroupsActions } from "../groups/groups.actions";
 import { PagesActions } from "../pages/pages.actions";
 import { ColumnsActions } from "./columns.actions";
 import type { Column } from "@app/types/columns";
-import { type EntityState, type EntityAdapter, createEntityAdapter, type Update } from "@ngrx/entity";
+import { type EntityState, type EntityAdapter, createEntityAdapter } from "@ngrx/entity";
 import { createFeature, createReducer, on } from "@ngrx/store";
 
 export const columnsFeatureKey = "columns";
@@ -53,43 +53,14 @@ export const reducer = createReducer(
     );
   }),
 
-  on(GroupsActions.moveGroupSuccess, (state, action) => {
-    const { oldParentId, newParentId, oldParentChildren, newParentChildren } = action;
-    const oldParentColumn = state.entities[oldParentId];
-    const newParentColumn = state.entities[newParentId];
-
-    if (!oldParentColumn && !newParentColumn) {
-      return state;
-    }
-
-    const updates: Update<Column>[] = [];
-
-    if (oldParentColumn) {
-      const groupsIds = oldParentChildren.filter(c => c.type === "group").map(c => c.id);
-      updates.push({ id: oldParentId, changes: { groupsIds } });
-    }
-
-    if (newParentColumn && newParentId !== oldParentId) {
-      const groupsIds = newParentChildren.filter(c => c.type === "group").map(c => c.id);
-      updates.push({ id: newParentId, changes: { groupsIds } });
-    }
-
-    return adapter.updateMany(updates, state);
-  }),
+  on(GroupsActions.moveGroupSuccess, (state, action) => adapter.updateMany(action.updatedColumns, state)),
 
   on(GroupsActions.removeGroupSuccess, (state, action) => {
-    const { groupId, parentId } = action;
-    const parentColumn = state.entities[parentId];
-    if (!parentColumn) {
+    const { updatedColumn } = action;
+    if (!updatedColumn) {
       return state;
     }
-    return adapter.updateOne(
-      {
-        id: parentId,
-        changes: { groupsIds: parentColumn.groupsIds.filter(id => id !== groupId) },
-      },
-      state,
-    );
+    return adapter.updateOne(updatedColumn, state);
   }),
 
   on(ColumnsActions.loadColumnsSuccess, (state, action) =>

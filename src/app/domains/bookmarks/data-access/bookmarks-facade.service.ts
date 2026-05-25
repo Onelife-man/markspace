@@ -100,14 +100,18 @@ export class BookmarksFacadeService {
     newParentId: string;
     fromIndex: number;
     toIndex: number;
+    oldParentType: EntityType;
+    newParentType: EntityType;
   }) {
-    const { groupId, oldParentId, newParentId, fromIndex, toIndex } = payload;
-    this.store.dispatch(GroupsActions.moveGroup({ groupId, oldParentId, newParentId, fromIndex, toIndex }));
+    const { groupId, oldParentId, newParentId, fromIndex, toIndex, oldParentType, newParentType } = payload;
+    this.store.dispatch(
+      GroupsActions.moveGroup({ groupId, oldParentId, newParentId, fromIndex, toIndex, oldParentType, newParentType }),
+    );
   }
 
-  public removeGroup(payload: { groupId: string; parentId: string }) {
-    const { groupId, parentId } = payload;
-    this.store.dispatch(GroupsActions.removeGroup({ groupId, parentId }));
+  public removeGroup(payload: { groupId: string; parentId: string; parentType: EntityType }) {
+    const { groupId, parentId, parentType } = payload;
+    this.store.dispatch(GroupsActions.removeGroup({ groupId, parentId, parentType }));
   }
 
   // ---------- COLUMNS ----------
