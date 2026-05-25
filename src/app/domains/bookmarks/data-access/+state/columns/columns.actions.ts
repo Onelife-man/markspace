@@ -1,49 +1,43 @@
 import type { Column } from "@app/types/columns";
-import type { SortableColumnChild } from "@app/types/sortable";
+import type { ID } from "@app/types/common";
+import type { Group } from "@app/types/groups";
+import type { Page } from "@app/types/pages";
+import type { Update } from "@ngrx/entity";
 import { createActionGroup, props } from "@ngrx/store";
-
-export interface ReassignedGroup {
-  id: string;
-  columnId: string;
-  index: number;
-}
 
 export const ColumnsActions = createActionGroup({
   source: "Columns/API",
   events: {
     "Load Columns Success": props<{ columns: Column[] }>(),
 
-    "Add Column": props<{ pageId: string }>(),
+    "Add Column": props<{ pageId: ID }>(),
     "Add Column Success": props<{ column: Column }>(),
     "Add Column Failure": props<{ error: string }>(),
 
-    "Add Columns": props<{ pageId: string; count: number }>(),
+    "Add Columns": props<{ pageId: ID; count: number }>(),
     "Add Columns Success": props<{ columns: Column[] }>(),
     "Add Columns Failure": props<{ error: string }>(),
 
-    "Move Column": props<{ columnId: string; pageId: string; fromIndex: number; toIndex: number }>(),
-    "Move Column Success": props<{ columnId: string; pageId: string; pageColumns: SortableColumnChild[] }>(),
+    "Move Column": props<{ columnId: ID; pageId: ID; fromIndex: number; toIndex: number }>(),
+    "Move Column Success": props<{ updatedPage: Update<Page>; updatedColumns: Update<Column>[] }>(),
     "Move Column Failure": props<{ error: string }>(),
 
-    "Remove Column": props<{ columnId: string; pageId: string }>(),
+    "Remove Column": props<{ columnId: ID; pageId: ID }>(),
     "Remove Column Success": props<{
-      columnId: string;
-      pageId: string;
-      pageColumns: SortableColumnChild[];
-      nestedGroupIds: string[];
-      nestedBookmarkIds: string[];
+      removedColumnId: ID;
+      removedGroupIds: ID[];
+      removedBookmarkIds: ID[];
+      updatedPage: Update<Page>;
+      updatedColumns: Update<Column>[];
     }>(),
     "Remove Column Failure": props<{ error: string }>(),
 
-    "Remove Latest Columns": props<{
-      pageId: string;
-      count: number;
-    }>(),
+    "Remove Latest Columns": props<{ pageId: ID; count: number }>(),
     "Remove Latest Columns Success": props<{
-      pageId: string;
-      columnsIds: string[];
-      deletedColumnsIds: string[];
-      reassignedGroups: Map<string, ReassignedGroup[]>;
+      removedColumnIds: ID[];
+      updatedPage: Update<Page>;
+      updatedColumns: Update<Column>[];
+      updatedGroups: Update<Group>[];
     }>(),
     "Remove Latest Columns Failure": props<{ error: string }>(),
   },

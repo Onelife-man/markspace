@@ -48,37 +48,11 @@ export const reducer = createReducer(
     );
   }),
 
-  on(ColumnsActions.moveColumnSuccess, (state, action) => {
-    const { pageId, pageColumns } = action;
-    const page = state.entities[pageId];
-    if (!page) {
-      return state;
-    }
+  on(ColumnsActions.moveColumnSuccess, (state, action) => adapter.updateOne(action.updatedPage, state)),
 
-    const columnsIds = pageColumns.map(c => c.id);
-    return adapter.updateOne({ id: pageId, changes: { columnsIds } }, state);
-  }),
+  on(ColumnsActions.removeColumnSuccess, (state, action) => adapter.updateOne(action.updatedPage, state)),
 
-  on(ColumnsActions.removeColumnSuccess, (state, action) => {
-    const { pageId, pageColumns } = action;
-    const page = state.entities[pageId];
-    if (!page) {
-      return state;
-    }
-
-    const columnsIds = pageColumns.map(c => c.id);
-    return adapter.updateOne({ id: pageId, changes: { columnsIds } }, state);
-  }),
-
-  on(ColumnsActions.removeLatestColumnsSuccess, (state, action) => {
-    const { pageId, columnsIds } = action;
-    const page = state.entities[pageId];
-    if (!page) {
-      return state;
-    }
-
-    return adapter.updateOne({ id: pageId, changes: { columnsIds } }, state);
-  }),
+  on(ColumnsActions.removeLatestColumnsSuccess, (state, action) => adapter.updateOne(action.updatedPage, state)),
 
   on(PagesActions.loadPagesSuccess, (state, action) =>
     adapter.setAll(action.pages, { ...state, loading: false, loaded: true, error: null }),

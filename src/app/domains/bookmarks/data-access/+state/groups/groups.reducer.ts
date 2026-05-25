@@ -3,7 +3,7 @@ import { ColumnsActions } from "../columns/columns.actions";
 import { PagesActions } from "../pages/pages.actions";
 import { GroupsActions } from "./groups.actions";
 import type { Group } from "@app/types/groups";
-import { type EntityState, type EntityAdapter, createEntityAdapter, Dictionary, type Update } from "@ngrx/entity";
+import { type EntityState, type EntityAdapter, createEntityAdapter, Dictionary } from "@ngrx/entity";
 import { createFeature, createReducer, createSelector, on } from "@ngrx/store";
 
 export const groupsFeatureKey = "groups";
@@ -110,18 +110,9 @@ export const reducer = createReducer(
     return adapter.updateMany(updatedGroups, stateWithoutGroups);
   }),
 
-  on(ColumnsActions.removeLatestColumnsSuccess, (state, action) => {
-    const { reassignedGroups } = action;
-    const update: Update<Group>[] = [];
+  on(ColumnsActions.removeColumnSuccess, (state, action) => adapter.removeMany(action.removedGroupIds, state)),
 
-    for (const [, columnChildren] of reassignedGroups) {
-      for (const group of columnChildren) {
-        update.push({ id: group.id, changes: { parentId: group.columnId, index: group.index } });
-      }
-    }
-
-    return adapter.updateMany(update, state);
-  }),
+  on(ColumnsActions.removeLatestColumnsSuccess, (state, action) => adapter.updateMany(action.updatedGroups, state)),
 
   on(PagesActions.duplicatePageSuccess, (state, { groups }) => adapter.addMany(groups, state)),
 

@@ -82,43 +82,23 @@ export const reducer = createReducer(
     adapter.addMany(action.columns, { ...state, loading: false }),
   ),
 
-  on(ColumnsActions.moveColumnSuccess, (state, action) => {
-    const { pageColumns } = action;
-    const update: Update<Column>[] = [];
-
-    for (const child of pageColumns) {
-      if (state.entities[child.id]) {
-        update.push({ id: child.id, changes: { index: child.index } });
-      }
-    }
-
-    return adapter.updateMany(update, { ...state, loading: false });
-  }),
+  on(ColumnsActions.moveColumnSuccess, (state, action) =>
+    adapter.updateMany(action.updatedColumns, { ...state, loading: false }),
+  ),
 
   on(ColumnsActions.removeColumnSuccess, (state, action) => {
-    const { columnId, pageColumns } = action;
-    const stateAfterRemove = adapter.removeOne(columnId, { ...state, loading: false });
-    const update: Update<Column>[] = [];
-
-    for (const column of pageColumns) {
-      if (state.entities[column.id]) {
-        update.push({ id: column.id, changes: { index: column.index } });
-      }
+    const { removedColumnId, updatedColumns } = action;
+    const stateAfterRemove = adapter.removeOne(removedColumnId, { ...state, loading: false });
+    if (updatedColumns.length === 0) {
+      return stateAfterRemove;
     }
-
-    return adapter.updateMany(update, stateAfterRemove);
+    return adapter.updateMany(updatedColumns, stateAfterRemove);
   }),
 
   on(ColumnsActions.removeLatestColumnsSuccess, (state, action) => {
-    const { reassignedGroups, deletedColumnsIds } = action;
-    const stateAfterRemove = adapter.removeMany(deletedColumnsIds, { ...state, loading: false });
-    const update: Update<Column>[] = [];
-
-    for (const [columnId, groups] of reassignedGroups) {
-      update.push({ id: columnId, changes: { groupsIds: groups.map(g => g.id) } });
-    }
-
-    return adapter.updateMany(update, stateAfterRemove);
+    const { removedColumnIds, updatedColumns } = action;
+    const stateAfterRemove = adapter.removeMany(removedColumnIds, { ...state, loading: false });
+    return adapter.updateMany(updatedColumns, stateAfterRemove);
   }),
 
   on(
