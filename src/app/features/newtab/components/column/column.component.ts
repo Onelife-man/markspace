@@ -4,6 +4,7 @@ import { toObservable, toSignal } from "@angular/core/rxjs-interop";
 import { BookmarksFacadeService } from "@app/domains/bookmarks";
 import { ButtonComponent } from "@app/shared/components";
 import { ContextMenuDirective, SortableDirective } from "@app/shared/directives";
+import type { EntityType } from "@app/types/common";
 import { LucidePlus, LucideGripVertical } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";
 import { switchMap } from "rxjs";
@@ -57,6 +58,8 @@ export class ColumnComponent {
     const toIndex = event.newIndex;
     const oldParentId = event.from.closest("[data-id]")?.getAttribute("data-id");
     const newParentId = event.to.closest("[data-id]")?.getAttribute("data-id");
+    const oldParentType = event.from.closest("[data-type]")?.getAttribute("data-type") as EntityType | undefined;
+    const newParentType = event.to.closest("[data-type]")?.getAttribute("data-type") as EntityType | undefined;
 
     if (
       !groupId ||
@@ -64,11 +67,21 @@ export class ColumnComponent {
       !newParentId ||
       fromIndex === undefined ||
       toIndex === undefined ||
-      (fromIndex === toIndex && oldParentId === newParentId)
+      (fromIndex === toIndex && oldParentId === newParentId) ||
+      !oldParentType ||
+      !newParentType
     ) {
       return;
     }
-    this.bookmarksFacade.moveGroup({ groupId, oldParentId, newParentId, fromIndex, toIndex });
+    this.bookmarksFacade.moveGroup({
+      groupId,
+      oldParentId,
+      newParentId,
+      fromIndex,
+      toIndex,
+      oldParentType,
+      newParentType,
+    });
   }
 
   // ==================== ControlValueAccessor =====================================

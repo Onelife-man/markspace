@@ -4,6 +4,7 @@ import { toObservable, toSignal } from "@angular/core/rxjs-interop";
 import { bookmarkSizeClasses } from "@app/constants";
 import { BookmarksFacadeService } from "@app/domains/bookmarks";
 import { ContextMenuDirective, SortableDirective } from "@app/shared/directives";
+import type { EntityType } from "@app/types/common";
 import { cn } from "@app/utils";
 import { LucideChevronDown, LucideEllipsisVertical, LucideFolderClosed } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";
@@ -128,6 +129,8 @@ export class GroupComponent {
     const toIndex = event.newIndex;
     const oldParentId = event.from.closest("[data-id]")?.getAttribute("data-id");
     const newParentId = event.to.closest("[data-id]")?.getAttribute("data-id");
+    const oldParentType = event.from.closest("[data-type]")?.getAttribute("data-type") as EntityType | undefined;
+    const newParentType = event.to.closest("[data-type]")?.getAttribute("data-type") as EntityType | undefined;
 
     if (
       !itemId ||
@@ -136,7 +139,9 @@ export class GroupComponent {
       !newParentId ||
       fromIndex === undefined ||
       toIndex === undefined ||
-      (fromIndex === toIndex && oldParentId === newParentId)
+      (fromIndex === toIndex && oldParentId === newParentId) ||
+      !oldParentType ||
+      !newParentType
     ) {
       return;
     }
@@ -150,7 +155,15 @@ export class GroupComponent {
         toIndex,
       });
     } else if (itemType === "group") {
-      this.bookmarksFacade.moveGroup({ groupId: itemId, oldParentId, newParentId, fromIndex, toIndex });
+      this.bookmarksFacade.moveGroup({
+        groupId: itemId,
+        oldParentId,
+        newParentId,
+        fromIndex,
+        toIndex,
+        oldParentType,
+        newParentType,
+      });
     }
   }
   // ==================== Methods ==================================================
