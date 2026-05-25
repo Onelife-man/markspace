@@ -1,4 +1,4 @@
-export { flattenBookmarks } from "./bookmark-transformer.util";
+export { flattenBookmarks, mapNodeToEntities, uniqueId } from "./bookmark-transformer.util";
 export { copyBookmarkToClipboard, copyGroupToClipboard, getClipboard, clearClipboard } from "./clipboard.utils";
 export { cn } from "./tailwind.utils";
 export { isLocalUrl, generateTitleFromUrl, getTitleFromUrl, normalizeUrl } from "./bookmarks.utils";
