@@ -14,7 +14,7 @@ import type { Options, SortableEvent } from "sortablejs";
   templateUrl: "./page.component.html",
   styleUrl: "./page.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: "flex-1" },
+  host: { class: "flex-1 flex" },
 })
 export class PageComponent {
   private readonly route = inject(ActivatedRoute);
