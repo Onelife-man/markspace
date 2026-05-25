@@ -56,12 +56,18 @@ export async function groupContextMenuSections(deps: Dependencies): Promise<Cont
       {
         key: "CONTEXT_MENU.GROUP.CUT",
         icon: LucideScissors,
-        action: (payload: GroupPayload) => copyGroupToClipboard({ groupId: payload.id, action: "cut" }),
+        action: async (payload: GroupPayload) => {
+          const { id, parentType } = payload;
+          copyGroupToClipboard({ groupId: id, action: "cut", oldParentType: parentType });
+        },
       },
       {
         key: "CONTEXT_MENU.GROUP.COPY",
         icon: LucideFolders,
-        action: (payload: GroupPayload) => copyGroupToClipboard({ groupId: payload.id, action: "copy" }),
+        action: async (payload: GroupPayload) => {
+          const { id, parentType } = payload;
+          copyGroupToClipboard({ groupId: id, action: "copy", oldParentType: parentType });
+        },
       },
       ...(hasBookmark
         ? [

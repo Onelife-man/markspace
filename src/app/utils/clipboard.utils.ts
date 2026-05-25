@@ -1,23 +1,34 @@
 import { ClipboardKey, type Clipboard, type ClipboardAction, type ClipboardData } from "@app/types/clipboard";
+import type { EntityType } from "@app/types/common";
 
-export function copyBookmarkToClipboard(payload: { bookmarkId: string; action: ClipboardAction }): void {
+export function copyBookmarkToClipboard(payload: {
+  bookmarkId: string;
+  action: ClipboardAction;
+  oldParentType: EntityType;
+}): void {
   const data: Clipboard = {
     clipboard: {
       action: payload.action,
       type: "bookmark",
       id: payload.bookmarkId,
+      oldParentType: payload.oldParentType,
     },
   };
 
   browser.storage.session.set(data);
 }
 
-export function copyGroupToClipboard(payload: { groupId: string; action: ClipboardAction }): void {
+export function copyGroupToClipboard(payload: {
+  groupId: string;
+  action: ClipboardAction;
+  oldParentType: EntityType;
+}): void {
   const data: Clipboard = {
     clipboard: {
       action: payload.action,
       type: "group",
       id: payload.groupId,
+      oldParentType: payload.oldParentType,
     },
   };
 
