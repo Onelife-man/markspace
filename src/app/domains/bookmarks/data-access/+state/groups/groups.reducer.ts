@@ -39,35 +39,9 @@ export const reducer = createReducer(
     );
   }),
 
-  on(BookmarksActions.moveBookmarkSuccess, (state, action) => {
-    const { oldGroupId, newGroupId, oldGroupChildren, newGroupChildren } = action;
-    const update: Update<Group>[] = [];
+  on(BookmarksActions.moveBookmarkSuccess, (state, action) => adapter.updateMany(action.updatedGroups, state)),
 
-    const oldParentGroup = state.entities[oldGroupId];
-    if (oldParentGroup) {
-      const childIds: GroupChild[] = oldGroupChildren.map(c => ({ id: c.id, type: c.type }));
-      update.push({ id: oldParentGroup.id, changes: { childIds } });
-    }
-
-    const newParentGroup = state.entities[newGroupId];
-    if (newParentGroup && oldGroupId !== newGroupId) {
-      const childIds: GroupChild[] = newGroupChildren.map(c => ({ id: c.id, type: c.type }));
-      update.push({ id: newParentGroup.id, changes: { childIds } });
-    }
-
-    return adapter.updateMany(update, state);
-  }),
-
-  on(BookmarksActions.removeBookmarkSuccess, (state, action) => {
-    const { bookmarkId, groupId } = action;
-    const parentGroup = state.entities[groupId];
-    if (!parentGroup) {
-      return state;
-    }
-
-    const childIds = parentGroup.childIds.filter(c => c.id !== bookmarkId);
-    return adapter.updateOne({ id: groupId, changes: { childIds } }, state);
-  }),
+  on(BookmarksActions.removeBookmarkSuccess, (state, action) => adapter.updateMany(action.updatedGroups, state)),
 
   on(GroupsActions.loadGroupsSuccess, (state, action) =>
     adapter.setAll(action.groups, { ...state, loading: false, loaded: true, error: null }),

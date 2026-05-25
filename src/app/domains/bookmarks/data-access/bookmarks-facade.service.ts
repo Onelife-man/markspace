@@ -10,6 +10,7 @@ import { fromPages } from "./+state/pages/pages.reducer";
 import { inject, Injectable } from "@angular/core";
 import type { Bookmark, FullBookmarkSettings } from "@app/types/bookmarks";
 import type { Column } from "@app/types/columns";
+import type { EntityType } from "@app/types/common";
 import type { Group } from "@app/types/groups";
 import type { Page } from "@app/types/pages";
 import { Store } from "@ngrx/store";
@@ -51,12 +52,7 @@ export class BookmarksFacadeService {
   }
 
   // ---------- BOOKMARKS ----------
-  public addBookmark(payload: {
-    title: string;
-    url: string;
-    groupId: string;
-    settings: Partial<FullBookmarkSettings>;
-  }) {
+  public addBookmark(payload: { title: string; url: string; groupId: string; settings: FullBookmarkSettings }) {
     const { title, url, groupId, settings } = payload;
     this.store.dispatch(BookmarksActions.addBookmark({ title, url, groupId, settings }));
   }
