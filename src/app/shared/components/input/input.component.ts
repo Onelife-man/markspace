@@ -12,7 +12,12 @@ import {
   signal,
 } from "@angular/core";
 import { NG_VALUE_ACCESSOR, ReactiveFormsModule, type ControlValueAccessor } from "@angular/forms";
-import { formIconSizeClass, formIconSizeMap, formSizeClasses, paddingLeftClasses } from "@app/constants";
+import {
+  formIconSizeClass,
+  formIconSizeMap,
+  formSizeClasses,
+  paddingLeftClasses,
+} from "@app/constants/forms.constants";
 import type { InputAutocomplete, InputSize, InputType } from "@app/types/forms";
 import { cn } from "@app/utils";
 import { type LucideIcon, LucideDynamicIcon } from "@lucide/angular";

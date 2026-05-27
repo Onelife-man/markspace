@@ -9,7 +9,7 @@ import {
   BOOKMARKS_DISPLAY_MODE_OPTIONS,
   BOOKMARKS_DISPLAY_TYPE_OPTIONS,
   BOOKMARKS_ICON_SIZE_OPTIONS,
-} from "@app/constants";
+} from "@app/constants/group.constants";
 import { BookmarksFacadeService } from "@app/domains/bookmarks";
 import type { GroupPayload } from "@app/types/context-menu";
 import type { Group, GroupDisplayModeOptions, GroupSizeOptions, GroupTypeOptions } from "@app/types/groups";

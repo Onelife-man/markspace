@@ -10,7 +10,7 @@ import {
   signal,
 } from "@angular/core";
 import { NG_VALUE_ACCESSOR, type ControlValueAccessor } from "@angular/forms";
-import { radioSizeClasses, radioSizeClassesIconOnly } from "@app/constants";
+import { radioSizeClasses, radioSizeClassesIconOnly } from "@app/constants/radio.constants";
 import type { RadioSize } from "@app/types/forms";
 import { cn } from "@app/utils";
 import { LucideDynamicIcon, type LucideIcon } from "@lucide/angular";

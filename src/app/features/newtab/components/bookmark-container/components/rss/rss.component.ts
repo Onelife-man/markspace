@@ -3,7 +3,7 @@ import { RssParserService } from "./services";
 import { DatePipe, NgTemplateOutlet } from "@angular/common";
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from "@angular/core";
 import { takeUntilDestroyed, toObservable } from "@angular/core/rxjs-interop";
-import { DEFAULT_RSS_SETTINGS, rssGridSizeClasses } from "@app/constants";
+import { DEFAULT_RSS_SETTINGS, rssGridSizeClasses } from "@app/constants/bookmark.constants";
 import { BookmarksFacadeService } from "@app/domains/bookmarks";
 import { ContextMenuDirective } from "@app/shared/directives";
 import type { Bookmark, RssImageSize } from "@app/types/bookmarks";

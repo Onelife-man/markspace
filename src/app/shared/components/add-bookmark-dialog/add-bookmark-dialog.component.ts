@@ -4,7 +4,7 @@ import { SelectComponent } from "../select/select.component";
 import { DIALOG_DATA, DialogRef } from "@angular/cdk/dialog";
 import { ChangeDetectionStrategy, Component, computed, inject } from "@angular/core";
 import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
-import { DEFAULT_RSS_SETTINGS, rssDisplayTypeOptions, rssImageSizeOptions } from "@app/constants";
+import { DEFAULT_RSS_SETTINGS, rssDisplayTypeOptions, rssImageSizeOptions } from "@app/constants/bookmark.constants";
 import { BookmarksFacadeService } from "@app/domains/bookmarks";
 import type {
   FullBookmarkSettings,

@@ -4,7 +4,7 @@ import {
   BOOKMARKS_ICON_SIZE_OPTIONS,
   BOOKMARKS_DISPLAY_TYPE_OPTIONS,
   BOOKMARKS_DISPLAY_MODE_OPTIONS,
-} from "@app/constants";
+} from "@app/constants/group.constants";
 import { SettingsFacadeService } from "@app/domains/settings";
 import { SelectComponent } from "@app/shared/components";
 import type { GroupSettings, GroupSizeOptions, GroupTypeOptions, GroupDisplayModeOptions } from "@app/types/groups";

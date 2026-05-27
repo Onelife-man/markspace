@@ -1,7 +1,7 @@
 import { BookmarkContainerComponent } from "../bookmark-container";
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from "@angular/core";
 import { toObservable, toSignal } from "@angular/core/rxjs-interop";
-import { bookmarkSizeClasses } from "@app/constants";
+import { bookmarkSizeClasses } from "@app/constants/group.constants";
 import { BookmarksFacadeService } from "@app/domains/bookmarks";
 import { ContextMenuDirective, SortableDirective } from "@app/shared/directives";
 import type { EntityType } from "@app/types/common";

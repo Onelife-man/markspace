@@ -1,4 +1,4 @@
-import { GLOBAL_SETTINGS } from "@app/constants";
+import { GLOBAL_SETTINGS } from "@app/constants/app.constants";
 import type { Migration, StorageSnapshot } from "@app/types/migrations";
 import {
   type BookmarksOverrideSettings,

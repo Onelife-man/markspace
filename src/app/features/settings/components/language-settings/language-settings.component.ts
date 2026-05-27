@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
-import { APP_LANGUAGES_WITH_LABEL } from "@app/constants";
+import { APP_LANGUAGES_WITH_LABEL } from "@app/constants/app.constants";
 import { SettingsFacadeService } from "@app/domains/settings";
 import { SelectComponent } from "@app/shared/components";
 import type { LanguageOption } from "@app/types/settings";

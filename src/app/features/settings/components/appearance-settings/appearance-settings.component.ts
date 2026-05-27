@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
-import { APP_COLOR_PALETTES } from "@app/constants";
+import { APP_COLOR_PALETTES } from "@app/constants/app.constants";
 import { SettingsFacadeService } from "@app/domains/settings";
 import { RadioComponent, SelectComponent } from "@app/shared/components";
 import type { ColorPaletteOption, Theme } from "@app/types/settings";

@@ -1,5 +1,5 @@
 import { SettingsActions } from "./settings.actions";
-import { GLOBAL_SETTINGS } from "@app/constants";
+import { GLOBAL_SETTINGS } from "@app/constants/app.constants";
 import type { GlobalSettings } from "@app/types/settings";
 import { createFeature, createReducer, createSelector, on } from "@ngrx/store";
 

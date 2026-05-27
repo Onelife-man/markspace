@@ -19,7 +19,7 @@ import {
   sizeClasses,
   sizeClassesIconOnly,
   variantClasses,
-} from "@app/constants";
+} from "@app/constants/button.const";
 import {
   type ButtonTarget,
   type ButtonIconPosition,

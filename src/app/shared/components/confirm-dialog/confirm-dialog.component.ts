@@ -1,7 +1,7 @@
 import { ButtonComponent } from "../button/button.component";
 import { DIALOG_DATA, DialogRef } from "@angular/cdk/dialog";
 import { ChangeDetectionStrategy, Component, computed, inject } from "@angular/core";
-import { severityMap, XVariantClass } from "@app/constants";
+import { severityMap, XVariantClass } from "@app/constants/confirm.constants";
 import type { ConfirmDialogData, ConfirmIcons } from "@app/types/confirm";
 import { LucideInfo, LucideOctagonAlert, LucideTriangleAlert, LucideX, LucideDynamicIcon } from "@lucide/angular";
 

@@ -1,6 +1,7 @@
 import { BookmarksApiService } from "./bookmarks-api.service";
 import { inject, Injectable } from "@angular/core";
-import { DEFAULT_BOOKMARK_SETTINGS, DEFAULT_GROUP_SETTINGS } from "@app/constants";
+import { DEFAULT_BOOKMARK_SETTINGS } from "@app/constants/bookmark.constants";
+import { DEFAULT_GROUP_SETTINGS } from "@app/constants/group.constants";
 import { BookmarksEventsService } from "@app/core/services/bookmarks-events.service";
 import { StorageService } from "@app/core/services/storage.service";
 import type { Bookmark } from "@app/types/bookmarks";

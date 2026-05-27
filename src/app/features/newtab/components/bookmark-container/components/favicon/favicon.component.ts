@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, resource } from "@angular/core";
-import { DEFAULT_FALLBACK_ICON } from "@app/constants";
+import { DEFAULT_FALLBACK_ICON } from "@app/constants/favicon.constants";
 import { FaviconService } from "@app/core/services/favicon.service";
 import type { IconSize } from "@app/types/groups";
 

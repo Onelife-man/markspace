@@ -1,5 +1,5 @@
 import { routes } from "./app.routes";
-import { APP_DEFAULT_LANGUAGE } from "./constants";
+import { APP_DEFAULT_LANGUAGE } from "./constants/app.constants";
 import { AppInitializerService, initializeSettingsSync } from "./core/initializers";
 import { LoggingEffects } from "./domains/logging";
 import { SettingsEffects, settingsFeature } from "./domains/settings";

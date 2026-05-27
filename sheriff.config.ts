@@ -10,6 +10,7 @@ export const config: SheriffConfig = {
   enableBarrelLess: true,
   modules: {
     "src/app/core/services": "noTag",
+    "src/app/constants": "noTag",
   }, // apply tags to your modules
   depRules: {
     // root is a virtual module, which contains all files not being part

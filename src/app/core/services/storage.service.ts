@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import { APP_LANGUAGES, GLOBAL_SETTINGS } from "@app/constants";
+import { APP_LANGUAGES, GLOBAL_SETTINGS } from "@app/constants/app.constants";
 import type { FullBookmarkSettings } from "@app/types/bookmarks";
 import type { GroupSettings } from "@app/types/groups";
 import type { PageSettings } from "@app/types/pages";

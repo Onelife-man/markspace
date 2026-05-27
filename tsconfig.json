@@ -15,7 +15,7 @@
     "target": "ES2022",
     "module": "preserve",
     "paths": {
-      "@app/constants": ["./src/app/constants/index.ts"],
+      "@app/constants/*": ["./src/app/constants/*"],
       "@app/core/*": ["./src/app/core/*"],
       "@app/db": ["./src/app/db/index.ts"],
       "@app/domains/*": ["./src/app/domains/*"],

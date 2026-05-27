@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, signal, type OnInit } from "@angular/core";
-import { GLOBAL_SETTINGS } from "@app/constants";
+import { GLOBAL_SETTINGS } from "@app/constants/app.constants";
 import { StorageService } from "@app/core/services/storage.service";
 import { InputComponent } from "@app/shared/components";
 import type { GlobalSettings } from "@app/types/settings";
