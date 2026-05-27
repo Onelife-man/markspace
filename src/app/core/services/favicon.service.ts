@@ -2,7 +2,6 @@ import { computed, Injectable, signal } from "@angular/core";
 import { DEFAULT_CACHE_DURATION, DEFAULT_FALLBACK_ICON, MULTI_TENANT_HOSTS } from "@app/constants";
 import { db } from "@app/db";
 import type { FaviconCacheEntry, FaviconOptions } from "@app/types/favicon";
-import { catchError, from, of } from "rxjs";
 
 @Injectable({
   providedIn: "root",
@@ -17,15 +16,10 @@ export class FaviconService {
     this.cleanExpiredCache();
   }
 
-  public getFavicon(payload: { url: string; options: FaviconOptions }) {
+  public async getFavicon(payload: { url: string; options: FaviconOptions }) {
     const { size = 16, fallbackIcon = DEFAULT_FALLBACK_ICON, cacheDuration = DEFAULT_CACHE_DURATION } = payload.options;
     const domain = this.extractDomain({ url: payload.url });
-
-    return from(this.getOrFetchFavicon({ domain, size, cacheDuration })).pipe(
-      catchError(() => {
-        return of(fallbackIcon);
-      }),
-    );
+    return (await this.getOrFetchFavicon({ domain, size, cacheDuration })) ?? fallbackIcon;
   }
 
   private async getOrFetchFavicon(payload: { domain: string; size: number; cacheDuration: number }): Promise<string> {

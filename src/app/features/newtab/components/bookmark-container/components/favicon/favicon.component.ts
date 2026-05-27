@@ -1,9 +1,7 @@
-import { ChangeDetectionStrategy, Component, inject, input } from "@angular/core";
-import { toObservable, toSignal } from "@angular/core/rxjs-interop";
+import { ChangeDetectionStrategy, Component, computed, inject, input, resource } from "@angular/core";
 import { DEFAULT_FALLBACK_ICON } from "@app/constants";
 import { FaviconService } from "@app/core/services/favicon.service";
 import type { IconSize } from "@app/types/groups";
-import { switchMap } from "rxjs";
 
 @Component({
   selector: "app-favicon",
@@ -22,12 +20,11 @@ export class FaviconComponent {
   public size = input.required<IconSize>();
   public alt = input<string>("Favicon");
 
-  public faviconSrc = toSignal(
-    toObservable(this.url).pipe(
-      switchMap(url => this.faviconService.getFavicon({ url, options: { size: this.size() } })),
-    ),
-    {
-      initialValue: DEFAULT_FALLBACK_ICON,
-    },
-  );
+  protected faviconResource = resource({
+    params: () => ({ url: this.url(), size: this.size() }),
+    loader: ({ params }) => this.faviconService.getFavicon({ url: params.url, options: { size: params.size } }),
+    defaultValue: DEFAULT_FALLBACK_ICON,
+  });
+
+  protected faviconSrc = computed(() => this.faviconResource.value());
 }
