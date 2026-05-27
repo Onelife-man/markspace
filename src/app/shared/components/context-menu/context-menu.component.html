@@ -1,5 +1,8 @@
 @for (section of sections(); track $index; let sectionIdx = $index) {
-  <div class="[&+&]:border-primary-200 dark:[&+&]:border-primary-600 whitespace-nowrap [&+&]:border-t" role="group">
+  @if ($index > 0) {
+    <hr class="border-primary-200 dark:border-primary-600 my-0.5" />
+  }
+  <div class="whitespace-nowrap" role="group">
     @for (item of section; track item.key; let itemIdx = $index) {
       <button
         type="button"
