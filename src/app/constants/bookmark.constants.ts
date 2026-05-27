@@ -36,9 +36,9 @@ export const rssImageSizeOptions: RssImageSizeOption[] = [
 ];
 
 export const rssGridSizeClasses: Record<RssImageSize, string> = {
-  64: "grid grid-cols-[repeat(auto-fill,minmax(min(64px,100%),1fr))] gap-1",
-  96: "grid grid-cols-[repeat(auto-fill,minmax(min(96px,100%),1fr))] gap-1",
-  128: "grid grid-cols-[repeat(auto-fill,minmax(min(128px,100%),1fr))] gap-1",
-  192: "grid grid-cols-[repeat(auto-fill,minmax(min(192px,100%),1fr))] gap-1",
-  256: "grid grid-cols-[repeat(auto-fill,minmax(min(256px,100%),1fr))] gap-1",
+  64: "grid grid-cols-[repeat(auto-fill,minmax(min(64px,100%),1fr))] gap-1 px-1",
+  96: "grid grid-cols-[repeat(auto-fill,minmax(min(96px,100%),1fr))] gap-1 px-1",
+  128: "grid grid-cols-[repeat(auto-fill,minmax(min(128px,100%),1fr))] gap-1 px-1",
+  192: "grid grid-cols-[repeat(auto-fill,minmax(min(192px,100%),1fr))] gap-1 px-1",
+  256: "grid grid-cols-[repeat(auto-fill,minmax(min(256px,100%),1fr))] gap-1 px-1",
 };

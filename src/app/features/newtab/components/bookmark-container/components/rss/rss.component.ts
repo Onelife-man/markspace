@@ -60,7 +60,7 @@ export class RssComponent {
     const bookmark = this.bookmark();
     if (!bookmark) return "";
     const imageSize: RssImageSize = bookmark.rssImageSize ?? DEFAULT_RSS_SETTINGS.rssImageSize ?? 128;
-    return cn(bookmark.rssDisplayType === "grid" ? rssGridSizeClasses[imageSize] : "flex flex-col p-1");
+    return cn(bookmark.rssDisplayType === "grid" ? rssGridSizeClasses[imageSize] : "flex flex-col");
   });
   protected readonly locale = computed(() => this.transService.getCurrentLang());
   // ==================== Lifecycle ================================================

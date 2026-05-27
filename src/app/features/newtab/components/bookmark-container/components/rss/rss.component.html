@@ -113,7 +113,7 @@
 <ng-template #detailedListTemplate let-bookmark="bookmark" let-item="item">
   <li>
     <a
-      class="group/item hover:bg-primary-300 focus-visible:outline-accent-500 dark:hover:bg-primary-700 dark:focus-visible:outline-accent-500 flex gap-2 rounded-sm px-2 py-1.5 -outline-offset-2 focus-visible:outline-2"
+      class="group/item hover:bg-primary-300 focus-visible:outline-accent-500 dark:hover:bg-primary-700 dark:focus-visible:outline-accent-500 flex gap-2 rounded-sm px-2 py-1 -outline-offset-2 focus-visible:outline-2"
       [href]="item.link"
       [title]="item.title"
       rel="noopener noreferrer"
@@ -165,7 +165,7 @@
         <img class="h-36 w-full object-cover" [alt]="item.title" [src]="item.image" loading="lazy" />
       }
 
-      <div class="flex flex-col gap-1 px-2 py-1.5">
+      <div class="flex flex-col gap-1 px-2 py-1">
         <span
           class="group-hover/item:text-accent-700 dark:group-hover/item:text-accent-300 overflow-hidden text-sm font-semibold text-ellipsis whitespace-nowrap group-hover/item:underline"
         >
