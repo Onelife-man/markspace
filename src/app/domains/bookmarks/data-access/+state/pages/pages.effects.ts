@@ -2,13 +2,14 @@ import { BookmarksApiService } from "../../bookmarks-api.service";
 import { BookmarksDeepCopyService } from "../../bookmarks-deep-copy.service";
 import { PagesActions } from "./pages.actions";
 import { inject, Injectable } from "@angular/core";
+import { Router } from "@angular/router";
 import { BookmarksEventsService } from "@app/core/services/bookmarks-events.service";
 import { StorageService } from "@app/core/services/storage.service";
 import type { Column } from "@app/types/columns";
 import type { EntityNodes } from "@app/types/common";
 import { clearLastPageIdIfCurrent, mapNodeToEntities } from "@app/utils";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
-import { catchError, concatMap, EMPTY, forkJoin, from, map, of } from "rxjs";
+import { catchError, concatMap, defer, EMPTY, forkJoin, from, map, of } from "rxjs";
 
 @Injectable()
 export class PagesEffects {
@@ -17,6 +18,7 @@ export class PagesEffects {
   private readonly bookmarksEventsService = inject(BookmarksEventsService);
   private readonly storageService = inject(StorageService);
   private readonly bookmarksDeepCopyService = inject(BookmarksDeepCopyService);
+  private readonly router = inject(Router);
 
   public addPage$ = createEffect(() =>
     this.actions$.pipe(
@@ -183,14 +185,33 @@ export class PagesEffects {
         ofType(PagesActions.removePageSuccess),
         concatMap(({ pageId, nestedColumnIds, nestedGroupIds, nestedBookmarkIds }) => {
           clearLastPageIdIfCurrent({ pageId: pageId });
-          return from(
-            this.storageService.removeOverrides({
-              pageIds: [pageId],
-              columnIds: nestedColumnIds,
-              groupIds: nestedGroupIds,
-              bookmarkIds: nestedBookmarkIds,
-            }),
-          ).pipe(catchError(() => EMPTY));
+
+          const redirect$ = defer(() =>
+            from(this.bookmarksApiService.getAppRootTree()).pipe(
+              map(rootTree => {
+                const firstPage = rootTree.children?.[0];
+                if (firstPage) {
+                  this.router.navigate([`/newtab/page/${firstPage.id}`]);
+                } else {
+                  this.router.navigate(["/newtab/welcome"]);
+                }
+              }),
+              catchError(() => EMPTY),
+            ),
+          );
+
+          const removedOverrides$ = defer(() =>
+            from(
+              this.storageService.removeOverrides({
+                pageIds: [pageId],
+                columnIds: nestedColumnIds,
+                groupIds: nestedGroupIds,
+                bookmarkIds: nestedBookmarkIds,
+              }),
+            ).pipe(catchError(() => EMPTY)),
+          );
+
+          return forkJoin([redirect$, removedOverrides$]);
         }),
       ),
     {
