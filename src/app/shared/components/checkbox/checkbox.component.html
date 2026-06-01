@@ -1,0 +1,33 @@
+<label [class]="wrapperClass()" [for]="id()">
+  @if (label(); as label) {
+    <span>{{ label }}</span>
+  }
+
+  <input
+    class="peer/checkbox sr-only"
+    type="checkbox"
+    [aria-disabled]="disabled() || undefined"
+    [checked]="checked()"
+    [disabled]="disabled()"
+    [id]="id()"
+    (change)="onChange()"
+  />
+
+  <div [class]="checkboxClass()">
+    @if (indeterminate()) {
+      <svg
+        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+        [size]="iconSize()"
+        [strokeWidth]="4"
+        lucideMinus
+      ></svg>
+    } @else if (checked()) {
+      <svg
+        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+        [size]="iconSize()"
+        [strokeWidth]="4"
+        lucideCheck
+      ></svg>
+    }
+  </div>
+</label>
