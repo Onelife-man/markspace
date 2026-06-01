@@ -67,7 +67,7 @@ export class RadioComponent implements ControlValueAccessor {
       "border rounded-sm",
       "border-secondary-600 bg-transparent text-secondary-600 dark:border-secondary-500 dark:bg-transparent dark:text-white",
       "hover:border-accent-700 hover:bg-accent-700 hover:text-white dark:hover:border-accent-600 dark:hover:bg-accent-600 dark:hover:text-white",
-      "active:border-accent-800 active:bg-accent-800 active:text-white dark:active:border-accent7500 dark:active:bg-accent-700 dark:active:text-white",
+      "active:border-accent-800 active:bg-accent-800 active:text-white dark:active:border-accent700 dark:active:bg-accent-700 dark:active:text-white",
       "peer-checked/radio:border-accent-600 peer-checked/radio:bg-accent-600 peer-checked/radio:text-white dark:peer-checked/radio:border-accent-500 dark:peer-checked/radio:bg-accent-500 dark:peer-checked/radio:text-white",
       "peer-focus-visible/radio:outline-none peer-focus-visible/radio:ring-2 peer-focus-visible/radio:ring-offset-2 peer-focus-visible/radio:ring-offset-white dark:peer-focus-visible/radio:ring-offset-primary-900 peer-focus-visible/radio:ring-accent-600 dark:peer-focus-visible/radio:ring-accent-500",
       "peer-checked/radio:z-10",
