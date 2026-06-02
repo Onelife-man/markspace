@@ -41,10 +41,12 @@
           fluid
         ></app-input>
       </div>
-      <div class="flex items-center gap-2">
-        <label for="rss">{{ "DIALOG.COMMON.LABEL.IS_RSS" | translate }}</label>
-        <input id="rss" type="checkbox" [formControl]="form.controls.isRss" />
-      </div>
+      <app-checkbox
+        [formControl]="form.controls.isRss"
+        [id]="'checkbox-rss'"
+        [label]="'DIALOG.COMMON.LABEL.IS_RSS' | translate"
+        [size]="'small'"
+      ></app-checkbox>
       @if (form.controls.isRss.value === true) {
         <div class="flex flex-col">
           <label for="max-items">{{ "DIALOG.COMMON.LABEL.RSS_MAX_ITEMS" | translate }}</label>
@@ -65,21 +67,27 @@
           ></app-select>
         </div>
         @if (form.controls.displayType.value === "card" || form.controls.displayType.value === "detailed-list") {
-          <div class="flex items-center gap-2">
-            <label for="rss-show-description">{{ "DIALOG.COMMON.LABEL.RSS_SHOW_DESCRIPTION" | translate }}</label>
-            <input id="rss-show-description" type="checkbox" [formControl]="form.controls.showDescription" />
-          </div>
+          <app-checkbox
+            [formControl]="form.controls.showDescription"
+            [id]="'checkbox-rss-show-description'"
+            [label]="'DIALOG.COMMON.LABEL.RSS_SHOW_DESCRIPTION' | translate"
+            [size]="'small'"
+          ></app-checkbox>
         }
         @if (form.controls.displayType.value === "card" || form.controls.displayType.value === "detailed-list") {
-          <div class="flex items-center gap-2">
-            <label for="rss-show-image">{{ "DIALOG.COMMON.LABEL.RSS_SHOW_IMAGE" | translate }}</label>
-            <input id="rss-show-image" type="checkbox" [formControl]="form.controls.showImage" />
-          </div>
+          <app-checkbox
+            [formControl]="form.controls.showImage"
+            [id]="'checkbox-rss-show-image'"
+            [label]="'DIALOG.COMMON.LABEL.RSS_SHOW_IMAGE' | translate"
+            [size]="'small'"
+          ></app-checkbox>
         }
-        <div class="flex items-center gap-2">
-          <label for="rss-show-date">{{ "DIALOG.COMMON.LABEL.RSS_SHOW_DATE" | translate }}</label>
-          <input id="rss-show-date" type="checkbox" [formControl]="form.controls.showDate" />
-        </div>
+        <app-checkbox
+          [formControl]="form.controls.showDate"
+          [id]="'checkbox-rss-show-date'"
+          [label]="'DIALOG.COMMON.LABEL.RSS_SHOW_DATE' | translate"
+          [size]="'small'"
+        ></app-checkbox>
         @if (form.controls.displayType.value === "grid") {
           <div class="flex flex-col">
             <label for="rss-display-type">{{ "DIALOG.COMMON.LABEL.RSS_IMAGE_SIZE" | translate }}</label>

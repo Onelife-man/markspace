@@ -1,4 +1,5 @@
 import { ButtonComponent } from "../button/button.component";
+import { CheckboxComponent } from "../checkbox/checkbox.component";
 import { InputComponent } from "../input/input.component";
 import { SelectComponent } from "../select/select.component";
 import { DIALOG_DATA, DialogRef } from "@angular/cdk/dialog";
@@ -19,7 +20,7 @@ import { TranslatePipe, TranslateService } from "@ngx-translate/core";
 
 @Component({
   selector: "app-add-bookmark-dialog",
-  imports: [TranslatePipe, ButtonComponent, ReactiveFormsModule, InputComponent, SelectComponent],
+  imports: [TranslatePipe, ButtonComponent, ReactiveFormsModule, InputComponent, SelectComponent, CheckboxComponent],
   templateUrl: "./add-bookmark-dialog.component.html",
   styleUrl: "./add-bookmark-dialog.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,

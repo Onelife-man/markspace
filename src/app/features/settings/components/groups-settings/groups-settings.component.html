@@ -3,16 +3,13 @@
     <h1 class="text-2xl">{{ "SETTINGS.GROUPS.TITLE" | translate }}</h1>
 
     <article>
-      <div class="flex items-center gap-2">
-        <label for="collabse-group">{{ "SETTINGS.GROUPS.IS_COLLAPSED.LABEL" | translate }}</label>
-        <input
-          id="collabse-group"
-          name="collapseGroup"
-          type="checkbox"
-          [checked]="groupSettings.collapse"
-          (change)="changeCollapseGroup($event)"
-        />
-      </div>
+      <app-checkbox
+        [checked]="groupSettings.collapse"
+        [id]="'collapse-group'"
+        [label]="'SETTINGS.GROUPS.IS_COLLAPSED.LABEL' | translate"
+        [size]="'small'"
+        (changed)="changeCollapseGroup($event)"
+      ></app-checkbox>
       <p class="text-primary-500 text-sm">{{ "SETTINGS.GROUPS.IS_COLLAPSED.DESCRIPTION" | translate }}</p>
     </article>
 
@@ -50,46 +47,35 @@
     </article>
 
     <article>
-      <div class="flex items-center gap-2">
-        <label for="visible-folder-icon">{{ "SETTINGS.GROUPS.IS_VISIBLE_FOLDER_ICON.LABEL" | translate }}</label>
-        <input
-          id="visible-folder-icon"
-          name="collapseGroup"
-          type="checkbox"
-          [checked]="groupSettings.isVisibleFolderIcon"
-          (change)="changeIsVisibleFolderIcon($event)"
-        />
-      </div>
+      <app-checkbox
+        [checked]="groupSettings.isVisibleFolderIcon"
+        [id]="'visible-folder-icon'"
+        [label]="'SETTINGS.GROUPS.IS_VISIBLE_FOLDER_ICON.LABEL' | translate"
+        [size]="'small'"
+        (changed)="changeIsVisibleFolderIcon($event)"
+      ></app-checkbox>
       <p class="text-primary-500 text-sm">{{ "SETTINGS.GROUPS.IS_VISIBLE_FOLDER_ICON.DESCRIPTION" | translate }}</p>
     </article>
 
     <article>
-      <div class="flex items-center gap-2">
-        <label for="total-bookmarks">{{ "SETTINGS.GROUPS.IS_VISIBLE_TOTAL_BOOKMARKS.LABEL" | translate }}</label>
-        <input
-          id="total-bookmarks"
-          name="collapseGroup"
-          type="checkbox"
-          [checked]="groupSettings.isVisibleTotalBookmarks"
-          (change)="changeIsVisibleTotalBookmarks($event)"
-        />
-      </div>
+      <app-checkbox
+        [checked]="groupSettings.isVisibleTotalBookmarks"
+        [id]="'total-bookmarks'"
+        [label]="'SETTINGS.GROUPS.IS_VISIBLE_TOTAL_BOOKMARKS.LABEL' | translate"
+        [size]="'small'"
+        (changed)="changeIsVisibleTotalBookmarks($event)"
+      ></app-checkbox>
       <p class="text-primary-500 text-sm">{{ "SETTINGS.GROUPS.IS_VISIBLE_TOTAL_BOOKMARKS.DESCRIPTION" | translate }}</p>
     </article>
 
     <article>
-      <div class="flex items-center gap-2">
-        <label for="total-bookmarks-collapsed">{{
-          "SETTINGS.GROUPS.IS_VISIBLE_TOTAL_BOOKMARKS_WHEN_COLLAPSED.LABEL" | translate
-        }}</label>
-        <input
-          id="total-bookmarks-collapsed"
-          name="collapseGroup"
-          type="checkbox"
-          [checked]="groupSettings.isVisibleTotalBookmarksOnlyIfCollapse"
-          (change)="changeIsVisibleTotalBookmarksOnlyIfCollapse($event)"
-        />
-      </div>
+      <app-checkbox
+        [checked]="groupSettings.isVisibleTotalBookmarksOnlyIfCollapse"
+        [id]="'total-bookmarks-collapsed'"
+        [label]="'SETTINGS.GROUPS.IS_VISIBLE_TOTAL_BOOKMARKS_WHEN_COLLAPSED.LABEL' | translate"
+        [size]="'small'"
+        (changed)="changeIsVisibleTotalBookmarksOnlyIfCollapse($event)"
+      ></app-checkbox>
       <p class="text-primary-500 text-sm">
         {{ "SETTINGS.GROUPS.IS_VISIBLE_TOTAL_BOOKMARKS_WHEN_COLLAPSED.DESCRIPTION" | translate }}
       </p>

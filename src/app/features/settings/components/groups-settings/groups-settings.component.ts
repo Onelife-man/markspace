@@ -6,13 +6,13 @@ import {
   BOOKMARKS_DISPLAY_MODE_OPTIONS,
 } from "@app/constants/group.constants";
 import { SettingsFacadeService } from "@app/domains/settings";
-import { SelectComponent } from "@app/shared/components";
+import { CheckboxComponent, SelectComponent } from "@app/shared/components";
 import type { GroupSettings, GroupSizeOptions, GroupTypeOptions, GroupDisplayModeOptions } from "@app/types/groups";
 import { TranslatePipe } from "@ngx-translate/core";
 
 @Component({
   selector: "app-groups-settings",
-  imports: [TranslatePipe, SelectComponent],
+  imports: [TranslatePipe, SelectComponent, CheckboxComponent],
   templateUrl: "./groups-settings.component.html",
   styleUrl: "./groups-settings.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -49,13 +49,12 @@ export class GroupsSettingsComponent {
   // ==================== Lifecycle ================================================
   // ==================== Event Handlers ===========================================
   // ==================== Methods ==================================================
-  protected changeCollapseGroup(event: Event) {
-    const isChecked = (event.target as HTMLInputElement).checked;
+  protected changeCollapseGroup(payload: { value: null; checked: boolean }) {
     const settings = this.groupSettings();
     if (!settings) {
       return;
     }
-    const newSettings: GroupSettings = { ...settings, collapse: isChecked };
+    const newSettings: GroupSettings = { ...settings, collapse: payload.checked };
     this.settingsFacade.changeGroupSettings({ groupSettings: newSettings });
   }
 
@@ -89,33 +88,30 @@ export class GroupsSettingsComponent {
     this.settingsFacade.changeGroupSettings({ groupSettings: newSettings });
   }
 
-  protected changeIsVisibleFolderIcon(event: Event) {
-    const isChecked = (event.target as HTMLInputElement).checked;
+  protected changeIsVisibleFolderIcon(payload: { value: null; checked: boolean }) {
     const settings = this.groupSettings();
     if (!settings) {
       return;
     }
-    const newSettings: GroupSettings = { ...settings, isVisibleFolderIcon: isChecked };
+    const newSettings: GroupSettings = { ...settings, isVisibleFolderIcon: payload.checked };
     this.settingsFacade.changeGroupSettings({ groupSettings: newSettings });
   }
 
-  protected changeIsVisibleTotalBookmarks(event: Event) {
-    const isChecked = (event.target as HTMLInputElement).checked;
+  protected changeIsVisibleTotalBookmarks(payload: { value: null; checked: boolean }) {
     const settings = this.groupSettings();
     if (!settings) {
       return;
     }
-    const newSettings: GroupSettings = { ...settings, isVisibleTotalBookmarks: isChecked };
+    const newSettings: GroupSettings = { ...settings, isVisibleTotalBookmarks: payload.checked };
     this.settingsFacade.changeGroupSettings({ groupSettings: newSettings });
   }
 
-  protected changeIsVisibleTotalBookmarksOnlyIfCollapse(event: Event) {
-    const isChecked = (event.target as HTMLInputElement).checked;
+  protected changeIsVisibleTotalBookmarksOnlyIfCollapse(payload: { value: null; checked: boolean }) {
     const settings = this.groupSettings();
     if (!settings) {
       return;
     }
-    const newSettings: GroupSettings = { ...settings, isVisibleTotalBookmarksOnlyIfCollapse: isChecked };
+    const newSettings: GroupSettings = { ...settings, isVisibleTotalBookmarksOnlyIfCollapse: payload.checked };
     this.settingsFacade.changeGroupSettings({ groupSettings: newSettings });
   }
 }
