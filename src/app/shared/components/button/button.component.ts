@@ -10,7 +10,7 @@ import {
   TemplateRef,
 } from "@angular/core";
 import { RouterLink, RouterLinkActive } from "@angular/router";
-import { iconSizeMap } from "@app/constants/button.const";
+import { iconSizeMap } from "@app/constants/button.constants";
 import {
   type ButtonTarget,
   type ButtonIconPosition,
