@@ -22,6 +22,7 @@
   </a>
 } @else {
   <button
+    [attr.aria-disabled]="disabled() || null"
     [attr.aria-label]="isIconOnly() ? null : computedLabel()"
     [class]="buttonClasses()"
     [disabled]="disabled()"
@@ -41,7 +42,7 @@
 
 <ng-template #iconTemplate>
   @if (iconComputed(); as icon) {
-    <svg [lucideIcon]="icon" [size]="iconSize()"></svg>
+    <svg class="icon" [lucideIcon]="icon" [size]="iconSize()"></svg>
     @if (isIconOnly()) {
       <span class="sr-only">{{ computedLabel() }}</span>
     }

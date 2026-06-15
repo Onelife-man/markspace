@@ -10,16 +10,7 @@ import {
   TemplateRef,
 } from "@angular/core";
 import { RouterLink, RouterLinkActive } from "@angular/router";
-import {
-  buttonDisabledBaseClasses,
-  iconPosClasses,
-  iconSizeMap,
-  linkDisabledBaseClasses,
-  routerLinkActiveClasses,
-  sizeClasses,
-  sizeClassesIconOnly,
-  variantClasses,
-} from "@app/constants/button.const";
+import { iconSizeMap } from "@app/constants/button.const";
 import {
   type ButtonTarget,
   type ButtonIconPosition,
@@ -95,39 +86,25 @@ export class ButtonComponent {
     this.loading() ? ButtonComponent.icons.loading : this.icon() ? this.icon() : null,
   );
   public readonly iconSize = computed(() => iconSizeMap[this.size()]);
-  public readonly isIconOnly = computed(() => !!this.icon() && !this.label());
+  public readonly isIconOnly = computed(() => !!this.iconComputed() && !this.label());
   public readonly buttonClasses = computed(() =>
     cn(
-      "flex items-center justify-center cursor-pointer select-none",
-      variantClasses[this.severity()][this.variant()],
-      this.isIconOnly() ? sizeClassesIconOnly[this.size()] : sizeClasses[this.size()],
-      iconPosClasses[this.iconPos()],
-      this.rounded() ? "rounded-full" : "rounded-sm",
-      this.raised() ? "shadow-sm" : "",
-      this.fluid() ? "w-full" : "w-fit",
-      this.loading() ? "pointer-events-none animate-spin" : "",
-      buttonDisabledBaseClasses,
-    ),
-  );
-  public readonly linkClasses = computed(() =>
-    cn(
-      "flex items-center justify-center cursor-pointer select-none",
-      variantClasses[this.severity()][this.variant()],
-      this.isIconOnly() ? sizeClassesIconOnly[this.size()] : sizeClasses[this.size()],
-      iconPosClasses[this.iconPos()],
-      this.rounded() ? "rounded-full" : "rounded-sm",
-      this.raised() ? "shadow-sm" : "",
-      this.fluid() ? "w-full" : "w-fit",
-      this.loading() ? "pointer-events-none animate-spin" : "",
-      linkDisabledBaseClasses,
+      "m-button",
+      this.isIconOnly() && "m-button-icon-only",
+      `m-button-icon-${this.iconPos()}`,
+      `m-button-${this.variant()}`,
+      `m-button-${this.severity()}`,
+      `m-button-${this.size()}`,
+      this.rounded() && "m-button-rounded",
+      this.raised() && "m-button-raised",
+      this.fluid() && "m-button-fluid",
+      this.loading() && "m-button-loading",
     ),
   );
   // ==================== Lifecycle ================================================
   // ==================== Public Methods ===========================================
   public getLinkClasses(isActive: boolean) {
-    return isActive
-      ? cn(this.linkClasses(), routerLinkActiveClasses[this.severity()][this.variant()])
-      : this.linkClasses();
+    return isActive ? cn(this.buttonClasses(), "m-button-link-active") : this.buttonClasses();
   }
   // ==================== Private Methods ==========================================
 }

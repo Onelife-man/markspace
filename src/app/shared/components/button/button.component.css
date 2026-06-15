@@ -1,0 +1,197 @@
+@reference "tailwindcss";
+@reference "../../../styles/_themes.css";
+
+.m-button {
+  /* prettier-ignore */
+  @apply min-w-20 px-4 py-2
+  flex items-center justify-center gap-2
+  rounded-sm border
+  text-base leading-4.5
+  transition-[color,background-color,border-color,outline-color,fill,stroke,box-shadow] duration-250 ease-in-out hover:duration-150 focus-visible:duration-150 active:duration-100
+  select-none cursor-pointer
+  aria-disabled:opacity-50 aria-disabled:cursor-not-allowed;
+}
+
+.m-button-icon-only {
+  @apply min-w-0 px-2 py-2;
+}
+
+/* Sizes */
+.m-button-small {
+  @apply rounded-xs px-2 py-1 text-sm leading-4;
+}
+
+.m-button-small.m-button-icon-only {
+  @apply px-1 py-1;
+}
+
+.m-button-large {
+  @apply rounded-lg px-6 py-3 text-lg leading-5;
+}
+
+.m-button-large.m-button-icon-only {
+  @apply px-3 py-3;
+}
+
+/* Rounded */
+.m-button-rounded {
+  @apply rounded-full;
+}
+
+/* Raised */
+.m-button-raised {
+  @apply shadow-sm;
+}
+
+/* Fluid */
+.m-button-fluid {
+  @apply w-full;
+}
+
+/* Loading */
+.m-button-loading {
+  @apply pointer-events-none;
+}
+
+.m-button-loading > .icon {
+  @apply animate-spin;
+}
+
+/* Icon positions */
+.m-button-icon-left {
+  @apply flex-row;
+}
+
+.m-button-icon-right {
+  @apply flex-row-reverse;
+}
+
+.m-button-icon-top {
+  @apply flex-col;
+}
+
+.m-button-icon-bottom {
+  @apply flex-col-reverse;
+}
+
+/* Severity & Variants */
+
+.m-button-primary {
+  --btn-400: var(--color-accent-400);
+  --btn-500: var(--color-accent-500);
+  --btn-600: var(--color-accent-600);
+  --btn-700: var(--color-accent-700);
+  --btn-800: var(--color-accent-800);
+}
+
+.m-button-secondary {
+  --btn-400: var(--color-secondary-400);
+  --btn-500: var(--color-secondary-500);
+  --btn-600: var(--color-secondary-600);
+  --btn-700: var(--color-secondary-700);
+  --btn-800: var(--color-secondary-800);
+}
+
+.m-button-success {
+  --btn-400: var(--color-success-400);
+  --btn-500: var(--color-success-500);
+  --btn-600: var(--color-success-600);
+  --btn-700: var(--color-success-700);
+  --btn-800: var(--color-success-800);
+}
+
+.m-button-info {
+  --btn-400: var(--color-info-400);
+  --btn-500: var(--color-info-500);
+  --btn-600: var(--color-info-600);
+  --btn-700: var(--color-info-700);
+  --btn-800: var(--color-info-800);
+}
+
+.m-button-warning {
+  --btn-400: var(--color-warning-400);
+  --btn-500: var(--color-warning-500);
+  --btn-600: var(--color-warning-600);
+  --btn-700: var(--color-warning-700);
+  --btn-800: var(--color-warning-800);
+}
+
+.m-button-help {
+  --btn-400: var(--color-help-400);
+  --btn-500: var(--color-help-500);
+  --btn-600: var(--color-help-600);
+  --btn-700: var(--color-help-700);
+  --btn-800: var(--color-help-800);
+}
+
+.m-button-danger {
+  --btn-400: var(--color-danger-400);
+  --btn-500: var(--color-danger-500);
+  --btn-600: var(--color-danger-600);
+  --btn-700: var(--color-danger-700);
+  --btn-800: var(--color-danger-800);
+}
+
+/* SOLID */
+.m-button-solid {
+  /* prettier-ignore */
+  @apply border-(--btn-600) dark:border-(--btn-500)
+  bg-(--btn-600) dark:bg-(--btn-500)
+  text-white
+  not-aria-disabled:hover:border-(--btn-500) dark:not-aria-disabled:hover:border-(--btn-400)
+  not-aria-disabled:hover:bg-(--btn-500) dark:not-aria-disabled:hover:bg-(--btn-400)
+  not-aria-disabled:active:border-(--btn-700) dark:not-aria-disabled:active:border-(--btn-600)
+  not-aria-disabled:active:bg-(--btn-700) dark:not-aria-disabled:active:bg-(--btn-600)
+  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-(--btn-700) dark:focus-visible:ring-(--btn-600) focus-visible:ring-offset-white dark:focus-visible:ring-offset-black
+}
+
+/* OUTLINE */
+.m-button-outline {
+  /* prettier-ignore */
+  @apply border-(--btn-600) dark:border-(--btn-500)
+  bg-transparent dark:bg-transparent
+  text-(--btn-600) dark:text-(--btn-500)
+  not-aria-disabled:hover:border-(--btn-500) dark:not-aria-disabled:hover:border-(--btn-400)
+  not-aria-disabled:hover:bg-(--btn-500)/10 dark:not-aria-disabled:hover:bg-(--btn-400)/10
+  not-aria-disabled:hover:text-(--btn-500) dark:not-aria-disabled:hover:text-(--btn-400)
+  not-aria-disabled:active:border-(--btn-700) dark:not-aria-disabled:active:border-(--btn-600)
+  not-aria-disabled:active:bg-(--btn-700)/10 dark:not-aria-disabled:active:bg-(--btn-600)/10
+  not-aria-disabled:active:text-(--btn-700) dark:not-aria-disabled:active:text-(--btn-600)
+  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-(--btn-700) dark:focus-visible:ring-(--btn-600) focus-visible:ring-offset-white dark:focus-visible:ring-offset-black
+}
+
+/* GHOST */
+.m-button-ghost {
+  /* prettier-ignore */
+  @apply border-transparent dark:border-transparent
+  bg-transparent dark:bg-transparent
+  text-(--btn-600) dark:text-(--btn-500)
+  not-aria-disabled:hover:border-(--btn-500)/10 dark:not-aria-disabled:hover:border-(--btn-400)/10
+  not-aria-disabled:hover:bg-(--btn-500)/10 dark:not-aria-disabled:hover:bg-(--btn-400)/10
+  not-aria-disabled:hover:text-(--btn-500) dark:hover:not-aria-disabled:text-(--btn-400)
+  not-aria-disabled:active:border-(--btn-700)/10 dark:not-aria-disabled:active:border-(--btn-600)/10
+  not-aria-disabled:active:bg-(--btn-700)/10 dark:not-aria-disabled:active:bg-(--btn-600)/10
+  not-aria-disabled:active:text-(--btn-700) dark:not-aria-disabled:active:text-(--btn-600)
+  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-(--btn-700) dark:focus-visible:ring-(--btn-600) focus-visible:ring-offset-white dark:focus-visible:ring-offset-black
+}
+
+/* ACTIVE LINK STATE */
+.m-button-link-active.m-button-solid {
+  /* prettier-ignore */
+  @apply border-(--btn-800) dark:border-(--btn-700)
+  bg-(--btn-800) dark:bg-(--btn-700)
+}
+
+.m-button-link-active.m-button-outline {
+  /* prettier-ignore */
+  @apply border-(--btn-700) dark:border-(--btn-600)
+  bg-(--btn-700)/20 dark:bg-(--btn-600)/20
+  text-(--btn-600) dark:text-(--btn-500)
+}
+
+.m-button-link-active.m-button-ghost {
+  /* prettier-ignore */
+  @apply border-(--btn-700)/20 dark:border-(--btn-600)/20
+  bg-(--btn-700)/20 dark:bg-(--btn-600)/20
+  text-(--btn-600) dark:text-(--btn-500)
+}
