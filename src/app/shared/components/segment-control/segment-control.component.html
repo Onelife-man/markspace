@@ -1,0 +1,27 @@
+<div role="radiogroup" [class]="wrapperClasses()">
+  @for (option of options(); let idx = $index; track `${randomId}-${idx}`) {
+    <label [class]="radioClass()" [for]="`${randomId}-${idx}`">
+      <input
+        class="peer/radio sr-only"
+        type="radio"
+        [attr.aria-checked]="isChecked(option.value)"
+        [attr.aria-disabled]="isDisabled() || option.disabled || null"
+        [attr.aria-label]="option.label"
+        [checked]="isChecked(option.value)"
+        [disabled]="isDisabled() || option.disabled"
+        [id]="`${randomId}-${idx}`"
+        [name]="name()"
+        [value]="option.value"
+        (change)="onChange(option.value)"
+      />
+      <div class="button">
+        @if (option.icon; as icon) {
+          <svg [lucideIcon]="icon" [size]="iconSize()"></svg>
+        }
+        @if (option.label; as label) {
+          <span>{{ label }}</span>
+        }
+      </div>
+    </label>
+  }
+</div>

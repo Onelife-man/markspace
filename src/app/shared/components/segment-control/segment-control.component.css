@@ -1,0 +1,69 @@
+@reference "tailwindcss";
+@reference "../../../styles/_themes.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+.m-segment-wrapper {
+  /* prettier-ignore */
+  @apply w-fit m-1
+  flex
+  rounded-sm
+  text-base leading-4.5
+  text-secondary-600 dark:text-white
+  bg-secondary-500/10 dark:bg-secondary-400/10;
+}
+
+/* Raised */
+.m-segment-wrapper-raised {
+  @apply shadow-sm;
+}
+
+.m-segment > .button {
+  /* prettier-ignore */
+  @apply px-4 py-2 min-w-20
+  text-base leading-4.5
+  inline-flex gap-1 items-center justify-center
+  border border-transparent
+  group-first:rounded-l-sm group-last:rounded-r-sm
+  transition-[color,background-color,border-color,outline-color,fill,stroke,box-shadow] duration-250 ease-in-out peer-not-aria-disabled/radio:peer-hover/radio:duration-150 peer-not-aria-disabled/radio:peer-focus-visible/radio:duration-150 peer-not-aria-disabled/radio:peer-active/radio:duration-100
+  select-none cursor-pointer
+  peer-checked/radio:text-white
+  peer-checked/radio:bg-accent-600 dark:peer-checked/radio:bg-accent-500
+  peer-not-aria-disabled/radio:peer-hover/radio:text-white
+  peer-not-aria-disabled/radio:peer-hover/radio:bg-accent-500 dark:peer-not-aria-disabled/radio:peer-hover/radio:bg-accent-400
+  peer-not-aria-disabled/radio:peer-active/radio:text-white
+  peer-not-aria-disabled/radio:peer-active/radio:bg-accent-700 dark:peer-not-aria-disabled/radio:peer-active/radio:bg-accent-600
+  peer-not-aria-disabled/radio:peer-focus-visible/radio:outline-none peer-not-aria-disabled/radio:peer-focus-visible/radio:ring-2 peer-not-aria-disabled/radio:peer-focus-visible/radio:ring-offset-2 peer-not-aria-disabled/radio:peer-focus-visible/radio:ring-accent-700 peer-not-aria-disabled/radio:peer-focus-visible/radio:dark:ring-accent-600 peer-not-aria-disabled/radio:peer-focus-visible/radio:ring-offset-white peer-not-aria-disabled/radio:peer-focus-visible/radio:dark:ring-offset-black
+  peer-aria-disabled/radio:cursor-not-allowed peer-aria-disabled/radio:opacity-50
+  ;
+}
+
+/* Icon only */
+.m-segment-wrapper-icon-only .button {
+  @apply min-w-0 px-2 py-2;
+}
+
+/* Sizes */
+.m-segment-wrapper-small {
+  @apply rounded-xs text-sm leading-4;
+}
+
+.m-segment-wrapper-large {
+  @apply rounded-lg text-lg leading-5;
+}
+
+.m-segment.m-segment-small > .button {
+  @apply px-2 py-1 text-sm leading-4 group-first:rounded-l-xs group-last:rounded-r-xs;
+}
+
+.m-segment.m-segment-large > .button {
+  @apply px-6 py-3 text-lg leading-5 group-first:rounded-l-lg group-last:rounded-r-lg;
+}
+
+.m-segment-wrapper-icon-only.m-segment-wrapper-small .button {
+  @apply min-w-0 px-1 py-1;
+}
+
+.m-segment-wrapper-icon-only.m-segment-wrapper-large .button {
+  @apply min-w-0 px-3 py-3;
+}
