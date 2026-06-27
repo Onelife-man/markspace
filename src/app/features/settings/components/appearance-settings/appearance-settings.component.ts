@@ -2,14 +2,15 @@ import { ChangeDetectionStrategy, Component, computed, inject } from "@angular/c
 import { toSignal } from "@angular/core/rxjs-interop";
 import { APP_COLOR_PALETTES } from "@app/constants/app.constants";
 import { SettingsFacadeService } from "@app/domains/settings";
-import { RadioComponent, SelectComponent } from "@app/shared/components";
+import { SegmentControlComponent, SelectComponent } from "@app/shared/components";
+import type { SegmentControlOption } from "@app/types/segment-control";
 import type { ColorPaletteOption, Theme } from "@app/types/settings";
 import { LucideMoon, LucideSun, LucideSunMoon, type LucideIcon } from "@lucide/angular";
-import { TranslatePipe } from "@ngx-translate/core";
+import { TranslatePipe, TranslateService } from "@ngx-translate/core";
 
 @Component({
   selector: "app-appearance-settings",
-  imports: [TranslatePipe, SelectComponent, RadioComponent],
+  imports: [TranslatePipe, SegmentControlComponent, SelectComponent],
   templateUrl: "./appearance-settings.component.html",
   styleUrl: "./appearance-settings.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -18,11 +19,25 @@ export class AppearanceSettingsComponent {
   // ==================== Static ===================================================
   // ==================== Dependencies =============================================
   private readonly settingsFacade = inject(SettingsFacadeService);
+  private readonly translateService = inject(TranslateService);
   // ==================== Inputs ===================================================
   // ==================== Outputs ==================================================
   // ==================== View Queries =============================================
   // ==================== Constants ================================================
   protected readonly themes: Theme[] = ["light", "dark", "auto"];
+  protected readonly colorModes: SegmentControlOption[] = [
+    {
+      label: this.translateService.instant("SETTINGS.APPEARANCE.THEME.OPTIONS.LIGHT"),
+      value: "light",
+      icon: LucideSun,
+    },
+    { label: this.translateService.instant("SETTINGS.APPEARANCE.THEME.OPTIONS.DARK"), value: "dark", icon: LucideMoon },
+    {
+      label: this.translateService.instant("SETTINGS.APPEARANCE.THEME.OPTIONS.AUTO"),
+      value: "auto",
+      icon: LucideSunMoon,
+    },
+  ];
   protected readonly icons: Record<Theme, LucideIcon> = {
     light: LucideSun,
     dark: LucideMoon,
@@ -43,6 +58,7 @@ export class AppearanceSettingsComponent {
   // ==================== Event Handlers ===========================================
   // ==================== Methods ==================================================
   public onThemeChange(value: string): void {
+    console.log("onThemeChange", value);
     if (this.themes.includes(value as Theme)) {
       const theme = value as Theme;
       this.settingsFacade.changeTheme({ theme });

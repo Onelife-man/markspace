@@ -2,22 +2,9 @@
   <h1 class="text-2xl">{{ "SETTINGS.APPEARANCE.TITLE" | translate }}</h1>
   <article>
     @if (theme(); as theme) {
-      <fieldset>
-        <legend>{{ "SETTINGS.APPEARANCE.THEME.LABEL" | translate }}</legend>
-        <div class="mx-1 flex gap-2">
-          @for (mode of themes; track mode) {
-            <app-radio
-              [checked]="theme === mode"
-              [icon]="icons[mode]"
-              [label]="'SETTINGS.APPEARANCE.THEME.OPTIONS.' + mode.toUpperCase() | translate"
-              [name]="'theme'"
-              [value]="mode"
-              (changed)="onThemeChange($event)"
-              raised
-            ></app-radio>
-          }
-        </div>
-      </fieldset>
+      <h2 class="">{{ "SETTINGS.APPEARANCE.THEME.LABEL" | translate }}</h2>
+      <app-segment-control [name]="'theme'" [options]="colorModes" [value]="theme" (changed)="onThemeChange($event)">
+      </app-segment-control>
     }
   </article>
 
