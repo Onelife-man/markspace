@@ -1,4 +1,5 @@
 <input
+  [attr.aria-disabled]="isDisabled() || null"
   [attr.max]="max()"
   [attr.maxlength]="maxLength()"
   [attr.min]="min()"
@@ -8,15 +9,16 @@
   [class]="inputClass()"
   [disabled]="isDisabled()"
   [id]="id()"
+  [name]="name()"
   [placeholder]="placeholder()"
   [readonly]="readonly()"
   [type]="type()"
   [value]="value()"
-  (blur)="blurred.emit()"
+  (blur)="onBlur()"
   (focus)="focused.emit()"
   (input)="onChange($event)"
 />
 
 @if (icon(); as icon) {
-  <svg [class]="iconClass()" [lucideIcon]="icon" [size]="iconSize()"></svg>
+  <svg class="icon" [lucideIcon]="icon" [size]="iconSize()"></svg>
 }
