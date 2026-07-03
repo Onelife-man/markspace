@@ -6,10 +6,11 @@
   <input
     class="peer/checkbox sr-only"
     type="checkbox"
-    [aria-disabled]="disabled() || undefined"
+    [attr.aria-disabled]="disabled() || undefined"
     [checked]="checked()"
     [disabled]="disabled()"
     [id]="id()"
+    [indeterminate]="indeterminate()"
     (change)="onChange()"
   />
 

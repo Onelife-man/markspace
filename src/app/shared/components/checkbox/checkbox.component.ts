@@ -9,7 +9,7 @@ import {
   output,
 } from "@angular/core";
 import { NG_VALUE_ACCESSOR, type ControlValueAccessor } from "@angular/forms";
-import { checkboxIconSizeMap, checkboxSizeClasses } from "@app/constants/checkbox.constants";
+import { checkboxIconSizeMap } from "@app/constants/checkbox.constants";
 import type { CheckboxLabelPosition, CheckboxSize } from "@app/types/checkbox";
 import { cn } from "@app/utils";
 import { LucideCheck, LucideMinus } from "@lucide/angular";
@@ -21,7 +21,7 @@ import { LucideCheck, LucideMinus } from "@lucide/angular";
  * @property {string} `id` - The id of the checkbox.
  * @property {string} `label` - The label of the checkbox.
  * @property {CheckboxLabelPosition} `labelPosition` - The position of the label.
- * @property {CheckboxSize} `size` - The size of the checkbox.
+ * @property {CheckboxSize} `size` - The size of the checkbox. Defaults to "small".
  * @property {boolean} `raised` - Whether the checkbox is raised.
  * @property {boolean} `checked` - Whether the checkbox is checked.
  * @property {boolean} `indeterminate` - Whether the checkbox is in indeterminate state.
@@ -61,38 +61,13 @@ export class CheckboxComponent<T> implements ControlValueAccessor {
     cn(
       "inline-flex items-center gap-2",
       this.labelPosition() === "left" ? "flex-row" : "flex-row-reverse",
-      this.disabled() ? "cursor-not-allowed" : "cursor-pointer",
+      "cursor-pointer",
+      "has-disabled:cursor-not-allowed has-disabled:opacity-50",
     ),
   );
-
-  private readonly stateClasses = computed(() =>
-    this.checked() ? "bg-accent-600 dark:bg-accent-500" : "bg-white dark:bg-primary-800",
-  );
-
-  private readonly interactionClasses = computed(() => {
-    if (this.disabled()) return "opacity-50 cursor-not-allowed pointer-events-none";
-    const checked = this.checked();
-    return cn(
-      checked
-        ? "peer-hover/checkbox:border-accent-700 dark:peer-hover/checkbox:border-accent-600 peer-hover/checkbox:bg-accent-700 dark:peer-hover/checkbox:bg-accent-600"
-        : "peer-hover/checkbox:border-accent-300 dark:peer-hover/checkbox:border-accent-600",
-      checked
-        ? "peer-active/checkbox:border-accent-800 dark:peer-active/checkbox:border-accent-700 peer-active/checkbox:bg-accent-800 dark:peer-active/checkbox:bg-accent-700"
-        : "peer-active/checkbox:border-accent-800 dark:peer-active/checkbox:border-accent-700",
-      "peer-focus-visible/checkbox:outline-none peer-focus-visible/checkbox:ring-2 peer-focus-visible/checkbox:ring-accent-500 peer-focus-visible/checkbox:ring-offset-2 dark:peer-focus-visible/checkbox:ring-accent-400 dark:peer-focus-visible/checkbox:ring-offset-primary-900",
-    );
-  });
 
   protected readonly checkboxClass = computed(() =>
-    cn(
-      "relative m-1 inline-block cursor-pointer select-none text-white",
-      checkboxSizeClasses[this.size()],
-      "rounded-sm border border-primary-300 dark:border-primary-600",
-      "align-top transition-[color,background-color,border-color,outline-color,fill,stroke,box-shadow] content-['']",
-      this.raised() ? "shadow-sm" : "",
-      this.stateClasses(),
-      this.interactionClasses(),
-    ),
+    cn("m-checkbox", `m-checkbox-${this.size()}`, this.raised() && "m-checkbox-raised"),
   );
 
   protected readonly iconSize = computed(() => checkboxIconSizeMap[this.size()]);
@@ -105,11 +80,6 @@ export class CheckboxComponent<T> implements ControlValueAccessor {
     this.onChangeFn(newChecked);
     this.onTouchedFn();
   }
-
-  protected onBlur(): void {
-    this.onTouchedFn();
-  }
-
   // ==================== Methods ==================================================
   // ==================== ControlValueAccessor =====================================
   // eslint-disable-next-line @typescript-eslint/no-unused-vars

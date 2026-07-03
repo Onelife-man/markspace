@@ -1,0 +1,67 @@
+@reference "tailwindcss";
+@reference "../../../styles/_themes.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+.m-checkbox {
+  /* prettier-ignore */
+  @apply relative inline-block rounded-sm select-none
+  border border-primary-600 dark:border-primary-500
+  text-white
+  transition-[color,background-color,border-color,outline-color,fill,stroke,box-shadow] duration-250 ease-in-out peer-hover/checkbox:duration-150 peer-focus-visible/checkbox:duration-150 peer-active/checkbox:duration-100;
+
+  /* Checked */
+
+  /* prettier-ignore */
+  @apply peer-checked/checkbox:border-accent-600 dark:peer-checked/checkbox:border-accent-500
+  peer-checked/checkbox:bg-accent-600 dark:peer-checked/checkbox:bg-accent-500;
+
+  /* Hover */
+
+  /* prettier-ignore */
+  @apply peer-not-aria-disabled/checkbox:peer-hover/checkbox:border-primary-500
+  peer-not-aria-disabled/checkbox:dark:peer-hover/checkbox:border-primary-400
+  peer-not-aria-disabled/checkbox:peer-hover/checkbox:peer-checked/checkbox:border-accent-500
+  peer-not-aria-disabled/checkbox:dark:peer-hover/checkbox:peer-checked/checkbox:border-accent-400
+  peer-not-aria-disabled/checkbox:peer-hover/checkbox:peer-checked/checkbox:bg-accent-500
+  peer-not-aria-disabled/checkbox:dark:peer-hover/checkbox:peer-checked/checkbox:bg-accent-400;
+
+  /* Active */
+
+  /* prettier-ignore */
+  @apply peer-not-aria-disabled/checkbox:peer-active/checkbox:border-primary-700
+  dark:peer-not-aria-disabled/checkbox:peer-active/checkbox:border-primary-600
+  peer-not-aria-disabled/checkbox:peer-active/checkbox:peer-checked/checkbox:border-accent-700
+  dark:peer-not-aria-disabled/checkbox:peer-active/checkbox:peer-checked/checkbox:border-accent-600
+  peer-not-aria-disabled/checkbox:peer-active/checkbox:peer-checked/checkbox:bg-accent-700
+  dark:peer-not-aria-disabled/checkbox:peer-active/checkbox:peer-checked/checkbox:bg-accent-600;
+
+  /* Focus-visible */
+
+  /* prettier-ignore */
+  @apply peer-focus-visible/checkbox:outline-none
+  peer-focus-visible/checkbox:ring-2
+  peer-focus-visible/checkbox:ring-offset-2
+  peer-focus-visible/checkbox:ring-accent-700
+  dark:peer-focus-visible/checkbox:ring-accent-600
+  peer-focus-visible/checkbox:ring-offset-white
+  dark:peer-focus-visible/checkbox:ring-offset-black;
+}
+
+/* Sizes */
+.m-checkbox-small {
+  @apply h-3.5 w-3.5;
+}
+
+.m-checkbox-medium {
+  @apply h-4 w-4;
+}
+
+.m-checkbox-large {
+  @apply h-5 w-5;
+}
+
+/* Raised */
+.m-checkbox-raised {
+  @apply shadow-sm;
+}
