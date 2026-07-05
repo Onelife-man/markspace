@@ -1,10 +1,12 @@
-<label [for]="id()">
+<label [class]="wrapperClass()" [for]="id()">
+  @if (label(); as label) {
+    <span>{{ label }}</span>
+  }
+
   <input
     class="peer/radio sr-only"
     type="radio"
-    [attr.aria-checked]="checked()"
     [attr.aria-disabled]="disabled()"
-    [attr.aria-label]="label() ?? undefined"
     [checked]="checked()"
     [disabled]="disabled()"
     [id]="id()"
@@ -13,11 +15,6 @@
     (change)="onChange()"
   />
   <div [class]="radioClass()">
-    @if (icon(); as icon) {
-      <svg [lucideIcon]="icon"></svg>
-    }
-    @if (label(); as label) {
-      <span>{{ label }}</span>
-    }
+    <div class="dot"></div>
   </div>
 </label>

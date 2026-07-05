@@ -7,22 +7,20 @@ import {
   input,
   model,
   output,
-  signal,
 } from "@angular/core";
 import { NG_VALUE_ACCESSOR, type ControlValueAccessor } from "@angular/forms";
-import { radioSizeClasses, radioSizeClassesIconOnly } from "@app/constants/radio.constants";
-import type { RadioSize } from "@app/types/forms";
+import type { RadioLabelPosition, RadioSize } from "@app/types/radio";
 import { cn } from "@app/utils";
-import { LucideDynamicIcon, type LucideIcon } from "@lucide/angular";
 
 /**
  * @class RadioComponent
  * @selector app-radio
  * @description A custom radio button component.
+ * @property {string} `id` - The id of the radio button.
  * @property {string} `value` - The value of the radio button.
  * @property {string} `name` - The name of the radio button group.
  * @property {string} `label` - The label of the radio button.
- * @property {LucideIconData} `icon` - The icon of the radio button.
+ * @property {RadioLabelPosition} `labelPosition` - The position of the label.
  * @property {RadioSize} `size` - The size of the radio button.
  * @property {boolean} `raised` - Whether the radio button is raised.
  * @property {boolean} `checked` - Whether the radio button is checked.
@@ -30,7 +28,7 @@ import { LucideDynamicIcon, type LucideIcon } from "@lucide/angular";
  */
 @Component({
   selector: "app-radio",
-  imports: [LucideDynamicIcon],
+  imports: [],
   templateUrl: "./radio.component.html",
   styleUrl: "./radio.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -44,10 +42,11 @@ export class RadioComponent implements ControlValueAccessor {
   private static counter = 0;
   // ==================== Dependencies =============================================
   // ==================== Inputs ===================================================
+  public readonly id = input<string>(`radio-${++RadioComponent.counter}`);
   public readonly value = input.required<string>();
   public readonly name = input.required<string>();
   public readonly label = input<string>();
-  public readonly icon = input<LucideIcon>();
+  public readonly labelPosition = input<RadioLabelPosition>("left");
   public readonly size = input<RadioSize>("medium");
   public readonly raised = input(false, { transform: booleanAttribute });
   public readonly checked = model(false);
@@ -57,30 +56,20 @@ export class RadioComponent implements ControlValueAccessor {
   // ==================== View Queries =============================================
   // ==================== Constants ================================================
   // ==================== State ====================================================
-  public readonly id = signal(`radio-${++RadioComponent.counter}`);
   // ==================== Computed =================================================
-  protected readonly radioClass = computed(() =>
+  protected readonly wrapperClass = computed(() =>
     cn(
-      "relative cursor-pointer leading-none",
-      "flex flex-row items-center justify-center gap-2 w-fit",
-      "transition-colors duration-300 ease-in-out",
-      "border rounded-sm",
-      "border-secondary-600 bg-transparent text-secondary-600 dark:border-secondary-500 dark:bg-transparent dark:text-white",
-      "hover:border-accent-700 hover:bg-accent-700 hover:text-white dark:hover:border-accent-600 dark:hover:bg-accent-600 dark:hover:text-white",
-      "active:border-accent-800 active:bg-accent-800 active:text-white dark:active:border-accent700 dark:active:bg-accent-700 dark:active:text-white",
-      "peer-checked/radio:border-accent-600 peer-checked/radio:bg-accent-600 peer-checked/radio:text-white dark:peer-checked/radio:border-accent-500 dark:peer-checked/radio:bg-accent-500 dark:peer-checked/radio:text-white",
-      "peer-focus-visible/radio:outline-none peer-focus-visible/radio:ring-2 peer-focus-visible/radio:ring-offset-2 peer-focus-visible/radio:ring-offset-white dark:peer-focus-visible/radio:ring-offset-primary-900 peer-focus-visible/radio:ring-accent-600 dark:peer-focus-visible/radio:ring-accent-500",
-      "peer-checked/radio:z-10",
-      this.icon() && !this.label() ? radioSizeClassesIconOnly[this.size()] : radioSizeClasses[this.size()],
-      this.raised() ? "shadow-sm" : "",
-      this.disabled() ? "opacity-50 cursor-not-allowed pointer-events-none" : "",
+      "inline-flex items-center gap-2",
+      this.labelPosition() === "left" ? "flex-row" : "flex-row-reverse",
+      "cursor-pointer",
+      "has-disabled:cursor-not-allowed has-disabled:opacity-50",
     ),
+  );
+  protected readonly radioClass = computed(() =>
+    cn("m-radio", `m-radio-${this.size()}`, this.raised() && "m-radio-raised"),
   );
   // ==================== Lifecycle ================================================
   // ==================== Event Handlers ===========================================
-
-  // ==================== Methods ==================================================
-
   protected onChange(): void {
     if (this.disabled()) return;
     const value = this.value();
@@ -88,13 +77,10 @@ export class RadioComponent implements ControlValueAccessor {
     this.onChangeFn(value);
     this.onTouchedFn();
   }
+  // ==================== Methods ==================================================
 
-  private onChangeFn: (value: string) => void = () => {
-    /* empty */
-  };
-  private onTouchedFn: () => void = () => {
-    /* empty */
-  };
+  private onChangeFn: (value: string) => void = () => void 0;
+  private onTouchedFn: () => void = () => void 0;
 
   writeValue(value: string): void {
     this.checked.set(this.value() === value);
