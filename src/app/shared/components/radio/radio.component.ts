@@ -72,6 +72,7 @@ export class RadioComponent implements ControlValueAccessor {
   // ==================== Event Handlers ===========================================
   protected onChange(): void {
     if (this.disabled()) return;
+    this.checked.set(true);
     const value = this.value();
     this.changed.emit(value);
     this.onChangeFn(value);
