@@ -222,6 +222,9 @@ export class SelectComponent<T> implements ControlValueAccessor {
         this.closeDropdown();
         break;
       case " ":
+        if (event.target === this.filterInputRef?.nativeElement) {
+          return;
+        }
         event.preventDefault();
         this.openDropdown();
         break;
