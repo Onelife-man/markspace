@@ -101,13 +101,23 @@ export class SelectComponent<T> implements ControlValueAccessor {
   // ==================== State ====================================================
   protected readonly isOpen = signal(false);
   protected readonly filterText = signal("");
-  protected readonly selectedItem = signal<T | null>(null);
+  private readonly _writtenValue = signal<T | null>(null);
   protected readonly highlightedIndex = signal(-1);
   private readonly _disabled = signal(false);
   private isDestroyed = false;
   private onChange: (value: unknown) => void = () => void 0;
   private onTouched: () => void = () => void 0;
   // ==================== Computed =================================================
+  protected readonly selectedItem = computed(() => {
+    const value = this._writtenValue();
+    console.log("value", value);
+    if (value === null) return null;
+    const option =
+      this.options().find(o => this.getOptionValue(o) === (value as Record<string, unknown>)[this.optionValueKey()]) ??
+      null;
+    console.log("option", option);
+    return option;
+  });
   protected readonly isDisabled = computed(() => this.disabled() || this._disabled());
   protected readonly filteredOptions = computed(() => {
     const search = this.filterText().toLowerCase();
@@ -134,7 +144,7 @@ export class SelectComponent<T> implements ControlValueAccessor {
     effect(() => {
       const defaultValue = this.defaultValue();
       if (defaultValue && this.selectedItem() === null) {
-        this.selectedItem.set(defaultValue);
+        this._writtenValue.set(defaultValue);
         this.setHighlightedIndex();
       }
     });
@@ -163,7 +173,7 @@ export class SelectComponent<T> implements ControlValueAccessor {
     if (this.isDisabled()) {
       return;
     }
-    this.selectedItem.set(option);
+    this._writtenValue.set(option);
     const value = this.getOptionValue(option);
     this.onChange(value);
     this.selectionChange.emit(option);
@@ -311,13 +321,8 @@ export class SelectComponent<T> implements ControlValueAccessor {
     return `${this.optionBaseId}-${index}`;
   }
   // ==================== ControlValueAccessor ====================================="
-  public writeValue(value: unknown): void {
-    if (value !== null && value !== undefined) {
-      const option = this.options().find(opt => this.getOptionValue(opt) === String(value));
-      this.selectedItem.set(option ?? null);
-    } else {
-      this.selectedItem.set(null);
-    }
+  public writeValue(value: T): void {
+    this._writtenValue.set(value != null ? value : null);
     this.cdr.markForCheck();
   }
   public registerOnChange(fn: (value: unknown) => void): void {
