@@ -1,0 +1,119 @@
+@reference "tailwindcss";
+@reference "../../../styles/_themes.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:host {
+  --select-border: var(--color-primary-600);
+  --select-border-hover: var(--color-primary-500);
+  --select-border-focus: var(--color-accent-700);
+  --select-ring-focus: var(--color-accent-700);
+}
+
+:host.ng-invalid.ng-touched {
+  --select-border: var(--color-danger-600);
+  --select-border-hover: var(--color-danger-500);
+  --select-border-focus: var(--color-danger-700);
+  --select-ring-focus: var(--color-danger-700);
+}
+
+:host.ng-valid.ng-touched {
+  --select-border: var(--color-success-600);
+  --select-border-hover: var(--color-success-500);
+  --select-border-focus: var(--color-success-700);
+  --select-ring-focus: var(--color-success-700);
+}
+
+.dark:host {
+  --select-border: var(--color-primary-500);
+  --select-border-hover: var(--color-primary-400);
+  --select-border-focus: var(--color-accent-600);
+  --select-ring-focus: var(--color-accent-600);
+}
+
+.dark:host.ng-invalid.ng-touched {
+  --select-border: var(--color-danger-500);
+  --select-border-hover: var(--color-danger-400);
+  --select-border-focus: var(--color-danger-600);
+  --select-ring-focus: var(--color-danger-600);
+}
+
+.dark:host.ng-valid.ng-touched {
+  --select-border: var(--color-success-500);
+  --select-border-hover: var(--color-success-400);
+  --select-border-focus: var(--color-success-600);
+  --select-ring-focus: var(--color-success-600);
+}
+
+.m-select {
+  /* prettier-ignore */
+  @apply min-w-40
+  flex items-center justify-between gap-1
+  border border-(--select-border)
+  text-primary-900 dark:text-primary-100
+  bg-white dark:bg-black
+  transition-[color,background-color,border-color,outline-color,fill,stroke,box-shadow] duration-250 ease-in-out hover:duration-150 focus-visible:duration-150 active:duration-100
+  cursor-pointer select-none
+  aria-disabled:opacity-50 aria-disabled:cursor-not-allowed;
+}
+
+.m-select:not(:focus-visible, :disabled, [aria-disabled="true"]):hover {
+  @apply border-(--select-border-hover);
+}
+
+.m-select:focus-visible {
+  @apply border-(--select-border-focus) ring-1 ring-(--select-ring-focus) ring-offset-0 outline-none;
+}
+
+/* Sizes */
+.m-select-small {
+  @apply rounded-xs px-1 py-1 text-sm leading-4;
+}
+
+.m-select-medium {
+  @apply rounded-sm px-2 py-2 text-base leading-4.5;
+}
+
+.m-select-large {
+  @apply rounded-lg px-3 py-3 text-lg leading-5;
+}
+
+/* Raised */
+.m-select-raised {
+  @apply shadow-md;
+}
+
+/* Fluid */
+:host:has(.m-select-fluid) {
+  @apply w-full;
+}
+
+.m-select-fluid {
+  @apply w-full;
+}
+
+/* prettier-ignore */
+.m-select-option {
+  @apply cursor-pointer bg-transparent select-none
+  transition-colors duration-250 ease-in-out hover:duration-150 focus-visible:duration-150 active:duration-100
+
+  /* Selected */
+  aria-selected:bg-accent-600 dark:aria-selected:bg-accent-500 aria-selected:text-white dark:aria-selected:text-white aria-selected:font-bold;
+}
+
+/* Highlighted */
+.m-select-option[tabindex="0"] {
+  @apply bg-accent-600/50 dark:bg-accent-500/50;
+}
+
+.m-select-option-small {
+  @apply px-1 py-0.5 text-sm leading-4;
+}
+
+.m-select-option-medium {
+  @apply px-1 py-0.5 text-base leading-4.5;
+}
+
+.m-select-option-large {
+  @apply px-1 py-1 text-lg leading-5;
+}

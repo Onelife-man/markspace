@@ -25,6 +25,8 @@ import { cn } from "@app/utils";
 import { LucideChevronDown, LucideSearch, LucideDynamicIcon } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";
 
+type SelectSize = "small" | "medium" | "large";
+
 /**
  * @class SelectComponent
  * @selector app-select
@@ -33,6 +35,11 @@ import { TranslatePipe } from "@ngx-translate/core";
  * @property {T} `defaultValue` - The default value of the select.
  * @property {string} `optionLabelKey` - The key of the label of the option.
  * @property {string} `optionValueKey` - The key of the value of the option.
+ * @property {string} `placeholder` - The placeholder of the select.
+ * @property {string} `filterPlaceholder` - The placeholder of the filter.
+ * @property {SelectSize} `size` - The size of the select.
+ * @property {boolean} `raised` - Whether the select is raised.
+ * @property {boolean} `fluid `- Whether the select is fluid.
  * @property {boolean} `disabled` - Whether the select is disabled.
  * @property {boolean} `filter` - Whether the select is filtered.
  * @property {EventEmitter<T>} `selectionChange` - Emitted when the select is changed.
@@ -51,6 +58,7 @@ import { TranslatePipe } from "@ngx-translate/core";
     },
   ],
   host: {
+    class: "group",
     "(keydown)": "onKeyDown($event)",
   },
 })
@@ -65,9 +73,12 @@ export class SelectComponent<T> implements ControlValueAccessor {
   public readonly defaultValue = input<T>();
   public readonly optionLabelKey = input<string>("label");
   public readonly optionValueKey = input<string>("value");
-  // public readonly placeholder = input("Select...");
-  // public readonly filterPlaceholder = input("Search...");
+  public readonly placeholder = input("Select...");
+  public readonly filterPlaceholder = input("Search...");
   // public readonly noResultsText = input("No results found");
+  public readonly size = input<SelectSize>("medium");
+  public readonly raised = input(false, { transform: booleanAttribute });
+  public readonly fluid = input(false, { transform: booleanAttribute });
   public readonly disabled = input(false, { transform: booleanAttribute });
   public readonly filter = input(false, { transform: booleanAttribute });
   // ==================== Outputs ==================================================
@@ -92,16 +103,12 @@ export class SelectComponent<T> implements ControlValueAccessor {
   protected readonly filterText = signal("");
   protected readonly selectedItem = signal<T | null>(null);
   protected readonly highlightedIndex = signal(-1);
-  private readonly _disabledByForm = signal(false);
+  private readonly _disabled = signal(false);
   private isDestroyed = false;
-  private onChange: (value: unknown) => void = () => {
-    /* empty */
-  };
-  private onTouched: () => void = () => {
-    /* empty */
-  };
+  private onChange: (value: unknown) => void = () => void 0;
+  private onTouched: () => void = () => void 0;
   // ==================== Computed =================================================
-  protected readonly isDisabled = computed(() => this.disabled() || this._disabledByForm());
+  protected readonly isDisabled = computed(() => this.disabled() || this._disabled());
   protected readonly filteredOptions = computed(() => {
     const search = this.filterText().toLowerCase();
     const options = this.options();
@@ -110,19 +117,10 @@ export class SelectComponent<T> implements ControlValueAccessor {
     }
     return options.filter(o => this.getOptionLabel(o).toLowerCase().includes(search));
   });
-  protected containerClass(): string {
-    return cn("relative p-0.5", {
-      "pointer-events-none opacity-60": this.isDisabled(),
-    });
-  }
-  protected optionClass(payload: { index: number; option: T }): string {
-    return cn("cursor-pointer bg-transparent px-1 py-0.5 transition-colors select-none", {
-      "bg-accent-400/50 text-accent-700 dark:bg-accent-600/50 dark:text-accent-100 font-bold": this.isSelected(
-        payload.option,
-      ),
-      "bg-accent-400 dark:bg-accent-600": this.highlightedIndex() === payload.index,
-    });
-  }
+  protected readonly buttonClasses = computed(() =>
+    cn("m-select", `m-select-${this.size()}`, this.raised() && "m-select-raised", this.fluid() && "m-select-fluid"),
+  );
+  protected readonly optionClass = computed(() => cn("m-select-option", `m-select-option-${this.size()}`));
   get activeDescendant(): string | null {
     if (this.isOpen() && this.highlightedIndex() >= 0) {
       return this.getOptionId(this.highlightedIndex());
@@ -326,7 +324,7 @@ export class SelectComponent<T> implements ControlValueAccessor {
     this.onTouched = fn;
   }
   public setDisabledState(isDisabled: boolean): void {
-    this._disabledByForm.set(isDisabled);
+    this._disabled.set(isDisabled);
     this.cdr.markForCheck();
   }
 }

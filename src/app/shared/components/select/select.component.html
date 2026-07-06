@@ -1,6 +1,6 @@
 @if (isOpen()) {
   <button
-    class="absolute top-0 right-0 bottom-0 left-0 z-10 bg-transparent"
+    class="fixed top-0 right-0 bottom-0 left-0 z-10 bg-transparent"
     type="button"
     [attr.aria-label]="'COMMON.SELECT.ARIA_LABEL.CLOSE' | translate"
     (click)="closeDropdown()"
@@ -9,17 +9,18 @@
   </button>
 }
 
-<div [class]="containerClass()">
+<div class="relative p-0.5">
   <!-- Trigger -->
   @if (!triggerTemplate) {
     <button
-      class="dark:focus-visible:ouline-accent-700 border-primary-500 bg-primary-300 text-primary-700 hover:border-primary-700 focus-visible:outline-accent-300 dark:border-primary-500 dark:bg-primary-700 dark:text-primary-300 dark:hover:border-primary-300 flex w-full cursor-pointer items-center justify-between gap-1 rounded-sm border border-solid p-1 text-start transition-colors select-none focus-visible:outline-2 focus-visible:outline-offset-0"
       type="button"
       role="combobox"
       [attr.aria-activedescendant]="activeDescendant"
       [attr.aria-autocomplete]="'list'"
       [attr.aria-controls]="dropdownId"
+      [attr.aria-disabled]="isDisabled() || null"
       [attr.aria-expanded]="isOpen()"
+      [class]="buttonClasses()"
       [disabled]="isDisabled()"
       (click)="toggleDropdown()"
       #trigger
@@ -27,7 +28,13 @@
       @if (selectedItem(); as selectedItem) {
         <span>{{ getOptionLabel(selectedItem) }}</span>
       } @else {
-        <span class="text-primary-500 dark:text-primary-500">{{ "COMMON.SELECT.PLACEHOLDER.SELECT" | translate }}</span>
+        <span class="text-primary-400 dark:text-primary-500">
+          @if (placeholder(); as placeholder) {
+            {{ placeholder }}
+          } @else {
+            {{ "COMMON.SELECT.PLACEHOLDER.SELECT" | translate }}
+          }
+        </span>
       }
       <svg [lucideIcon]="icons.chevronDown" [size]="16" [strokeWidth]="1"></svg>
     </button>
@@ -47,7 +54,7 @@
   <!-- Dropdown panel -->
   @if (isOpen()) {
     <div
-      class="border-primary-500 bg-primary-300 text-primary-700 dark:border-primary-500 dark:bg-primary-700 dark:text-primary-300 absolute top-full right-0 left-0 z-20 m-0.5 max-h-60 min-w-max overflow-hidden rounded-sm border border-solid transition-colors"
+      class="border-primary-600 bg-primary-100 text-primary-900 dark:border-primary-500 dark:bg-primary-700 dark:text-primary-300 absolute top-full right-0 left-0 z-20 m-0.5 max-h-60 min-w-max overflow-hidden rounded-sm border border-solid transition-colors duration-300 ease-in-out"
       role="listbox"
       [attr.aria-multiselectable]="false"
       [id]="dropdownId"
@@ -57,10 +64,10 @@
         @if (!filterTemplate) {
           <div class="relative mb-0.5">
             <input
-              class="border-b-primary-500 text-primary-700 dark:border-b-primary-500 dark:text-primary-300 w-full border border-solid border-transparent bg-transparent p-1 pe-6 transition-colors outline-none"
+              class="border-b-primary-600 text-primary-900 dark:border-b-primary-500 dark:text-primary-300 placeholder:text-primary-400 dark:placeholder:text-primary-500 w-full border border-solid border-transparent bg-transparent p-1 pe-6 transition-colors duration-300 ease-in-out outline-none"
               type="text"
               [attr.aria-label]="'COMMON.SELECT.ARIA_LABEL.FILTER' | translate"
-              [placeholder]="'COMMON.SELECT.PLACEHOLDER.FILTER' | translate"
+              [placeholder]="filterPlaceholder() || 'COMMON.SELECT.PLACEHOLDER.FILTER' | translate"
               [value]="filterText()"
               (input)="onFilterInput(filterInput.value)"
               #filterInput
@@ -87,7 +94,7 @@
       }
 
       <!-- Options list -->
-      <ul class="text-primary-700 dark:text-primary-300 max-h-60 overflow-y-auto transition-colors">
+      <ul class="text-primary-700 dark:text-primary-300 max-h-60 overflow-y-auto shadow-sm transition-colors">
         @for (option of filteredOptions(); track getOptionValue(option)) {
           <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events -->
           <li
@@ -95,7 +102,7 @@
             [attr.aria-selected]="isSelected(option)"
             [attr.id]="getOptionId($index)"
             [attr.tabindex]="$index === highlightedIndex() ? 0 : -1"
-            [class]="optionClass({ index: $index, option })"
+            [class]="optionClass()"
             (click)="selectOption(option)"
             (pointermove)="onPointerMove({ itemIdx: $index })"
           >
