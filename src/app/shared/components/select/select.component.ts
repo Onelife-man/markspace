@@ -179,6 +179,7 @@ export class SelectComponent<T> implements ControlValueAccessor {
     this._writtenValue.set(option);
     const value = this.getOptionValue(option);
     this.onChange(value);
+    this.onTouched();
     this.selectionChange.emit(option);
     this.closeDropdown();
   }
