@@ -99,6 +99,7 @@ export class SelectComponent<T> implements ControlValueAccessor {
   protected readonly dropdownId = `dropdown-${Math.random().toString(36).slice(2)}`;
   protected readonly optionBaseId = `option-${Math.random().toString(36).slice(2)}`;
   // ==================== State ====================================================
+  private hasAppliedDefaultValue = false;
   protected readonly isOpen = signal(false);
   protected readonly filterText = signal("");
   private readonly _writtenValue = signal<T | null>(null);
@@ -143,8 +144,10 @@ export class SelectComponent<T> implements ControlValueAccessor {
 
     effect(() => {
       const defaultValue = this.defaultValue();
-      if (defaultValue && this.selectedItem() === null) {
+      if (defaultValue && !this.hasAppliedDefaultValue && this.selectedItem() === null) {
+        this.hasAppliedDefaultValue = true;
         this._writtenValue.set(defaultValue);
+        this.onChange(this.getOptionValue(defaultValue));
         this.setHighlightedIndex();
       }
     });
