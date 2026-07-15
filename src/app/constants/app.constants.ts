@@ -34,6 +34,6 @@ export const GLOBAL_SETTINGS: GlobalSettings = {
 };
 
 export const APP_LANGUAGES_WITH_LABEL: LanguageOption[] = [
-  { label: "English", value: "en", img: "us.webp" },
-  { label: "Ukrainian", value: "uk", img: "ua.webp" },
+  { label: "ENGLISH", value: "en", img: "us.webp" },
+  { label: "UKRAINIAN", value: "uk", img: "ua.webp" },
 ];

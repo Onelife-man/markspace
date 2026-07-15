@@ -219,5 +219,9 @@
   "RSS": {
     "NO_FEED": "No RSS feed available.",
     "NO_ITEM": "No RSS items available."
+  },
+  "LANGUAGE": {
+    "ENGLISH": "English",
+    "UKRAINIAN": "Ukrainian"
   }
 }

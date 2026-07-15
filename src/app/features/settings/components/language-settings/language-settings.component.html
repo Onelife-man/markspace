@@ -3,7 +3,7 @@
   <article>
     <div class="flex items-center justify-start gap-2">
       <span>{{ "SETTINGS.LANGUAGE.LABEL" | translate }}</span>
-      <app-select [defaultValue]="defaultValue()" [options]="items" (selectionChange)="changeLanguage($event)" filter>
+      <app-select [defaultValue]="defaultValue()" [options]="items()" (selectionChange)="changeLanguage($event)" filter>
         <ng-template
           #optionTemplate
           let-getOptionLabel="getOptionLabel"
