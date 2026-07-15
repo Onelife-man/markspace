@@ -111,12 +111,10 @@ export class SelectComponent<T> implements ControlValueAccessor {
   // ==================== Computed =================================================
   protected readonly selectedItem = computed(() => {
     const value = this._writtenValue();
-    console.log("value", value);
     if (value === null) return null;
     const option =
       this.options().find(o => this.getOptionValue(o) === (value as Record<string, unknown>)[this.optionValueKey()]) ??
       null;
-    console.log("option", option);
     return option;
   });
   protected readonly isDisabled = computed(() => this.disabled() || this._disabled());
