@@ -223,5 +223,15 @@
   "LANGUAGE": {
     "ENGLISH": "English",
     "UKRAINIAN": "Ukrainian"
+  },
+  "DISPLAY_TYPE": {
+    "LIST": "List",
+    "GRID": "Grid",
+    "CLOUD": "Cloud"
+  },
+  "DISPLAY_MODE": {
+    "ICON_TITLE": "Icon and Title",
+    "ICON": "Icon Only",
+    "TITLE": "Title Only"
   }
 }

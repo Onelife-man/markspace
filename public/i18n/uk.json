@@ -223,5 +223,15 @@
   "LANGUAGE": {
     "ENGLISH": "Англійська",
     "UKRAINIAN": "Українська"
+  },
+  "DISPLAY_TYPE": {
+    "LIST": "Список",
+    "GRID": "Сітка",
+    "CLOUD": "Хмара"
+  },
+  "DISPLAY_MODE": {
+    "ICON_TITLE": "Іконка та назва",
+    "ICON": "Тільки іконка",
+    "TITLE": "Тільки назва"
   }
 }

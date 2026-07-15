@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from "@angular/core";
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
 import {
   BOOKMARKS_ICON_SIZE_OPTIONS,
@@ -8,7 +8,7 @@ import {
 import { SettingsFacadeService } from "@app/domains/settings";
 import { CheckboxComponent, SelectComponent } from "@app/shared/components";
 import type { GroupSettings, GroupSizeOptions, GroupTypeOptions, GroupDisplayModeOptions } from "@app/types/groups";
-import { TranslatePipe } from "@ngx-translate/core";
+import { TranslatePipe, TranslateService } from "@ngx-translate/core";
 
 @Component({
   selector: "app-groups-settings",
@@ -21,16 +21,18 @@ export class GroupsSettingsComponent {
   // ==================== Static ===================================================
   // ==================== Dependencies =============================================
   private readonly settingsFacade = inject(SettingsFacadeService);
+  private readonly translateService = inject(TranslateService);
   // ==================== Inputs ===================================================
   // ==================== Outputs ==================================================
   // ==================== View Queries =============================================
   // ==================== Constants ================================================
   protected readonly iconSizeOptions = BOOKMARKS_ICON_SIZE_OPTIONS;
-  protected readonly displayTypeOptions = BOOKMARKS_DISPLAY_TYPE_OPTIONS;
-  protected readonly displayModeOptions = BOOKMARKS_DISPLAY_MODE_OPTIONS;
   // ==================== State ====================================================
   // protected readonly groupSettings = signal<GroupSettings | null>(null);
   protected readonly groupSettings = toSignal(this.settingsFacade.selectGroupsSettings$);
+  protected readonly displayTypeOptions = this.getDisplayTypeOptions();
+  protected readonly displayModeOptions = this.getDisplayModeOptions();
+
   // ==================== Computed =================================================
   protected defaultIconSize = computed(() => {
     const currentSize = this.groupSettings()?.bookmarksIconSize;
@@ -49,6 +51,12 @@ export class GroupsSettingsComponent {
   // ==================== Lifecycle ================================================
   // ==================== Event Handlers ===========================================
   // ==================== Methods ==================================================
+  private getDisplayTypeOptions() {
+    return BOOKMARKS_DISPLAY_TYPE_OPTIONS.map(opt => ({ ...opt, label: this.translateService.instant(opt.label) }));
+  }
+  private getDisplayModeOptions() {
+    return BOOKMARKS_DISPLAY_MODE_OPTIONS.map(opt => ({ ...opt, label: this.translateService.instant(opt.label) }));
+  }
   protected changeCollapseGroup(payload: { value: null; checked: boolean }) {
     const settings = this.groupSettings();
     if (!settings) {

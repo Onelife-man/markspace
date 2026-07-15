@@ -26,14 +26,14 @@ export const BOOKMARKS_ICON_SIZE_OPTIONS: GroupSizeOptions[] = [
   { label: "256x256", value: 256 },
 ];
 export const BOOKMARKS_DISPLAY_TYPE_OPTIONS: GroupTypeOptions[] = [
-  { label: "List", value: "list" },
-  { label: "Grid", value: "grid" },
-  { label: "Cloud", value: "cloud" },
+  { label: "DISPLAY_TYPE.LIST", value: "list" },
+  { label: "DISPLAY_TYPE.GRID", value: "grid" },
+  { label: "DISPLAY_TYPE.CLOUD", value: "cloud" },
 ];
 export const BOOKMARKS_DISPLAY_MODE_OPTIONS: GroupDisplayModeOptions[] = [
-  { label: "Icon and Title", value: "icon-and-title" },
-  { label: "Icon Only", value: "icon-only" },
-  { label: "Title Only", value: "title-only" },
+  { label: "DISPLAY_MODE.ICON_TITLE", value: "icon-and-title" },
+  { label: "DISPLAY_MODE.ICON", value: "icon-only" },
+  { label: "DISPLAY_MODE.TITLE", value: "title-only" },
 ];
 
 export const DEFAULT_GROUP_SETTINGS: GroupSettings = {
