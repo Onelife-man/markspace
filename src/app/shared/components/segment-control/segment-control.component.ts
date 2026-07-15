@@ -1,5 +1,14 @@
-import { booleanAttribute, ChangeDetectionStrategy, Component, computed, input, output, signal } from "@angular/core";
-import type { ControlValueAccessor } from "@angular/forms";
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  forwardRef,
+  input,
+  output,
+  signal,
+} from "@angular/core";
+import { NG_VALUE_ACCESSOR, type ControlValueAccessor } from "@angular/forms";
 import { iconSizeMap } from "@app/constants/button.constants";
 import type { SegmentControlOption, SegmentControlSize } from "@app/types/segment-control";
 import { cn } from "@app/utils";
@@ -11,13 +20,20 @@ import { LucideDynamicIcon } from "@lucide/angular";
   templateUrl: "./segment-control.component.html",
   styleUrl: "./segment-control.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      multi: true,
+      useExisting: forwardRef(() => SegmentControlComponent),
+    },
+  ],
 })
 export class SegmentControlComponent implements ControlValueAccessor {
   // ==================== Static ===================================================
   protected readonly randomId = `select-button-${Math.random().toString(36).slice(2)}`;
   // ==================== Dependencies =============================================
   // ==================== Inputs ===================================================
-  public readonly value = input.required<string>();
+  public readonly value = input<string>();
   public readonly name = input<string>("");
   public readonly options = input.required<SegmentControlOption[]>();
   public readonly size = input<SegmentControlSize>("medium");
@@ -31,6 +47,7 @@ export class SegmentControlComponent implements ControlValueAccessor {
   private readonly _value = signal<string>("");
   private readonly _disabled = signal<boolean>(false);
   // ==================== Computed =================================================
+  protected readonly currentValue = computed(() => this._value() || this.value() || "");
   protected readonly isDisabled = computed(() => this.disabled() || this._disabled());
   protected readonly isIconOnly = computed(() => this.options().every(option => !!option.icon && !option.label));
   protected readonly wrapperClasses = computed(() =>
@@ -46,20 +63,18 @@ export class SegmentControlComponent implements ControlValueAccessor {
   // ==================== Lifecycle ================================================
   // ==================== Event Handlers ===========================================
   protected onChange(value: string): void {
-    console.log("onChange", value);
     if (this.disabled()) return;
     this.changed.emit(value);
     this.onChangeFn(value);
     this.onTouchedFn();
   }
   // ==================== Methods ==================================================
-  protected readonly isChecked = (value: string): boolean => value === this.value();
+  protected readonly isChecked = (value: string): boolean => value === this.currentValue();
   // ==================== ControlValueAccessor =====================================
   private onChangeFn: (value: string) => void = () => void 0;
   private onTouchedFn: () => void = () => void 0;
 
   writeValue(value: string): void {
-    console.log("writeValue", value);
     this._value.set(value);
   }
   registerOnChange(fn: (value: string) => void): void {
