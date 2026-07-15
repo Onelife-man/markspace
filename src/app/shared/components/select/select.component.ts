@@ -106,7 +106,7 @@ export class SelectComponent<T> implements ControlValueAccessor {
   protected readonly highlightedIndex = signal(-1);
   private readonly _disabled = signal(false);
   private isDestroyed = false;
-  private onChange: (value: unknown) => void = () => void 0;
+  private onChange: (value: string) => void = () => void 0;
   private onTouched: () => void = () => void 0;
   // ==================== Computed =================================================
   protected readonly selectedItem = computed(() => {
@@ -338,7 +338,7 @@ export class SelectComponent<T> implements ControlValueAccessor {
     this._writtenValue.set(value != null ? value : null);
     this.cdr.markForCheck();
   }
-  public registerOnChange(fn: (value: unknown) => void): void {
+  public registerOnChange(fn: (value: string) => void): void {
     this.onChange = fn;
   }
   public registerOnTouched(fn: () => void): void {
