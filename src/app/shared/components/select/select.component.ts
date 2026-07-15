@@ -244,8 +244,17 @@ export class SelectComponent<T> implements ControlValueAccessor {
         break;
 
       default:
-        if (!this.isOpen() && event.key.length === 1) {
+        if (
+          !this.isOpen() &&
+          this.filter() &&
+          event.key.length === 1 &&
+          !event.ctrlKey &&
+          !event.metaKey &&
+          !event.altKey &&
+          !event.isComposing
+        ) {
           this.openDropdown();
+          this.filterText.set(event.key);
         }
         break;
     }
