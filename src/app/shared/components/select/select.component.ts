@@ -162,13 +162,12 @@ export class SelectComponent<T> implements ControlValueAccessor {
     this.openDropdown();
   }
   protected closeDropdown(): void {
-    if (this.isOpen()) {
-      this.isOpen.set(false);
-      this.filterText.set("");
-      this.onTouched();
-      this.triggerRef?.nativeElement.focus();
-      this.setHighlightedIndex();
-    }
+    this.isOpen.set(false);
+    this.filterText.set("");
+    this.onTouched();
+    this.setHighlightedIndex();
+    const trigger = this.triggerRef?.nativeElement || this.triggerTemplate?.elementRef.nativeElement;
+    trigger.focus();
   }
   protected selectOption(option: T): void {
     if (this.isDisabled()) {
@@ -227,11 +226,16 @@ export class SelectComponent<T> implements ControlValueAccessor {
         }
         break;
       case "Escape":
-        event.preventDefault();
-        this.closeDropdown();
+        if (this.isOpen()) {
+          event.preventDefault();
+          this.closeDropdown();
+        }
         break;
       case "Tab":
-        this.closeDropdown();
+        if (this.isOpen()) {
+          event.preventDefault();
+          this.closeDropdown();
+        }
         break;
       case " ":
         if (event.target === this.filterInputRef?.nativeElement) {
