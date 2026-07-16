@@ -9,7 +9,7 @@ import { BookmarksFacadeService } from "@app/domains/bookmarks";
   templateUrl: "./newtab.component.html",
   styleUrl: "./newtab.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: "min-h-dvh flex flex-col" },
+  host: { class: "h-dvh flex flex-col overflow-auto" },
 })
 export class NewtabComponent {
   private readonly bookmarksFacade = inject(BookmarksFacadeService);
