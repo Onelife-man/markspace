@@ -1,3 +1,5 @@
+import { Overlay, OverlayRef, type ConnectedPosition } from "@angular/cdk/overlay";
+import { TemplatePortal } from "@angular/cdk/portal";
 import { NgTemplateOutlet } from "@angular/common";
 import {
   ChangeDetectionStrategy,
@@ -14,11 +16,9 @@ import {
   inject,
   ChangeDetectorRef,
   DestroyRef,
-  afterNextRender,
-  runInInjectionContext,
-  Injector,
   booleanAttribute,
   effect,
+  ViewContainerRef,
 } from "@angular/core";
 import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from "@angular/forms";
 import { cn } from "@app/utils";
@@ -46,7 +46,7 @@ type SelectSize = "small" | "medium" | "large";
  */
 @Component({
   selector: "app-select",
-  imports: [NgTemplateOutlet, TranslatePipe, LucideDynamicIcon, TranslatePipe],
+  imports: [NgTemplateOutlet, TranslatePipe, LucideDynamicIcon],
   templateUrl: "./select.component.html",
   styleUrl: "./select.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -59,15 +59,19 @@ type SelectSize = "small" | "medium" | "large";
   ],
   host: {
     class: "group",
-    "(keydown)": "onKeyDown($event)",
   },
 })
 export class SelectComponent<T> implements ControlValueAccessor {
   // ==================== Static ===================================================
+  private static readonly POSITIONS: ConnectedPosition[] = [
+    { originX: "start", originY: "bottom", overlayX: "start", overlayY: "top", offsetY: 4 },
+    { originX: "start", originY: "top", overlayX: "start", overlayY: "bottom", offsetY: -4 },
+  ];
   // ==================== Dependencies =============================================
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly destroyRef = inject(DestroyRef);
-  private readonly injector = inject(Injector);
+  private readonly viewContainerRef = inject(ViewContainerRef);
+  private readonly overlay = inject(Overlay);
   // ==================== Inputs ===================================================
   public readonly options = input<T[]>([]);
   public readonly defaultValue = input<T>();
@@ -89,8 +93,8 @@ export class SelectComponent<T> implements ControlValueAccessor {
   @ContentChild("optionTemplate") optionTemplate?: TemplateRef<unknown>;
 
   @ViewChild("trigger") triggerRef?: ElementRef<HTMLElement>;
-  @ViewChild("dropdown") dropdownRef?: ElementRef<HTMLElement>;
-  @ViewChild("filterInput") filterInputRef?: ElementRef<HTMLInputElement>;
+  @ViewChild("dropdownTemplate") private dropdownTemplateRef!: TemplateRef<unknown>;
+  // @ViewChild("filterInput") filterInputRef?: ElementRef<HTMLInputElement>;
   // ==================== Constants ================================================
   protected readonly icons = {
     chevronDown: LucideChevronDown,
@@ -100,6 +104,7 @@ export class SelectComponent<T> implements ControlValueAccessor {
   protected readonly optionBaseId = `option-${Math.random().toString(36).slice(2)}`;
   // ==================== State ====================================================
   private hasAppliedDefaultValue = false;
+  private overlayRef?: OverlayRef;
   protected readonly isOpen = signal(false);
   protected readonly filterText = signal("");
   private readonly _writtenValue = signal<T | null>(null);
@@ -136,9 +141,18 @@ export class SelectComponent<T> implements ControlValueAccessor {
     }
     return null;
   }
+  protected readonly dropdownPanelClasses = computed(() =>
+    cn(
+      "border-primary-600 bg-primary-100 text-primary-900 dark:border-primary-500 dark:bg-primary-700 dark:text-primary-300",
+      "max-h-60 min-w-max overflow-hidden rounded-sm border border-solid transition-colors duration-300 ease-in-out",
+    ),
+  );
   // ==================== Lifecycle ================================================
   constructor() {
-    this.destroyRef.onDestroy(() => (this.isDestroyed = true));
+    this.destroyRef.onDestroy(() => {
+      this.isDestroyed = true;
+      this.overlayRef?.dispose();
+    });
 
     effect(() => {
       const defaultValue = this.defaultValue();
@@ -162,6 +176,10 @@ export class SelectComponent<T> implements ControlValueAccessor {
     this.openDropdown();
   }
   protected closeDropdown(): void {
+    if (this.overlayRef) {
+      this.overlayRef.dispose();
+      this.overlayRef = undefined;
+    }
     this.isOpen.set(false);
     this.filterText.set("");
     this.onTouched();
@@ -182,7 +200,6 @@ export class SelectComponent<T> implements ControlValueAccessor {
   }
   protected onFilterInput(value: string) {
     this.filterText.set(value);
-    this.openDropdown();
     this.highlightedIndex.set(-1);
   }
   protected onPointerMove(payload: { itemIdx: number }): void {
@@ -238,7 +255,7 @@ export class SelectComponent<T> implements ControlValueAccessor {
         }
         break;
       case " ":
-        if (event.target === this.filterInputRef?.nativeElement) {
+        if (event.target instanceof HTMLInputElement) {
           return;
         }
         event.preventDefault();
@@ -263,27 +280,50 @@ export class SelectComponent<T> implements ControlValueAccessor {
   }
   // ==================== Methods ==================================================
   private openDropdown(): void {
-    if (!this.isOpen() && !this.isDisabled()) {
-      this.isOpen.set(true);
-      runInInjectionContext(this.injector, () => {
-        afterNextRender(() => {
-          if (!this.isDestroyed) {
-            if (this.filterInputRef) {
-              this.filterInputRef.nativeElement.focus();
-            } else if (this.dropdownRef) {
-              const input = this.dropdownRef.nativeElement.querySelector("input");
-              input?.focus();
-            }
-          }
-        });
-      });
-    }
-  }
-  private scrollToHighlighted(): void {
-    if (this.highlightedIndex() < 0 || !this.dropdownRef) {
+    if (this.isOpen() || this.isDisabled()) {
       return;
     }
-    const container = this.dropdownRef.nativeElement;
+    const trigger = this.triggerRef?.nativeElement || this.triggerTemplate?.elementRef.nativeElement;
+    if (!trigger) {
+      return;
+    }
+    const positionStrategy = this.overlay
+      .position()
+      .flexibleConnectedTo(trigger)
+      .withPositions(SelectComponent.POSITIONS)
+      .withFlexibleDimensions(false)
+      .withPush(false);
+
+    this.overlayRef = this.overlay.create({
+      positionStrategy,
+      scrollStrategy: this.overlay.scrollStrategies.block(),
+      width: trigger.getBoundingClientRect().width,
+      hasBackdrop: true,
+      backdropClass: "cdk-overlay-transparent-backdrop",
+    });
+
+    this.overlayRef.backdropClick().subscribe(() => this.closeDropdown());
+
+    const portal = new TemplatePortal(this.dropdownTemplateRef, this.viewContainerRef);
+    this.overlayRef.attach(portal);
+    this.isOpen.set(true);
+    this.cdr.markForCheck();
+
+    queueMicrotask(() => {
+      if (this.isDestroyed || !this.overlayRef) {
+        return;
+      }
+      const input = this.overlayRef.overlayElement.querySelector("input");
+      if (input) {
+        input.focus();
+      }
+    });
+  }
+  private scrollToHighlighted(): void {
+    if (this.highlightedIndex() < 0 || !this.overlayRef) {
+      return;
+    }
+    const container = this.overlayRef.overlayElement;
     const highlightedElement = container.querySelector(`#${this.getOptionId(this.highlightedIndex())}`) as HTMLElement;
     if (highlightedElement) {
       highlightedElement.scrollIntoView({
@@ -320,9 +360,8 @@ export class SelectComponent<T> implements ControlValueAccessor {
     if (!selected) {
       return false;
     }
-    const selectedValue = this.getOptionValue(selected);
-    const optionValue = this.getOptionValue(option);
-    return selectedValue === optionValue;
+
+    return this.getOptionValue(selected) === this.getOptionValue(option);
   }
   protected getOptionLabel(option: T): string {
     const raw = (option as Record<string, unknown>)[this.optionLabelKey()];
