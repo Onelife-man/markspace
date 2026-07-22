@@ -1,11 +1,16 @@
 import type { Bookmark } from "../bookmarks";
 import type { EntityType } from "../common";
 import type { GroupChild } from "../groups";
+import type { RssItem } from "../rss";
 import type { LucideIcon } from "@lucide/angular";
 
 export interface BookmarkPayload {
   bookmark: Bookmark;
   parentType: EntityType;
+}
+
+export interface RssPayload {
+  rss: RssItem;
 }
 
 export interface GroupPayload {
@@ -38,6 +43,7 @@ export interface ContextMenuPayloadMap {
   column: ColumnPayload;
   group: GroupPayload;
   bookmark: BookmarkPayload;
+  rss: RssPayload;
 }
 export interface ContextMenuItem<T extends ContextMenuTarget> {
   icon?: LucideIcon;

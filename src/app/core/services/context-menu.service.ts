@@ -5,6 +5,7 @@ import {
   columnContextMenuSections,
   groupContextMenuSections,
   pageContextMenuSections,
+  rssContextMenuSections,
 } from "./context-menu-configs";
 import { inject, Injectable } from "@angular/core";
 import { BookmarksFacadeService } from "@app/domains/bookmarks";
@@ -44,5 +45,6 @@ export class ContextMenuService {
         translateService: this.translateService,
         dialogService: this.dialogService,
       }),
+    rss: async () => await rssContextMenuSections(),
   };
 }
