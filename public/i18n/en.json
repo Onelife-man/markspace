@@ -53,29 +53,29 @@
       "TITLE": "Pages Settings",
       "COLUMNS_COUNT": {
         "LABEL": "Number of columns",
-        "DESCRIPTION": "The number of columns that will be created on a new page"
+        "DESCRIPTION": "Number of columns for new pages"
       }
     },
     "GROUPS": {
       "TITLE": "Groups Settings",
       "IS_COLLAPSED": {
         "LABEL": "Collapse groups",
-        "DESCRIPTION": "If this option is enabled, all groups will be collapsed by default."
+        "DESCRIPTION": "Groups will be collapsed by default."
       },
       "ICON_SIZE": { "LABEL": "Icon size" },
       "DISPLAY_TYPE": { "LABEL": "Display type" },
       "DISPLAY_MODE": { "LABEL": "Display mode" },
       "IS_VISIBLE_FOLDER_ICON": {
         "LABEL": "Show folder icon",
-        "DESCRIPTION": "If this option is enabled, a folder icon will be shown before the group name."
+        "DESCRIPTION": "Show a folder icon before the group name."
       },
       "IS_VISIBLE_TOTAL_BOOKMARKS": {
         "LABEL": "Show bookmark count",
-        "DESCRIPTION": "If this option is enabled, the number of bookmarks will be shown after the group name."
+        "DESCRIPTION": "Show the number of bookmarks after the group name."
       },
       "IS_VISIBLE_TOTAL_BOOKMARKS_WHEN_COLLAPSED": {
-        "LABEL": "When group is collapsed",
-        "DESCRIPTION": "If this option is enabled, the bookmark count will only be displayed when the group is collapsed."
+        "LABEL": "Show count only when collapsed",
+        "DESCRIPTION": "Display the bookmark count only when the group is collapsed."
       }
     }
   },
@@ -97,8 +97,8 @@
         "RSS_IMAGE_SIZE": "Image size"
       },
       "PLACEHOLDER": {
-        "TITLE": "title",
-        "URL": "url",
+        "TITLE": "Enter title",
+        "URL": "https://example.com",
         "RSS_MAX_ITEMS": "10"
       }
     },
@@ -109,7 +109,7 @@
     "GROUP": {
       "CREATE_TITLE": "Create group",
       "EDIT_TITLE": "Edit group",
-      "WITHOUT_NAME": "without a name"
+      "WITHOUT_NAME": "Untitled"
     },
     "PAGE": {
       "CREATE_TITLE": "Create page",
@@ -124,7 +124,7 @@
     },
     "GROUP": {
       "DELETE": "Are you sure you want to delete the group \"{{title}}\"? This action cannot be undone.",
-      "DELETE_WITH_CHILDREN": "There are {{count}} child elements in the group. Are you sure you want to delete the group \"{{title}}\"? This action cannot be undone."
+      "DELETE_WITH_CHILDREN": "There are {{count}} child elements in the group. Are you sure you want to delete \"{{title}}\"? This action cannot be undone."
     },
     "PAGE": {
       "DELETE": "Are you sure you want to delete the page \"{{title}}\"? This action cannot be undone."
@@ -135,7 +135,7 @@
       "OPEN_IN_NEW_TAB": "Open in new tab",
       "CUT": "Cut",
       "COPY": "Copy",
-      "COPY_URL": "Copy URL address",
+      "COPY_URL": "Copy link",
       "EDIT": "Edit",
       "DELETE": "Delete"
     },
@@ -150,15 +150,15 @@
       "ADD_GROUP": "Add group",
       "CUT": "Cut group",
       "COPY": "Copy group",
-      "PASTE_BOOKMARK": "Paste copied bookmark",
-      "PASTE_GROUP": "Paste copied group",
+      "PASTE_BOOKMARK": "Paste bookmark",
+      "PASTE_GROUP": "Paste group",
       "EDIT": "Edit group",
       "DELETE": "Delete group"
     },
     "COLUMN": {
       "TRIGGER_BUTTON": "Column settings",
       "ADD_GROUP": "Add group",
-      "PASTE_GROUP": "Paste copied group"
+      "PASTE_GROUP": "Paste group"
     },
     "PAGE": {
       "DUPLICATE": "Duplicate page",
@@ -174,8 +174,8 @@
         "URL": "URL"
       },
       "PLACEHOLDER": {
-        "TITLE": "title",
-        "URL": "url"
+        "TITLE": "Enter title",
+        "URL": "https://example.com"
       },
       "ERROR": {
         "URL": {
@@ -207,7 +207,7 @@
       "EMPTY": {
         "PAGES": "No pages yet",
         "COLUMNS": "No columns in this page",
-        "GROUPS": "No groups"
+        "GROUPS": "No groups yet"
       },
 
       "ACTION": {
@@ -217,12 +217,12 @@
   },
   "BOOKMARK_SEARCH": {
     "PLACEHOLDER": {
-      "SEARCH": "Search bookmarks"
+      "SEARCH": "Search bookmarks..."
     }
   },
   "RSS": {
-    "NO_FEED": "No RSS feed available.",
-    "NO_ITEM": "No RSS items available."
+    "NO_FEED": "No RSS feeds found.",
+    "NO_ITEM": "No articles found."
   },
   "LANGUAGE": {
     "ENGLISH": "English",
