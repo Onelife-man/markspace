@@ -144,7 +144,7 @@ export class SelectComponent<T> implements ControlValueAccessor {
   protected readonly dropdownPanelClasses = computed(() =>
     cn(
       "border-primary-600 bg-primary-100 text-primary-900 dark:border-primary-500 dark:bg-primary-700 dark:text-primary-300",
-      "max-h-60 min-w-max overflow-hidden rounded-sm border border-solid transition-colors duration-300 ease-in-out",
+      "max-h-60 min-w-full overflow-hidden rounded-sm border border-solid transition-colors duration-300 ease-in-out",
     ),
   );
   // ==================== Lifecycle ================================================
