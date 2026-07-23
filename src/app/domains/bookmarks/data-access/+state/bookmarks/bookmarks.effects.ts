@@ -3,7 +3,7 @@ import { BookmarksActions } from "./bookmarks.actions";
 import { inject, Injectable } from "@angular/core";
 import { BookmarksEventsService } from "@app/core/services/bookmarks-events.service";
 import { StorageService } from "@app/core/services/storage.service";
-import type { EntityNodes } from "@app/types/common";
+import type { EntityNodes } from "@app/types/common.types";
 import { mapNodeToEntities, uniqueId } from "@app/utils";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
 import { concatMap, of, from, EMPTY, forkJoin } from "rxjs";

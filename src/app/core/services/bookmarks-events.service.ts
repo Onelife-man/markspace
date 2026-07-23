@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import type { ID } from "@app/types/common";
+import type { ID } from "@app/types/common.types";
 import { debounceTime, filter, fromEventPattern, merge, Observable, share } from "rxjs";
 
 function fromBrowserEvents<T>(payload: {

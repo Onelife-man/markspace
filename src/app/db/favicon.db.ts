@@ -1,4 +1,4 @@
-import type { FaviconCacheEntry } from "@app/types/favicon";
+import type { FaviconCacheEntry } from "@app/types/favicon.types";
 import Dexie, { type EntityTable } from "dexie";
 
 const db = new Dexie("MarkspaceFavicons") as Dexie & {

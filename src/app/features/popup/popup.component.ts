@@ -4,11 +4,11 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from "@a
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";
 import { BookmarksApiService } from "@app/domains/bookmarks/data-access";
 import { ButtonComponent, InputComponent } from "@app/shared/components";
-import { type ColumnNode } from "@app/types/columns";
-import { type GroupNode } from "@app/types/groups";
-import { type PageNode } from "@app/types/pages";
-import { type LocationSelection } from "@app/types/popup";
-import { StorageKey } from "@app/types/storage";
+import { type ColumnNode } from "@app/types/columns.types";
+import { type GroupNode } from "@app/types/groups.types";
+import { type PageNode } from "@app/types/pages.types";
+import { type LocationSelection } from "@app/types/popup.types";
+import { StorageKey } from "@app/types/storage.types";
 import { flattenBookmarks } from "@app/utils";
 import { TranslatePipe } from "@ngx-translate/core";
 import { forkJoin } from "rxjs";

@@ -1,6 +1,6 @@
 import { ColumnsActions } from "../columns/columns.actions";
 import { PagesActions } from "./pages.actions";
-import type { Page } from "@app/types/pages";
+import type { Page } from "@app/types/pages.types";
 import { type EntityState, type EntityAdapter, createEntityAdapter } from "@ngrx/entity";
 import { createFeature, createReducer, on } from "@ngrx/store";
 

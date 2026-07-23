@@ -4,11 +4,11 @@ import { DEFAULT_BOOKMARK_SETTINGS } from "@app/constants/bookmark.constants";
 import { DEFAULT_GROUP_SETTINGS } from "@app/constants/group.constants";
 import { BookmarksEventsService } from "@app/core/services/bookmarks-events.service";
 import { StorageService } from "@app/core/services/storage.service";
-import type { Bookmark } from "@app/types/bookmarks";
-import type { Column } from "@app/types/columns";
-import type { Group, GroupChild } from "@app/types/groups";
-import type { Page } from "@app/types/pages";
-import type { GlobalSettings, OverridesSettings } from "@app/types/settings";
+import type { Bookmark } from "@app/types/bookmarks.types";
+import type { Column } from "@app/types/columns.types";
+import type { Group, GroupChild } from "@app/types/groups.types";
+import type { Page } from "@app/types/pages.types";
+import type { GlobalSettings, OverridesSettings } from "@app/types/settings.types";
 
 interface CopyBookmarkPayload {
   id: string;

@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import type { RssFeed, RssItem } from "@app/types/rss";
+import type { RssFeed, RssItem } from "@app/types/rss.types";
 
 const NS = {
   MEDIA: "http://search.yahoo.com/mrss/",

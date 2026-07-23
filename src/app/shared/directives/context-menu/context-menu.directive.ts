@@ -11,7 +11,7 @@ import {
   type OnDestroy,
 } from "@angular/core";
 import { ContextMenuComponent } from "@app/shared/components";
-import type { ContextMenuPayloadMap, ContextMenuTarget } from "@app/types/context-menu";
+import type { ContextMenuPayloadMap, ContextMenuTarget } from "@app/types/context-menu.types";
 
 type ContextMenuTrigger = "click" | "contextmenu";
 

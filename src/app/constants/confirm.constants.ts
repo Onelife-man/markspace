@@ -1,5 +1,5 @@
-import type { ButtonSeverity } from "@app/types/button";
-import type { ConfirmType } from "@app/types/confirm";
+import type { ButtonSeverity } from "@app/types/button.types";
+import type { ConfirmType } from "@app/types/confirm.types";
 
 export const severityMap: Record<ConfirmType, ButtonSeverity> = {
   danger: "danger",

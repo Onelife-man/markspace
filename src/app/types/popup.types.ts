@@ -1,4 +1,4 @@
-import type { ID } from "../common";
+import type { ID } from "./common.types";
 
 export type Step = "page" | "column" | "group";
 

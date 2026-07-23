@@ -8,11 +8,11 @@ import { fromGroups } from "./+state/groups/groups.reducer";
 import { PagesActions } from "./+state/pages/pages.actions";
 import { fromPages } from "./+state/pages/pages.reducer";
 import { inject, Injectable } from "@angular/core";
-import type { Bookmark, FullBookmarkSettings } from "@app/types/bookmarks";
-import type { Column } from "@app/types/columns";
-import type { EntityType } from "@app/types/common";
-import type { Group } from "@app/types/groups";
-import type { Page } from "@app/types/pages";
+import type { Bookmark, FullBookmarkSettings } from "@app/types/bookmarks.types";
+import type { Column } from "@app/types/columns.types";
+import type { EntityType } from "@app/types/common.types";
+import type { Group } from "@app/types/groups.types";
+import type { Page } from "@app/types/pages.types";
 import { Store } from "@ngrx/store";
 import { firstValueFrom, map, type Observable } from "rxjs";
 

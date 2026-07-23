@@ -1,7 +1,7 @@
 import { DEFAULT_BOOKMARK_SETTINGS } from "./bookmark.constants";
 import { DEFAULT_GROUP_SETTINGS } from "./group.constants";
 import { DEFAULT_PAGE_SETTINGS } from "./page.constants";
-import type { ColorPaletteOption, GlobalSettings, Language, LanguageOption } from "@app/types/settings";
+import type { ColorPaletteOption, GlobalSettings, Language, LanguageOption } from "@app/types/settings.types";
 
 export const SETTINGS_VERSION = 1;
 

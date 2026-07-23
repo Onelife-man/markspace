@@ -4,7 +4,7 @@ import { GroupsActions } from "./groups.actions";
 import { inject, Injectable } from "@angular/core";
 import { BookmarksEventsService } from "@app/core/services/bookmarks-events.service";
 import { StorageService } from "@app/core/services/storage.service";
-import type { EntityNodes } from "@app/types/common";
+import type { EntityNodes } from "@app/types/common.types";
 import { mapNodeToEntities, uniqueId } from "@app/utils";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
 import { of, catchError, map, concatMap, forkJoin, from, EMPTY } from "rxjs";

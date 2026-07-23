@@ -9,9 +9,9 @@ import {
   EditPageDialogComponent,
   RenamePageDialogComponent,
 } from "@app/shared/components";
-import type { Bookmark } from "@app/types/bookmarks";
-import type { GroupPayload, PagePayload } from "@app/types/context-menu";
-import type { AddBookmarkDialogData, AddGroupDialogData } from "@app/types/dialog";
+import type { Bookmark } from "@app/types/bookmarks.types";
+import type { GroupPayload, PagePayload } from "@app/types/context-menu.types";
+import type { AddBookmarkDialogData, AddGroupDialogData } from "@app/types/dialog.types";
 import type { Observable } from "rxjs";
 
 const baseConfig = {

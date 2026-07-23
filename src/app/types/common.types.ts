@@ -1,7 +1,7 @@
-import type { BookmarkNode } from "../bookmarks";
-import type { ColumnNode } from "../columns";
-import type { GroupNode } from "../groups";
-import type { PageNode } from "../pages";
+import type { BookmarkNode } from "./bookmarks.types";
+import type { ColumnNode } from "./columns.types";
+import type { GroupNode } from "./groups.types";
+import type { PageNode } from "./pages.types";
 
 export type ID = string;
 

@@ -12,8 +12,8 @@ import type {
   RssDisplayType,
   RssDisplayTypeOption,
   RssImageSizeOption,
-} from "@app/types/bookmarks";
-import type { AddBookmarkDialogData } from "@app/types/dialog";
+} from "@app/types/bookmarks.types";
+import type { AddBookmarkDialogData } from "@app/types/dialog.types";
 import { generateTitleFromUrl, getTitleFromUrl, isLocalUrl, normalizeUrl } from "@app/utils";
 import { LucideX } from "@lucide/angular";
 import { TranslatePipe, TranslateService } from "@ngx-translate/core";

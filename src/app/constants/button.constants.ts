@@ -1,4 +1,4 @@
-import type { ButtonSize } from "@app/types/button";
+import type { ButtonSize } from "@app/types/button.types";
 
 export const iconSizeMap: Record<ButtonSize, number> = {
   small: 16,

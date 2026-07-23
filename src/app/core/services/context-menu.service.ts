@@ -9,7 +9,7 @@ import {
 } from "./context-menu-configs";
 import { inject, Injectable } from "@angular/core";
 import { BookmarksFacadeService } from "@app/domains/bookmarks";
-import type { ContextMenuConfig } from "@app/types/context-menu";
+import type { ContextMenuConfig } from "@app/types/context-menu.types";
 import { TranslateService } from "@ngx-translate/core";
 
 @Injectable({

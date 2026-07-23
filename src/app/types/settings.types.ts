@@ -1,7 +1,7 @@
-import type { FullBookmarkSettings } from "../bookmarks";
-import type { ColumnSettings } from "../columns";
-import type { GroupSettings } from "../groups";
-import type { PageSettings } from "../pages";
+import type { FullBookmarkSettings } from "./bookmarks.types";
+import type { ColumnSettings } from "./columns.types";
+import type { GroupSettings } from "./groups.types";
+import type { PageSettings } from "./pages.types";
 
 export type Theme = "light" | "dark" | "auto";
 

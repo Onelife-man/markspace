@@ -4,7 +4,7 @@ import { toObservable, toSignal } from "@angular/core/rxjs-interop";
 import { bookmarkSizeClasses } from "@app/constants/group.constants";
 import { BookmarksFacadeService } from "@app/domains/bookmarks";
 import { ContextMenuDirective, SortableDirective } from "@app/shared/directives";
-import type { EntityType } from "@app/types/common";
+import type { EntityType } from "@app/types/common.types";
 import { cn } from "@app/utils";
 import { LucideChevronDown, LucideEllipsisVertical, LucideFolderClosed } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";

@@ -10,7 +10,7 @@ import {
 } from "@angular/core";
 import { NG_VALUE_ACCESSOR, type ControlValueAccessor } from "@angular/forms";
 import { checkboxIconSizeMap } from "@app/constants/checkbox.constants";
-import type { CheckboxLabelPosition, CheckboxSize } from "@app/types/checkbox";
+import type { CheckboxLabelPosition, CheckboxSize } from "@app/types/checkbox.types";
 import { cn } from "@app/utils";
 import { LucideCheck, LucideMinus } from "@lucide/angular";
 

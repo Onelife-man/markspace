@@ -1,6 +1,6 @@
 import { SettingsActions } from "./settings.actions";
 import { GLOBAL_SETTINGS } from "@app/constants/app.constants";
-import type { GlobalSettings } from "@app/types/settings";
+import type { GlobalSettings } from "@app/types/settings.types";
 import { createFeature, createReducer, createSelector, on } from "@ngrx/store";
 
 export const settingsFeatureKey = "settings";

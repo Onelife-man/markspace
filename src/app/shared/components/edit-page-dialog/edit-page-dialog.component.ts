@@ -5,8 +5,8 @@ import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
 import { BookmarksFacadeService } from "@app/domains/bookmarks";
-import type { PagePayload } from "@app/types/context-menu";
-import type { Page } from "@app/types/pages";
+import type { PagePayload } from "@app/types/context-menu.types";
+import type { Page } from "@app/types/pages.types";
 import { LucideX } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";
 

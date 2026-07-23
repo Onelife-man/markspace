@@ -7,7 +7,12 @@ import {
 } from "@app/constants/group.constants";
 import { SettingsFacadeService } from "@app/domains/settings";
 import { CheckboxComponent, SelectComponent } from "@app/shared/components";
-import type { GroupSettings, GroupSizeOptions, GroupTypeOptions, GroupDisplayModeOptions } from "@app/types/groups";
+import type {
+  GroupSettings,
+  GroupSizeOptions,
+  GroupTypeOptions,
+  GroupDisplayModeOptions,
+} from "@app/types/groups.types";
 import { TranslatePipe, TranslateService } from "@ngx-translate/core";
 
 @Component({

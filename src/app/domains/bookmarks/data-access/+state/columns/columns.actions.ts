@@ -1,7 +1,7 @@
-import type { Column } from "@app/types/columns";
-import type { ID } from "@app/types/common";
-import type { Group } from "@app/types/groups";
-import type { Page } from "@app/types/pages";
+import type { Column } from "@app/types/columns.types";
+import type { ID } from "@app/types/common.types";
+import type { Group } from "@app/types/groups.types";
+import type { Page } from "@app/types/pages.types";
 import type { Update } from "@ngrx/entity";
 import { createActionGroup, props } from "@ngrx/store";
 

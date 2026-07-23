@@ -4,7 +4,7 @@ import { toObservable, toSignal } from "@angular/core/rxjs-interop";
 import { BookmarksFacadeService } from "@app/domains/bookmarks";
 import { ButtonComponent } from "@app/shared/components";
 import { ContextMenuDirective, SortableDirective } from "@app/shared/directives";
-import type { EntityType } from "@app/types/common";
+import type { EntityType } from "@app/types/common.types";
 import { LucidePlus, LucideGripVertical } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";
 import { switchMap } from "rxjs";

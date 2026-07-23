@@ -18,7 +18,7 @@ import {
   type ButtonSize,
   type ButtonType,
   type ButtonVariant,
-} from "@app/types/button";
+} from "@app/types/button.types";
 import { cn } from "@app/utils";
 import { LucideDynamicIcon, LucideLoaderCircle, type LucideIcon } from "@lucide/angular";
 

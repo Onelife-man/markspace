@@ -11,8 +11,8 @@ import {
   BOOKMARKS_ICON_SIZE_OPTIONS,
 } from "@app/constants/group.constants";
 import { BookmarksFacadeService } from "@app/domains/bookmarks";
-import type { GroupPayload } from "@app/types/context-menu";
-import type { Group, GroupDisplayModeOptions, GroupSizeOptions, GroupTypeOptions } from "@app/types/groups";
+import type { GroupPayload } from "@app/types/context-menu.types";
+import type { Group, GroupDisplayModeOptions, GroupSizeOptions, GroupTypeOptions } from "@app/types/groups.types";
 import { LucideX } from "@lucide/angular";
 import { TranslatePipe, TranslateService } from "@ngx-translate/core";
 

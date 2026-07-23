@@ -1,8 +1,8 @@
 import { Injectable } from "@angular/core";
 import { APP_LANGUAGES, GLOBAL_SETTINGS } from "@app/constants/app.constants";
-import type { FullBookmarkSettings } from "@app/types/bookmarks";
-import type { GroupSettings } from "@app/types/groups";
-import type { PageSettings } from "@app/types/pages";
+import type { FullBookmarkSettings } from "@app/types/bookmarks.types";
+import type { GroupSettings } from "@app/types/groups.types";
+import type { PageSettings } from "@app/types/pages.types";
 import type {
   BookmarksOverrideSettings,
   GlobalSettings,
@@ -10,8 +10,8 @@ import type {
   Language,
   OverridesSettings,
   PagesOverrideSettings,
-} from "@app/types/settings";
-import { StorageKey } from "@app/types/storage";
+} from "@app/types/settings.types";
+import { StorageKey } from "@app/types/storage.types";
 
 @Injectable({
   providedIn: "root",

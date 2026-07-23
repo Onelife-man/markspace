@@ -3,8 +3,8 @@ import { toSignal } from "@angular/core/rxjs-interop";
 import { APP_COLOR_PALETTES } from "@app/constants/app.constants";
 import { SettingsFacadeService } from "@app/domains/settings";
 import { SegmentControlComponent, SelectComponent } from "@app/shared/components";
-import type { SegmentControlOption } from "@app/types/segment-control";
-import type { ColorPaletteOption, Theme } from "@app/types/settings";
+import type { SegmentControlOption } from "@app/types/segment-control.types";
+import type { ColorPaletteOption, Theme } from "@app/types/settings.types";
 import { LucideMoon, LucideSun, LucideSunMoon, type LucideIcon } from "@lucide/angular";
 import { TranslatePipe, TranslateService } from "@ngx-translate/core";
 

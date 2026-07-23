@@ -1,7 +1,7 @@
 import { Dialog } from "@angular/cdk/dialog";
 import { inject, Injectable } from "@angular/core";
 import { ConfirmDialogComponent } from "@app/shared/components";
-import type { ConfirmDialogData, ConfirmType } from "@app/types/confirm";
+import type { ConfirmDialogData, ConfirmType } from "@app/types/confirm.types";
 import { TranslateService } from "@ngx-translate/core";
 import type { Observable } from "rxjs";
 

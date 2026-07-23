@@ -1,5 +1,5 @@
-import { ClipboardKey, type Clipboard, type ClipboardAction, type ClipboardData } from "@app/types/clipboard";
-import type { EntityType } from "@app/types/common";
+import { ClipboardKey, type Clipboard, type ClipboardAction, type ClipboardData } from "@app/types/clipboard.types";
+import type { EntityType } from "@app/types/common.types";
 
 export function copyBookmarkToClipboard(payload: {
   bookmarkId: string;

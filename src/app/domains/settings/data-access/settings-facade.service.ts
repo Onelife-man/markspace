@@ -1,8 +1,8 @@
 import { fromSettings } from "./+state";
 import { SettingsActions } from "./+state";
 import { inject, Injectable } from "@angular/core";
-import type { GroupSettings } from "@app/types/groups";
-import type { ColorPalette, Language, Theme } from "@app/types/settings";
+import type { GroupSettings } from "@app/types/groups.types";
+import type { ColorPalette, Language, Theme } from "@app/types/settings.types";
 import { Store } from "@ngrx/store";
 
 @Injectable({

@@ -4,7 +4,7 @@ import type {
   RssImageSize,
   RssImageSizeOption,
   RssSettings,
-} from "@app/types/bookmarks";
+} from "@app/types/bookmarks.types";
 
 export const DEFAULT_BOOKMARK_SETTINGS: BookmarkSettings = {
   isRss: false,

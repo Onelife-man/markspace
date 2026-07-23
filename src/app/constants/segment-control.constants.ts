@@ -1,4 +1,4 @@
-import type { SegmentControlSize } from "@app/types/segment-control";
+import type { SegmentControlSize } from "@app/types/segment-control.types";
 
 export const iconSizeMap: Record<SegmentControlSize, number> = {
   small: 16,

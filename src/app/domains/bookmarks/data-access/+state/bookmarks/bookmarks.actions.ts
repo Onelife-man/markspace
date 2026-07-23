@@ -1,5 +1,5 @@
-import type { Bookmark, FullBookmarkSettings } from "@app/types/bookmarks";
-import type { Group } from "@app/types/groups";
+import type { Bookmark, FullBookmarkSettings } from "@app/types/bookmarks.types";
+import type { Group } from "@app/types/groups.types";
 import type { Update } from "@ngrx/entity";
 import { createActionGroup, props } from "@ngrx/store";
 

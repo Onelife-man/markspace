@@ -1,5 +1,5 @@
-import type { GroupSettings } from "@app/types/groups";
-import type { ColorPalette, GlobalSettings, Language, Theme } from "@app/types/settings";
+import type { GroupSettings } from "@app/types/groups.types";
+import type { ColorPalette, GlobalSettings, Language, Theme } from "@app/types/settings.types";
 import { createActionGroup, emptyProps, props } from "@ngrx/store";
 
 export const SettingsActions = createActionGroup({

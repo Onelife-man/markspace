@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, effect, input, output, signal } from "@angular/core";
 import { ButtonComponent } from "@app/shared/components";
-import type { ColumnNode } from "@app/types/columns";
-import { type ID } from "@app/types/common";
-import type { GroupNode } from "@app/types/groups";
-import type { PageNode } from "@app/types/pages";
-import { type LocationSelection, type Step } from "@app/types/popup";
+import type { ColumnNode } from "@app/types/columns.types";
+import { type ID } from "@app/types/common.types";
+import type { GroupNode } from "@app/types/groups.types";
+import type { PageNode } from "@app/types/pages.types";
+import { type LocationSelection, type Step } from "@app/types/popup.types";
 import { LucideCheck, LucideChevronRight, LucidePanelTop, LucideColumns2, LucideFolder } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";
 

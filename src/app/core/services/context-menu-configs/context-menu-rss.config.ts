@@ -1,4 +1,4 @@
-import type { ContextMenuSection, RssPayload } from "@app/types/context-menu";
+import type { ContextMenuSection, RssPayload } from "@app/types/context-menu.types";
 import { LucideCopy, LucideExternalLink } from "@lucide/angular";
 
 export async function rssContextMenuSections(): Promise<ContextMenuSection<"rss">[]> {

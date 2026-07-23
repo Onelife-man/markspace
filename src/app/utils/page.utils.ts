@@ -1,4 +1,4 @@
-import { StorageKey } from "@app/types/storage";
+import { StorageKey } from "@app/types/storage.types";
 
 /**
  * Gets the last page id from the local storage.

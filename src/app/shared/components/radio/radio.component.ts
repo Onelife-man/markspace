@@ -9,7 +9,7 @@ import {
   output,
 } from "@angular/core";
 import { NG_VALUE_ACCESSOR, type ControlValueAccessor } from "@angular/forms";
-import type { RadioLabelPosition, RadioSize } from "@app/types/radio";
+import type { RadioLabelPosition, RadioSize } from "@app/types/radio.types";
 import { cn } from "@app/utils";
 
 /**

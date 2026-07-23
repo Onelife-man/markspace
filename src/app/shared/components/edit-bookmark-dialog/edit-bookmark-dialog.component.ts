@@ -7,7 +7,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from "@angular/c
 import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
 import { DEFAULT_RSS_SETTINGS, rssDisplayTypeOptions, rssImageSizeOptions } from "@app/constants/bookmark.constants";
 import { BookmarksFacadeService } from "@app/domains/bookmarks";
-import type { Bookmark, RssDisplayTypeOption, RssImageSizeOption } from "@app/types/bookmarks";
+import type { Bookmark, RssDisplayTypeOption, RssImageSizeOption } from "@app/types/bookmarks.types";
 import { generateTitleFromUrl, getTitleFromUrl, isLocalUrl, normalizeUrl } from "@app/utils";
 import { LucideX } from "@lucide/angular";
 import { TranslatePipe, TranslateService } from "@ngx-translate/core";

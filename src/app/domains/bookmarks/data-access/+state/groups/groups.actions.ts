@@ -1,7 +1,7 @@
-import type { Bookmark } from "@app/types/bookmarks";
-import type { Column } from "@app/types/columns";
-import type { EntityType } from "@app/types/common";
-import type { Group } from "@app/types/groups";
+import type { Bookmark } from "@app/types/bookmarks.types";
+import type { Column } from "@app/types/columns.types";
+import type { EntityType } from "@app/types/common.types";
+import type { Group } from "@app/types/groups.types";
 import { type Update } from "@ngrx/entity";
 import { createActionGroup, props } from "@ngrx/store";
 

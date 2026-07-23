@@ -1,4 +1,4 @@
-import type { InputSize } from "@app/types/input";
+import type { InputSize } from "@app/types/input.types";
 
 export const formIconSizeMap: Record<InputSize, number> = {
   small: 16,

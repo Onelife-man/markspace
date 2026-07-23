@@ -1,4 +1,4 @@
-import type { EntityType } from "../common";
+import type { EntityType } from "./common.types";
 
 export type ClipboardType = "bookmark" | "group";
 export type ClipboardAction = "copy" | "cut";

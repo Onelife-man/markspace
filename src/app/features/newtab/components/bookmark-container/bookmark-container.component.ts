@@ -2,7 +2,7 @@ import { BookmarkComponent, RssComponent } from "./components";
 import { ChangeDetectionStrategy, Component, inject, input } from "@angular/core";
 import { toObservable, toSignal } from "@angular/core/rxjs-interop";
 import { BookmarksFacadeService } from "@app/domains/bookmarks";
-import type { BookmarksDisplayMode, IconSize } from "@app/types/groups";
+import type { BookmarksDisplayMode, IconSize } from "@app/types/groups.types";
 import { switchMap } from "rxjs";
 
 @Component({

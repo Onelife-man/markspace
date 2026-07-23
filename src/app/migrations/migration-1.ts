@@ -1,5 +1,5 @@
 import { GLOBAL_SETTINGS } from "@app/constants/app.constants";
-import type { Migration, StorageSnapshot } from "@app/types/migrations";
+import type { Migration, StorageSnapshot } from "@app/types/migrations.types";
 import {
   type BookmarksOverrideSettings,
   type ColumnsOverrideSettings,
@@ -7,7 +7,7 @@ import {
   type GroupsOverrideSettings,
   type OverridesSettings,
   type PagesOverrideSettings,
-} from "@app/types/settings";
+} from "@app/types/settings.types";
 
 function deepMergeWithDefaults<T extends object>(payload: { defaults: T; saved: unknown }): T {
   const { defaults, saved } = payload;

@@ -1,5 +1,5 @@
-import type { EntityNodes, EntityType } from "@app/types/common";
-import type { GroupChild } from "@app/types/groups";
+import type { EntityNodes, EntityType } from "@app/types/common.types";
+import type { GroupChild } from "@app/types/groups.types";
 
 export function flattenBookmarks(payload: { rootTree: browser.bookmarks.BookmarkTreeNode }): EntityNodes {
   const result: EntityNodes = {

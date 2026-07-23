@@ -1,7 +1,7 @@
 import { GroupsActions } from "../groups/groups.actions";
 import { PagesActions } from "../pages/pages.actions";
 import { ColumnsActions } from "./columns.actions";
-import type { Column } from "@app/types/columns";
+import type { Column } from "@app/types/columns.types";
 import { type EntityState, type EntityAdapter, createEntityAdapter } from "@ngrx/entity";
 import { createFeature, createReducer, on } from "@ngrx/store";
 

@@ -4,7 +4,7 @@ import type {
   GroupSizeOptions,
   GroupTypeOptions,
   IconSize,
-} from "@app/types/groups";
+} from "@app/types/groups.types";
 
 export const bookmarkSizeClasses: Record<IconSize, string> = {
   16: "grid grid-cols-[repeat(auto-fill,minmax(min(60px,100%),1fr))] gap-1",

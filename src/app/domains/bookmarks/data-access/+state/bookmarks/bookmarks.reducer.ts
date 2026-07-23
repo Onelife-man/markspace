@@ -2,7 +2,7 @@ import { ColumnsActions } from "../columns/columns.actions";
 import { GroupsActions } from "../groups/groups.actions";
 import { PagesActions } from "../pages/pages.actions";
 import { BookmarksActions } from "./bookmarks.actions";
-import type { Bookmark } from "@app/types/bookmarks";
+import type { Bookmark } from "@app/types/bookmarks.types";
 import { type EntityState, type EntityAdapter, createEntityAdapter } from "@ngrx/entity";
 import { createFeature, createReducer, createSelector, on } from "@ngrx/store";
 

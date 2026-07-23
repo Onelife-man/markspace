@@ -1,7 +1,7 @@
 import type { BookmarkDialogService } from "../bookmark-dialog.service";
 import type { ConfirmationService } from "../confirmation.service";
 import type { BookmarksFacadeService } from "@app/domains/bookmarks";
-import type { PagePayload, ContextMenuSection } from "@app/types/context-menu";
+import type { PagePayload, ContextMenuSection } from "@app/types/context-menu.types";
 import { LucidePen, LucideTrash2 } from "@lucide/angular";
 import type { TranslateService } from "@ngx-translate/core";
 

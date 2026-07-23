@@ -1,7 +1,7 @@
-import type { Bookmark } from "../bookmarks";
-import type { EntityType } from "../common";
-import type { GroupChild } from "../groups";
-import type { RssItem } from "../rss";
+import type { Bookmark } from "./bookmarks.types";
+import type { EntityType } from "./common.types";
+import type { GroupChild } from "./groups.types";
+import type { RssItem } from "./rss.types";
 import type { LucideIcon } from "@lucide/angular";
 
 export interface BookmarkPayload {
