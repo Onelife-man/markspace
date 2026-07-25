@@ -1,4 +1,3 @@
-@import "./app/styles/_common.css";
 @import "./app/styles/_scroll.css";
 @import "@angular/cdk/overlay-prebuilt.css";
 @import "tailwindcss";
