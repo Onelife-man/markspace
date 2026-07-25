@@ -131,4 +131,8 @@ export class InputComponent implements ControlValueAccessor {
     this.value.set(inputElement.value);
     this.onChangeFn(inputElement.value);
   }
+
+  protected onWheel(event: WheelEvent): void {
+    event.preventDefault();
+  }
 }
