@@ -118,8 +118,9 @@ export class SelectComponent<T> implements ControlValueAccessor {
     const value = this._writtenValue();
     if (value === null) return null;
     const option =
-      this.options().find(o => this.getOptionValue(o) === (value as Record<string, unknown>)[this.optionValueKey()]) ??
-      null;
+      this.options().find(
+        o => this.getOptionValue(o) === String((value as Record<string, unknown>)[this.optionValueKey()]),
+      ) ?? null;
     return option;
   });
   protected readonly isDisabled = computed(() => this.disabled() || this._disabled());
