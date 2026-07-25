@@ -5,39 +5,39 @@
 
 .m-radio {
   /* prettier-ignore */
-  @apply border-primary-600 dark:border-primary-500 relative rounded-full border
+  @apply border-primary-500 dark:border-primary-400 relative rounded-full border
   transition-[color,background-color,border-color,outline-color,fill,stroke,box-shadow] duration-250 ease-in-out peer-hover/radio:duration-150 peer-focus-visible/radio:duration-150 peer-active/radio:duration-100;
 
   /* Checked */
 
   /* prettier-ignore */
-  @apply peer-checked/radio:border-accent-600
-  dark:peer-checked/radio:border-accent-500
-  peer-checked/radio:bg-accent-600
-  dark:peer-checked/radio:bg-accent-500
+  @apply peer-checked/radio:border-accent-500
+  dark:peer-checked/radio:border-accent-400
+  peer-checked/radio:bg-accent-500
+  dark:peer-checked/radio:bg-accent-400
 
   peer-checked/radio:[&>.dot]:bg-white;
 
   /* Hover */
 
   /* prettier-ignore */
-  @apply peer-not-aria-disabled/radio:peer-hover/radio:border-primary-500
-  dark:peer-not-aria-disabled/radio:peer-hover/radio:border-primary-400
+  @apply peer-not-aria-disabled/radio:peer-hover/radio:border-primary-400
+  dark:peer-not-aria-disabled/radio:peer-hover/radio:border-primary-300
 
-  peer-not-aria-disabled/radio:peer-checked/radio:peer-hover/radio:border-accent-500
-  dark:peer-not-aria-disabled/radio:peer-checked/radio:peer-hover/radio:border-accent-400
-  peer-not-aria-disabled/radio:peer-checked/radio:peer-hover/radio:bg-accent-500
-  dark:peer-not-aria-disabled/radio:peer-checked/radio:peer-hover/radio:bg-accent-400;
+  peer-not-aria-disabled/radio:peer-checked/radio:peer-hover/radio:border-accent-400
+  dark:peer-not-aria-disabled/radio:peer-checked/radio:peer-hover/radio:border-accent-300
+  peer-not-aria-disabled/radio:peer-checked/radio:peer-hover/radio:bg-accent-400
+  dark:peer-not-aria-disabled/radio:peer-checked/radio:peer-hover/radio:bg-accent-300;
 
   /* Active */
 
   /* prettier-ignore */
-  @apply peer-not-aria-disabled/radio:peer-active/radio:border-primary-700
-  dark:peer-not-aria-disabled/radio:peer-active/radio:border-primary-600
-  peer-not-aria-disabled/radio:peer-active/radio:peer-checked/radio:border-accent-700
-  dark:peer-not-aria-disabled/radio:peer-active/radio:peer-checked/radio:border-accent-600
-  peer-not-aria-disabled/radio:peer-active/radio:peer-checked/radio:bg-accent-700
-  dark:peer-not-aria-disabled/radio:peer-active/radio:peer-checked/radio:bg-accent-600;
+  @apply peer-not-aria-disabled/radio:peer-active/radio:border-primary-600
+  dark:peer-not-aria-disabled/radio:peer-active/radio:border-primary-500
+  peer-not-aria-disabled/radio:peer-active/radio:peer-checked/radio:border-accent-600
+  dark:peer-not-aria-disabled/radio:peer-active/radio:peer-checked/radio:border-accent-500
+  peer-not-aria-disabled/radio:peer-active/radio:peer-checked/radio:bg-accent-600
+  dark:peer-not-aria-disabled/radio:peer-active/radio:peer-checked/radio:bg-accent-500;
 
   /* Focus-visible */
 
@@ -45,8 +45,8 @@
   @apply peer-focus-visible/radio:outline-none
   peer-focus-visible/radio:ring-2
   peer-focus-visible/radio:ring-offset-2
-  peer-focus-visible/radio:ring-accent-700
-  dark:peer-focus-visible/radio:ring-accent-600
+  peer-focus-visible/radio:ring-accent-600
+  dark:peer-focus-visible/radio:ring-accent-500
   peer-focus-visible/radio:ring-offset-white
   dark:peer-focus-visible/radio:ring-offset-black;
 }
