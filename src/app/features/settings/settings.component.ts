@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component } from "@angular/core";
-import { RouterLink, RouterLinkActive, RouterOutlet } from "@angular/router";
+import { RouterOutlet } from "@angular/router";
+import { ButtonComponent } from "@app/shared/components";
 import {
   LucideChevronLeft,
   LucideGroup,
@@ -12,7 +13,7 @@ import { TranslatePipe } from "@ngx-translate/core";
 
 @Component({
   selector: "app-settings",
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, TranslatePipe, LucideDynamicIcon],
+  imports: [RouterOutlet, ButtonComponent, TranslatePipe, LucideDynamicIcon],
   templateUrl: "./settings.component.html",
   styleUrl: "./settings.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
