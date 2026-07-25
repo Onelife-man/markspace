@@ -42,8 +42,14 @@ export class EditGroupDialogComponent {
   // ==================== Constants ================================================
   protected readonly icons = { close: LucideX };
   protected readonly iconSizeOptions = BOOKMARKS_ICON_SIZE_OPTIONS;
-  protected readonly displayTypeOptions = BOOKMARKS_DISPLAY_TYPE_OPTIONS;
-  protected readonly displayModeOptions = BOOKMARKS_DISPLAY_MODE_OPTIONS;
+  protected readonly displayTypeOptions = BOOKMARKS_DISPLAY_TYPE_OPTIONS.map(option => ({
+    ...option,
+    label: this.translateService.instant(option.label),
+  }));
+  protected readonly displayModeOptions = BOOKMARKS_DISPLAY_MODE_OPTIONS.map(option => ({
+    ...option,
+    label: this.translateService.instant(option.label),
+  }));
   // ==================== State ====================================================
   protected readonly group = toSignal(this.facade.groupById$(this.data.id));
   protected readonly form = this.fb.group({
