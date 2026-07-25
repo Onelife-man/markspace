@@ -3,28 +3,45 @@ import { DEFAULT_GROUP_SETTINGS } from "./group.constants";
 import { DEFAULT_PAGE_SETTINGS } from "./page.constants";
 import type { ColorPaletteOption, GlobalSettings, Language, LanguageOption } from "@app/types/settings.types";
 
-export const SETTINGS_VERSION = 1;
+export const SETTINGS_VERSION = 2;
 
 export const APP_LANGUAGES: Language[] = ["en", "uk"];
 
 export const APP_DEFAULT_LANGUAGE: Language = "en";
 
-export const APP_COLOR_PALETTES: ColorPaletteOption[] = [
-  { label: "Default", value: "default" },
-  { label: "Pink", value: "pink" },
-  { label: "Gray", value: "gray" },
-  { label: "Ocean", value: "ocean" },
-  { label: "Forest", value: "forest" },
-  { label: "Rose", value: "rose" },
-  { label: "Sunset", value: "sunset" },
-  { label: "Midnight", value: "midnight" },
-  { label: "Earth", value: "earth" },
-  { label: "Grape", value: "grape" },
+export const APP_COLORS: ColorPaletteOption[] = [
+  { label: "COLOR.AMBER", value: "amber" },
+  { label: "COLOR.BLUE", value: "blue" },
+  { label: "COLOR.CYAN", value: "cyan" },
+  { label: "COLOR.EMERALD", value: "emerald" },
+  { label: "COLOR.FUCHSIA", value: "fuchsia" },
+  { label: "COLOR.GRAY", value: "gray" },
+  { label: "COLOR.GREEN", value: "green" },
+  { label: "COLOR.INDIGO", value: "indigo" },
+  { label: "COLOR.LIME", value: "lime" },
+  { label: "COLOR.MAUVE", value: "mauve" },
+  { label: "COLOR.MIST", value: "mist" },
+  { label: "COLOR.NEUTRAL", value: "neutral" },
+  { label: "COLOR.OLIVE", value: "olive" },
+  { label: "COLOR.ORANGE", value: "orange" },
+  { label: "COLOR.PINK", value: "pink" },
+  { label: "COLOR.PURPLE", value: "purple" },
+  { label: "COLOR.RED", value: "red" },
+  { label: "COLOR.ROSE", value: "rose" },
+  { label: "COLOR.SKY", value: "sky" },
+  { label: "COLOR.SLATE", value: "slate" },
+  { label: "COLOR.STONE", value: "stone" },
+  { label: "COLOR.TAUPE", value: "taupe" },
+  { label: "COLOR.TEAL", value: "teal" },
+  { label: "COLOR.VIOLET", value: "violet" },
+  { label: "COLOR.YELLOW", value: "yellow" },
+  { label: "COLOR.ZINC", value: "zinc" },
 ];
 
 export const GLOBAL_SETTINGS: GlobalSettings = {
   theme: "auto",
-  colorPalette: "default",
+  primaryColor: "slate",
+  accentColor: "indigo",
   language: "en",
   columnsCount: 4,
   pages: DEFAULT_PAGE_SETTINGS,

@@ -25,7 +25,8 @@ export const reducer = createReducer(
     SettingsActions.loadSettings,
     SettingsActions.changeLanguage,
     SettingsActions.changeTheme,
-    SettingsActions.changeColorPalette,
+    SettingsActions.changePrimaryColor,
+    SettingsActions.changeAccentColor,
     SettingsActions.changeGroupSettings,
     state => ({ ...state, loading: true, error: null }),
   ),
@@ -52,9 +53,16 @@ export const reducer = createReducer(
     error: null,
   })),
 
-  on(SettingsActions.changeColorPaletteSuccess, (state, action) => ({
+  on(SettingsActions.changePrimaryColorSuccess, (state, action) => ({
     ...state,
-    settings: { ...state.settings, colorPalette: action.colorPalette },
+    settings: { ...state.settings, primaryColor: action.primaryColor },
+    loading: false,
+    error: null,
+  })),
+
+  on(SettingsActions.changeAccentColorSuccess, (state, action) => ({
+    ...state,
+    settings: { ...state.settings, accentColor: action.accentColor },
     loading: false,
     error: null,
   })),
@@ -69,7 +77,8 @@ export const reducer = createReducer(
     SettingsActions.loadSettingsFailure,
     SettingsActions.changeLanguageFailure,
     SettingsActions.changeThemeFailure,
-    SettingsActions.changeColorPaletteFailure,
+    SettingsActions.changePrimaryColorFailure,
+    SettingsActions.changeAccentColorFailure,
     SettingsActions.changeGroupSettingsFailure,
     (state, action) => ({ ...state, loading: false, loaded: false, error: action.error }),
   ),
@@ -86,7 +95,8 @@ export const settingsFeature = createFeature({
 
     selectLanguage: createSelector(selectSettingsState, state => state.settings.language),
     selectTheme: createSelector(selectSettingsState, state => state.settings.theme),
-    selectColorPalette: createSelector(selectSettingsState, state => state.settings.colorPalette),
+    selectPrimaryColor: createSelector(selectSettingsState, state => state.settings.primaryColor),
+    selectAccentColor: createSelector(selectSettingsState, state => state.settings.accentColor),
     selectPagesSettings: createSelector(selectSettingsState, state => state.settings.pages),
     selectColumnsSettings: createSelector(selectSettingsState, state => state.settings.columns),
     selectGroupsSettings: createSelector(selectSettingsState, state => state.settings.groups),
@@ -102,7 +112,8 @@ export const fromSettings = {
 
   selectLanguage: settingsFeature.selectLanguage,
   selectTheme: settingsFeature.selectTheme,
-  selectColorPalette: settingsFeature.selectColorPalette,
+  selectPrimaryColor: settingsFeature.selectPrimaryColor,
+  selectAccentColor: settingsFeature.selectAccentColor,
   selectPagesSettings: settingsFeature.selectPagesSettings,
   selectColumnsSettings: settingsFeature.selectColumnsSettings,
   selectGroupsSettings: settingsFeature.selectGroupsSettings,

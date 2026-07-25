@@ -23,10 +23,11 @@ export function initializeSettingsSync() {
     },
   });
 
-  settingsFacade.selectColorPalette$.pipe(takeUntilDestroyed()).subscribe({
-    next: colorPalette => {
-      const root = document.documentElement;
-      root.setAttribute("data-color-scheme", colorPalette);
-    },
+  settingsFacade.selectPrimaryColor$.pipe(takeUntilDestroyed()).subscribe({
+    next: primaryColor => document.documentElement.setAttribute("data-primary-color", primaryColor),
+  });
+
+  settingsFacade.selectAccentColor$.pipe(takeUntilDestroyed()).subscribe({
+    next: accentColor => document.documentElement.setAttribute("data-accent-color", accentColor),
   });
 }

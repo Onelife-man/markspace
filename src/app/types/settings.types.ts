@@ -6,10 +6,11 @@ import type { PageSettings } from "./pages.types";
 export type Theme = "light" | "dark" | "auto";
 
 // prettier-ignore
-export type ColorPalette = "default"| "pink"| "gray"| "ocean"| "forest"| "rose"|  "sunset"| "midnight"| "earth"| "grape" ;
+export type Color = "red" | "orange" | "amber" | "yellow" | "lime" | "green" | "emerald" | "teal" | "cyan" | "sky" | "blue" | "indigo" | "violet" | "purple" | "fuchsia" | "pink" | "rose" | "slate" | "gray" | "zinc" | "neutral" | "stone" | "taupe" | "mauve" | "mist" | "olive";
+
 export interface ColorPaletteOption {
   label: string;
-  value: ColorPalette;
+  value: Color;
 }
 
 export type Language = "en" | "uk";
@@ -23,7 +24,8 @@ export interface LanguageOption {
 
 export interface GlobalSettings {
   theme: Theme;
-  colorPalette: ColorPalette;
+  primaryColor: Color;
+  accentColor: Color;
   language: Language;
   columnsCount: number;
   // pagesListDisplay: PagesListDisplay;

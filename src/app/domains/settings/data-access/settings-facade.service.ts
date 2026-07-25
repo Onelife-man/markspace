@@ -2,7 +2,7 @@ import { fromSettings } from "./+state";
 import { SettingsActions } from "./+state";
 import { inject, Injectable } from "@angular/core";
 import type { GroupSettings } from "@app/types/groups.types";
-import type { ColorPalette, Language, Theme } from "@app/types/settings.types";
+import type { Color, Language, Theme } from "@app/types/settings.types";
 import { Store } from "@ngrx/store";
 
 @Injectable({
@@ -18,7 +18,8 @@ export class SettingsFacadeService {
 
   public selectLanguage$ = this.store.select(fromSettings.selectLanguage);
   public selectTheme$ = this.store.select(fromSettings.selectTheme);
-  public selectColorPalette$ = this.store.select(fromSettings.selectColorPalette);
+  public selectPrimaryColor$ = this.store.select(fromSettings.selectPrimaryColor);
+  public selectAccentColor$ = this.store.select(fromSettings.selectAccentColor);
   public selectPagesSettings$ = this.store.select(fromSettings.selectPagesSettings);
   public selectColumnsSettings$ = this.store.select(fromSettings.selectColumnsSettings);
   public selectGroupsSettings$ = this.store.select(fromSettings.selectGroupsSettings);
@@ -40,8 +41,11 @@ export class SettingsFacadeService {
     this.store.dispatch(SettingsActions.changeTheme({ theme: payload.theme }));
   }
 
-  public changeColorPalette(payload: { colorPalette: ColorPalette }): void {
-    this.store.dispatch(SettingsActions.changeColorPalette({ colorPalette: payload.colorPalette }));
+  public changePrimaryColor(payload: { primaryColor: Color }): void {
+    this.store.dispatch(SettingsActions.changePrimaryColor({ primaryColor: payload.primaryColor }));
+  }
+  public changeAccentColor(payload: { accentColor: Color }): void {
+    this.store.dispatch(SettingsActions.changeAccentColor({ accentColor: payload.accentColor }));
   }
 
   public changeGroupSettings(payload: { groupSettings: GroupSettings }): void {

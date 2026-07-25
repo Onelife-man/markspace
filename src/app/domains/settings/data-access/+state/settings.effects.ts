@@ -51,15 +51,29 @@ export class SettingsEffects {
     ),
   );
 
-  changeColorPalette$ = createEffect(() =>
+  changePrimaryColor$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(SettingsActions.changeColorPalette),
-      switchMap(async ({ colorPalette }) => {
+      ofType(SettingsActions.changePrimaryColor),
+      switchMap(async ({ primaryColor }) => {
         try {
-          await this.storageService.updateGlobalSettings({ settings: { colorPalette } });
-          return SettingsActions.changeColorPaletteSuccess({ colorPalette });
+          await this.storageService.updateGlobalSettings({ settings: { primaryColor } });
+          return SettingsActions.changePrimaryColorSuccess({ primaryColor });
         } catch (error) {
-          return SettingsActions.changeColorPaletteFailure({ error: (error as Error).message });
+          return SettingsActions.changePrimaryColorFailure({ error: (error as Error).message });
+        }
+      }),
+    ),
+  );
+
+  changeAccentColor$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(SettingsActions.changeAccentColor),
+      switchMap(async ({ accentColor }) => {
+        try {
+          await this.storageService.updateGlobalSettings({ settings: { accentColor } });
+          return SettingsActions.changeAccentColorSuccess({ accentColor });
+        } catch (error) {
+          return SettingsActions.changeAccentColorFailure({ error: (error as Error).message });
         }
       }),
     ),

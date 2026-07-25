@@ -9,16 +9,67 @@
   </article>
 
   <article>
-    @if (colorPalette(); as colorPalette) {
-      <fieldset>
-        <legend>{{ "SETTINGS.APPEARANCE.COLOR_PALETTE.LABEL" | translate }}</legend>
-
+    @if (primaryColor(); as primaryColor) {
+      <div class="flex items-center justify-start gap-2">
+        <span>{{ "SETTINGS.APPEARANCE.PRIMARY_COLOR.LABEL" | translate }}</span>
         <app-select
-          [defaultValue]="defaultPalette()"
-          [options]="palettes"
-          (selectionChange)="changeColorPalette($event)"
-        ></app-select>
-      </fieldset>
+          [defaultValue]="defaultPrimaryColor()"
+          [options]="colors"
+          (selectionChange)="changePrimaryColor($event)"
+          filter
+        >
+          <ng-template
+            #optionTemplate
+            let-getOptionLabel="getOptionLabel"
+            let-getOptionValue="getOptionValue"
+            let-highlightedIndex="highlightedIndex"
+            let-index="index"
+            let-isSelected="isSelected"
+            let-option="option"
+            let-selectOption="selectOption"
+          >
+            <div class="flex items-center justify-start gap-1">
+              <div [class]="colorOptionClass(getOptionValue(option))"></div>
+              <span [class.highlighted]="highlightedIndex === index" [class.selected]="isSelected">
+                {{ getOptionLabel(option) }}
+              </span>
+            </div>
+          </ng-template>
+        </app-select>
+      </div>
+      <p class="text-warning-500 text-sm">{{ "SETTINGS.APPEARANCE.PRIMARY_COLOR.WARNING" | translate }}</p>
+    }
+  </article>
+
+  <article>
+    @if (accentColor(); as accentColor) {
+      <div class="flex items-center justify-start gap-2">
+        <span>{{ "SETTINGS.APPEARANCE.ACCENT_COLOR.LABEL" | translate }}</span>
+        <app-select
+          [defaultValue]="defaultAccentColor()"
+          [options]="colors"
+          (selectionChange)="changeAccentColor($event)"
+          filter
+        >
+          <ng-template
+            #optionTemplate
+            let-getOptionLabel="getOptionLabel"
+            let-getOptionValue="getOptionValue"
+            let-highlightedIndex="highlightedIndex"
+            let-index="index"
+            let-isSelected="isSelected"
+            let-option="option"
+            let-selectOption="selectOption"
+          >
+            <div class="flex items-center justify-start gap-1">
+              <div [class]="colorOptionClass(getOptionValue(option))"></div>
+              <span [class.highlighted]="highlightedIndex === index" [class.selected]="isSelected">
+                {{ getOptionLabel(option) }}
+              </span>
+            </div>
+          </ng-template>
+        </app-select>
+      </div>
     }
   </article>
 </section>

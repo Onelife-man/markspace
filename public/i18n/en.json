@@ -47,7 +47,11 @@
           "AUTO": "System"
         }
       },
-      "COLOR_PALETTE": { "LABEL": "Color palette" }
+      "PRIMARY_COLOR": {
+        "LABEL": "Primary color",
+        "WARNING": "Bright primary colors can affect readability—experiment to find what works for you!"
+      },
+      "ACCENT_COLOR": { "LABEL": "Accent color" }
     },
     "PAGES": {
       "TITLE": "Pages Settings",
@@ -237,5 +241,33 @@
     "ICON_TITLE": "Icon and Title",
     "ICON": "Icon Only",
     "TITLE": "Title Only"
+  },
+  "COLOR": {
+    "AMBER": "Amber",
+    "BLUE": "Blue",
+    "CYAN": "Cyan",
+    "EMERALD": "Emerald",
+    "FUCHSIA": "Fuchsia",
+    "GRAY": "Gray",
+    "GREEN": "Green",
+    "INDIGO": "Indigo",
+    "LIME": "Lime",
+    "MAUVE": "Mauve",
+    "MIST": "Mist",
+    "NEUTRAL": "Neutral",
+    "OLIVE": "Olive",
+    "ORANGE": "Orange",
+    "PINK": "Pink",
+    "PURPLE": "Purple",
+    "RED": "Red",
+    "ROSE": "Rose",
+    "SKY": "Sky",
+    "SLATE": "Slate",
+    "STONE": "Stone",
+    "TAUPE": "Taupe",
+    "TEAL": "Teal",
+    "VIOLET": "Violet",
+    "YELLOW": "Yellow",
+    "ZINC": "Zinc"
   }
 }
