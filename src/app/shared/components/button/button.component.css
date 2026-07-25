@@ -79,87 +79,101 @@
 /* Severity & Variants */
 
 .m-button-primary {
+  --btn-300: var(--color-accent-300);
   --btn-400: var(--color-accent-400);
   --btn-500: var(--color-accent-500);
   --btn-600: var(--color-accent-600);
   --btn-700: var(--color-accent-700);
   --btn-800: var(--color-accent-800);
+  --btn-900: var(--color-accent-900);
 }
 
 .m-button-secondary {
+  --btn-300: var(--color-secondary-300);
   --btn-400: var(--color-secondary-400);
   --btn-500: var(--color-secondary-500);
   --btn-600: var(--color-secondary-600);
   --btn-700: var(--color-secondary-700);
   --btn-800: var(--color-secondary-800);
+  --btn-900: var(--color-secondary-900);
 }
 
 .m-button-success {
+  --btn-300: var(--color-success-300);
   --btn-400: var(--color-success-400);
   --btn-500: var(--color-success-500);
   --btn-600: var(--color-success-600);
   --btn-700: var(--color-success-700);
   --btn-800: var(--color-success-800);
+  --btn-900: var(--color-success-900);
 }
 
 .m-button-info {
+  --btn-300: var(--color-info-300);
   --btn-400: var(--color-info-400);
   --btn-500: var(--color-info-500);
   --btn-600: var(--color-info-600);
   --btn-700: var(--color-info-700);
   --btn-800: var(--color-info-800);
+  --btn-900: var(--color-info-900);
 }
 
 .m-button-warning {
+  --btn-300: var(--color-warning-300);
   --btn-400: var(--color-warning-400);
   --btn-500: var(--color-warning-500);
   --btn-600: var(--color-warning-600);
   --btn-700: var(--color-warning-700);
   --btn-800: var(--color-warning-800);
+  --btn-900: var(--color-warning-900);
 }
 
 .m-button-help {
+  --btn-300: var(--color-help-300);
   --btn-400: var(--color-help-400);
   --btn-500: var(--color-help-500);
   --btn-600: var(--color-help-600);
   --btn-700: var(--color-help-700);
   --btn-800: var(--color-help-800);
+  --btn-900: var(--color-help-900);
 }
 
 .m-button-danger {
+  --btn-300: var(--color-danger-300);
   --btn-400: var(--color-danger-400);
   --btn-500: var(--color-danger-500);
   --btn-600: var(--color-danger-600);
   --btn-700: var(--color-danger-700);
   --btn-800: var(--color-danger-800);
+  --btn-900: var(--color-danger-900);
 }
 
 /* SOLID */
 .m-button-solid {
   /* prettier-ignore */
-  @apply border-(--btn-600) dark:border-(--btn-500)
-  bg-(--btn-600) dark:bg-(--btn-500)
-  text-white
-  not-aria-disabled:hover:border-(--btn-500) dark:not-aria-disabled:hover:border-(--btn-400)
-  not-aria-disabled:hover:bg-(--btn-500) dark:not-aria-disabled:hover:bg-(--btn-400)
-  not-aria-disabled:active:border-(--btn-700) dark:not-aria-disabled:active:border-(--btn-600)
-  not-aria-disabled:active:bg-(--btn-700) dark:not-aria-disabled:active:bg-(--btn-600)
-  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-(--btn-700) dark:focus-visible:ring-(--btn-600) focus-visible:ring-offset-white dark:focus-visible:ring-offset-black
+  @apply border-(--btn-500) dark:border-(--btn-400)
+  bg-(--btn-500) dark:bg-(--btn-400)
+  text-white dark:text-shadow-[0_1px_1px_var(--btn-900)]
+  not-aria-disabled:hover:border-(--btn-400) dark:not-aria-disabled:hover:border-(--btn-300)
+  not-aria-disabled:hover:bg-(--btn-400) dark:not-aria-disabled:hover:bg-(--btn-300)
+  not-aria-disabled:active:border-(--btn-600) dark:not-aria-disabled:active:border-(--btn-500)
+  not-aria-disabled:active:bg-(--btn-600) dark:not-aria-disabled:active:bg-(--btn-500)
+  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-(--btn-600) dark:focus-visible:ring-(--btn-500) focus-visible:ring-offset-white dark:focus-visible:ring-offset-black
 }
 
 /* OUTLINE */
 .m-button-outline {
   /* prettier-ignore */
-  @apply border-(--btn-600) dark:border-(--btn-500)
+  @apply border-(--btn-500) dark:border-(--btn-400)
   bg-transparent dark:bg-transparent
-  text-(--btn-600) dark:text-(--btn-500)
-  not-aria-disabled:hover:border-(--btn-500) dark:not-aria-disabled:hover:border-(--btn-400)
-  not-aria-disabled:hover:bg-(--btn-500)/10 dark:not-aria-disabled:hover:bg-(--btn-400)/10
-  not-aria-disabled:hover:text-(--btn-500) dark:not-aria-disabled:hover:text-(--btn-400)
-  not-aria-disabled:active:border-(--btn-700) dark:not-aria-disabled:active:border-(--btn-600)
-  not-aria-disabled:active:bg-(--btn-700)/10 dark:not-aria-disabled:active:bg-(--btn-600)/10
-  not-aria-disabled:active:text-(--btn-700) dark:not-aria-disabled:active:text-(--btn-600)
-  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-(--btn-700) dark:focus-visible:ring-(--btn-600) focus-visible:ring-offset-white dark:focus-visible:ring-offset-black
+  text-(--btn-500) dark:text-(--btn-400) dark:text-shadow-[0_1px_1px_var(--btn-900)]
+  not-aria-disabled:hover:border-(--btn-400) dark:not-aria-disabled:hover:border-(--btn-300)
+  not-aria-disabled:hover:bg-(--btn-400)/10 dark:not-aria-disabled:hover:bg-(--btn-300)/10
+  not-aria-disabled:hover:text-(--btn-400) dark:not-aria-disabled:hover:text-(--btn-300)
+  not-aria-disabled:active:border-(--btn-600) dark:not-aria-disabled:active:border-(--btn-500)
+  not-aria-disabled:active:bg-(--btn-600)/10 dark:not-aria-disabled:active:bg-(--btn-500)/10
+  not-aria-disabled:active:text-(--btn-600) dark:not-aria-disabled:active:text-(--btn-500)
+  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-(--btn-600) dark:focus-visible:ring-(--btn-500) focus-visible:ring-offset-white dark:focus-visible:ring-offset-black
 }
 
 /* GHOST */
@@ -167,33 +181,33 @@
   /* prettier-ignore */
   @apply border-transparent dark:border-transparent
   bg-transparent dark:bg-transparent
-  text-(--btn-600) dark:text-(--btn-500)
-  not-aria-disabled:hover:border-(--btn-500)/10 dark:not-aria-disabled:hover:border-(--btn-400)/10
-  not-aria-disabled:hover:bg-(--btn-500)/10 dark:not-aria-disabled:hover:bg-(--btn-400)/10
-  not-aria-disabled:hover:text-(--btn-500) dark:hover:not-aria-disabled:text-(--btn-400)
-  not-aria-disabled:active:border-(--btn-700)/10 dark:not-aria-disabled:active:border-(--btn-600)/10
-  not-aria-disabled:active:bg-(--btn-700)/10 dark:not-aria-disabled:active:bg-(--btn-600)/10
-  not-aria-disabled:active:text-(--btn-700) dark:not-aria-disabled:active:text-(--btn-600)
-  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-(--btn-700) dark:focus-visible:ring-(--btn-600) focus-visible:ring-offset-white dark:focus-visible:ring-offset-black
+  text-(--btn-500) dark:text-(--btn-400) dark:text-shadow-[0_1px_1px_var(--btn-900)]
+  not-aria-disabled:hover:border-(--btn-400)/10 dark:not-aria-disabled:hover:border-(--btn-300)/10
+  not-aria-disabled:hover:bg-(--btn-400)/10 dark:not-aria-disabled:hover:bg-(--btn-300)/10
+  not-aria-disabled:hover:text-(--btn-400) dark:hover:not-aria-disabled:text-(--btn-300)
+  not-aria-disabled:active:border-(--btn-600)/10 dark:not-aria-disabled:active:border-(--btn-500)/10
+  not-aria-disabled:active:bg-(--btn-600)/10 dark:not-aria-disabled:active:bg-(--btn-500)/10
+  not-aria-disabled:active:text-(--btn-600) dark:not-aria-disabled:active:text-(--btn-500)
+  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-(--btn-600) dark:focus-visible:ring-(--btn-500) focus-visible:ring-offset-white dark:focus-visible:ring-offset-black
 }
 
 /* ACTIVE LINK STATE */
 .m-button-link-active.m-button-solid {
   /* prettier-ignore */
-  @apply border-(--btn-800) dark:border-(--btn-700)
-  bg-(--btn-800) dark:bg-(--btn-700)
+  @apply border-(--btn-700) dark:border-(--btn-600)
+  bg-(--btn-700) dark:bg-(--btn-600)
 }
 
 .m-button-link-active.m-button-outline {
   /* prettier-ignore */
-  @apply border-(--btn-700) dark:border-(--btn-600)
-  bg-(--btn-700)/20 dark:bg-(--btn-600)/20
-  text-(--btn-600) dark:text-(--btn-500)
+  @apply border-(--btn-600) dark:border-(--btn-500)
+  bg-(--btn-600)/20 dark:bg-(--btn-500)/20
+  text-(--btn-500) dark:text-(--btn-400)
 }
 
 .m-button-link-active.m-button-ghost {
   /* prettier-ignore */
-  @apply border-(--btn-700)/20 dark:border-(--btn-600)/20
-  bg-(--btn-700)/20 dark:bg-(--btn-600)/20
-  text-(--btn-600) dark:text-(--btn-500)
+  @apply border-(--btn-600)/20 dark:border-(--btn-500)/20
+  bg-(--btn-600)/20 dark:bg-(--btn-500)/20
+  text-(--btn-500) dark:text-(--btn-400)
 }
