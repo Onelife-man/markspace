@@ -4,45 +4,45 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :host {
-  --input-border: var(--color-primary-600);
-  --input-border-hover: var(--color-primary-500);
-  --input-border-focus: var(--color-accent-700);
-  --input-ring-focus: var(--color-accent-700);
-}
-
-:host.ng-invalid.ng-touched {
-  --input-border: var(--color-danger-600);
-  --input-border-hover: var(--color-danger-500);
-  --input-border-focus: var(--color-danger-700);
-  --input-ring-focus: var(--color-danger-700);
-}
-
-:host.ng-valid.ng-touched {
-  --input-border: var(--color-success-600);
-  --input-border-hover: var(--color-success-500);
-  --input-border-focus: var(--color-success-700);
-  --input-ring-focus: var(--color-success-700);
-}
-
-.dark:host {
   --input-border: var(--color-primary-500);
   --input-border-hover: var(--color-primary-400);
   --input-border-focus: var(--color-accent-600);
   --input-ring-focus: var(--color-accent-600);
 }
 
-.dark:host.ng-invalid.ng-touched {
+:host.ng-invalid.ng-touched {
   --input-border: var(--color-danger-500);
   --input-border-hover: var(--color-danger-400);
   --input-border-focus: var(--color-danger-600);
   --input-ring-focus: var(--color-danger-600);
 }
 
-.dark:host.ng-valid.ng-touched {
+:host.ng-valid.ng-touched {
   --input-border: var(--color-success-500);
   --input-border-hover: var(--color-success-400);
   --input-border-focus: var(--color-success-600);
   --input-ring-focus: var(--color-success-600);
+}
+
+.dark:host {
+  --input-border: var(--color-primary-400);
+  --input-border-hover: var(--color-primary-300);
+  --input-border-focus: var(--color-accent-500);
+  --input-ring-focus: var(--color-accent-500);
+}
+
+.dark:host.ng-invalid.ng-touched {
+  --input-border: var(--color-danger-400);
+  --input-border-hover: var(--color-danger-300);
+  --input-border-focus: var(--color-danger-500);
+  --input-ring-focus: var(--color-danger-500);
+}
+
+.dark:host.ng-valid.ng-touched {
+  --input-border: var(--color-success-400);
+  --input-border-hover: var(--color-success-300);
+  --input-border-focus: var(--color-success-500);
+  --input-ring-focus: var(--color-success-500);
 }
 
 .m-input {
@@ -50,7 +50,7 @@
   @apply border border-(--input-border)
   text-primary-900 dark:text-primary-100
   bg-white dark:bg-black
-  placeholder:text-primary-400 dark:placeholder:text-primary-500
+  placeholder:text-gray-400 dark:placeholder:text-gray-500
   transition-[color,background-color,border-color,outline-color,fill,stroke,box-shadow] duration-250 ease-in-out hover:duration-150 focus-visible:duration-150 active:duration-100
   read-only:cursor-default
   aria-disabled:opacity-50 aria-disabled:cursor-not-allowed;
