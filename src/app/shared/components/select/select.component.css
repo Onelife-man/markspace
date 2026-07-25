@@ -95,6 +95,7 @@
 /* prettier-ignore */
 .m-select-option {
   @apply cursor-pointer bg-transparent select-none
+  whitespace-nowrap
   transition-colors duration-250 ease-in-out hover:duration-150 focus-visible:duration-150 active:duration-100
 
   /* Selected */

@@ -144,7 +144,7 @@ export class SelectComponent<T> implements ControlValueAccessor {
   protected readonly dropdownPanelClasses = computed(() =>
     cn(
       "border-primary-600 bg-primary-100 text-primary-900 dark:border-primary-500 dark:bg-primary-700 dark:text-primary-300",
-      "max-h-60 min-w-full overflow-hidden rounded-sm border border-solid transition-colors duration-300 ease-in-out",
+      "overflow-hidden rounded-sm border border-solid transition-colors duration-300 ease-in-out",
     ),
   );
   // ==================== Lifecycle ================================================
@@ -296,8 +296,6 @@ export class SelectComponent<T> implements ControlValueAccessor {
 
     this.overlayRef = this.overlay.create({
       positionStrategy,
-      scrollStrategy: this.overlay.scrollStrategies.block(),
-      width: trigger.getBoundingClientRect().width,
       hasBackdrop: true,
       backdropClass: "cdk-overlay-transparent-backdrop",
     });
