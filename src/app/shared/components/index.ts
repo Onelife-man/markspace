@@ -6,6 +6,7 @@ export { RadioComponent } from "./radio/radio.component";
 export { CheckboxComponent } from "./checkbox/checkbox.component";
 export { SegmentControlComponent } from "./segment-control/segment-control.component";
 export { ContextMenuComponent } from "./context-menu/context-menu.component";
+export { FileUploadComponent } from "./file-upload/file-upload.component";
 
 export { AddBookmarkDialogComponent } from "./add-bookmark-dialog/add-bookmark-dialog.component";
 export { EditBookmarkDialogComponent } from "./edit-bookmark-dialog/edit-bookmark-dialog.component";

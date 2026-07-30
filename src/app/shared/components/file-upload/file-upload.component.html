@@ -1,0 +1,13 @@
+<input
+  type="file"
+  [accept]="accept()"
+  [attr.aria-disabled]="disabled()"
+  [class]="class()"
+  [disabled]="disabled()"
+  [id]="id()"
+  [multiple]="multiple()"
+  [name]="name()"
+  (blur)="onBlur()"
+  (change)="onChanged($event)"
+  #fileInput
+/>
