@@ -29,7 +29,8 @@
       "APPEARANCE": "Appearance",
       "FONTS": "Fonts",
       "PAGES": "Pages",
-      "GROUPS": "Groups"
+      "GROUPS": "Groups",
+      "BACKUP": "Import/Export"
     }
   },
   "SETTINGS": {
@@ -80,6 +81,17 @@
       "IS_VISIBLE_TOTAL_BOOKMARKS_WHEN_COLLAPSED": {
         "LABEL": "Show count only when collapsed",
         "DESCRIPTION": "Display the bookmark count only when the group is collapsed."
+      }
+    },
+    "BACKUP": {
+      "TITLE": "Import/Export Settings",
+      "IMPORT": {
+        "LABEL": "Import settings",
+        "BUTTON": "Import"
+      },
+      "EXPORT": {
+        "LABEL": "Export settings",
+        "BUTTON": "Export"
       }
     }
   },

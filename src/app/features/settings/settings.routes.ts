@@ -21,6 +21,10 @@ export const settingsRoutes: Route[] = [
         path: "groups",
         loadComponent: () => import("./components/").then(c => c.GroupsSettingsComponent),
       },
+      {
+        path: "backup",
+        loadComponent: () => import("./components").then(c => c.BackupSettingsComponent),
+      },
       { path: "", redirectTo: "language", pathMatch: "full" },
     ],
   },

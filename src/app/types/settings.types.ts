@@ -1,5 +1,6 @@
 import type { FullBookmarkSettings } from "./bookmarks.types";
 import type { ColumnSettings } from "./columns.types";
+import type { ID } from "./common.types";
 import type { GroupSettings } from "./groups.types";
 import type { PageSettings } from "./pages.types";
 
@@ -37,14 +38,22 @@ export interface GlobalSettings {
   bookmarks: FullBookmarkSettings;
 }
 
-export type PagesOverrideSettings = Record<string, PageSettings>;
-export type ColumnsOverrideSettings = Record<string, ColumnSettings>;
-export type GroupsOverrideSettings = Record<string, GroupSettings>;
-export type BookmarksOverrideSettings = Record<string, FullBookmarkSettings>;
+export type PagesOverrideSettings = Record<ID, PageSettings>;
+export type ColumnsOverrideSettings = Record<ID, ColumnSettings>;
+export type GroupsOverrideSettings = Record<ID, GroupSettings>;
+export type BookmarksOverrideSettings = Record<ID, FullBookmarkSettings>;
 
 export interface OverridesSettings {
   pages: PagesOverrideSettings;
   columns: ColumnsOverrideSettings;
   groups: GroupsOverrideSettings;
   bookmarks: BookmarksOverrideSettings;
+}
+
+export interface StorageSnapshot {
+  globalSettings: GlobalSettings;
+  overridesSettings: OverridesSettings;
+  lastPageId: string;
+  latestSelection: Record<string, unknown>;
+  settingsVersion: string;
 }

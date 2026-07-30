@@ -29,7 +29,8 @@
       "APPEARANCE": "Зовнішній вигляд",
       "FONTS": "Шрифти",
       "PAGES": "Сторінки",
-      "GROUPS": "Групи"
+      "GROUPS": "Групи",
+      "BACKUP": "Імпорт/Експорт"
     }
   },
   "SETTINGS": {
@@ -80,6 +81,17 @@
       "IS_VISIBLE_TOTAL_BOOKMARKS_WHEN_COLLAPSED": {
         "LABEL": "Показувати кількість лише у згорнутому вигляді",
         "DESCRIPTION": "Display the bookmark count only when the group is collapsed."
+      }
+    },
+    "BACKUP": {
+      "TITLE": "Імпорт/Експорт Налаштувань",
+      "IMPORT": {
+        "LABEL": "Імпорт налаштувань",
+        "BUTTON": "Імпортувати"
+      },
+      "EXPORT": {
+        "LABEL": "Експорт налаштувань",
+        "BUTTON": "Експортувати"
       }
     }
   },

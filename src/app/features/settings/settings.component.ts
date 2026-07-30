@@ -8,6 +8,7 @@ import {
   LucidePaintRoller,
   LucideDynamicIcon,
   LucidePanelTop,
+  LucideImport,
 } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";
 
@@ -25,5 +26,6 @@ export class SettingsComponent {
     { link: "/settings/appearance", icon: LucidePaintRoller, label: "MENU.SETTINGS.APPEARANCE" },
     { link: "/settings/pages", icon: LucidePanelTop, label: "MENU.SETTINGS.PAGES" },
     { link: "/settings/groups", icon: LucideGroup, label: "MENU.SETTINGS.GROUPS" },
+    { link: "/settings/backup", icon: LucideImport, label: "MENU.SETTINGS.BACKUP" },
   ];
 }

@@ -1,0 +1,28 @@
+<section class="flex flex-col gap-4">
+  <h1 class="text-2xl">{{ "SETTINGS.BACKUP.TITLE" | translate }}</h1>
+
+  <article>
+    <div class="flex items-center gap-2">
+      <span class="">{{ "SETTINGS.BACKUP.IMPORT.LABEL" | translate }}</span>
+      <app-file-upload
+        [accept]="'.json'"
+        [disabled]="isImporting"
+        [id]="'import-backup'"
+        [name]="'import-backup'"
+        (changed)="onImport($event)"
+      ></app-file-upload>
+    </div>
+  </article>
+
+  <article>
+    <div class="flex items-center gap-2">
+      <span class="">{{ "SETTINGS.BACKUP.EXPORT.LABEL" | translate }}</span>
+      <app-button
+        [icon]="icons.export"
+        [label]="'SETTINGS.BACKUP.EXPORT.BUTTON' | translate"
+        [loading]="isExporting"
+        (clicked)="onExport()"
+      ></app-button>
+    </div>
+  </article>
+</section>
