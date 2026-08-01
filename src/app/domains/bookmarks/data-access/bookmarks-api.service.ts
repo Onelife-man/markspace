@@ -1,4 +1,5 @@
 import { Injectable } from "@angular/core";
+import { StorageKey } from "@app/types/storage.types";
 
 @Injectable({
   providedIn: "root",
@@ -18,13 +19,8 @@ export class BookmarksApiService {
     }
   }
 
-  public async getAppRoot() {
-    return (await browser.bookmarks.search({ title: "_markspace_" }))[0];
-  }
-
   public async getAppRootTree(): Promise<browser.bookmarks.BookmarkTreeNode> {
-    const root = await this.getAppRoot();
-    return (await browser.bookmarks.getSubTree(root.id))[0];
+    return await browser.runtime.sendMessage({ type: "GET_APP_ROOT_TREE" });
   }
 
   public async getTreeNode(payload: { id: string }): Promise<browser.bookmarks.BookmarkTreeNode> {
@@ -111,10 +107,13 @@ export class BookmarksApiService {
 
   // ----------PAGES----------
   public async addPage(payload: { title: string }) {
-    const root = await this.getAppRoot();
+    const rootId = (await browser.storage.local.get(StorageKey.ROOT_ID))[StorageKey.ROOT_ID];
+    if (!rootId) {
+      throw new Error("Root not found");
+    }
     return await browser.bookmarks.create({
       title: payload.title,
-      parentId: root.id,
+      parentId: rootId,
     });
   }
 

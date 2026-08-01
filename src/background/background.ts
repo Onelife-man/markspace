@@ -1,20 +1,15 @@
-// eslint-disable-next-line @softarc/sheriff/encapsulation
 import "./polyfill.js";
 
-console.log("Background script is running");
-
-browser.runtime.onInstalled.addListener(() => {
-  console.log("Extension installed");
-});
-
-browser.bookmarks.getTree().then(tree => {
-  console.log(tree);
-});
+let creatingRoot: Promise<void> | null = null;
+const STORAGE_KEY_ROOT_ID = "rootId";
 
 browser.runtime.onMessage.addListener(message => {
   switch (message.type) {
     case "FETCH_PAGE_TITLE":
-    return fetchPageTitle({ url: message.url });
+      return fetchPageTitle({ url: message.url });
+
+    case "GET_APP_ROOT_TREE":
+      return getOrCreateAppRootTree();
 
     default:
       break;
@@ -70,4 +65,51 @@ async function decodeHtmlEntities(payload: { text: string }): Promise<string> {
     .replace(/&quot;/g, '"')
     .replace(/&apos;/g, "'")
     .replace(/&nbsp;/g, " ");
+}
+
+async function getAppRoot(): Promise<browser.bookmarks.BookmarkTreeNode> {
+  const rootId = (await browser.storage.local.get(STORAGE_KEY_ROOT_ID))[STORAGE_KEY_ROOT_ID];
+
+  if (rootId) {
+    try {
+      console.log("rootId", rootId);
+      return (await browser.bookmarks.getSubTree(rootId))[0];
+    } catch {
+      console.log("rootId not found");
+      await browser.storage.local.remove(STORAGE_KEY_ROOT_ID);
+    }
+  }
+
+  const found = (await browser.bookmarks.search({ title: "_markspace_" }))[0];
+  console.log("found", found);
+  if (found) {
+    await browser.storage.local.set({ [STORAGE_KEY_ROOT_ID]: found.id });
+  }
+
+  return found;
+}
+
+async function createDefaultStructure() {
+  const root = await browser.bookmarks.create({ title: "_markspace_" });
+  await browser.storage.local.set({ [STORAGE_KEY_ROOT_ID]: root.id });
+
+  const page = await browser.bookmarks.create({ title: "Home", parentId: root.id });
+  const columns = await Promise.all(
+    [1, 2, 3, 4].map(async () => await browser.bookmarks.create({ title: `column-${Date.now()}`, parentId: page.id })),
+  );
+  await browser.bookmarks.create({ title: "My Bookmarks", parentId: columns[0].id });
+}
+
+async function getOrCreateAppRootTree(): Promise<browser.bookmarks.BookmarkTreeNode | null> {
+  let rootTree = await getAppRoot();
+
+  if (!rootTree) {
+    console.log("creating root");
+    creatingRoot ??= createDefaultStructure();
+    await creatingRoot;
+    creatingRoot = null;
+    rootTree = await getAppRoot();
+  }
+
+  return rootTree;
 }
