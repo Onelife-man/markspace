@@ -1,4 +1,5 @@
-import { Dialog, DialogConfig, DialogRef } from "@angular/cdk/dialog";
+import { Dialog, DialogConfig, DialogRef, type DialogContainer } from "@angular/cdk/dialog";
+import { createNoopScrollStrategy } from "@angular/cdk/overlay";
 import { inject, Injectable } from "@angular/core";
 import {
   AddBookmarkDialogComponent,
@@ -14,12 +15,14 @@ import type { GroupPayload, PagePayload } from "@app/types/context-menu.types";
 import type { AddBookmarkDialogData, AddGroupDialogData } from "@app/types/dialog.types";
 import type { Observable } from "rxjs";
 
-const baseConfig = {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const baseConfig: DialogConfig<any, DialogRef<void, unknown>, DialogContainer> = {
   maxWidth: "400px",
   width: "100%",
   disableClose: true,
   hasBackdrop: true,
   backdropClass: "cdk-overlay-dark-backdrop",
+  scrollStrategy: createNoopScrollStrategy(),
 };
 
 @Injectable({
