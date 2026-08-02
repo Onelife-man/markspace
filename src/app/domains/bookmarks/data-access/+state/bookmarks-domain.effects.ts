@@ -77,9 +77,14 @@ export class BookmarksDomainEffects {
           this.store.select(fromPages.selectAll).pipe(
             take(1),
             tap(pages => {
-              const targetPageId = lastPageId && pages.find(page => page.id === lastPageId) ? lastPageId : pages[0].id;
-              if (targetPageId) {
+              if (lastPageId && pages.length > 0) {
+                const targetPageId =
+                  lastPageId && pages.find(page => page.id === lastPageId) ? lastPageId : pages[0].id;
                 this.router.navigate(["newtab", "page", `${targetPageId}`]);
+                return;
+                // } else if (!lastPageId && pages.length > 0) {
+                //   this.router.navigate(["newtab", "page", `${pages[0].id}`]);
+                //   return;
               } else {
                 this.router.navigate(["newtab", "welcome"]);
               }
