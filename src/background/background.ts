@@ -72,21 +72,18 @@ async function getAppRoot(): Promise<browser.bookmarks.BookmarkTreeNode> {
 
   if (rootId) {
     try {
-      console.log("rootId", rootId);
       return (await browser.bookmarks.getSubTree(rootId))[0];
     } catch {
-      console.log("rootId not found");
       await browser.storage.local.remove(STORAGE_KEY_ROOT_ID);
     }
   }
 
   const found = (await browser.bookmarks.search({ title: "_markspace_" }))[0];
-  console.log("found", found);
   if (found) {
     await browser.storage.local.set({ [STORAGE_KEY_ROOT_ID]: found.id });
   }
 
-  return found;
+  return (await browser.bookmarks.getSubTree(found.id))[0];
 }
 
 async function createDefaultStructure() {
@@ -104,7 +101,6 @@ async function getOrCreateAppRootTree(): Promise<browser.bookmarks.BookmarkTreeN
   let rootTree = await getAppRoot();
 
   if (!rootTree) {
-    console.log("creating root");
     creatingRoot ??= createDefaultStructure();
     await creatingRoot;
     creatingRoot = null;
