@@ -21,7 +21,7 @@
       }
     </div>
 
-    <div class="h-30 py-2 opacity-0 transition-opacity hover:opacity-100">
+    <div [class]="addButtonWrapperClasses()">
       <app-button
         [appContextMenu]="'column'"
         [ariaLabel]="'CONTEXT_MENU.COLUMN.TRIGGER_BUTTON' | translate"
@@ -36,6 +36,8 @@
         [icon]="icons.plus"
         [severity]="'primary'"
         [variant]="'ghost'"
+        (blurred)="isFocused.set(false)"
+        (focused)="isFocused.set(true)"
         fluid
         raised
       ></app-button>

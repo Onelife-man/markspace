@@ -1,10 +1,11 @@
 import { GroupComponent } from "../group";
-import { ChangeDetectionStrategy, Component, inject, input } from "@angular/core";
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from "@angular/core";
 import { toObservable, toSignal } from "@angular/core/rxjs-interop";
 import { BookmarksFacadeService } from "@app/domains/bookmarks";
 import { ButtonComponent } from "@app/shared/components";
 import { ContextMenuDirective, SortableDirective } from "@app/shared/directives";
 import type { EntityType } from "@app/types/common.types";
+import { cn } from "@app/utils";
 import { LucidePlus, LucideGripVertical } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";
 import { switchMap } from "rxjs";
@@ -48,7 +49,11 @@ export class ColumnComponent {
   public readonly column = toSignal(
     toObservable(this.columnId).pipe(switchMap(id => this.bookmarksFacade.columnById$(id))),
   );
+  protected readonly isFocused = signal(false);
   // ==================== Computed =================================================
+  protected readonly addButtonWrapperClasses = computed(() =>
+    cn("h-30 py-2 opacity-0 transition-opacity", this.isFocused() === true ? "opacity-100" : "hover:opacity-100"),
+  );
   // ==================== Lifecycle ================================================
   // ==================== Event Handlers ===========================================
   // ==================== Methods ==================================================
