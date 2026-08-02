@@ -42,7 +42,6 @@ export class RssComponent {
   // ==================== State ====================================================
   protected readonly feed = signal<RssFeed | null>(null);
   // ==================== Computed =================================================
-  protected readonly channelTitle = computed(() => this.feed()?.title || this.bookmark()?.title || "");
   protected readonly rssClasses = computed(() =>
     cn("overflow-hidden rounded-sm bg-white text-primary-600 dark:bg-primary-800 dark:text-primary-300", {
       // "shadow-sm": !this.isSubGroup(), // TODO: if inside column
