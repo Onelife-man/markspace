@@ -2,6 +2,7 @@
   class="bg-accent-200 dark:bg-accent-800 text-accent-900 dark:text-accent-100 flex h-dvh items-start justify-start gap-4 p-4 transition-colors"
 >
   <div class="h-full min-w-60 rounded-sm">
+    <app-logo [classes]="'dark:bg-primary-900 flex h-20 w-full justify-center rounded-lg bg-white p-2 mb-1'"></app-logo>
     <nav class="h-full overflow-auto">
       <ul class="">
         @for (item of menuItems; track item) {
