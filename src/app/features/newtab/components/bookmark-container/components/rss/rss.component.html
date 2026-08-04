@@ -30,7 +30,7 @@
     <!-- Collapsible content -->
     <div [class]="rssContainerClasses()">
       <div class="min-h-0 overflow-hidden">
-        @if (!bookmark.rssCollapsed) {
+        @if (!bookmark.rssCollapsed || isRssLoaded()) {
           @if (feed(); as feed) {
             @if (feed.items.length > 0) {
               <ul [class]="rssListClasses()">

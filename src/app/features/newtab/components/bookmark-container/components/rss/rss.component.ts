@@ -11,7 +11,7 @@ import type { RssFeed } from "@app/types/rss.types";
 import { cn } from "@app/utils";
 import { LucideChevronDown, LucideRss } from "@lucide/angular";
 import { TranslatePipe, TranslateService } from "@ngx-translate/core";
-import { catchError, from, of, switchMap } from "rxjs";
+import { catchError, distinctUntilChanged, filter, from, of, switchMap, take } from "rxjs";
 
 @Component({
   selector: "app-rss",
@@ -41,7 +41,9 @@ export class RssComponent {
   // ==================== Constants ================================================
   // ==================== State ====================================================
   protected readonly feed = signal<RssFeed | null>(null);
+  protected readonly isRssLoaded = signal(false);
   // ==================== Computed =================================================
+  private readonly rssCollapsed$ = toObservable(computed(() => this.bookmark()?.rssCollapsed));
   protected readonly rssClasses = computed(() =>
     cn("overflow-hidden rounded-sm bg-white text-primary-600 dark:bg-primary-800 dark:text-primary-300", {
       // "shadow-sm": !this.isSubGroup(), // TODO: if inside column
@@ -66,30 +68,44 @@ export class RssComponent {
   constructor() {
     toObservable(this.bookmark)
       .pipe(
+        distinctUntilChanged((prev, curr) => prev?.url === curr?.url),
         switchMap(bookmark => {
-          if (!bookmark) return of(null);
-
           this.feed.set(null);
+          this.isRssLoaded.set(false);
+          if (!bookmark) {
+            return of(null);
+          }
 
-          const maxItems = bookmark.rssMaxItems ?? DEFAULT_RSS_SETTINGS.rssMaxItems ?? 10;
-
-          return from(fetch(bookmark.url).then(r => r.text())).pipe(
-            switchMap(xmlString => of(this.rssParserService.parse({ xmlString, maxItems }))),
-            catchError(error => {
-              console.error("Error fetching RSS feed:", error);
-              return of(null);
+          return this.rssCollapsed$.pipe(
+            filter(collapsed => collapsed === false),
+            take(1),
+            switchMap(() => {
+              const maxItems = bookmark.rssMaxItems ?? DEFAULT_RSS_SETTINGS.rssMaxItems ?? 10;
+              return from(fetch(bookmark.url).then(r => r.text())).pipe(
+                switchMap(xmlString => of(this.rssParserService.parse({ xmlString, maxItems }))),
+                catchError(error => {
+                  console.error("Error fetching RSS feed:", error);
+                  return of(null);
+                }),
+              );
             }),
           );
         }),
         takeUntilDestroyed(),
       )
-      .subscribe(feed => this.feed.set(feed));
+      .subscribe(feed => {
+        this.feed.set(feed);
+        this.isRssLoaded.set(true);
+      });
   }
   // ==================== Event Handlers ===========================================
   protected collapseExpandRss() {
     const bookmark = this.bookmark();
-    if (!bookmark) return;
-    this.bookmarksFacade.updateBookmark({ bookmarkId: bookmark.id, update: { rssCollapsed: !bookmark.rssCollapsed } });
+    if (!bookmark) {
+      return;
+    }
+    const newCollapseValue = !bookmark.rssCollapsed;
+    this.bookmarksFacade.updateBookmark({ bookmarkId: bookmark.id, update: { rssCollapsed: newCollapseValue } });
   }
   // ==================== Methods ==================================================
   protected getDateFormat(date: Date): string {
