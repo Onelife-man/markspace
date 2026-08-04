@@ -3,3 +3,4 @@ export { copyBookmarkToClipboard, copyGroupToClipboard, getClipboard, clearClipb
 export { cn } from "./tailwind.utils";
 export { isLocalUrl, generateTitleFromUrl, getTitleFromUrl, normalizeUrl } from "./bookmarks.utils";
 export { getLastPageId, setLastPageId, clearLastPageIdIfCurrent } from "./page.utils";
+export { pick, keysOf } from "./object.utils";

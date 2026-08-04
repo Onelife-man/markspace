@@ -3,8 +3,10 @@ import { BookmarksActions } from "./bookmarks.actions";
 import { inject, Injectable } from "@angular/core";
 import { BookmarksEventsService } from "@app/core/services/bookmarks-events.service";
 import { StorageService } from "@app/core/services/storage.service";
+import { fullBookmarkSettingsKeys } from "@app/keys/bookmarks.keys";
+import type { FullBookmarkSettings } from "@app/types/bookmarks.types";
 import type { EntityNodes } from "@app/types/common.types";
-import { mapNodeToEntities, uniqueId } from "@app/utils";
+import { mapNodeToEntities, pick, uniqueId } from "@app/utils";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
 import { concatMap, of, from, EMPTY, forkJoin } from "rxjs";
 import { map, catchError } from "rxjs/operators";
@@ -33,7 +35,7 @@ export class BookmarksEffects {
               map(() =>
                 BookmarksActions.addBookmarkSuccess({
                   bookmark: { id, title, url, parentId: parentId!, index: index!, ...settings },
-              }),
+                }),
               ),
               catchError(error => of(BookmarksActions.addBookmarkFailure({ error: error.message }))),
             );
@@ -52,27 +54,26 @@ export class BookmarksEffects {
       ofType(BookmarksActions.updateBookmark),
       concatMap(({ bookmarkId, update }) => {
         const { title, url } = update;
-        if (title || url) {
-          this.bookmarksEventsService.registerInternalCreate();
+        const settings: FullBookmarkSettings = pick(update, fullBookmarkSettingsKeys);
 
-          return from(this.bookmarksApiService.updateBookmark({ bookmarkId, title, url })).pipe(
-            concatMap(() =>
-              from(this.storageService.updateBookmarkOverride({ bookmarkId, settings: update })).pipe(
-            map(() => BookmarksActions.updateBookmarkSuccess({ bookmark: { id: bookmarkId, changes: update } })),
-                catchError(error => of(BookmarksActions.updateBookmarkFailure({ error: error.message }))),
-              ),
-            ),
-            catchError(error => {
-              this.bookmarksEventsService.cancelInternalCreate();
-              return of(BookmarksActions.updateBookmarkFailure({ error: error.message }));
-            }),
-          );
-        } else {
-          return from(this.storageService.updateBookmarkOverride({ bookmarkId, settings: update })).pipe(
-            map(() => BookmarksActions.updateBookmarkSuccess({ bookmark: { id: bookmarkId, changes: update } })),
-            catchError(error => of(BookmarksActions.updateBookmarkFailure({ error: error.message }))),
-          );
-        }
+        return from(this.storageService.updateBookmarkOverride({ bookmarkId, settings })).pipe(
+          concatMap(() => {
+            if (!(title || url)) {
+              return of(BookmarksActions.updateBookmarkSuccess({ bookmark: { id: bookmarkId, changes: settings } }));
+            }
+
+            this.bookmarksEventsService.registerInternalCreate();
+
+            return from(this.bookmarksApiService.updateBookmark({ bookmarkId, title, url })).pipe(
+              map(() => BookmarksActions.updateBookmarkSuccess({ bookmark: { id: bookmarkId, changes: settings } })),
+              catchError(error => {
+                this.bookmarksEventsService.cancelInternalCreate();
+                return of(BookmarksActions.updateBookmarkFailure({ error: error.message }));
+              }),
+            );
+          }),
+          catchError(error => of(BookmarksActions.updateBookmarkFailure({ error: error.message }))),
+        );
       }),
     ),
   );

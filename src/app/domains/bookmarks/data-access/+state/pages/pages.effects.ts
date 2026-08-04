@@ -5,9 +5,11 @@ import { inject, Injectable } from "@angular/core";
 import { Router } from "@angular/router";
 import { BookmarksEventsService } from "@app/core/services/bookmarks-events.service";
 import { StorageService } from "@app/core/services/storage.service";
+import { fullPageSettingsKeys } from "@app/keys/pages.keys";
 import type { Column } from "@app/types/columns.types";
 import type { EntityNodes } from "@app/types/common.types";
-import { clearLastPageIdIfCurrent, mapNodeToEntities } from "@app/utils";
+import type { PageSettings } from "@app/types/pages.types";
+import { clearLastPageIdIfCurrent, mapNodeToEntities, pick } from "@app/utils";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
 import { catchError, concatMap, defer, EMPTY, forkJoin, from, map, of } from "rxjs";
 
@@ -105,24 +107,26 @@ export class PagesEffects {
       ofType(PagesActions.updatePage),
       concatMap(action => {
         const { pageId, update } = action;
-        if (update.title) {
-          this.bookmarksEventsService.registerInternalCreate();
-          return forkJoin({
-            page: this.bookmarksApiService.updatePage({ pageId, title: update.title }),
-            settings: this.storageService.updatePageOverride({ pageId, settings: update }),
-          }).pipe(
-            map(() => PagesActions.updatePageSuccess({ page: { id: pageId, changes: update } })),
-            catchError(error => {
-              this.bookmarksEventsService.cancelInternalCreate();
-              return of(PagesActions.updatePageFailure({ error: error.message }));
-            }),
-          );
-        } else {
-          return from(this.storageService.updatePageOverride({ pageId, settings: update })).pipe(
-            map(() => PagesActions.updatePageSuccess({ page: { id: pageId, changes: update } })),
-            catchError(error => of(PagesActions.updatePageFailure({ error: error.message }))),
-          );
-        }
+        const { title } = update;
+        const settings: PageSettings = pick(update, fullPageSettingsKeys);
+
+        return from(this.storageService.updatePageOverride({ pageId, settings })).pipe(
+          concatMap(() => {
+            if (!title) {
+              return of(PagesActions.updatePageSuccess({ page: { id: pageId, changes: update } }));
+            }
+
+            this.bookmarksEventsService.registerInternalCreate();
+            return from(this.bookmarksApiService.updatePage({ pageId, title })).pipe(
+              map(() => PagesActions.updatePageSuccess({ page: { id: pageId, changes: update } })),
+              catchError(error => {
+                this.bookmarksEventsService.cancelInternalCreate();
+                return of(PagesActions.updatePageFailure({ error: error.message }));
+              }),
+            );
+          }),
+          catchError(error => of(PagesActions.updatePageFailure({ error: error.message }))),
+        );
       }),
     ),
   );

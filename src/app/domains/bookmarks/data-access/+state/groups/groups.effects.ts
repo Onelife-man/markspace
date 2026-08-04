@@ -4,8 +4,10 @@ import { GroupsActions } from "./groups.actions";
 import { inject, Injectable } from "@angular/core";
 import { BookmarksEventsService } from "@app/core/services/bookmarks-events.service";
 import { StorageService } from "@app/core/services/storage.service";
+import { fullGroupSettingsKeys } from "@app/keys/groups.keys";
 import type { EntityNodes } from "@app/types/common.types";
-import { mapNodeToEntities, uniqueId } from "@app/utils";
+import type { GroupSettings } from "@app/types/groups.types";
+import { mapNodeToEntities, pick, uniqueId } from "@app/utils";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
 import { of, catchError, map, concatMap, forkJoin, from, EMPTY } from "rxjs";
 
@@ -51,27 +53,26 @@ export class GroupsEffects {
     this.actions$.pipe(
       ofType(GroupsActions.updateGroup),
       concatMap(({ groupId, update }) => {
-        if (update.title !== undefined) {
-          this.bookmarksEventsService.registerInternalCreate();
-          return forkJoin({
-            group: this.bookmarksApiService.updateGroup({ groupId, title: update.title }),
-            settings: this.storageService.updateGroupOverride({ groupId, settings: update }),
-          }).pipe(
-            map(() => GroupsActions.updateGroupSuccess({ group: { id: groupId, changes: update } })),
-            catchError(error => {
-              this.bookmarksEventsService.cancelInternalCreate();
-              return of(GroupsActions.updateGroupFailure({ error: error.message }));
-            }),
-          );
-        } else {
-          return from(this.storageService.updateGroupOverride({ groupId, settings: update })).pipe(
-            map(() => GroupsActions.updateGroupSuccess({ group: { id: groupId, changes: update } })),
-            catchError(error => {
-              this.bookmarksEventsService.cancelInternalCreate();
-              return of(GroupsActions.updateGroupFailure({ error: error.message }));
-            }),
-          );
-        }
+        const { title } = update;
+        const settings: Partial<GroupSettings> = pick(update, fullGroupSettingsKeys);
+
+        return from(this.storageService.updateGroupOverride({ groupId, settings })).pipe(
+          concatMap(() => {
+            if (!title) {
+              return of(GroupsActions.updateGroupSuccess({ group: { id: groupId, changes: settings } }));
+            }
+
+            this.bookmarksEventsService.registerInternalCreate();
+            return from(this.bookmarksApiService.updateGroup({ groupId, title })).pipe(
+              map(() => GroupsActions.updateGroupSuccess({ group: { id: groupId, changes: settings } })),
+              catchError(error => {
+                this.bookmarksEventsService.cancelInternalCreate();
+                return of(GroupsActions.updateGroupFailure({ error: error.message }));
+              }),
+            );
+          }),
+          catchError(error => of(GroupsActions.updateGroupFailure({ error: error.message }))),
+        );
       }),
     ),
   );

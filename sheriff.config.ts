@@ -12,6 +12,7 @@ export const config: SheriffConfig = {
     "src/app/core/services": "noTag",
     "src/app/constants": "noTag",
     "src/app/types": "noTag",
+    "src/app/keys": "noTag",
   }, // apply tags to your modules
   depRules: {
     // root is a virtual module, which contains all files not being part
