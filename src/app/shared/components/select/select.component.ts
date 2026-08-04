@@ -77,8 +77,8 @@ export class SelectComponent<T> implements ControlValueAccessor {
   public readonly defaultValue = input<T>();
   public readonly optionLabelKey = input<string>("label");
   public readonly optionValueKey = input<string>("value");
-  public readonly placeholder = input("Select...");
-  public readonly filterPlaceholder = input("Search...");
+  public readonly placeholder = input<string | undefined>();
+  public readonly filterPlaceholder = input<string | undefined>();
   // public readonly noResultsText = input("No results found");
   public readonly size = input<SelectSize>("medium");
   public readonly raised = input(false, { transform: booleanAttribute });
