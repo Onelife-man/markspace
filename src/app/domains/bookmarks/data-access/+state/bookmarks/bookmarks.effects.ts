@@ -51,14 +51,17 @@ export class BookmarksEffects {
     this.actions$.pipe(
       ofType(BookmarksActions.updateBookmark),
       concatMap(({ bookmarkId, update }) => {
-        if (update.title || update.url) {
+        const { title, url } = update;
+        if (title || url) {
           this.bookmarksEventsService.registerInternalCreate();
 
-          return forkJoin({
-            bookmark: this.bookmarksApiService.updateBookmark({ bookmarkId, title: update.title, url: update.url }),
-            settings: this.storageService.updateBookmarkOverride({ bookmarkId, settings: update }),
-          }).pipe(
+          return from(this.bookmarksApiService.updateBookmark({ bookmarkId, title, url })).pipe(
+            concatMap(() =>
+              from(this.storageService.updateBookmarkOverride({ bookmarkId, settings: update })).pipe(
             map(() => BookmarksActions.updateBookmarkSuccess({ bookmark: { id: bookmarkId, changes: update } })),
+                catchError(error => of(BookmarksActions.updateBookmarkFailure({ error: error.message }))),
+              ),
+            ),
             catchError(error => {
               this.bookmarksEventsService.cancelInternalCreate();
               return of(BookmarksActions.updateBookmarkFailure({ error: error.message }));
