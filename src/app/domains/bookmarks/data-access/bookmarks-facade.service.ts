@@ -52,7 +52,7 @@ export class BookmarksFacadeService {
   }
 
   // ---------- BOOKMARKS ----------
-  public addBookmark(payload: { title: string; url: string; groupId: string; settings: FullBookmarkSettings }) {
+  public addBookmark(payload: { title: string; url: string; groupId: string; settings?: FullBookmarkSettings }) {
     const { title, url, groupId, settings } = payload;
     this.store.dispatch(BookmarksActions.addBookmark({ title, url, groupId, settings }));
   }

@@ -8,7 +8,7 @@ export const BookmarksActions = createActionGroup({
   events: {
     "Load Bookmarks Success": props<{ bookmarks: Bookmark[] }>(),
 
-    "Add Bookmark": props<{ title: string; url: string; groupId: string; settings: FullBookmarkSettings }>(),
+    "Add Bookmark": props<{ title: string; url: string; groupId: string; settings?: FullBookmarkSettings }>(),
     "Add Bookmark Success": props<{ bookmark: Bookmark }>(),
     "Add Bookmark Failure": props<{ error: string }>(),
 

@@ -90,22 +90,22 @@ export class AddBookmarkDialogComponent {
     const url = normalizeUrl({ url: value.url });
     const isLocalFile = isLocalUrl({ url });
     const title = value.title.trim() || (isLocalFile ? generateTitleFromUrl({ url }) : await getTitleFromUrl({ url }));
-    const settings: FullBookmarkSettings = {
-      isRss: value.isRss,
-      rssMaxItems: value.isRss === true ? Number(value.maxItems) : undefined,
-      rssDisplayType: value.isRss === true ? value.displayType : undefined,
-      rssShowDescription: value.isRss === true ? value.showDescription : undefined,
-      rssShowImage: value.isRss === true ? (value.displayType === "grid" ? true : value.showImage) : undefined,
-      rssShowDate: value.isRss === true ? value.showDate : undefined,
-      rssImageSize: value.isRss === true ? value.rssImageSize : undefined,
-    };
 
-    this.facade.addBookmark({
-      groupId: this.data.groupId,
-      title,
-      url,
-      settings,
-    });
+    let settings: FullBookmarkSettings | undefined = {};
+
+    if (value.isRss) {
+      settings.isRss = true;
+      settings.rssMaxItems = Number(value.maxItems);
+      settings.rssDisplayType = value.displayType;
+      settings.rssShowDescription = value.showDescription;
+      settings.rssShowImage = value.displayType === "grid" ? true : value.showImage;
+      settings.rssShowDate = value.showDate;
+      settings.rssImageSize = value.rssImageSize;
+    } else {
+      settings = undefined;
+    }
+
+    this.facade.addBookmark({ groupId: this.data.groupId, title, url, settings });
     this.dialogRef.close();
   }
 }

@@ -23,23 +23,21 @@ export class BookmarksEffects {
         this.bookmarksEventsService.registerInternalCreate();
         const { title, url, groupId, settings } = action;
         return from(this.bookmarksApiService.addBookmark({ title, url, groupId })).pipe(
-          concatMap(bookmark =>
-            from(this.storageService.updateBookmarkOverride({ bookmarkId: bookmark.id, settings })).pipe(
-              map(() => {
-                return BookmarksActions.addBookmarkSuccess({
-                  bookmark: {
-                    id: bookmark.id,
-                    title: bookmark.title,
-                    url: bookmark.url!,
-                    parentId: bookmark.parentId!,
-                    index: bookmark.index!,
-                    ...settings,
-                  },
-                });
+          concatMap(bookmark => {
+            const { id, title, parentId, index } = bookmark;
+            const saveSettings$ = settings
+              ? from(this.storageService.updateBookmarkOverride({ bookmarkId: id, settings }))
+              : of(undefined);
+
+            return saveSettings$.pipe(
+              map(() =>
+                BookmarksActions.addBookmarkSuccess({
+                  bookmark: { id, title, url, parentId: parentId!, index: index!, ...settings },
               }),
+              ),
               catchError(error => of(BookmarksActions.addBookmarkFailure({ error: error.message }))),
-            ),
-          ),
+            );
+          }),
           catchError(error => {
             this.bookmarksEventsService.cancelInternalCreate();
             return of(BookmarksActions.addBookmarkFailure({ error: error.message }));

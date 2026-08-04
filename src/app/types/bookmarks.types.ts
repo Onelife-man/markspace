@@ -21,7 +21,7 @@ export interface BookmarkNode {
 
 export interface BookmarkSettings {
   // backgroundColor: string;
-  isRss: boolean;
+  isRss?: boolean;
 }
 
 export interface RssSettings {
