@@ -67,7 +67,7 @@ async function decodeHtmlEntities(payload: { text: string }): Promise<string> {
     .replace(/&nbsp;/g, " ");
 }
 
-async function getAppRoot(): Promise<browser.bookmarks.BookmarkTreeNode> {
+async function getAppRoot(): Promise<browser.bookmarks.BookmarkTreeNode | undefined> {
   const rootId = (await browser.storage.local.get(STORAGE_KEY_ROOT_ID))[STORAGE_KEY_ROOT_ID];
 
   if (rootId) {
@@ -79,10 +79,11 @@ async function getAppRoot(): Promise<browser.bookmarks.BookmarkTreeNode> {
   }
 
   const found = (await browser.bookmarks.search({ title: "_markspace_" }))[0];
-  if (found) {
-    await browser.storage.local.set({ [STORAGE_KEY_ROOT_ID]: found.id });
+  if (!found) {
+    return undefined;
   }
 
+  await browser.storage.local.set({ [STORAGE_KEY_ROOT_ID]: found.id });
   return (await browser.bookmarks.getSubTree(found.id))[0];
 }
 
@@ -97,7 +98,7 @@ async function createDefaultStructure() {
   await browser.bookmarks.create({ title: "My Bookmarks", parentId: columns[0].id });
 }
 
-async function getOrCreateAppRootTree(): Promise<browser.bookmarks.BookmarkTreeNode | null> {
+async function getOrCreateAppRootTree(): Promise<browser.bookmarks.BookmarkTreeNode | undefined> {
   let rootTree = await getAppRoot();
 
   if (!rootTree) {

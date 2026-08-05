@@ -20,7 +20,11 @@ export class BookmarksApiService {
   }
 
   public async getAppRootTree(): Promise<browser.bookmarks.BookmarkTreeNode> {
-    return await browser.runtime.sendMessage({ type: "GET_APP_ROOT_TREE" });
+    const rootTree = await browser.runtime.sendMessage({ type: "GET_APP_ROOT_TREE" });
+    if (!rootTree) {
+      throw new Error("Root tree not found");
+    }
+    return rootTree;
   }
 
   public async getTreeNode(payload: { id: string }): Promise<browser.bookmarks.BookmarkTreeNode> {
