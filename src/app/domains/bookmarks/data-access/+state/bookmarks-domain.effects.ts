@@ -16,7 +16,7 @@ import type { Page } from "@app/types/pages.types";
 import { flattenBookmarks, getLastPageId } from "@app/utils";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
 import { Store } from "@ngrx/store";
-import { concatMap, from, map, switchMap, take, tap } from "rxjs";
+import { catchError, concatMap, from, map, of, switchMap, take, tap } from "rxjs";
 
 @Injectable()
 export class BookmarksDomainEffects {
@@ -65,6 +65,7 @@ export class BookmarksDomainEffects {
         this.store.dispatch(BookmarksActions.loadBookmarksSuccess({ bookmarks }));
         return BookmarksDomainActions.initWholeStoreSuccess();
       }),
+      catchError(error => of(BookmarksDomainActions.initWholeStoreFailure({ error: error.message }))),
     ),
   );
 
