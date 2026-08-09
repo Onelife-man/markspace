@@ -92,10 +92,13 @@ async function createDefaultStructure() {
   await browser.storage.local.set({ [STORAGE_KEY_ROOT_ID]: root.id });
 
   const page = await browser.bookmarks.create({ title: "Home", parentId: root.id });
-  const columns = await Promise.all(
-    [1, 2, 3, 4].map(async () => await browser.bookmarks.create({ title: `column-${Date.now()}`, parentId: page.id })),
-  );
-  await browser.bookmarks.create({ title: "My Bookmarks", parentId: columns[0].id });
+  const columns: browser.bookmarks.BookmarkTreeNode[] = [];
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  for (const _ of [1, 2, 3, 4]) {
+    columns.push(await browser.bookmarks.create({ title: `column-${Date.now()}`, parentId: page.id }));
+  }
+  const firstColumn = columns[0];
+  await browser.bookmarks.create({ title: "My Bookmarks", parentId: firstColumn.id });
 }
 
 async function getOrCreateAppRootTree(): Promise<browser.bookmarks.BookmarkTreeNode | undefined> {
