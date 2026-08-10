@@ -8,6 +8,7 @@ export { SegmentControlComponent } from "./segment-control/segment-control.compo
 export { ContextMenuComponent } from "./context-menu/context-menu.component";
 export { FileUploadComponent } from "./file-upload/file-upload.component";
 export { LogoComponent } from "./logo/logo.component";
+export { LanguageSelectComponent } from "./language-select/language-select.component";
 
 export { AddBookmarkDialogComponent } from "./add-bookmark-dialog/add-bookmark-dialog.component";
 export { EditBookmarkDialogComponent } from "./edit-bookmark-dialog/edit-bookmark-dialog.component";
