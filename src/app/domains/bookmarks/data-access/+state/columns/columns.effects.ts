@@ -6,7 +6,7 @@ import { StorageService } from "@app/core/services/storage.service";
 import type { EntityNodes, ID } from "@app/types/common.types";
 import { mapNodeToEntities } from "@app/utils";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
-import { catchError, concat, concatMap, defer, EMPTY, forkJoin, from, map, of } from "rxjs";
+import { catchError, concat, concatMap, defer, EMPTY, forkJoin, from, map, of, range, toArray } from "rxjs";
 
 @Injectable()
 export class ColumnsEffects {
@@ -43,12 +43,13 @@ export class ColumnsEffects {
   public addColumns$ = createEffect(() =>
     this.actions$.pipe(
       ofType(ColumnsActions.addColumns),
-      concatMap(({ pageId, count }) => {
-        const columnRequests = Array.from({ length: count }, () => {
-          this.bookmarksEventsService.registerInternalCreate();
-          return from(this.bookmarksApiService.addColumn({ pageId }));
-        });
-        return forkJoin(columnRequests).pipe(
+      concatMap(({ pageId, count }) =>
+        range(0, count).pipe(
+          concatMap(() => {
+            this.bookmarksEventsService.registerInternalCreate();
+            return from(this.bookmarksApiService.addColumn({ pageId }));
+          }),
+          toArray(),
           map(columnsNode =>
             ColumnsActions.addColumnsSuccess({
               columns: columnsNode.map(column => ({
@@ -60,11 +61,11 @@ export class ColumnsEffects {
             }),
           ),
           catchError(error => {
-            Array.from({ length: count }).forEach(() => this.bookmarksEventsService.cancelInternalCreate());
+            this.bookmarksEventsService.cancelInternalCreate();
             return of(ColumnsActions.addColumnsFailure({ error: error.message }));
           }),
-        );
-      }),
+        ),
+      ),
     ),
   );
 
