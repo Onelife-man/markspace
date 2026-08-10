@@ -2,9 +2,9 @@ import { writeFileSync } from "fs";
 
 const target = process.env.TARGET_BROWSER || "chrome";
 
-const HOMEPAGE_URL = "https://github.com/MarkSpace/MarkSpace"; // TODO: Replace with real URL
-const VERSION = "0.0.1";
-const ID = "markspace@yourdomain.com"; // TODO: Replace with real domain
+const HOMEPAGE_URL = "https://github.com/Onelife-man/markspace";
+const VERSION = "1.0.0";
+const ID = "markspace@onelife-man.github.io";
 
 const baseManifest = {
   action: {
