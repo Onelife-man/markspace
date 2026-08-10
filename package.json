@@ -1,12 +1,12 @@
 {
   "name": "markspace",
   "description": "Spatial memory bookmark manager. Visual organization with Pages → Columns → Groups hierarchy. Always free, open source, privacy first.",
-  "license": "GPL-3.0-only",
+  "license": "GPL-3.0-or-later",
   "author": {
     "name": "Onelife-man",
-    "email": ""
+    "email": "markspace.feedback@protonmail.com"
   },
-  "version": "0.0.0",
+  "version": "1.0.0",
   "engines": {
     "node": "^24.12.0",
     "pnpm": "^10.28.0"
