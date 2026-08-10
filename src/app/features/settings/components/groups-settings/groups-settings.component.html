@@ -22,6 +22,7 @@
           (selectionChange)="changeBookmarksIconSize($event)"
         ></app-select>
       </div>
+      <p class="text-warning-500 text-sm">{{ "SETTINGS.GROUPS.ICON_SIZE.WARNING" | translate }}</p>
     </article>
 
     <article>
@@ -54,7 +55,6 @@
         [size]="'small'"
         (changed)="changeIsVisibleFolderIcon($event)"
       ></app-checkbox>
-      <p class="text-primary-500 text-sm">{{ "SETTINGS.GROUPS.IS_VISIBLE_FOLDER_ICON.DESCRIPTION" | translate }}</p>
     </article>
 
     <article>
@@ -65,7 +65,6 @@
         [size]="'small'"
         (changed)="changeIsVisibleTotalBookmarks($event)"
       ></app-checkbox>
-      <p class="text-primary-500 text-sm">{{ "SETTINGS.GROUPS.IS_VISIBLE_TOTAL_BOOKMARKS.DESCRIPTION" | translate }}</p>
     </article>
 
     <article>
@@ -76,9 +75,6 @@
         [size]="'small'"
         (changed)="changeIsVisibleTotalBookmarksOnlyIfCollapse($event)"
       ></app-checkbox>
-      <p class="text-primary-500 text-sm">
-        {{ "SETTINGS.GROUPS.IS_VISIBLE_TOTAL_BOOKMARKS_WHEN_COLLAPSED.DESCRIPTION" | translate }}
-      </p>
     </article>
   </section>
 }

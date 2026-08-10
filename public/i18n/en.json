@@ -67,20 +67,20 @@
         "LABEL": "Collapse groups",
         "DESCRIPTION": "Groups will be collapsed by default."
       },
-      "ICON_SIZE": { "LABEL": "Icon size" },
+      "ICON_SIZE": {
+        "LABEL": "Icon size",
+        "WARNING": "Some sites don't have a large icon — in which case such an icon might look cluttered."
+      },
       "DISPLAY_TYPE": { "LABEL": "Display type" },
       "DISPLAY_MODE": { "LABEL": "Display mode" },
       "IS_VISIBLE_FOLDER_ICON": {
-        "LABEL": "Show folder icon",
-        "DESCRIPTION": "Show a folder icon before the group name."
+        "LABEL": "Display a folder icon before the group name"
       },
       "IS_VISIBLE_TOTAL_BOOKMARKS": {
-        "LABEL": "Show bookmark count",
-        "DESCRIPTION": "Show the number of bookmarks after the group name."
+        "LABEL": "Display the number of bookmarks after the group name"
       },
       "IS_VISIBLE_TOTAL_BOOKMARKS_WHEN_COLLAPSED": {
-        "LABEL": "Show count only when collapsed",
-        "DESCRIPTION": "Display the bookmark count only when the group is collapsed."
+        "LABEL": "Display the bookmark count only when the group is collapsed"
       }
     },
     "BACKUP": {
