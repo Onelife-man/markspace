@@ -24,21 +24,21 @@
   --input-ring-focus: var(--color-success-600);
 }
 
-.dark:host {
+.dark :host {
   --input-border: var(--color-primary-400);
   --input-border-hover: var(--color-primary-300);
   --input-border-focus: var(--color-accent-500);
   --input-ring-focus: var(--color-accent-500);
 }
 
-.dark:host.ng-invalid.ng-touched {
+.dark :host.ng-invalid.ng-touched {
   --input-border: var(--color-danger-400);
   --input-border-hover: var(--color-danger-300);
   --input-border-focus: var(--color-danger-500);
   --input-ring-focus: var(--color-danger-500);
 }
 
-.dark:host.ng-valid.ng-touched {
+.dark :host.ng-valid.ng-touched {
   --input-border: var(--color-success-400);
   --input-border-hover: var(--color-success-300);
   --input-border-focus: var(--color-success-500);
