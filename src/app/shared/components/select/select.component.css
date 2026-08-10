@@ -4,45 +4,45 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :host {
-  --select-border: var(--color-primary-600);
-  --select-border-hover: var(--color-primary-500);
-  --select-border-focus: var(--color-accent-700);
-  --select-ring-focus: var(--color-accent-700);
-}
-
-:host.ng-invalid.ng-touched {
-  --select-border: var(--color-danger-600);
-  --select-border-hover: var(--color-danger-500);
-  --select-border-focus: var(--color-danger-700);
-  --select-ring-focus: var(--color-danger-700);
-}
-
-:host.ng-valid.ng-touched {
-  --select-border: var(--color-success-600);
-  --select-border-hover: var(--color-success-500);
-  --select-border-focus: var(--color-success-700);
-  --select-ring-focus: var(--color-success-700);
-}
-
-.dark :host {
   --select-border: var(--color-primary-500);
   --select-border-hover: var(--color-primary-400);
   --select-border-focus: var(--color-accent-600);
   --select-ring-focus: var(--color-accent-600);
 }
 
-.dark :host.ng-invalid.ng-touched {
+:host.ng-invalid.ng-touched {
   --select-border: var(--color-danger-500);
   --select-border-hover: var(--color-danger-400);
   --select-border-focus: var(--color-danger-600);
   --select-ring-focus: var(--color-danger-600);
 }
 
-.dark :host.ng-valid.ng-touched {
+:host.ng-valid.ng-touched {
   --select-border: var(--color-success-500);
   --select-border-hover: var(--color-success-400);
   --select-border-focus: var(--color-success-600);
   --select-ring-focus: var(--color-success-600);
+}
+
+.dark :host {
+  --select-border: var(--color-primary-400);
+  --select-border-hover: var(--color-primary-300);
+  --select-border-focus: var(--color-accent-500);
+  --select-ring-focus: var(--color-accent-500);
+}
+
+.dark :host.ng-invalid.ng-touched {
+  --select-border: var(--color-danger-400);
+  --select-border-hover: var(--color-danger-300);
+  --select-border-focus: var(--color-danger-500);
+  --select-ring-focus: var(--color-danger-500);
+}
+
+.dark :host.ng-valid.ng-touched {
+  --select-border: var(--color-success-400);
+  --select-border-hover: var(--color-success-300);
+  --select-border-focus: var(--color-success-500);
+  --select-ring-focus: var(--color-success-500);
 }
 
 .m-select {
