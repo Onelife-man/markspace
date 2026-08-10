@@ -281,5 +281,33 @@
     "VIOLET": "Violet",
     "YELLOW": "Yellow",
     "ZINC": "Zinc"
+  },
+  "WELCOME": {
+    "TITLE": "Thank you for installing Markspace",
+    "SUBTITLE": "Everything is ready to use — but first, a few important details.",
+
+    "DATA_LOCATION": {
+      "HEADING": "Where your data is stored",
+      "DESCRIPTION": "Markspace does not have its own database. Everything you see consists of regular browser bookmarks organized into folders.",
+      "BREADCRUMB": {
+        "BOOKMARKS": "Bookmarks",
+        "OTHER_BOOKMARKS": "Other Bookmarks"
+      }
+    },
+
+    "BEFORE_REINSTALL": {
+      "HEADING": "Before reinstalling your browser",
+      "SYNC_NOTE": "If bookmark sync is enabled, your data will be preserved after reinstallation. If not, export your bookmarks manually through your browser's bookmark manager so you don't lose anything.",
+      "SETTINGS_NOTE": "Please note: the extension's own settings are stored separately from your bookmarks and are not synced by the browser. You may want to export them if you plan to reinstall the browser and import them afterward."
+    },
+
+    "CUSTOMIZE": {
+      "HEADING": "Customize the appearance to your liking",
+      "DESCRIPTION": "Language, color, bookmark appearance, and other options are available in Settings.",
+      "SETTINGS_BUTTON": "Settings"
+    },
+
+    "FEEDBACK": "Found a bug or have a question? Let me know:",
+    "FOOTER": "Have a great day and enjoy using Markspace!"
   }
 }

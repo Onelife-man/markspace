@@ -1,1 +1,85 @@
-<p>welcome works!</p>
+<div class="text-primary-600 dark:bg-primary-800 dark:text-primary-300 my-4 rounded-sm bg-white py-4">
+  <div class="mx-auto flex max-w-3xl flex-col gap-6">
+    <app-logo [classes]="'h-10'"></app-logo>
+
+    <app-language-select></app-language-select>
+
+    <div class="text-center">
+      <h1 class="text-primary-900 my-2 text-4xl dark:text-white">{{ "WELCOME.TITLE" | translate }}</h1>
+      <p class="">{{ "WELCOME.SUBTITLE" | translate }}</p>
+    </div>
+
+    <div class="bg-info-200 dark:bg-info-700 flex flex-col gap-2 rounded-sm p-4">
+      <div class="text-info-800 dark:text-info-100 flex items-center gap-2 font-bold">
+        <svg [size]="24" lucideFolder></svg>
+        <h2 class="text- text-2xl">{{ "WELCOME.DATA_LOCATION.HEADING" | translate }}</h2>
+      </div>
+      <p class="text-info-900 dark:text-info-200">
+        {{ "WELCOME.DATA_LOCATION.DESCRIPTION" | translate }}
+        <span class="bg-info-100 dark:bg-info-600 italic">_markspace_</span>.
+      </p>
+
+      <div
+        class="bg-info-100 dark:bg-info-600 text-info-900 dark:text-info-200 mx-auto mt-2 flex w-fit items-center justify-center gap-2 rounded-sm p-2"
+      >
+        <span class="">{{ "WELCOME.DATA_LOCATION.BREADCRUMB.BOOKMARKS" | translate }}</span>
+        <svg [size]="24" lucideChevronRight></svg>
+        <span class="">{{ "WELCOME.DATA_LOCATION.BREADCRUMB.OTHER_BOOKMARKS" | translate }}</span>
+        <svg [size]="24" lucideChevronRight></svg>
+        <span class="">_markspace_</span>
+      </div>
+    </div>
+
+    <div class="bg-warning-200 dark:bg-warning-700 flex flex-col gap-2 rounded-sm p-4">
+      <div class="text-warning-800 dark:text-warning-100 flex items-center gap-2 font-bold">
+        <svg [size]="24" lucideTriangleAlert></svg>
+        <h2 class="text-2xl">{{ "WELCOME.BEFORE_REINSTALL.HEADING" | translate }}</h2>
+      </div>
+      <p class="text-warning-900 dark:text-warning-200">
+        {{ "WELCOME.BEFORE_REINSTALL.SYNC_NOTE" | translate }}
+      </p>
+
+      <hr />
+
+      <p class="text-warning-900 dark:text-warning-200">
+        {{ "WELCOME.BEFORE_REINSTALL.SETTINGS_NOTE" | translate }}
+      </p>
+    </div>
+
+    <div class="bg-primary-200 dark:bg-primary-700 flex flex-col gap-2 rounded-sm p-4">
+      <div class="text-primary-800 dark:text-primary-100 flex items-center gap-2 font-bold">
+        <svg [size]="24" lucideSettings></svg>
+        <h2 class="text-2xl">{{ "WELCOME.CUSTOMIZE.HEADING" | translate }}</h2>
+      </div>
+
+      <p class="text-primary-900 dark:text-primary-200">
+        {{ "WELCOME.CUSTOMIZE.DESCRIPTION" | translate }}
+      </p>
+      <app-button
+        [label]="'WELCOME.CUSTOMIZE.SETTINGS_BUTTON' | translate"
+        [route]="['/', 'settings']"
+        [severity]="'primary'"
+        [size]="'large'"
+        [variant]="'solid'"
+      ></app-button>
+    </div>
+
+    <div class="text-warning-700 dark:text-warning-300 flex flex-col gap-2">
+      <div class="flex items-center justify-center gap-2">
+        <svg [size]="18" lucideMessageCircleQuestion></svg>
+        <span> {{ "WELCOME.FEEDBACK" | translate }} </span>
+      </div>
+
+      <div class="flex items-center justify-evenly gap-2">
+        <a class="hover:underline" [href]="'mailto:' + appMail" rel="noopener noreferrer" target="_blank">{{
+          appMail
+        }}</a>
+        <a class="hover:underline" [href]="appGithub + '/issues'" rel="noopener noreferrer" target="_blank">GitHub</a>
+      </div>
+    </div>
+
+    <p class="text-primary-500 dark:text-primary-400 text-center italic">
+      {{ "WELCOME.FOOTER" | translate }}
+    </p>
+  </div>
+</div>

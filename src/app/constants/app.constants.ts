@@ -3,6 +3,9 @@ import { DEFAULT_GROUP_SETTINGS } from "./group.constants";
 import { DEFAULT_PAGE_SETTINGS } from "./page.constants";
 import type { ColorPaletteOption, GlobalSettings, Language, LanguageOption } from "@app/types/settings.types";
 
+export const APP_MAIL = "markspace.feedback@protonmail.com";
+export const APP_GITHUB = "https://github.com/Onelife-man/markspace";
+
 export const SETTINGS_VERSION = 2;
 
 export const APP_LANGUAGES: Language[] = ["en", "uk"];
