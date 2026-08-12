@@ -104,13 +104,24 @@ export class EditBookmarkDialogComponent {
     if (title !== this.data.title) update.title = title;
     if (url !== this.data.url) update.url = url;
 
-    update.isRss = isRss;
-    update.rssMaxItems = isRss ? value.maxItems : undefined;
-    update.rssDisplayType = isRss ? value.displayType : undefined;
-    update.rssShowDescription = isRss ? value.showDescription : undefined;
-    update.rssShowImage = isRss ? value.showImage : undefined;
-    update.rssShowDate = isRss ? value.showDate : undefined;
-    update.rssImageSize = isRss ? value.rssImageSize : undefined;
+    if (isRss) {
+      update.isRss = true;
+      update.rssMaxItems = Number(value.maxItems);
+      update.rssDisplayType = value.displayType;
+      update.rssShowDescription = value.showDescription;
+      update.rssShowImage = value.displayType === "grid" ? true : value.showImage;
+      update.rssShowDate = value.showDate;
+      update.rssImageSize = value.rssImageSize;
+    } else {
+      update.isRss = false;
+      update.rssMaxItems = undefined;
+      update.rssDisplayType = undefined;
+      update.rssShowDescription = undefined;
+      update.rssShowImage = undefined;
+      update.rssShowDate = undefined;
+      update.rssImageSize = undefined;
+      update.rssCollapsed = undefined;
+    }
 
     if (Object.keys(update).length > 0) {
       this.facade.updateBookmark({ bookmarkId: this.data.id, update });
