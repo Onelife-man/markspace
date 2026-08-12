@@ -101,6 +101,7 @@ export class AddBookmarkDialogComponent {
       settings.rssShowImage = value.displayType === "grid" ? true : value.showImage;
       settings.rssShowDate = value.showDate;
       settings.rssImageSize = value.rssImageSize;
+      settings.rssCollapsed = false;
     } else {
       settings = undefined;
     }
