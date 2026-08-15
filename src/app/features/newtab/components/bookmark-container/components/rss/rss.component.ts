@@ -1,5 +1,5 @@
 import { FaviconComponent } from "../favicon";
-import { RssParserService } from "./services";
+import { RssParser2Service } from "./services";
 import { DatePipe, NgTemplateOutlet } from "@angular/common";
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from "@angular/core";
 import { takeUntilDestroyed, toObservable } from "@angular/core/rxjs-interop";
@@ -31,7 +31,7 @@ import { catchError, distinctUntilChanged, filter, from, of, switchMap, take } f
 export class RssComponent {
   // ==================== Static ===================================================
   // ==================== Dependencies =============================================
-  private readonly rssParserService = inject(RssParserService);
+  private readonly rssParser2Service = inject(RssParser2Service);
   private readonly bookmarksFacade = inject(BookmarksFacadeService);
   private readonly transService = inject(TranslateService);
   // ==================== Inputs ===================================================
@@ -82,7 +82,7 @@ export class RssComponent {
             switchMap(() => {
               const maxItems = bookmark.rssMaxItems ?? DEFAULT_RSS_SETTINGS.rssMaxItems ?? 10;
               return from(fetch(bookmark.url).then(r => r.text())).pipe(
-                switchMap(xmlString => of(this.rssParserService.parse({ xmlString, maxItems }))),
+                switchMap(xmlString => of(this.rssParser2Service.parse({ xmlString, maxItems }))),
                 catchError(error => {
                   console.error("Error fetching RSS feed:", error);
                   return of(null);
