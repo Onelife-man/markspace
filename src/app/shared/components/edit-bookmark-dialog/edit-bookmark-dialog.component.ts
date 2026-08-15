@@ -112,6 +112,7 @@ export class EditBookmarkDialogComponent {
       update.rssShowImage = value.displayType === "grid" ? true : value.showImage;
       update.rssShowDate = value.showDate;
       update.rssImageSize = value.rssImageSize;
+      update.rssCollapsed = false;
     } else {
       update.isRss = false;
       update.rssMaxItems = undefined;
