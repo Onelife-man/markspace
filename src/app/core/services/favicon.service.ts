@@ -163,24 +163,20 @@ export class FaviconService {
 
   private async downloadWithFallbacks(payload: { domain: string; size: number }): Promise<string | null> {
     const { domain, size } = payload;
-    const urls = [this.tryGoogleFavicon({ domain, size }), this.tryDuckGoFavicon({ domain })];
-    const controller = new AbortController();
-    const tasks = urls.map(faviconUrl =>
-      this.downloadFavicon({ faviconUrl, signal: controller.signal }).then(result => {
-        if (!result) {
-          return Promise.reject(new Error("No favicon found"));
-        }
-        return result;
-      }),
-    );
 
-    try {
-      const result = await Promise.any(tasks);
-      controller.abort();
-      return result;
-    } catch {
-      return null;
+    const providers: (() => string)[] = [
+      () => this.tryGoogleFavicon({ domain, size }),
+      () => this.tryDuckGoFavicon({ domain }),
+    ];
+
+    for (const buildUrl of providers) {
+      const result = await this.downloadFavicon({ faviconUrl: buildUrl(), signal: AbortSignal.timeout(4000) });
+      if (result) {
+        return result;
+      }
     }
+
+    return null;
   }
 
   /**
