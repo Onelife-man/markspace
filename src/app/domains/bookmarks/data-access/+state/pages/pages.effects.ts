@@ -5,9 +5,9 @@ import { inject, Injectable } from "@angular/core";
 import { Router } from "@angular/router";
 import { BookmarksEventsService } from "@app/core/services/bookmarks-events.service";
 import { StorageService } from "@app/core/services/storage.service";
-import { fullPageSettingsKeys } from "@app/keys/pages.keys";
+import { fullPageSettingsKeys, pageKeys } from "@app/keys/pages.keys";
 import type { EntityNodes } from "@app/types/common.types";
-import type { PageSettings } from "@app/types/pages.types";
+import type { Page, PageSettings } from "@app/types/pages.types";
 import { clearLastPageIdIfCurrent, mapNodeToEntities, pick } from "@app/utils";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
 import { catchError, concatMap, defer, EMPTY, forkJoin, from, map, of, range, toArray } from "rxjs";
@@ -105,17 +105,18 @@ export class PagesEffects {
       concatMap(action => {
         const { pageId, update } = action;
         const { title } = update;
-        const settings: PageSettings = pick(update, fullPageSettingsKeys);
+        const settings: Partial<PageSettings> = pick(update, fullPageSettingsKeys);
+        const changes: Partial<Page> = pick(update, pageKeys);
 
         return from(this.storageService.updatePageOverride({ pageId, settings })).pipe(
           concatMap(() => {
             if (!title) {
-              return of(PagesActions.updatePageSuccess({ page: { id: pageId, changes: update } }));
+              return of(PagesActions.updatePageSuccess({ page: { id: pageId, changes } }));
             }
 
             this.bookmarksEventsService.registerInternalCreate();
             return from(this.bookmarksApiService.updatePage({ pageId, title })).pipe(
-              map(() => PagesActions.updatePageSuccess({ page: { id: pageId, changes: update } })),
+              map(() => PagesActions.updatePageSuccess({ page: { id: pageId, changes } })),
               catchError(error => {
                 this.bookmarksEventsService.cancelInternalCreate();
                 return of(PagesActions.updatePageFailure({ error: error.message }));
