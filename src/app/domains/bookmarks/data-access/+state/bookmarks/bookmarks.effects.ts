@@ -3,8 +3,8 @@ import { BookmarksActions } from "./bookmarks.actions";
 import { inject, Injectable } from "@angular/core";
 import { BookmarksEventsService } from "@app/core/services/bookmarks-events.service";
 import { StorageService } from "@app/core/services/storage.service";
-import { fullBookmarkSettingsKeys } from "@app/keys/bookmarks.keys";
-import type { FullBookmarkSettings } from "@app/types/bookmarks.types";
+import { bookmarkKeys, fullBookmarkSettingsKeys } from "@app/keys/bookmarks.keys";
+import type { Bookmark, FullBookmarkSettings } from "@app/types/bookmarks.types";
 import type { EntityNodes } from "@app/types/common.types";
 import { mapNodeToEntities, pick, uniqueId } from "@app/utils";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
@@ -54,18 +54,19 @@ export class BookmarksEffects {
       ofType(BookmarksActions.updateBookmark),
       concatMap(({ bookmarkId, update }) => {
         const { title, url } = update;
-        const settings: FullBookmarkSettings = pick(update, fullBookmarkSettingsKeys);
+        const settings: Partial<FullBookmarkSettings> = pick(update, fullBookmarkSettingsKeys);
+        const changes: Partial<Bookmark> = pick(update, bookmarkKeys);
 
         return from(this.storageService.updateBookmarkOverride({ bookmarkId, settings })).pipe(
           concatMap(() => {
-            if (!(title || url)) {
-              return of(BookmarksActions.updateBookmarkSuccess({ bookmark: { id: bookmarkId, changes: settings } }));
+            if (!title && !url) {
+              return of(BookmarksActions.updateBookmarkSuccess({ bookmark: { id: bookmarkId, changes } }));
             }
 
             this.bookmarksEventsService.registerInternalCreate();
 
             return from(this.bookmarksApiService.updateBookmark({ bookmarkId, title, url })).pipe(
-              map(() => BookmarksActions.updateBookmarkSuccess({ bookmark: { id: bookmarkId, changes: settings } })),
+              map(() => BookmarksActions.updateBookmarkSuccess({ bookmark: { id: bookmarkId, changes } })),
               catchError(error => {
                 this.bookmarksEventsService.cancelInternalCreate();
                 return of(BookmarksActions.updateBookmarkFailure({ error: error.message }));
