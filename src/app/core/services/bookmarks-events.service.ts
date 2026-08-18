@@ -29,6 +29,10 @@ export class BookmarksEventsService {
     }
   }
 
+  public reset(): void {
+    this.pendingInternalCreates = 0;
+  }
+
   private readonly created$ = fromBrowserEvents({
     addHandler: h => browser.bookmarks.onCreated.addListener(h),
     removeHandler: h => browser.bookmarks.onCreated.removeListener(h),
