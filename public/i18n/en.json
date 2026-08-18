@@ -237,8 +237,8 @@
     }
   },
   "RSS": {
-    "NO_FEED": "No RSS feeds found.",
-    "NO_ITEM": "No articles found."
+    "NO_FEED": "No RSS feed found.",
+    "NO_ITEMS": "No articles found."
   },
   "LANGUAGE": {
     "ENGLISH": "English",
