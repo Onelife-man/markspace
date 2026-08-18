@@ -1,4 +1,5 @@
 import { BookmarksApiService } from "../bookmarks-api.service";
+import { DemoStructureService } from "../demo-structure.service";
 import { BookmarksDomainActions } from "./bookmarks-domain.actions";
 import { BookmarksActions } from "./bookmarks/bookmarks.actions";
 import { ColumnsActions } from "./columns/columns.actions";
@@ -22,6 +23,7 @@ import { catchError, concatMap, from, map, of, switchMap, take, tap } from "rxjs
 export class BookmarksDomainEffects {
   private readonly actions$ = inject(Actions);
   private readonly bookmarksApiService = inject(BookmarksApiService);
+  private readonly demoStructureService = inject(DemoStructureService);
   private readonly bookmarksEventsService = inject(BookmarksEventsService);
   private readonly store = inject(Store);
   private readonly storageService = inject(StorageService);
@@ -31,7 +33,18 @@ export class BookmarksDomainEffects {
     this.actions$.pipe(
       ofType(BookmarksDomainActions.initWholeStore),
       switchMap(async () => {
-        const rootTree = await this.bookmarksApiService.getAppRootTree();
+        let rootTree = await this.bookmarksApiService.getAppRootTree();
+
+        const isSeeded = await this.storageService.getIsDemoStructureSeeded();
+        if (!isSeeded && rootTree.children?.length === 0) {
+          try {
+            await this.demoStructureService.seed();
+          } catch (error) {
+            this.bookmarksEventsService.reset();
+            console.error(error);
+          }
+          rootTree = await this.bookmarksApiService.getAppRootTree();
+        }
 
         const { pagesNode, columnsNode, groupsNode, bookmarksNode } = flattenBookmarks({ rootTree });
 

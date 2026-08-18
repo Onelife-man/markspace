@@ -5,4 +5,5 @@ export enum StorageKey {
   LAST_PAGE_ID = "lastPageId",
   LATEST_SELECTION = "latestSelection",
   ROOT_ID = "rootId",
+  DEMO_SEEDED_KEY = "isDemoStructureSeeded",
 }

@@ -232,4 +232,17 @@ export class StorageService {
       await this.setOverridesSettings({ settings: overridesSettings });
     }
   }
+
+  // ============================================================================
+  // DEMO STRUCTURE
+  // ============================================================================
+
+  public async getIsDemoStructureSeeded(): Promise<boolean> {
+    const result = await browser.storage.local.get(StorageKey.DEMO_SEEDED_KEY);
+    return Boolean(result[StorageKey.DEMO_SEEDED_KEY]);
+  }
+
+  public async setIsDemoStructureSeeded(): Promise<void> {
+    await browser.storage.local.set({ [StorageKey.DEMO_SEEDED_KEY]: true });
+  }
 }
