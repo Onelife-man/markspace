@@ -31,7 +31,6 @@
     "test": "ng test",
     "prepare": "husky",
     "lint": "ng lint",
-    "sheriff": "pnpm exec sheriff verify src/main.ts",
     "circular": "node scripts/check-circular.js"
   },
   "private": true,
@@ -68,8 +67,6 @@
     "@eslint/js": "^9.39.4",
     "@ngrx/schematics": "^21.1.0",
     "@ngrx/store-devtools": "^21.1.0",
-    "@softarc/eslint-plugin-sheriff": "^0.19.6",
-    "@softarc/sheriff-core": "^0.19.6",
     "@tailwindcss/postcss": "^4.2.2",
     "@trivago/prettier-plugin-sort-imports": "^6.0.2",
     "@types/chrome": "^0.1.38",

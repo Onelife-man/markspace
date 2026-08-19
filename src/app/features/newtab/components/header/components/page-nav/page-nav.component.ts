@@ -1,9 +1,10 @@
 import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { BookmarkDialogService } from "@app/core/services/bookmark-dialog.service";
-import { BookmarksFacadeService } from "@app/domains/bookmarks";
-import { ButtonComponent } from "@app/shared/components";
-import { ContextMenuDirective, SortableDirective } from "@app/shared/directives";
+import { BookmarksFacadeService } from "@app/domains/bookmarks/data-access/bookmarks-facade.service";
+import { ButtonComponent } from "@app/shared/components/button/button.component";
+import { ContextMenuDirective } from "@app/shared/directives/context-menu/context-menu.directive";
+import { SortableDirective } from "@app/shared/directives/sortable/sortable.directive";
 import { LucidePlus } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";
 import type { Options, SortableEvent } from "sortablejs";

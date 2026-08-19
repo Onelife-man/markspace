@@ -1,15 +1,16 @@
-import { LocationPickerComponent } from "./components";
+import { LocationPickerComponent } from "./components/location-picker/location-picker.component";
 import { NgTemplateOutlet } from "@angular/common";
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from "@angular/core";
-import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";
-import { BookmarksApiService } from "@app/domains/bookmarks/data-access";
-import { ButtonComponent, InputComponent } from "@app/shared/components";
+import { FormBuilder, ReactiveFormsModule, Validators, type FormControl, type FormGroup } from "@angular/forms";
+import { BookmarksApiService } from "@app/domains/bookmarks/data-access/bookmarks-api.service";
+import { ButtonComponent } from "@app/shared/components/button/button.component";
+import { InputComponent } from "@app/shared/components/input/input.component";
 import { type ColumnNode } from "@app/types/columns.types";
 import { type GroupNode } from "@app/types/groups.types";
 import { type PageNode } from "@app/types/pages.types";
 import { type LocationSelection } from "@app/types/popup.types";
 import { StorageKey } from "@app/types/storage.types";
-import { flattenBookmarks } from "@app/utils";
+import { flattenBookmarks } from "@app/utils/bookmark-transformer.util";
 import { TranslatePipe } from "@ngx-translate/core";
 import { forkJoin } from "rxjs";
 

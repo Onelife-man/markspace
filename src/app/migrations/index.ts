@@ -1,1 +1,0 @@
-export { MIGRATIONS } from "./migrations";

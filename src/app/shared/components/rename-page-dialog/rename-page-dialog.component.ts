@@ -3,7 +3,7 @@ import { InputComponent } from "../input/input.component";
 import { DIALOG_DATA, DialogRef } from "@angular/cdk/dialog";
 import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
 import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
-import { BookmarksFacadeService } from "@app/domains/bookmarks";
+import { BookmarksFacadeService } from "@app/domains/bookmarks/data-access/bookmarks-facade.service";
 import type { PagePayload } from "@app/types/context-menu.types";
 import { LucideX } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";

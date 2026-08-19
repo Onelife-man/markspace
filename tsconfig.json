@@ -17,14 +17,14 @@
     "paths": {
       "@app/constants/*": ["./src/app/constants/*"],
       "@app/core/*": ["./src/app/core/*"],
-      "@app/db": ["./src/app/db/index.ts"],
+      "@app/db/*": ["./src/app/db/*"],
       "@app/domains/*": ["./src/app/domains/*"],
       "@app/features/*": ["./src/app/features/*"],
       "@app/keys/*": ["./src/app/keys/*"],
-      "@app/migrations": ["./src/app/migrations/index.ts"],
+      "@app/migrations/*": ["./src/app/migrations/*"],
       "@app/shared/*": ["./src/app/shared/*"],
       "@app/types/*": ["./src/app/types/*"],
-      "@app/utils": ["./src/app/utils/index.ts"]
+      "@app/utils/*": ["./src/app/utils/*"]
     },
     "verbatimModuleSyntax": true
   },

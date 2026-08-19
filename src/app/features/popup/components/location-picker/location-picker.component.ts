@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, effect, input, output, signal } from "@angular/core";
-import { ButtonComponent } from "@app/shared/components";
+import { ButtonComponent } from "@app/shared/components/button/button.component";
 import type { ColumnNode } from "@app/types/columns.types";
 import { type ID } from "@app/types/common.types";
 import type { GroupNode } from "@app/types/groups.types";

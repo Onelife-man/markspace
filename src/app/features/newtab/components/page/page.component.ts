@@ -1,10 +1,11 @@
-import { ColumnComponent } from "../column";
+import { ColumnComponent } from "../column/column.component";
 import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { ActivatedRoute } from "@angular/router";
-import { BookmarksFacadeService } from "@app/domains/bookmarks";
-import { ContextMenuDirective, SortableDirective } from "@app/shared/directives";
-import { setLastPageId } from "@app/utils";
+import { BookmarksFacadeService } from "@app/domains/bookmarks/data-access/bookmarks-facade.service";
+import { ContextMenuDirective } from "@app/shared/directives/context-menu/context-menu.directive";
+import { SortableDirective } from "@app/shared/directives/sortable/sortable.directive";
+import { setLastPageId } from "@app/utils/page.utils";
 import { of, switchMap } from "rxjs";
 import type { Options, SortableEvent } from "sortablejs";
 

@@ -1,8 +1,8 @@
-import { BookmarkContainerComponent } from "../../../bookmark-container";
+import { BookmarkContainerComponent } from "../../../bookmark-container/bookmark-container.component";
 import { ChangeDetectionStrategy, Component, inject, signal } from "@angular/core";
 import { toObservable, toSignal } from "@angular/core/rxjs-interop";
-import { BookmarksFacadeService } from "@app/domains/bookmarks";
-import { InputComponent } from "@app/shared/components";
+import { BookmarksFacadeService } from "@app/domains/bookmarks/data-access/bookmarks-facade.service";
+import { InputComponent } from "@app/shared/components/input/input.component";
 import { LucideSearch } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";
 import { switchMap } from "rxjs";

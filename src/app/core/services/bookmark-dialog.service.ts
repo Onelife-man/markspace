@@ -1,15 +1,14 @@
-import { Dialog, DialogConfig, DialogRef, type DialogContainer } from "@angular/cdk/dialog";
+import type { DialogConfig, DialogRef, DialogContainer } from "@angular/cdk/dialog";
+import { Dialog } from "@angular/cdk/dialog";
 import { createNoopScrollStrategy } from "@angular/cdk/overlay";
 import { inject, Injectable } from "@angular/core";
-import {
-  AddBookmarkDialogComponent,
-  AddGroupDialogComponent,
-  AddPageDialogComponent,
-  EditBookmarkDialogComponent,
-  EditGroupDialogComponent,
-  EditPageDialogComponent,
-  RenamePageDialogComponent,
-} from "@app/shared/components";
+import { AddBookmarkDialogComponent } from "@app/shared/components/add-bookmark-dialog/add-bookmark-dialog.component";
+import { AddGroupDialogComponent } from "@app/shared/components/add-group-dialog/add-group-dialog.component";
+import { AddPageDialogComponent } from "@app/shared/components/add-page-dialog/add-page-dialog.component";
+import { EditBookmarkDialogComponent } from "@app/shared/components/edit-bookmark-dialog/edit-bookmark-dialog.component";
+import { EditGroupDialogComponent } from "@app/shared/components/edit-group-dialog/edit-group-dialog.component";
+import { EditPageDialogComponent } from "@app/shared/components/edit-page-dialog/edit-page-dialog.component";
+import { RenamePageDialogComponent } from "@app/shared/components/rename-page-dialog/rename-page-dialog.component";
 import type { Bookmark } from "@app/types/bookmarks.types";
 import type { GroupPayload, PagePayload } from "@app/types/context-menu.types";
 import type { AddBookmarkDialogData, AddGroupDialogData } from "@app/types/dialog.types";

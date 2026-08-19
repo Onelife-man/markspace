@@ -7,23 +7,30 @@ export const settingsRoutes: Route[] = [
     children: [
       {
         path: "language",
-        loadComponent: () => import("./components/").then(c => c.LanguageSettingsComponent),
+        loadComponent: () =>
+          import("./components/language-settings/language-settings.component").then(c => c.LanguageSettingsComponent),
       },
       {
         path: "appearance",
-        loadComponent: () => import("./components/").then(c => c.AppearanceSettingsComponent),
+        loadComponent: () =>
+          import("./components/appearance-settings/appearance-settings.component").then(
+            c => c.AppearanceSettingsComponent,
+          ),
       },
       {
         path: "pages",
-        loadComponent: () => import("./components/").then(c => c.PagesSettingsComponent),
+        loadComponent: () =>
+          import("./components/pages-settings/pages-settings.component").then(c => c.PagesSettingsComponent),
       },
       {
         path: "groups",
-        loadComponent: () => import("./components/").then(c => c.GroupsSettingsComponent),
+        loadComponent: () =>
+          import("./components/groups-settings/groups-settings.component").then(c => c.GroupsSettingsComponent),
       },
       {
         path: "backup",
-        loadComponent: () => import("./components").then(c => c.BackupSettingsComponent),
+        loadComponent: () =>
+          import("./components/backup-settings/backup-settings.component").then(c => c.BackupSettingsComponent),
       },
       { path: "", redirectTo: "language", pathMatch: "full" },
     ],

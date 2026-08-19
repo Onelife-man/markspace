@@ -1,5 +1,5 @@
 import type { Page, PageSettings } from "@app/types/pages.types";
-import { keysOf } from "@app/utils";
+import { keysOf } from "@app/utils/object.utils";
 
 export const fullPageSettingsKeys = keysOf<PageSettings>({});
 

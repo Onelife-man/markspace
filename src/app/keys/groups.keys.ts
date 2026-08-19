@@ -1,5 +1,5 @@
 import type { Group, GroupSettings } from "@app/types/groups.types";
-import { keysOf } from "@app/utils";
+import { keysOf } from "@app/utils/object.utils";
 
 export const fullGroupSettingsKeys = keysOf<GroupSettings>({
   collapse: true,

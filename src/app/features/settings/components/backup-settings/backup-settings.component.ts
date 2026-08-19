@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
-import { BookmarksApiService } from "@app/domains/bookmarks/data-access";
-import { ButtonComponent, FileUploadComponent } from "@app/shared/components";
+import { BookmarksApiService } from "@app/domains/bookmarks/data-access/bookmarks-api.service";
+import { ButtonComponent } from "@app/shared/components/button/button.component";
+import { FileUploadComponent } from "@app/shared/components/file-upload/file-upload.component";
 import type {
   BackupBookmarkOverridesSettings,
   BackupColumnOverridesSettings,

@@ -11,7 +11,7 @@ import {
 import { NG_VALUE_ACCESSOR, type ControlValueAccessor } from "@angular/forms";
 import { iconSizeMap } from "@app/constants/button.constants";
 import type { SegmentControlOption, SegmentControlSize } from "@app/types/segment-control.types";
-import { cn } from "@app/utils";
+import { cn } from "@app/utils/tailwind.utils";
 import { LucideDynamicIcon } from "@lucide/angular";
 
 @Component({

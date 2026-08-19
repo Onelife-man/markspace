@@ -2,7 +2,7 @@ import { SelectComponent } from "../select/select.component";
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { APP_LANGUAGES_WITH_LABEL } from "@app/constants/app.constants";
-import { SettingsFacadeService } from "@app/domains/settings";
+import { SettingsFacadeService } from "@app/domains/settings/data-access/settings-facade.service";
 import type { LanguageOption } from "@app/types/settings.types";
 import { TranslateService } from "@ngx-translate/core";
 

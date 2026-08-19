@@ -8,7 +8,9 @@ import { StorageService } from "@app/core/services/storage.service";
 import { fullPageSettingsKeys, pageKeys } from "@app/keys/pages.keys";
 import type { EntityNodes } from "@app/types/common.types";
 import type { Page, PageSettings } from "@app/types/pages.types";
-import { clearLastPageIdIfCurrent, mapNodeToEntities, pick } from "@app/utils";
+import { mapNodeToEntities } from "@app/utils/bookmark-transformer.util";
+import { pick } from "@app/utils/object.utils";
+import { clearLastPageIdIfCurrent } from "@app/utils/page.utils";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
 import { catchError, concatMap, defer, EMPTY, forkJoin, from, map, of, range, toArray } from "rxjs";
 

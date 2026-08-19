@@ -1,6 +1,7 @@
-import { BookmarkSearchComponent, PageNavComponent } from "./components";
+import { BookmarkSearchComponent } from "./components/bookmark-search/bookmark-search.component";
+import { PageNavComponent } from "./components/page-nav/page-nav.component";
 import { ChangeDetectionStrategy, Component } from "@angular/core";
-import { ButtonComponent } from "@app/shared/components";
+import { ButtonComponent } from "@app/shared/components/button/button.component";
 import { LucideSettings } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";
 

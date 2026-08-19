@@ -1,5 +1,5 @@
-import { fromSettings } from "./+state";
-import { SettingsActions } from "./+state";
+import { SettingsActions } from "./+state/settings.actions";
+import { fromSettings } from "./+state/settings.reducer";
 import { inject, Injectable } from "@angular/core";
 import type { GroupSettings } from "@app/types/groups.types";
 import type { Color, Language, Theme } from "@app/types/settings.types";

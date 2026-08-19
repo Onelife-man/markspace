@@ -2,7 +2,7 @@ import {
   afterNextRender,
   ChangeDetectionStrategy,
   Component,
-  ElementRef,
+  type ElementRef,
   inject,
   output,
   signal,
@@ -10,7 +10,7 @@ import {
 } from "@angular/core";
 import { ContextMenuService } from "@app/core/services/context-menu.service";
 import type { ContextMenuPayloadMap, ContextMenuSection, ContextMenuTarget } from "@app/types/context-menu.types";
-import { cn } from "@app/utils";
+import { cn } from "@app/utils/tailwind.utils";
 import { LucideDynamicIcon } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";
 

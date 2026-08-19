@@ -1,6 +1,6 @@
 import { inject } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
-import { SettingsFacadeService } from "@app/domains/settings";
+import { SettingsFacadeService } from "@app/domains/settings/data-access/settings-facade.service";
 import { TranslateService } from "@ngx-translate/core";
 
 export function initializeSettingsSync() {

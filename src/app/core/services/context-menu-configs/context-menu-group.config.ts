@@ -1,8 +1,8 @@
 import type { BookmarkDialogService } from "../bookmark-dialog.service";
 import type { ConfirmationService } from "../confirmation.service";
-import type { BookmarksFacadeService } from "@app/domains/bookmarks";
+import type { BookmarksFacadeService } from "@app/domains/bookmarks/data-access/bookmarks-facade.service";
 import type { ContextMenuSection, GroupPayload } from "@app/types/context-menu.types";
-import { clearClipboard, copyGroupToClipboard, getClipboard } from "@app/utils";
+import { clearClipboard, copyGroupToClipboard, getClipboard } from "@app/utils/clipboard.utils";
 import {
   LucideClipboardPaste,
   LucideExternalLink,

@@ -1,7 +1,7 @@
 import type { BookmarkDialogService } from "../bookmark-dialog.service";
-import type { BookmarksFacadeService } from "@app/domains/bookmarks";
+import type { BookmarksFacadeService } from "@app/domains/bookmarks/data-access/bookmarks-facade.service";
 import type { ColumnPayload, ContextMenuSection } from "@app/types/context-menu.types";
-import { clearClipboard, getClipboard } from "@app/utils";
+import { clearClipboard, getClipboard } from "@app/utils/clipboard.utils";
 import { LucideClipboardPaste, LucideFolderPlus } from "@lucide/angular";
 import { firstValueFrom } from "rxjs";
 

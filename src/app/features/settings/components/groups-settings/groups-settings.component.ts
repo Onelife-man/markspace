@@ -1,12 +1,13 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from "@angular/core";
+import { ChangeDetectionStrategy, Component, computed, inject } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
 import {
   BOOKMARKS_ICON_SIZE_OPTIONS,
   BOOKMARKS_DISPLAY_TYPE_OPTIONS,
   BOOKMARKS_DISPLAY_MODE_OPTIONS,
 } from "@app/constants/group.constants";
-import { SettingsFacadeService } from "@app/domains/settings";
-import { CheckboxComponent, SelectComponent } from "@app/shared/components";
+import { SettingsFacadeService } from "@app/domains/settings/data-access/settings-facade.service";
+import { CheckboxComponent } from "@app/shared/components/checkbox/checkbox.component";
+import { SelectComponent } from "@app/shared/components/select/select.component";
 import type {
   GroupSettings,
   GroupSizeOptions,

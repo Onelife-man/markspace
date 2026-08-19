@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component } from "@angular/core";
 import { APP_GITHUB, APP_MAIL } from "@app/constants/app.constants";
-import { LogoComponent, ButtonComponent, LanguageSelectComponent } from "@app/shared/components";
+import { ButtonComponent } from "@app/shared/components/button/button.component";
+import { LanguageSelectComponent } from "@app/shared/components/language-select/language-select.component";
+import { LogoComponent } from "@app/shared/components/logo/logo.component";
 import {
   LucideChevronRight,
   LucideFolder,

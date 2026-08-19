@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from "@angular/core";
-import { cn } from "@app/utils";
+import { cn } from "@app/utils/tailwind.utils";
 
 @Component({
   selector: "app-logo",

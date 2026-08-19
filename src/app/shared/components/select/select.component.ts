@@ -1,17 +1,18 @@
-import { Overlay, OverlayRef, type ConnectedPosition } from "@angular/cdk/overlay";
+import type { OverlayRef } from "@angular/cdk/overlay";
+import { Overlay, type ConnectedPosition } from "@angular/cdk/overlay";
 import { TemplatePortal } from "@angular/cdk/portal";
 import { NgTemplateOutlet } from "@angular/common";
 import {
   ChangeDetectionStrategy,
   Component,
   computed,
-  ElementRef,
+  type ElementRef,
   input,
   output,
   signal,
   ViewChild,
   ContentChild,
-  TemplateRef,
+  type TemplateRef,
   forwardRef,
   inject,
   ChangeDetectorRef,
@@ -21,7 +22,7 @@ import {
   ViewContainerRef,
 } from "@angular/core";
 import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from "@angular/forms";
-import { cn } from "@app/utils";
+import { cn } from "@app/utils/tailwind.utils";
 import { LucideChevronDown, LucideSearch, LucideDynamicIcon } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";
 

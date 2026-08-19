@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { APP_COLORS } from "@app/constants/app.constants";
-import { SettingsFacadeService } from "@app/domains/settings";
-import { SegmentControlComponent, SelectComponent } from "@app/shared/components";
+import { SettingsFacadeService } from "@app/domains/settings/data-access/settings-facade.service";
+import { SegmentControlComponent } from "@app/shared/components/segment-control/segment-control.component";
+import { SelectComponent } from "@app/shared/components/select/select.component";
 import type { SegmentControlOption } from "@app/types/segment-control.types";
 import type { Color, ColorPaletteOption, Theme } from "@app/types/settings.types";
-import { cn } from "@app/utils";
+import { cn } from "@app/utils/tailwind.utils";
 import { LucideMoon, LucideSun, LucideSunMoon, type LucideIcon } from "@lucide/angular";
 import { TranslatePipe, TranslateService } from "@ngx-translate/core";
 

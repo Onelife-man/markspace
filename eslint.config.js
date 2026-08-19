@@ -1,6 +1,5 @@
 // @ts-check
 import eslint from "@eslint/js";
-import sheriff from "@softarc/eslint-plugin-sheriff";
 import angular from "angular-eslint";
 import { defineConfig } from "eslint/config";
 import tseslint from "typescript-eslint";
@@ -32,6 +31,10 @@ export default defineConfig([
           style: "kebab-case",
         },
       ],
+      "@typescript-eslint/consistent-type-imports": [
+        "error",
+        { prefer: "type-imports", fixStyle: "separate-type-imports" },
+      ],
     },
   },
   {
@@ -41,6 +44,5 @@ export default defineConfig([
   },
   {
     files: ["**/*.ts"],
-    extends: [sheriff.configs.all],
   },
 ]);

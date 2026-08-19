@@ -7,7 +7,7 @@ import {
   ContentChild,
   input,
   output,
-  TemplateRef,
+  type TemplateRef,
 } from "@angular/core";
 import { RouterLink, RouterLinkActive } from "@angular/router";
 import { iconSizeMap } from "@app/constants/button.constants";
@@ -19,7 +19,7 @@ import {
   type ButtonType,
   type ButtonVariant,
 } from "@app/types/button.types";
-import { cn } from "@app/utils";
+import { cn } from "@app/utils/tailwind.utils";
 import { LucideDynamicIcon, LucideLoaderCircle, type LucideIcon } from "@lucide/angular";
 
 /**

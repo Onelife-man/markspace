@@ -10,7 +10,7 @@ import {
   BOOKMARKS_DISPLAY_TYPE_OPTIONS,
   BOOKMARKS_ICON_SIZE_OPTIONS,
 } from "@app/constants/group.constants";
-import { BookmarksFacadeService } from "@app/domains/bookmarks";
+import { BookmarksFacadeService } from "@app/domains/bookmarks/data-access/bookmarks-facade.service";
 import type { GroupPayload } from "@app/types/context-menu.types";
 import type { Group, GroupDisplayModeOptions, GroupSizeOptions, GroupTypeOptions } from "@app/types/groups.types";
 import { LucideX } from "@lucide/angular";

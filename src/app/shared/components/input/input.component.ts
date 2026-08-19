@@ -14,7 +14,7 @@ import {
 import { NG_VALUE_ACCESSOR, type ControlValueAccessor } from "@angular/forms";
 import { formIconSizeMap } from "@app/constants/input.constants";
 import type { InputAutocomplete, InputSize, InputType } from "@app/types/input.types";
-import { cn } from "@app/utils";
+import { cn } from "@app/utils/tailwind.utils";
 import { type LucideIcon, LucideDynamicIcon } from "@lucide/angular";
 
 /**

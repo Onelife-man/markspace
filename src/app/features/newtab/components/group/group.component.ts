@@ -1,11 +1,12 @@
-import { BookmarkContainerComponent } from "../bookmark-container";
+import { BookmarkContainerComponent } from "../bookmark-container/bookmark-container.component";
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from "@angular/core";
 import { toObservable, toSignal } from "@angular/core/rxjs-interop";
 import { bookmarkSizeClasses } from "@app/constants/group.constants";
-import { BookmarksFacadeService } from "@app/domains/bookmarks";
-import { ContextMenuDirective, SortableDirective } from "@app/shared/directives";
+import { BookmarksFacadeService } from "@app/domains/bookmarks/data-access/bookmarks-facade.service";
+import { ContextMenuDirective } from "@app/shared/directives/context-menu/context-menu.directive";
+import { SortableDirective } from "@app/shared/directives/sortable/sortable.directive";
 import type { EntityType } from "@app/types/common.types";
-import { cn } from "@app/utils";
+import { cn } from "@app/utils/tailwind.utils";
 import { LucideChevronDown, LucideEllipsisVertical, LucideFolderClosed } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";
 import { switchMap } from "rxjs";

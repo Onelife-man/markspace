@@ -1,14 +1,12 @@
 import { BookmarkDialogService } from "./bookmark-dialog.service";
 import { ConfirmationService } from "./confirmation.service";
-import {
-  bookmarkContextMenuSections,
-  columnContextMenuSections,
-  groupContextMenuSections,
-  pageContextMenuSections,
-  rssContextMenuSections,
-} from "./context-menu-configs";
+import { bookmarkContextMenuSections } from "./context-menu-configs/context-menu-bookmark.config";
+import { columnContextMenuSections } from "./context-menu-configs/context-menu-column.config";
+import { groupContextMenuSections } from "./context-menu-configs/context-menu-group.config";
+import { pageContextMenuSections } from "./context-menu-configs/context-menu-page.config";
+import { rssContextMenuSections } from "./context-menu-configs/context-menu-rss.config";
 import { inject, Injectable } from "@angular/core";
-import { BookmarksFacadeService } from "@app/domains/bookmarks";
+import { BookmarksFacadeService } from "@app/domains/bookmarks/data-access/bookmarks-facade.service";
 import type { ContextMenuConfig } from "@app/types/context-menu.types";
 import { TranslateService } from "@ngx-translate/core";
 

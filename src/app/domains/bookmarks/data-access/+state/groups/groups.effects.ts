@@ -7,7 +7,8 @@ import { StorageService } from "@app/core/services/storage.service";
 import { fullGroupSettingsKeys, groupKeys } from "@app/keys/groups.keys";
 import type { EntityNodes } from "@app/types/common.types";
 import type { Group, GroupSettings } from "@app/types/groups.types";
-import { mapNodeToEntities, pick, uniqueId } from "@app/utils";
+import { mapNodeToEntities, uniqueId } from "@app/utils/bookmark-transformer.util";
+import { pick } from "@app/utils/object.utils";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
 import { of, catchError, map, concatMap, forkJoin, from, EMPTY } from "rxjs";
 

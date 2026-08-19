@@ -1,5 +1,5 @@
 import { inject, Injectable } from "@angular/core";
-import { SettingsFacadeService } from "@app/domains/settings";
+import { SettingsFacadeService } from "@app/domains/settings/data-access/settings-facade.service";
 
 @Injectable({
   providedIn: "root",

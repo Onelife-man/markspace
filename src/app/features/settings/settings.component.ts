@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component } from "@angular/core";
 import { RouterOutlet } from "@angular/router";
-import { ButtonComponent, LogoComponent } from "@app/shared/components";
+import { ButtonComponent } from "@app/shared/components/button/button.component";
+import { LogoComponent } from "@app/shared/components/logo/logo.component";
 import {
   LucideChevronLeft,
   LucideGroup,

@@ -4,7 +4,7 @@ import { inject, Injectable } from "@angular/core";
 import { BookmarksEventsService } from "@app/core/services/bookmarks-events.service";
 import { StorageService } from "@app/core/services/storage.service";
 import type { EntityNodes, ID } from "@app/types/common.types";
-import { mapNodeToEntities } from "@app/utils";
+import { mapNodeToEntities } from "@app/utils/bookmark-transformer.util";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
 import { catchError, concat, concatMap, defer, EMPTY, forkJoin, from, map, of, range, toArray } from "rxjs";
 

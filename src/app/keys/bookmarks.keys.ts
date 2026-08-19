@@ -1,5 +1,5 @@
 import type { Bookmark, FullBookmarkSettings } from "@app/types/bookmarks.types";
-import { keysOf } from "@app/utils";
+import { keysOf } from "@app/utils/object.utils";
 
 export const fullBookmarkSettingsKeys = keysOf<FullBookmarkSettings>({
   isRss: true,

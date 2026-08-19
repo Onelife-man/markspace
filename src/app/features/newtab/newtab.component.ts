@@ -1,8 +1,8 @@
-import { HeaderComponent } from "./components";
+import { HeaderComponent } from "./components/header/header.component";
 import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
 import { RouterOutlet } from "@angular/router";
-import { BookmarksFacadeService } from "@app/domains/bookmarks";
-import { LogoComponent } from "@app/shared/components";
+import { BookmarksFacadeService } from "@app/domains/bookmarks/data-access/bookmarks-facade.service";
+import { LogoComponent } from "@app/shared/components/logo/logo.component";
 
 @Component({
   selector: "app-newtab",

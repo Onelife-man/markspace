@@ -1,9 +1,9 @@
-import { FaviconComponent } from "../favicon";
+import { FaviconComponent } from "../favicon/favicon.component";
 import { ChangeDetectionStrategy, Component, computed, input } from "@angular/core";
-import { ContextMenuDirective } from "@app/shared/directives";
+import { ContextMenuDirective } from "@app/shared/directives/context-menu/context-menu.directive";
 import type { Bookmark } from "@app/types/bookmarks.types";
 import type { BookmarksDisplayMode, IconSize } from "@app/types/groups.types";
-import { isLocalUrl } from "@app/utils";
+import { isLocalUrl } from "@app/utils/bookmarks.utils";
 
 @Component({
   selector: "app-bookmark",

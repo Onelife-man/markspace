@@ -1,11 +1,12 @@
-import { GroupComponent } from "../group";
+import { GroupComponent } from "../group/group.component";
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from "@angular/core";
 import { toObservable, toSignal } from "@angular/core/rxjs-interop";
-import { BookmarksFacadeService } from "@app/domains/bookmarks";
-import { ButtonComponent } from "@app/shared/components";
-import { ContextMenuDirective, SortableDirective } from "@app/shared/directives";
+import { BookmarksFacadeService } from "@app/domains/bookmarks/data-access/bookmarks-facade.service";
+import { ButtonComponent } from "@app/shared/components/button/button.component";
+import { ContextMenuDirective } from "@app/shared/directives/context-menu/context-menu.directive";
+import { SortableDirective } from "@app/shared/directives/sortable/sortable.directive";
 import type { EntityType } from "@app/types/common.types";
-import { cn } from "@app/utils";
+import { cn } from "@app/utils/tailwind.utils";
 import { LucidePlus, LucideGripVertical } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";
 import { switchMap } from "rxjs";

@@ -6,7 +6,7 @@ import { DIALOG_DATA, DialogRef } from "@angular/cdk/dialog";
 import { ChangeDetectionStrategy, Component, computed, inject } from "@angular/core";
 import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
 import { DEFAULT_RSS_SETTINGS, rssDisplayTypeOptions, rssImageSizeOptions } from "@app/constants/bookmark.constants";
-import { BookmarksFacadeService } from "@app/domains/bookmarks";
+import { BookmarksFacadeService } from "@app/domains/bookmarks/data-access/bookmarks-facade.service";
 import type {
   FullBookmarkSettings,
   RssDisplayType,
@@ -14,7 +14,7 @@ import type {
   RssImageSizeOption,
 } from "@app/types/bookmarks.types";
 import type { AddBookmarkDialogData } from "@app/types/dialog.types";
-import { generateTitleFromUrl, getTitleFromUrl, isLocalUrl, normalizeUrl } from "@app/utils";
+import { generateTitleFromUrl, getTitleFromUrl, isLocalUrl, normalizeUrl } from "@app/utils/bookmarks.utils";
 import { LucideX } from "@lucide/angular";
 import { TranslatePipe, TranslateService } from "@ngx-translate/core";
 

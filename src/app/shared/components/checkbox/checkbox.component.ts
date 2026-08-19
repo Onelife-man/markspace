@@ -11,7 +11,7 @@ import {
 import { NG_VALUE_ACCESSOR, type ControlValueAccessor } from "@angular/forms";
 import { checkboxIconSizeMap } from "@app/constants/checkbox.constants";
 import type { CheckboxLabelPosition, CheckboxSize } from "@app/types/checkbox.types";
-import { cn } from "@app/utils";
+import { cn } from "@app/utils/tailwind.utils";
 import { LucideCheck, LucideMinus } from "@lucide/angular";
 
 /**

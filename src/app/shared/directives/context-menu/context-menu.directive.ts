@@ -1,7 +1,7 @@
 import { Overlay, type OverlayRef } from "@angular/cdk/overlay";
 import { ComponentPortal } from "@angular/cdk/portal";
 import {
-  ComponentRef,
+  type ComponentRef,
   Directive,
   ElementRef,
   HostListener,
@@ -10,7 +10,7 @@ import {
   ViewContainerRef,
   type OnDestroy,
 } from "@angular/core";
-import { ContextMenuComponent } from "@app/shared/components";
+import { ContextMenuComponent } from "@app/shared/components/context-menu/context-menu.component";
 import type { ContextMenuPayloadMap, ContextMenuTarget } from "@app/types/context-menu.types";
 
 type ContextMenuTrigger = "click" | "contextmenu";

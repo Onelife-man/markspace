@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { SETTINGS_VERSION } from "@app/constants/app.constants";
-import { MIGRATIONS } from "@app/migrations";
+import { MIGRATIONS } from "@app/migrations/migrations";
 import type { StorageSnapshot } from "@app/types/migrations.types";
 import type { GlobalSettings, OverridesSettings } from "@app/types/settings.types";
 import { StorageKey } from "@app/types/storage.types";
