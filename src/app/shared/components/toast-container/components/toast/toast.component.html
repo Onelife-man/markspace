@@ -1,0 +1,27 @@
+<div [class]="toastClasses()" (mouseenter)="onMouseEnter()" (mouseleave)="onMouseLeave()" animate.enter="toast-enter">
+  <div class="flex w-full items-center gap-2 p-2">
+    <div class="rounded-full bg-white/70 p-1">
+      <svg [class]="toastIconClasses()" [lucideIcon]="icons[toast().type]" [size]="24"></svg>
+    </div>
+
+    <div class="text-primary-900 flex flex-col dark:text-white">
+      @if (toast().title) {
+        <strong class="font-bold">{{ toast().title }}</strong>
+      }
+      <span class="text-sm opacity-95">{{ toast().message }}</span>
+    </div>
+  </div>
+  <app-button
+    [ariaLabel]="'COMMON.BUTTON.CANCEL' | translate"
+    [icon]="icons.close"
+    [severity]="toast().type"
+    [variant]="'ghost'"
+    (clicked)="closed.emit()"
+  ></app-button>
+
+  @if (toast().duration) {
+    <div class="absolute bottom-0 left-0 h-1 w-full overflow-hidden rounded-b-sm bg-white/20">
+      <div [class]="progressClasses()" [style.--toast-duration]="toast().duration + 'ms'"></div>
+    </div>
+  }
+</div>

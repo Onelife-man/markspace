@@ -1,9 +1,10 @@
+import { ToastContainerComponent } from "./shared/components/toast-container/toast-container.component";
 import { ChangeDetectionStrategy, Component, HostListener } from "@angular/core";
 import { RouterOutlet } from "@angular/router";
 
 @Component({
   selector: "app-root",
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, ToastContainerComponent],
   templateUrl: "./app.html",
   styleUrl: "./app.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
