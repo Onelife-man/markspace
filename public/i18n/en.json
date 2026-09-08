@@ -320,6 +320,17 @@
       "MOVE_SYNC_FAILED": "Bookmark moved, but the process failed. Please refresh the page before continuing.",
       "REMOVE_SYNC_FAILED": "Bookmark deleted, but the process failed. Please refresh the page before continuing.",
       "SETTINGS_REMOVE_FAILED": "The bookmark was deleted, but the settings could not be deleted. No action is required from you at this time."
+    },
+    "GROUP": {
+      "ADD_FAILED": "Failed to add group",
+      "MOVE_FAILED": "Failed to move group",
+      "UPDATE_FAILED": "Failed to update group",
+      "COPY_FAILED": "Failed to copy group",
+      "REMOVE_FAILED": "Failed to delete group",
+      "SETTINGS_SAVE_FAILED": "Failed to save group settings",
+      "MOVE_SYNC_FAILED": "Group moved, but the process failed. Please refresh the page before continuing.",
+      "REMOVE_SYNC_FAILED": "Group deleted, but the process failed. Please refresh the page before continuing.",
+      "SETTINGS_REMOVE_FAILED": "Group deleted, but the process failed. Please refresh the page before continuing."
     }
   }
 }

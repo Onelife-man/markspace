@@ -47,5 +47,7 @@ export const GroupsActions = createActionGroup({
       updatedBookmarks: Update<Bookmark>[];
     }>(),
     "Remove Group Failure": props<{ error: string }>(),
+
+    "Group Sync Failure": props<{ error: string }>(),
   },
 });

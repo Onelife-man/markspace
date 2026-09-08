@@ -3,7 +3,7 @@ import { ColumnsActions } from "../columns/columns.actions";
 import { PagesActions } from "../pages/pages.actions";
 import { GroupsActions } from "./groups.actions";
 import type { Group } from "@app/types/groups.types";
-import { type EntityState, type EntityAdapter, createEntityAdapter, Dictionary } from "@ngrx/entity";
+import { type EntityState, type EntityAdapter, createEntityAdapter, type Dictionary } from "@ngrx/entity";
 import { createFeature, createReducer, createSelector, on } from "@ngrx/store";
 
 export const groupsFeatureKey = "groups";
@@ -64,6 +64,8 @@ export const reducer = createReducer(
     GroupsActions.removeGroupFailure,
     (state, { error }) => ({ ...state, loading: false, error }),
   ),
+
+  on(GroupsActions.groupSyncFailure, (state, { error }) => ({ ...state, loading: false, error })),
 
   on(GroupsActions.addGroupSuccess, (state, { group }) => {
     const stateWithNewGroup = adapter.addOne(group, { ...state, loading: false });

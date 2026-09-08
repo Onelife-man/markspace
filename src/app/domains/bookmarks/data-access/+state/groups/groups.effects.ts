@@ -4,12 +4,14 @@ import { GroupsActions } from "./groups.actions";
 import { inject, Injectable } from "@angular/core";
 import { BookmarksEventsService } from "@app/core/services/bookmarks-events.service";
 import { StorageService } from "@app/core/services/storage.service";
+import { ToastService } from "@app/core/services/toast.service";
 import { fullGroupSettingsKeys, groupKeys } from "@app/keys/groups.keys";
 import type { EntityNodes } from "@app/types/common.types";
 import type { Group, GroupSettings } from "@app/types/groups.types";
 import { mapNodeToEntities, uniqueId } from "@app/utils/bookmark-transformer.util";
 import { pick } from "@app/utils/object.utils";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
+import { TranslateService } from "@ngx-translate/core";
 import { of, catchError, map, concatMap, forkJoin, from, EMPTY } from "rxjs";
 
 @Injectable()
@@ -19,6 +21,10 @@ export class GroupsEffects {
   private readonly bookmarksEventsService = inject(BookmarksEventsService);
   private readonly storageService = inject(StorageService);
   private readonly bookmarksDeepCopyService = inject(BookmarksDeepCopyService);
+  private readonly toastService = inject(ToastService);
+  private readonly translateService = inject(TranslateService);
+
+  private readonly t = this.translateService.instant;
 
   public addGroup$ = createEffect(() =>
     this.actions$.pipe(
@@ -43,6 +49,8 @@ export class GroupsEffects {
           ),
           catchError(error => {
             this.bookmarksEventsService.cancelInternalCreate();
+            this.toastService.danger({ message: this.t("ERROR.GROUP.ADD_FAILED") });
+            console.error("Error adding group:", error);
             return of(GroupsActions.addGroupFailure({ error: error.message }));
           }),
         );
@@ -69,11 +77,17 @@ export class GroupsEffects {
               map(() => GroupsActions.updateGroupSuccess({ group: { id: groupId, changes } })),
               catchError(error => {
                 this.bookmarksEventsService.cancelInternalCreate();
+                this.toastService.danger({ message: this.t("ERROR.GROUP.UPDATE_FAILED") });
+                console.error("Error updating group:", error);
                 return of(GroupsActions.updateGroupFailure({ error: error.message }));
               }),
             );
           }),
-          catchError(error => of(GroupsActions.updateGroupFailure({ error: error.message }))),
+          catchError(error => {
+            this.toastService.danger({ message: this.t("ERROR.GROUP.SETTINGS_SAVE_FAILED") });
+            console.error("Error updating group:", error);
+            return of(GroupsActions.updateGroupFailure({ error: error.message }));
+          }),
         );
       }),
     ),
@@ -101,7 +115,11 @@ export class GroupsEffects {
           map(({ group, nestedGroups, bookmarks }) =>
             GroupsActions.copyGroupSuccess({ group, nestedGroups, bookmarks }),
           ),
-          catchError(error => of(GroupsActions.copyGroupFailure({ error: error.message }))),
+          catchError(error => {
+            this.toastService.danger({ message: this.t("ERROR.GROUP.COPY_FAILED") });
+            console.error("Error copying group:", error);
+            return of(GroupsActions.copyGroupFailure({ error: error.message }));
+          }),
         ),
       ),
     ),
@@ -125,7 +143,11 @@ export class GroupsEffects {
                     updatedBookmarks: result.bookmarksNode.map(b => ({ id: b.id, changes: b })),
                   });
                 }),
-                catchError(error => of(GroupsActions.moveGroupFailure({ error: error.message }))),
+                catchError(error => {
+                  this.toastService.warning({ message: this.t("ERROR.GROUP.MOVE_SYNC_FAILED") });
+                  console.warn("Store may be out of sync with browser bookmarks:", error);
+                  return of(GroupsActions.groupSyncFailure({ error: error.message }));
+                }),
               );
             }
 
@@ -143,11 +165,17 @@ export class GroupsEffects {
                   updatedBookmarks: uniqueId(result.bookmarksNode).map(b => ({ id: b.id, changes: b })),
                 });
               }),
-              catchError(error => of(GroupsActions.moveGroupFailure({ error: error.message }))),
+              catchError(error => {
+                this.toastService.warning({ message: this.t("ERROR.GROUP.MOVE_SYNC_FAILED") });
+                console.warn("Store may be out of sync with browser bookmarks:", error);
+                return of(GroupsActions.groupSyncFailure({ error: error.message }));
+              }),
             );
           }),
           catchError(error => {
             this.bookmarksEventsService.cancelInternalCreate();
+            this.toastService.danger({ message: this.t("ERROR.GROUP.MOVE_FAILED") });
+            console.error("Error moving group:", error);
             return of(GroupsActions.moveGroupFailure({ error: error.message }));
           }),
         );
@@ -189,16 +217,26 @@ export class GroupsEffects {
                       updatedColumn: updatedColumn ? { id: updatedColumn.id, changes: updatedColumn } : undefined,
                     });
                   }),
-                  catchError(error => of(GroupsActions.removeGroupFailure({ error: error.message }))),
+                  catchError(error => {
+                    this.toastService.warning({ message: this.t("ERROR.GROUP.REMOVE_SYNC_FAILED") });
+                    console.warn("Store may be out of sync with browser bookmarks:", error);
+                    return of(GroupsActions.groupSyncFailure({ error: error.message }));
+                  }),
                 ),
               ),
               catchError(error => {
                 this.bookmarksEventsService.cancelInternalCreate();
+                this.toastService.danger({ message: this.t("ERROR.GROUP.REMOVE_FAILED") });
+                console.error("Error removing group:", error);
                 return of(GroupsActions.removeGroupFailure({ error: error.message }));
               }),
             );
           }),
-          catchError(error => of(GroupsActions.removeGroupFailure({ error: error.message }))),
+          catchError(error => {
+            this.toastService.danger({ message: this.t("ERROR.GROUP.REMOVE_FAILED") });
+            console.error("Error removing group:", error);
+            return of(GroupsActions.removeGroupFailure({ error: error.message }));
+          }),
         );
       }),
     ),
@@ -214,7 +252,13 @@ export class GroupsEffects {
               groupIds: removedGroupIds,
               bookmarkIds: removedBookmarkIds,
             }),
-          ).pipe(catchError(() => EMPTY)),
+          ).pipe(
+            catchError(error => {
+              this.toastService.warning({ message: this.t("ERROR.GROUP.SETTINGS_REMOVE_FAILED") });
+              console.warn("Error removing group settings:", error);
+              return EMPTY;
+            }),
+          ),
         ),
       ),
     { dispatch: false },
