@@ -44,6 +44,10 @@ export const reducer = createReducer(
     (state, { error }) => ({ ...state, loading: false, error }),
   ),
 
+  on(BookmarksActions.addBookmarkSettingsFailure, (state, { error }) => ({ ...state, error })),
+
+  on(BookmarksActions.bookmarksSyncFailure, (state, { error }) => ({ ...state, loading: false, error })),
+
   on(BookmarksActions.addBookmarkSuccess, (state, action) =>
     adapter.addOne(action.bookmark, { ...state, loading: false }),
   ),

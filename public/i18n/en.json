@@ -309,5 +309,17 @@
 
     "FEEDBACK": "Found a bug or have a question? Let me know:",
     "FOOTER": "Have a great day and enjoy using Markspace!"
+  },
+  "ERROR": {
+    "BOOKMARK": {
+      "ADD_FAILED": "Failed to add bookmark",
+      "MOVE_FAILED": "Failed to move bookmark",
+      "UPDATE_FAILED": "Failed to update bookmark",
+      "REMOVE_FAILED": "Failed to delete bookmark",
+      "SETTINGS_SAVE_FAILED": "Failed to save bookmark settings",
+      "MOVE_SYNC_FAILED": "Bookmark moved, but the process failed. Please refresh the page before continuing.",
+      "REMOVE_SYNC_FAILED": "Bookmark deleted, but the process failed. Please refresh the page before continuing.",
+      "SETTINGS_REMOVE_FAILED": "The bookmark was deleted, but the settings could not be deleted. No action is required from you at this time."
+    }
   }
 }

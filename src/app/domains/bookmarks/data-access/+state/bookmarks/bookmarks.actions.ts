@@ -1,4 +1,5 @@
 import type { Bookmark, FullBookmarkSettings } from "@app/types/bookmarks.types";
+import type { ID } from "@app/types/common.types";
 import type { Group } from "@app/types/groups.types";
 import type { Update } from "@ngrx/entity";
 import { createActionGroup, props } from "@ngrx/store";
@@ -11,6 +12,7 @@ export const BookmarksActions = createActionGroup({
     "Add Bookmark": props<{ title: string; url: string; groupId: string; settings?: FullBookmarkSettings }>(),
     "Add Bookmark Success": props<{ bookmark: Bookmark }>(),
     "Add Bookmark Failure": props<{ error: string }>(),
+    "Add Bookmark Settings Failure": props<{ bookmarkId: ID; error: string }>(),
 
     "Update Bookmark": props<{ bookmarkId: string; update: Partial<Bookmark> }>(),
     "Update Bookmark Success": props<{ bookmark: Update<Bookmark> }>(),
@@ -33,5 +35,7 @@ export const BookmarksActions = createActionGroup({
       bookmarkSiblings: Update<Bookmark>[];
     }>(),
     "Remove Bookmark Failure": props<{ error: string }>(),
+
+    "Bookmarks Sync Failure": props<{ error: string }>(),
   },
 });

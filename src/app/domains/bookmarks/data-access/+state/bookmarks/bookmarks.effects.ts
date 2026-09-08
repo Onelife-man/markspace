@@ -3,14 +3,16 @@ import { BookmarksActions } from "./bookmarks.actions";
 import { inject, Injectable } from "@angular/core";
 import { BookmarksEventsService } from "@app/core/services/bookmarks-events.service";
 import { StorageService } from "@app/core/services/storage.service";
+import { ToastService } from "@app/core/services/toast.service";
 import { bookmarkKeys, fullBookmarkSettingsKeys } from "@app/keys/bookmarks.keys";
 import type { Bookmark, FullBookmarkSettings } from "@app/types/bookmarks.types";
 import type { EntityNodes } from "@app/types/common.types";
 import { mapNodeToEntities, uniqueId } from "@app/utils/bookmark-transformer.util";
 import { pick } from "@app/utils/object.utils";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
+import { TranslateService } from "@ngx-translate/core";
 import { concatMap, of, from, EMPTY, forkJoin } from "rxjs";
-import { map, catchError } from "rxjs/operators";
+import { map, catchError, retry } from "rxjs/operators";
 
 @Injectable()
 export class BookmarksEffects {
@@ -18,6 +20,10 @@ export class BookmarksEffects {
   private readonly bookmarksApiService = inject(BookmarksApiService);
   private readonly bookmarksEventsService = inject(BookmarksEventsService);
   private readonly storageService = inject(StorageService);
+  private readonly toastService = inject(ToastService);
+  private readonly translateService = inject(TranslateService);
+
+  private readonly t = this.translateService.instant;
 
   public addBookmark$ = createEffect(() =>
     this.actions$.pipe(
@@ -32,17 +38,30 @@ export class BookmarksEffects {
               ? from(this.storageService.updateBookmarkOverride({ bookmarkId: id, settings }))
               : of(undefined);
 
+            const newBookmark: Bookmark = { id, title, url, parentId: parentId!, index: index! };
+
             return saveSettings$.pipe(
               map(() =>
                 BookmarksActions.addBookmarkSuccess({
-                  bookmark: { id, title, url, parentId: parentId!, index: index!, ...settings },
+                  bookmark: { ...newBookmark, ...settings },
                 }),
               ),
-              catchError(error => of(BookmarksActions.addBookmarkFailure({ error: error.message }))),
+              catchError(error => {
+                this.toastService.danger({
+                  message: this.t("ERROR.BOOKMARK.SETTINGS_SAVE_FAILED"),
+                });
+                console.error("Error adding bookmark:", error);
+                return of(
+                  BookmarksActions.addBookmarkSuccess({ bookmark: newBookmark }),
+                  BookmarksActions.addBookmarkSettingsFailure({ bookmarkId: id, error: error.message }),
+                );
+              }),
             );
           }),
           catchError(error => {
             this.bookmarksEventsService.cancelInternalCreate();
+            this.toastService.danger({ message: this.t("ERROR.BOOKMARK.ADD_FAILED") });
+            console.error("Error adding bookmark:", error);
             return of(BookmarksActions.addBookmarkFailure({ error: error.message }));
           }),
         );
@@ -70,11 +89,17 @@ export class BookmarksEffects {
               map(() => BookmarksActions.updateBookmarkSuccess({ bookmark: { id: bookmarkId, changes } })),
               catchError(error => {
                 this.bookmarksEventsService.cancelInternalCreate();
+                this.toastService.danger({ message: this.t("ERROR.BOOKMARK.MOVE_FAILED") });
+                console.error("Error updating bookmark:", error);
                 return of(BookmarksActions.updateBookmarkFailure({ error: error.message }));
               }),
             );
           }),
-          catchError(error => of(BookmarksActions.updateBookmarkFailure({ error: error.message }))),
+          catchError(error => {
+            this.toastService.danger({ message: this.t("ERROR.BOOKMARK.SETTINGS_SAVE_FAILED") });
+            console.error("Error updating bookmark:", error);
+            return of(BookmarksActions.updateBookmarkFailure({ error: error.message }));
+          }),
         );
       }),
     ),
@@ -92,6 +117,7 @@ export class BookmarksEffects {
             const result: EntityNodes = { bookmarksNode: [], groupsNode: [], columnsNode: [], pagesNode: [] };
             if (oldGroupId === newGroupId) {
               return from(this.bookmarksApiService.getTreeNode({ id: newGroupId })).pipe(
+                retry({ count: 2, delay: 300 }),
                 map(newParent => {
                   mapNodeToEntities({ node: newParent, expectedType: "group", result });
                   return BookmarksActions.moveBookmarkSuccess({
@@ -99,13 +125,18 @@ export class BookmarksEffects {
                     updatedGroups: result.groupsNode.map(g => ({ id: g.id, changes: g })),
                   });
                 }),
-                catchError(error => of(BookmarksActions.moveBookmarkFailure({ error: error.message }))),
+                catchError(error => {
+                  this.toastService.warning({ message: this.t("ERROR.BOOKMARK.MOVE_SYNC_FAILED"), duration: 0 });
+                  console.warn("Store may be out of sync with browser bookmarks:", error);
+                  return of(BookmarksActions.bookmarksSyncFailure({ error: error.message }));
+                }),
               );
             }
             return forkJoin({
               oldGroupNodes: this.bookmarksApiService.getTreeNode({ id: oldGroupId }),
               newGroupNodes: this.bookmarksApiService.getTreeNode({ id: newGroupId }),
             }).pipe(
+              retry({ count: 2, delay: 300 }),
               map(({ oldGroupNodes, newGroupNodes }) => {
                 mapNodeToEntities({ node: oldGroupNodes, expectedType: "group", result });
                 mapNodeToEntities({ node: newGroupNodes, expectedType: "group", result });
@@ -115,11 +146,17 @@ export class BookmarksEffects {
                   updatedGroups: uniqueId(result.groupsNode).map(g => ({ id: g.id, changes: g })),
                 });
               }),
-              catchError(error => of(BookmarksActions.moveBookmarkFailure({ error: error.message }))),
+              catchError(error => {
+                this.toastService.warning({ message: this.t("ERROR.BOOKMARK.MOVE_SYNC_FAILED"), duration: 0 });
+                console.warn("Store may be out of sync with browser bookmarks:", error);
+                return of(BookmarksActions.bookmarksSyncFailure({ error: error.message }));
+              }),
             );
           }),
           catchError(error => {
             this.bookmarksEventsService.cancelInternalCreate();
+            this.toastService.danger({ message: this.t("ERROR.BOOKMARK.MOVE_FAILED") });
+            console.error("Error moving bookmark:", error);
             return of(BookmarksActions.moveBookmarkFailure({ error: error.message }));
           }),
         );
@@ -135,6 +172,7 @@ export class BookmarksEffects {
         return from(this.bookmarksApiService.removeBookmark({ bookmarkId })).pipe(
           concatMap(() =>
             from(this.bookmarksApiService.getTreeNode({ id: groupId })).pipe(
+              retry({ count: 2, delay: 300 }),
               map(groupNode => {
                 const result: EntityNodes = { bookmarksNode: [], groupsNode: [], columnsNode: [], pagesNode: [] };
                 mapNodeToEntities({ node: groupNode, expectedType: "group", result });
@@ -144,10 +182,17 @@ export class BookmarksEffects {
                   bookmarkSiblings: result.bookmarksNode.map(b => ({ id: b.id, changes: b })),
                 });
               }),
+              catchError(error => {
+                this.toastService.warning({ message: this.t("ERROR.BOOKMARK.REMOVE_SYNC_FAILED"), duration: 0 });
+                console.error("Store may be out of sync with browser bookmarks:", error);
+                return of(BookmarksActions.bookmarksSyncFailure({ error: error.message }));
+              }),
             ),
           ),
           catchError(error => {
             this.bookmarksEventsService.cancelInternalCreate();
+            this.toastService.danger({ message: this.t("ERROR.BOOKMARK.REMOVE_FAILED") });
+            console.error("Error removing bookmark:", error);
             return of(BookmarksActions.removeBookmarkFailure({ error: error.message }));
           }),
         );
@@ -161,7 +206,11 @@ export class BookmarksEffects {
         ofType(BookmarksActions.removeBookmarkSuccess),
         concatMap(action =>
           from(this.storageService.removeBookmarkOverride({ bookmarkId: action.removedBookmarkId })).pipe(
-            catchError(() => EMPTY),
+            catchError(error => {
+              this.toastService.warning({ message: this.t("ERROR.BOOKMARK.SETTINGS_REMOVE_FAILED") });
+              console.warn("Failed to remove bookmark settings override:", error);
+              return EMPTY;
+            }),
           ),
         ),
       ),
