@@ -3,9 +3,11 @@ import { ColumnsActions } from "./columns.actions";
 import { inject, Injectable } from "@angular/core";
 import { BookmarksEventsService } from "@app/core/services/bookmarks-events.service";
 import { StorageService } from "@app/core/services/storage.service";
+import { ToastService } from "@app/core/services/toast.service";
 import type { EntityNodes, ID } from "@app/types/common.types";
 import { mapNodeToEntities } from "@app/utils/bookmark-transformer.util";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
+import { TranslateService } from "@ngx-translate/core";
 import { catchError, concat, concatMap, defer, EMPTY, forkJoin, from, map, of, range, toArray } from "rxjs";
 
 @Injectable()
@@ -14,6 +16,10 @@ export class ColumnsEffects {
   private readonly bookmarksApiService = inject(BookmarksApiService);
   private readonly bookmarksEventsService = inject(BookmarksEventsService);
   private readonly storageService = inject(StorageService);
+  private readonly toastService = inject(ToastService);
+  private readonly translateService = inject(TranslateService);
+
+  private readonly t = this.translateService.instant;
 
   public addColumn$ = createEffect(() =>
     this.actions$.pipe(
@@ -33,6 +39,8 @@ export class ColumnsEffects {
           ),
           catchError(error => {
             this.bookmarksEventsService.cancelInternalCreate();
+            this.toastService.danger({ message: this.t("ERROR.COLUMN.ADD_FAILED") });
+            console.error("Error adding column:", error);
             return of(ColumnsActions.addColumnFailure({ error: error.message }));
           }),
         );
@@ -62,6 +70,8 @@ export class ColumnsEffects {
           ),
           catchError(error => {
             this.bookmarksEventsService.cancelInternalCreate();
+            this.toastService.danger({ message: this.t("ERROR.COLUMN.ADD_FAILED") });
+            console.error("Error adding columns:", error);
             return of(ColumnsActions.addColumnsFailure({ error: error.message }));
           }),
         ),
@@ -87,11 +97,17 @@ export class ColumnsEffects {
                   updatedColumns: result.columnsNode.map(c => ({ id: c.id, changes: c })),
                 });
               }),
-              catchError(error => of(ColumnsActions.moveColumnFailure({ error: error.message }))),
+              catchError(error => {
+                this.toastService.warning({ message: this.t("ERROR.COLUMN.MOVE_SYNC_FAILED"), duration: 0 });
+                console.error("Store may be out of sync with browser bookmarks:", error);
+                return of(ColumnsActions.moveColumnFailure({ error: error.message }));
+              }),
             ),
           ),
           catchError(error => {
             this.bookmarksEventsService.cancelInternalCreate();
+            this.toastService.danger({ message: this.t("ERROR.COLUMN.MOVE_FAILED") });
+            console.error("Error moving column:", error);
             return of(ColumnsActions.moveColumnFailure({ error: error.message }));
           }),
         );
@@ -133,16 +149,26 @@ export class ColumnsEffects {
                       updatedColumns: updatedNodes.columnsNode.map(c => ({ id: c.id, changes: c })),
                     });
                   }),
-                  catchError(error => of(ColumnsActions.removeColumnFailure({ error: error.message }))),
+                  catchError(error => {
+                    this.toastService.warning({ message: this.t("ERROR.COLUMN.REMOVE_SYNC_FAILED"), duration: 0 });
+                    console.warn("Store may be out of sync with browser bookmarks:", error);
+                    return of(ColumnsActions.removeColumnFailure({ error: error.message }));
+                  }),
                 ),
               ),
               catchError(error => {
                 this.bookmarksEventsService.cancelInternalCreate();
+                this.toastService.danger({ message: this.t("ERROR.COLUMN.REMOVE_FAILED") });
+                console.error("Error removing column:", error);
                 return of(ColumnsActions.moveColumnFailure({ error: error.message }));
               }),
             );
           }),
-          catchError(error => of(ColumnsActions.removeColumnFailure({ error: error.message }))),
+          catchError(error => {
+            this.toastService.danger({ message: this.t("ERROR.COLUMN.REMOVE_FAILED") });
+            console.error("Error removing column:", error);
+            return of(ColumnsActions.removeColumnFailure({ error: error.message }));
+          }),
         );
       }),
     ),
@@ -159,7 +185,13 @@ export class ColumnsEffects {
               groupIds: removedGroupIds,
               bookmarkIds: removedBookmarkIds,
             }),
-          ).pipe(catchError(() => EMPTY)),
+          ).pipe(
+            catchError(error => {
+              this.toastService.warning({ message: this.t("ERROR.OVERRIDE.SETTINGS_REMOVE_FAILED") });
+              console.warn("Error removing column settings:", error);
+              return EMPTY;
+            }),
+          ),
         ),
       ),
     { dispatch: false },
@@ -193,6 +225,8 @@ export class ColumnsEffects {
                 ).pipe(
                   catchError(error => {
                     this.bookmarksEventsService.cancelInternalCreate();
+                    this.toastService.danger({ message: this.t("ERROR.GROUP.MOVE_FAILED") });
+                    console.error("Error moving group:", error);
                     throw error;
                   }),
                 );
@@ -231,12 +265,20 @@ export class ColumnsEffects {
                       updatedGroups: updatedNodes.groupsNode.map(g => ({ id: g.id, changes: g })),
                     });
                   }),
-                  catchError(error => of(ColumnsActions.removeLatestColumnsFailure({ error: error.message }))),
+                  catchError(error => {
+                    this.toastService.warning({ message: this.t("ERROR.COLUMN.REMOVE_SYNC_FAILED"), duration: 0 });
+                    console.warn("Store may be out of sync with browser bookmarks:", error);
+                    return of(ColumnsActions.removeLatestColumnsFailure({ error: error.message }));
+                  }),
                 ),
               ),
             );
           }),
-          catchError(error => of(ColumnsActions.removeLatestColumnsFailure({ error: error.message }))),
+          catchError(error => {
+            this.toastService.danger({ message: this.t("ERROR.COLUMN.REMOVE_FAILED") });
+            console.error("Error removing columns:", error);
+            return of(ColumnsActions.removeLatestColumnsFailure({ error: error.message }));
+          }),
         ),
       ),
     ),
@@ -247,7 +289,13 @@ export class ColumnsEffects {
       this.actions$.pipe(
         ofType(ColumnsActions.removeLatestColumnsSuccess),
         concatMap(({ removedColumnIds }) =>
-          from(this.storageService.removeOverrides({ columnIds: removedColumnIds })).pipe(catchError(() => EMPTY)),
+          from(this.storageService.removeOverrides({ columnIds: removedColumnIds })).pipe(
+            catchError(error => {
+              this.toastService.warning({ message: this.t("ERROR.OVERRIDE.SETTINGS_REMOVE_FAILED") });
+              console.warn("Error removing column settings:", error);
+              return EMPTY;
+            }),
+          ),
         ),
       ),
     { dispatch: false },

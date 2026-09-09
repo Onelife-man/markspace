@@ -331,6 +331,14 @@
       "MOVE_SYNC_FAILED": "Group moved, but the process failed. Please refresh the page before continuing.",
       "REMOVE_SYNC_FAILED": "Group deleted, but the process failed. Please refresh the page before continuing.",
       "SETTINGS_REMOVE_FAILED": "Group deleted, but the process failed. Please refresh the page before continuing."
+    },
+    "COLUMN": {
+      "ADD_FAILED": "Failed to add column",
+      "MOVE_FAILED": "Failed to move column",
+      "REMOVE_FAILED": "Failed to delete column",
+      "MOVE_SYNC_FAILED": "Column moved, but the process failed. Please refresh the page before continuing.",
+      "REMOVE_SYNC_FAILED": "Column deleted, but the process failed. Please refresh the page before continuing.",
+      "SETTINGS_REMOVE_FAILED": "Column deleted, but the process failed. Please refresh the page before continuing."
     }
   }
 }
