@@ -5,6 +5,7 @@ import { inject, Injectable } from "@angular/core";
 import { Router } from "@angular/router";
 import { BookmarksEventsService } from "@app/core/services/bookmarks-events.service";
 import { StorageService } from "@app/core/services/storage.service";
+import { ToastService } from "@app/core/services/toast.service";
 import { fullPageSettingsKeys, pageKeys } from "@app/keys/pages.keys";
 import type { EntityNodes } from "@app/types/common.types";
 import type { Page, PageSettings } from "@app/types/pages.types";
@@ -12,6 +13,7 @@ import { mapNodeToEntities } from "@app/utils/bookmark-transformer.util";
 import { pick } from "@app/utils/object.utils";
 import { clearLastPageIdIfCurrent } from "@app/utils/page.utils";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
+import { TranslateService } from "@ngx-translate/core";
 import { catchError, concatMap, defer, EMPTY, forkJoin, from, map, of, range, toArray } from "rxjs";
 
 @Injectable()
@@ -22,6 +24,10 @@ export class PagesEffects {
   private readonly storageService = inject(StorageService);
   private readonly bookmarksDeepCopyService = inject(BookmarksDeepCopyService);
   private readonly router = inject(Router);
+  private readonly toastService = inject(ToastService);
+  private readonly translateService = inject(TranslateService);
+
+  private readonly t = this.translateService.instant;
 
   public addPage$ = createEffect(() =>
     this.actions$.pipe(
@@ -59,12 +65,16 @@ export class PagesEffects {
               ),
               catchError(error => {
                 this.bookmarksEventsService.cancelInternalCreate();
+                this.toastService.danger({ message: this.t("ERROR.COLUMN.ADD_FAILED") });
+                console.error("Error adding page:", error);
                 return of(PagesActions.addPageFailure({ error: error.message }));
               }),
             ),
           ),
           catchError(error => {
             this.bookmarksEventsService.cancelInternalCreate();
+            this.toastService.danger({ message: this.t("ERROR.PAGE.ADD_FAILED") });
+            console.error("Error adding page:", error);
             return of(PagesActions.addPageFailure({ error: error.message }));
           }),
         );
@@ -92,10 +102,18 @@ export class PagesEffects {
               map(({ page, columns, groups, bookmarks }) => {
                 return PagesActions.duplicatePageSuccess({ page, columns, groups, bookmarks });
               }),
-              catchError(error => of(PagesActions.duplicatePageFailure({ error: error.message }))),
+              catchError(error => {
+                this.toastService.danger({ message: this.t("ERROR.PAGE.DUPLICATE_FAILED") });
+                console.error("Error duplicating page:", error);
+                return of(PagesActions.duplicatePageFailure({ error: error.message }));
+              }),
             ),
           ),
-          catchError(error => of(PagesActions.duplicatePageFailure({ error: error.message }))),
+          catchError(error => {
+            this.toastService.danger({ message: this.t("ERROR.PAGE.DUPLICATE_FAILED") });
+            console.error("Error duplicating page:", error);
+            return of(PagesActions.duplicatePageFailure({ error: error.message }));
+          }),
         ),
       ),
     ),
@@ -121,11 +139,17 @@ export class PagesEffects {
               map(() => PagesActions.updatePageSuccess({ page: { id: pageId, changes } })),
               catchError(error => {
                 this.bookmarksEventsService.cancelInternalCreate();
+                this.toastService.danger({ message: this.t("ERROR.PAGE.UPDATE_FAILED") });
+                console.error("Error updating page:", error);
                 return of(PagesActions.updatePageFailure({ error: error.message }));
               }),
             );
           }),
-          catchError(error => of(PagesActions.updatePageFailure({ error: error.message }))),
+          catchError(error => {
+            this.toastService.danger({ message: this.t("ERROR.PAGE.UPDATE_FAILED") });
+            console.error("Error updating page:", error);
+            return of(PagesActions.updatePageFailure({ error: error.message }));
+          }),
         );
       }),
     ),
@@ -144,11 +168,17 @@ export class PagesEffects {
                   updatedPages: (root.children || []).map(p => ({ id: p.id, changes: { index: p.index! } })),
                 }),
               ),
-              catchError(error => of(PagesActions.movePageFailure({ error: error.message }))),
+              catchError(error => {
+                this.toastService.warning({ message: this.t("ERROR.PAGE.MOVE_SYNC_FAILED"), duration: 0 });
+                console.warn("Error moving page:", error);
+                return of(PagesActions.movePageFailure({ error: error.message }));
+              }),
             ),
           ),
           catchError(error => {
             this.bookmarksEventsService.cancelInternalCreate();
+            this.toastService.danger({ message: this.t("ERROR.PAGE.MOVE_FAILED") });
+            console.error("Error moving page:", error);
             return of(PagesActions.movePageFailure({ error: error.message }));
           }),
         );
@@ -173,11 +203,17 @@ export class PagesEffects {
               map(() => PagesActions.removePageSuccess({ pageId, nestedColumnIds, nestedGroupIds, nestedBookmarkIds })),
               catchError(error => {
                 this.bookmarksEventsService.cancelInternalCreate();
+                this.toastService.danger({ message: this.t("ERROR.PAGE.REMOVE_FAILED") });
+                console.error("Error removing page:", error);
                 return of(PagesActions.removePageFailure({ error: error.message }));
               }),
             );
           }),
-          catchError(error => of(PagesActions.removePageFailure({ error: error.message }))),
+          catchError(error => {
+            this.toastService.danger({ message: this.t("ERROR.PAGE.REMOVE_FAILED") });
+            console.error("Error removing page:", error);
+            return of(PagesActions.removePageFailure({ error: error.message }));
+          }),
         ),
       ),
     ),
@@ -212,7 +248,13 @@ export class PagesEffects {
                 groupIds: nestedGroupIds,
                 bookmarkIds: nestedBookmarkIds,
               }),
-            ).pipe(catchError(() => EMPTY)),
+            ).pipe(
+              catchError(error => {
+                this.toastService.warning({ message: this.t("ERROR.OVERRIDE.SETTINGS_REMOVE_FAILED"), duration: 0 });
+                console.warn("Error removing settings:", error);
+                return EMPTY;
+              }),
+            ),
           );
 
           return forkJoin([redirect$, removedOverrides$]);
