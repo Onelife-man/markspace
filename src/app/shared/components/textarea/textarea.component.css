@@ -1,0 +1,83 @@
+@reference "tailwindcss";
+@reference "../../../styles/_themes.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:host {
+  --border: var(--color-primary-500);
+  --border-hover: var(--color-primary-400);
+  --border-focus: var(--color-accent-600);
+  --ring-focus: var(--color-accent-600);
+}
+
+:host.ng-invalid.ng-touched {
+  --border: var(--color-danger-500);
+  --border-hover: var(--color-danger-400);
+  --border-focus: var(--color-danger-600);
+  --ring-focus: var(--color-danger-600);
+}
+
+:host.ng-valid.ng-touched {
+  --border: var(--color-success-500);
+  --border-hover: var(--color-success-400);
+  --border-focus: var(--color-success-600);
+  --ring-focus: var(--color-success-600);
+}
+
+.dark :host {
+  --border: var(--color-primary-400);
+  --border-hover: var(--color-primary-300);
+  --border-focus: var(--color-accent-500);
+  --ring-focus: var(--color-accent-500);
+}
+
+.dark :host.ng-invalid.ng-touched {
+  --border: var(--color-danger-400);
+  --border-hover: var(--color-danger-300);
+  --border-focus: var(--color-danger-500);
+  --ring-focus: var(--color-danger-500);
+}
+
+.dark :host.ng-valid.ng-touched {
+  --border: var(--color-success-400);
+  --border-hover: var(--color-success-300);
+  --border-focus: var(--color-success-500);
+  --ring-focus: var(--color-success-500);
+}
+
+.m-textarea {
+  /* prettier-ignore */
+  @apply border border-(--border)
+  text-primary-900 dark:text-primary-100
+  bg-white dark:bg-black
+  placeholder:text-gray-400 dark:placeholder:text-gray-500
+  transition-[color,background-color,border-color,outline-color,fill,stroke,box-shadow] duration-250 ease-in-out hover:duration-150 focus-visible:duration-150 active:duration-100
+  read-only:cursor-default
+  aria-disabled:opacity-50 aria-disabled:cursor-not-allowed;
+}
+
+.m-textarea:not(:focus-visible, :disabled, [aria-disabled="true"]):hover {
+  @apply border-(--border-hover);
+}
+
+.m-textarea:focus-visible {
+  @apply border-(--border-focus) ring-1 ring-(--ring-focus) ring-offset-0 outline-none;
+}
+
+/* Sizes */
+.m-textarea-small {
+  @apply rounded-xs px-1 py-1 text-sm leading-4;
+}
+
+.m-textarea-medium {
+  @apply rounded-sm px-2 py-2 text-base leading-4.5;
+}
+
+.m-textarea-large {
+  @apply rounded-lg px-3 py-3 text-lg leading-5;
+}
+
+/* Fluid */
+.m-textarea-fluid {
+  @apply w-full;
+}

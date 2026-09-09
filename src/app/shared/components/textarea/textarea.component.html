@@ -1,0 +1,15 @@
+<textarea
+  [attr.aria-disabled]="isDisabled() || null"
+  [attr.cols]="cols()"
+  [attr.rows]="rows()"
+  [class]="textareaClass()"
+  [disabled]="isDisabled()"
+  [id]="id()"
+  [name]="name()"
+  [placeholder]="placeholder()"
+  [readonly]="readonly()"
+  [value]="value()"
+  (blur)="onBlur()"
+  (focus)="focused.emit()"
+  (input)="onChange($event)"
+></textarea>
