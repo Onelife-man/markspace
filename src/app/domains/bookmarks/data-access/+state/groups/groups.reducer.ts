@@ -39,6 +39,22 @@ export const reducer = createReducer(
     );
   }),
 
+  on(BookmarksActions.addBookmarksSuccess, (state, { bookmarks }) => {
+    const parentGroup = state.entities[bookmarks[0].parentId];
+    if (!parentGroup) {
+      return state;
+    }
+    return adapter.updateOne(
+      {
+        id: parentGroup.id,
+        changes: {
+          childIds: [...parentGroup.childIds, ...bookmarks.map(b => ({ id: b.id, type: "bookmark" as const }))],
+        },
+      },
+      state,
+    );
+  }),
+
   on(BookmarksActions.moveBookmarkSuccess, (state, action) => adapter.updateMany(action.updatedGroups, state)),
 
   on(BookmarksActions.removeBookmarkSuccess, (state, action) => adapter.updateMany(action.updatedGroups, state)),

@@ -30,6 +30,7 @@ export const reducer = createReducer(
 
   on(
     BookmarksActions.addBookmark,
+    BookmarksActions.addBookmarks,
     BookmarksActions.updateBookmark,
     BookmarksActions.moveBookmark,
     BookmarksActions.removeBookmark,
@@ -38,6 +39,7 @@ export const reducer = createReducer(
 
   on(
     BookmarksActions.addBookmarkFailure,
+    BookmarksActions.addBookmarksFailure,
     BookmarksActions.updateBookmarkFailure,
     BookmarksActions.moveBookmarkFailure,
     BookmarksActions.removeBookmarkFailure,
@@ -50,6 +52,10 @@ export const reducer = createReducer(
 
   on(BookmarksActions.addBookmarkSuccess, (state, action) =>
     adapter.addOne(action.bookmark, { ...state, loading: false }),
+  ),
+
+  on(BookmarksActions.addBookmarksSuccess, (state, action) =>
+    adapter.addMany(action.bookmarks, { ...state, loading: false }),
   ),
 
   on(BookmarksActions.updateBookmarkSuccess, (state, action) =>

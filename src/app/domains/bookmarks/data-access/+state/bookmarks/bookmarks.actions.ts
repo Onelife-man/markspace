@@ -14,6 +14,10 @@ export const BookmarksActions = createActionGroup({
     "Add Bookmark Failure": props<{ error: string }>(),
     "Add Bookmark Settings Failure": props<{ bookmarkId: ID; error: string }>(),
 
+    "Add Bookmarks": props<{ urls: string[]; groupId: string }>(),
+    "Add Bookmarks Success": props<{ bookmarks: Bookmark[] }>(),
+    "Add Bookmarks Failure": props<{ error: string }>(),
+
     "Update Bookmark": props<{ bookmarkId: string; update: Partial<Bookmark> }>(),
     "Update Bookmark Success": props<{ bookmark: Update<Bookmark> }>(),
     "Update Bookmark Failure": props<{ error: string }>(),

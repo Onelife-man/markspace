@@ -100,6 +100,7 @@
       "LABEL": {
         "TITLE": "Назва",
         "URL": "URL",
+        "URLS": "URLS",
         "IS_RSS": "RSS",
         "RSS_MAX_ITEMS": "Кількість статей для відображення",
         "RSS_DISPLAY_TYPE": "Тип відображення",
@@ -115,12 +116,16 @@
       "PLACEHOLDER": {
         "TITLE": "Введіть назву",
         "URL": "https://example.com",
+        "URLS": "https://example-1.com \nhttps://example-2.net \nhttps://example-3.org",
         "RSS_MAX_ITEMS": "10"
       }
     },
     "BOOKMARK": {
       "CREATE_TITLE": "Створити закладку",
       "EDIT_TITLE": "Редагувати закладку"
+    },
+    "BOOKMARKS": {
+      "CREATE_TITLE": "Створити закладки"
     },
     "GROUP": {
       "CREATE_TITLE": "Створити групу",
@@ -163,6 +168,7 @@
       "TRIGGER_BUTTON": "Налаштування групи",
       "OPEN_ALL": "Відкрити всі",
       "ADD_BOOKMARK": "Додати закладку",
+      "ADD_BOOKMARKS": "Додати закладки",
       "ADD_GROUP": "Додати групу",
       "CUT": "Вирізати групу",
       "COPY": "Копіювати групу",

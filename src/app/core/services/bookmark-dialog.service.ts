@@ -3,6 +3,7 @@ import { Dialog } from "@angular/cdk/dialog";
 import { createNoopScrollStrategy } from "@angular/cdk/overlay";
 import { inject, Injectable } from "@angular/core";
 import { AddBookmarkDialogComponent } from "@app/shared/components/add-bookmark-dialog/add-bookmark-dialog.component";
+import { AddBookmarksBulkDialogComponent } from "@app/shared/components/add-bookmarks-bulk-dialog/add-bookmarks-bulk-dialog.component";
 import { AddGroupDialogComponent } from "@app/shared/components/add-group-dialog/add-group-dialog.component";
 import { AddPageDialogComponent } from "@app/shared/components/add-page-dialog/add-page-dialog.component";
 import { EditBookmarkDialogComponent } from "@app/shared/components/edit-bookmark-dialog/edit-bookmark-dialog.component";
@@ -11,7 +12,7 @@ import { EditPageDialogComponent } from "@app/shared/components/edit-page-dialog
 import { RenamePageDialogComponent } from "@app/shared/components/rename-page-dialog/rename-page-dialog.component";
 import type { Bookmark } from "@app/types/bookmarks.types";
 import type { GroupPayload, PagePayload } from "@app/types/context-menu.types";
-import type { AddBookmarkDialogData, AddGroupDialogData } from "@app/types/dialog.types";
+import type { AddBookmarkDialogData, AddBookmarksBulkDialogData, AddGroupDialogData } from "@app/types/dialog.types";
 import type { Observable } from "rxjs";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -33,6 +34,11 @@ export class BookmarkDialogService {
   public openAddBookmarkDialog(payload: AddBookmarkDialogData): Observable<void | undefined> {
     const config: DialogConfig<AddBookmarkDialogData, DialogRef<void, unknown>> = { data: payload, ...baseConfig };
     const dialogRef = this.dialog.open(AddBookmarkDialogComponent, config);
+    return dialogRef.closed;
+  }
+  public openAddBookmarksBulkDialog(payload: AddBookmarksBulkDialogData): Observable<void | undefined> {
+    const config: DialogConfig<AddBookmarksBulkDialogData, DialogRef<void, unknown>> = { data: payload, ...baseConfig };
+    const dialogRef = this.dialog.open(AddBookmarksBulkDialogComponent, config);
     return dialogRef.closed;
   }
 

@@ -100,6 +100,7 @@
       "LABEL": {
         "TITLE": "Title",
         "URL": "URL",
+        "URLS": "URLS",
         "IS_RSS": "RSS",
         "RSS_MAX_ITEMS": "Number of articles to display",
         "RSS_DISPLAY_TYPE": "Display type",
@@ -115,12 +116,16 @@
       "PLACEHOLDER": {
         "TITLE": "Enter title",
         "URL": "https://example.com",
+        "URLS": "https://example-1.com \nhttps://example-2.net \nhttps://example-3.org",
         "RSS_MAX_ITEMS": "10"
       }
     },
     "BOOKMARK": {
       "CREATE_TITLE": "Create bookmark",
       "EDIT_TITLE": "Edit bookmark"
+    },
+    "BOOKMARKS": {
+      "CREATE_TITLE": "Create bookmarks"
     },
     "GROUP": {
       "CREATE_TITLE": "Create group",
@@ -163,6 +168,7 @@
       "TRIGGER_BUTTON": "Group settings",
       "OPEN_ALL": "Open all",
       "ADD_BOOKMARK": "Add bookmark",
+      "ADD_BOOKMARKS": "Add bookmarks",
       "ADD_GROUP": "Add group",
       "CUT": "Cut group",
       "COPY": "Copy group",

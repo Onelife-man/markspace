@@ -1,0 +1,54 @@
+<header
+  class="border-primary-200 bg-primary-200 dark:border-primary-700 dark:bg-primary-700 flex items-center justify-between border-b p-3 select-none"
+>
+  <h2 class="font-bold">{{ "DIALOG.BOOKMARKS.CREATE_TITLE" | translate }}</h2>
+
+  <app-button
+    [ariaLabel]="'COMMON.BUTTON.CANCEL' | translate"
+    [icon]="icons.close"
+    [severity]="'danger'"
+    [variant]="'ghost'"
+    (clicked)="onCancel()"
+  ></app-button>
+</header>
+
+<main class="">
+  <form
+    class="flex max-h-(--form-max-height) flex-col gap-y-2 overflow-hidden"
+    [formGroup]="form"
+    (ngSubmit)="onSubmit()"
+  >
+    <div
+      class="text-primary-600 dark:text-primary-400 flex flex-col gap-2 overflow-y-auto px-4 py-6 text-sm leading-relaxed"
+    >
+      <div class="flex flex-col">
+        <label for="url">{{ "DIALOG.COMMON.LABEL.URLS" | translate }}</label>
+        <app-textarea
+          [formControl]="form.controls.urls"
+          [id]="'urls'"
+          [name]="'urls'"
+          [placeholder]="'DIALOG.COMMON.PLACEHOLDER.URLS' | translate"
+          [rows]="5"
+          cdkFocusInitial
+          fluid
+        ></app-textarea>
+      </div>
+    </div>
+
+    <div class="border-primary-200 dark:border-primary-700 flex items-center justify-evenly gap-2 border-t p-3">
+      <app-button
+        [label]="'COMMON.BUTTON.SAVE' | translate"
+        [severity]="'success'"
+        [type]="'submit'"
+        [variant]="'solid'"
+      ></app-button>
+
+      <app-button
+        [label]="'COMMON.BUTTON.CANCEL' | translate"
+        [severity]="'danger'"
+        [variant]="'ghost'"
+        (clicked)="onCancel()"
+      ></app-button>
+    </div>
+  </form>
+</main>

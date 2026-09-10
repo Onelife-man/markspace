@@ -8,6 +8,7 @@ import { bookmarkKeys, fullBookmarkSettingsKeys } from "@app/keys/bookmarks.keys
 import type { Bookmark, FullBookmarkSettings } from "@app/types/bookmarks.types";
 import type { EntityNodes } from "@app/types/common.types";
 import { mapNodeToEntities, uniqueId } from "@app/utils/bookmark-transformer.util";
+import { generateTitleFromUrl, getTitleFromUrl, isLocalUrl } from "@app/utils/bookmarks.utils";
 import { pick } from "@app/utils/object.utils";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
 import { TranslateService } from "@ngx-translate/core";
@@ -41,11 +42,7 @@ export class BookmarksEffects {
             const newBookmark: Bookmark = { id, title, url, parentId: parentId!, index: index! };
 
             return saveSettings$.pipe(
-              map(() =>
-                BookmarksActions.addBookmarkSuccess({
-                  bookmark: { ...newBookmark, ...settings },
-                }),
-              ),
+              map(() => BookmarksActions.addBookmarkSuccess({ bookmark: { ...newBookmark, ...settings } })),
               catchError(error => {
                 this.toastService.danger({
                   message: this.t("ERROR.BOOKMARK.SETTINGS_SAVE_FAILED"),
@@ -65,6 +62,49 @@ export class BookmarksEffects {
             return of(BookmarksActions.addBookmarkFailure({ error: error.message }));
           }),
         );
+      }),
+    ),
+  );
+
+  public addBookmarks$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(BookmarksActions.addBookmarks),
+      concatMap(action => {
+        const { urls, groupId } = action;
+
+        return forkJoin(
+          urls.map(url => {
+            const isLocalFile = isLocalUrl({ url });
+            const title$ = isLocalFile ? of(generateTitleFromUrl({ url })) : from(getTitleFromUrl({ url }));
+
+            return title$.pipe(
+              concatMap(title => {
+                this.bookmarksEventsService.registerInternalCreate();
+                return from(this.bookmarksApiService.addBookmark({ title, url, groupId }));
+              }),
+              map(bookmark => ({
+                id: bookmark.id,
+                index: bookmark.index!,
+                parentId: bookmark.parentId!,
+                title: bookmark.title,
+                url: bookmark.url!,
+              })),
+            );
+          }),
+        ).pipe(
+          map(bookmarks => BookmarksActions.addBookmarksSuccess({ bookmarks })),
+          catchError(error => {
+            this.bookmarksEventsService.cancelInternalCreate();
+            this.toastService.danger({ message: this.t("ERROR.BOOKMARK.ADD_FAILED") });
+            console.error("Error adding bookmarks:", error);
+            return of(BookmarksActions.addBookmarksFailure({ error: error.message }));
+          }),
+        );
+      }),
+      catchError(error => {
+        this.toastService.danger({ message: "ERROR.BOOKMARK.ADD_FAILED" });
+        console.error("Error adding bookmarks:", error);
+        return of(BookmarksActions.addBookmarksFailure({ error: error.message }));
       }),
     ),
   );

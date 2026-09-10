@@ -57,6 +57,11 @@ export class BookmarksFacadeService {
     this.store.dispatch(BookmarksActions.addBookmark({ title, url, groupId, settings }));
   }
 
+  public addBookmarks(payload: { urls: string[]; groupId: string }) {
+    const { urls, groupId } = payload;
+    this.store.dispatch(BookmarksActions.addBookmarks({ urls, groupId }));
+  }
+
   public updateBookmark(payload: { bookmarkId: string; update: Partial<Bookmark> }) {
     const { bookmarkId, update } = payload;
     this.store.dispatch(BookmarksActions.updateBookmark({ bookmarkId, update }));

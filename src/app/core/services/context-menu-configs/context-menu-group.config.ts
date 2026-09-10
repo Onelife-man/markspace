@@ -47,6 +47,11 @@ export async function groupContextMenuSections(deps: Dependencies): Promise<Cont
         action: (payload: GroupPayload) => deps.dialogService.openAddBookmarkDialog({ groupId: payload.id }),
       },
       {
+        key: "CONTEXT_MENU.GROUP.ADD_BOOKMARKS",
+        icon: LucidePlus,
+        action: (payload: GroupPayload) => deps.dialogService.openAddBookmarksBulkDialog({ groupId: payload.id }),
+      },
+      {
         key: "CONTEXT_MENU.GROUP.ADD_GROUP",
         icon: LucideFolderPlus,
         action: (payload: GroupPayload) => deps.dialogService.openAddGroupDialog({ parentId: payload.id }),
