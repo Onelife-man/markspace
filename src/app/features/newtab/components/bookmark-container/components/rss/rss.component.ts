@@ -68,7 +68,7 @@ export class RssComponent {
   constructor() {
     toObservable(this.bookmark)
       .pipe(
-        distinctUntilChanged((prev, curr) => prev?.url === curr?.url),
+        distinctUntilChanged((prev, curr) => prev?.url === curr?.url && prev?.rssMaxItems === curr?.rssMaxItems),
         switchMap(bookmark => {
           this.feed.set(null);
           this.isRssLoaded.set(false);
