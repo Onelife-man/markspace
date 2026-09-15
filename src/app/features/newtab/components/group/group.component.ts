@@ -84,7 +84,7 @@ export class GroupComponent {
         "grid-rows-[1fr]": !group.collapse,
         "pr-1 pb-1": !this.isSubGroup() && this.isChildrenLoaded() && !group.collapse,
       },
-      "pl-1",
+      group.bookmarksType === "list" ? "pl-2" : "pl-1",
     );
   });
   protected readonly groupContentInnerClasses = computed(() => {

@@ -52,7 +52,7 @@ export class RssComponent {
   protected readonly rssContainerClasses = computed(() => {
     const bookmark = this.bookmark();
     if (!bookmark) return "";
-    return cn("grid transition-[grid-template-rows] duration-200 ease-in-out", {
+    return cn("grid transition-[grid-template-rows] duration-200 ease-in-out pl-2", {
       "grid-rows-[0fr]": bookmark.rssCollapsed,
       "grid-rows-[1fr]": !bookmark.rssCollapsed,
     });
