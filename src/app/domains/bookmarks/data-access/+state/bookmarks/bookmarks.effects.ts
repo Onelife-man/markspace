@@ -109,6 +109,78 @@ export class BookmarksEffects {
     ),
   );
 
+  public copyBookmark$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(BookmarksActions.copyBookmark),
+      concatMap(action =>
+        from(this.bookmarksApiService.getTreeNode({ id: action.bookmarkId })).pipe(
+          concatMap(bookmark => {
+            this.bookmarksEventsService.registerInternalCreate();
+            return from(
+              this.bookmarksApiService.addBookmark({
+                title: bookmark.title,
+                url: bookmark.url!,
+                groupId: action.newGroupId,
+              }),
+            ).pipe(
+              concatMap(bookmark => {
+                return forkJoin({
+                  globalSettings: from(this.storageService.getDefaultBookmarkSettings()),
+                  overridesSettings: from(this.storageService.getBookmarksOverrides()),
+                }).pipe(
+                  concatMap(({ globalSettings, overridesSettings }) => {
+                    const settings: FullBookmarkSettings = {
+                      ...globalSettings,
+                      ...overridesSettings[action.bookmarkId],
+                    };
+                    return from(this.storageService.updateBookmarkOverride({ bookmarkId: bookmark.id, settings })).pipe(
+                      map(() => {
+                        const { id, title, url, parentId, index } = bookmark;
+                        return BookmarksActions.copyBookmarkSuccess({
+                          bookmark: {
+                            id,
+                            title,
+                            url: url!,
+                            parentId: parentId!,
+                            index: index!,
+                            ...settings,
+                          },
+                        });
+                      }),
+                    );
+                  }),
+                  catchError(error => {
+                    this.toastService.danger({ message: this.t("ERROR.BOOKMARK.SETTINGS_SAVE_FAILED") });
+                    console.error("Error adding bookmark:", error);
+                    const { id, title, url, parentId, index } = bookmark;
+                    return of(
+                      BookmarksActions.copyBookmarkSuccess({
+                        bookmark: {
+                          id,
+                          title,
+                          url: url!,
+                          parentId: parentId!,
+                          index: index!,
+                        },
+                      }),
+                      BookmarksActions.copyBookmarkSettingsFailure({ bookmarkId: id, error: error.message }),
+                    );
+                  }),
+                );
+              }),
+              catchError(error => {
+                this.bookmarksEventsService.cancelInternalCreate();
+                this.toastService.danger({ message: this.t("ERROR.BOOKMARK.ADD_FAILED") });
+                console.error("Error adding bookmark:", error);
+                return of(BookmarksActions.copyBookmarkFailure({ error: error.message }));
+              }),
+            );
+          }),
+        ),
+      ),
+    ),
+  );
+
   public updateBookmark$ = createEffect(() =>
     this.actions$.pipe(
       ofType(BookmarksActions.updateBookmark),

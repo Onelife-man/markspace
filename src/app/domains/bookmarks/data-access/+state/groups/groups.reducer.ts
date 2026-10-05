@@ -25,7 +25,7 @@ export const initialState: State = adapter.getInitialState({
 export const reducer = createReducer(
   initialState,
 
-  on(BookmarksActions.addBookmarkSuccess, (state, { bookmark }) => {
+  on(BookmarksActions.addBookmarkSuccess, BookmarksActions.copyBookmarkSuccess, (state, { bookmark }) => {
     const parentGroup = state.entities[bookmark.parentId];
     if (!parentGroup) {
       return state;

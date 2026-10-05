@@ -18,6 +18,11 @@ export const BookmarksActions = createActionGroup({
     "Add Bookmarks Success": props<{ bookmarks: Bookmark[] }>(),
     "Add Bookmarks Failure": props<{ error: string }>(),
 
+    "Copy Bookmark": props<{ bookmarkId: string; newGroupId: string }>(),
+    "Copy Bookmark Success": props<{ bookmark: Bookmark }>(),
+    "Copy Bookmark Failure": props<{ error: string }>(),
+    "Copy Bookmark Settings Failure": props<{ bookmarkId: ID; error: string }>(),
+
     "Update Bookmark": props<{ bookmarkId: string; update: Partial<Bookmark> }>(),
     "Update Bookmark Success": props<{ bookmark: Update<Bookmark> }>(),
     "Update Bookmark Failure": props<{ error: string }>(),
