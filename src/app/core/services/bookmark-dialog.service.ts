@@ -9,14 +9,21 @@ import { AddPageDialogComponent } from "@app/shared/components/add-page-dialog/a
 import { EditBookmarkDialogComponent } from "@app/shared/components/edit-bookmark-dialog/edit-bookmark-dialog.component";
 import { EditGroupDialogComponent } from "@app/shared/components/edit-group-dialog/edit-group-dialog.component";
 import { EditPageDialogComponent } from "@app/shared/components/edit-page-dialog/edit-page-dialog.component";
+import { LocationPickerDialogComponent } from "@app/shared/components/location-picker-dialog/location-picker-dialog.component";
 import { RenamePageDialogComponent } from "@app/shared/components/rename-page-dialog/rename-page-dialog.component";
 import type { Bookmark } from "@app/types/bookmarks.types";
 import type { GroupPayload, PagePayload } from "@app/types/context-menu.types";
-import type { AddBookmarkDialogData, AddBookmarksBulkDialogData, AddGroupDialogData } from "@app/types/dialog.types";
+import type {
+  AddBookmarkDialogData,
+  AddBookmarksBulkDialogData,
+  AddGroupDialogData,
+  LocationPickerDialogData,
+  LocationPickerDialogResult,
+} from "@app/types/dialog.types";
 import type { Observable } from "rxjs";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const baseConfig: DialogConfig<any, DialogRef<void, unknown>, DialogContainer> = {
+const baseConfig: DialogConfig<any, DialogRef<any, unknown>, DialogContainer> = {
   maxWidth: "400px",
   width: "100%",
   disableClose: true,
@@ -75,6 +82,20 @@ export class BookmarkDialogService {
   public openRenamePageDialog(payload: PagePayload): Observable<void | undefined> {
     const config: DialogConfig<PagePayload, DialogRef<void, unknown>> = { data: payload, ...baseConfig };
     const dialogRef = this.dialog.open(RenamePageDialogComponent, config);
+    return dialogRef.closed;
+  }
+
+  public openLocationPickerDialog(
+    payload: LocationPickerDialogData,
+  ): Observable<LocationPickerDialogResult | undefined> {
+    const config: DialogConfig<LocationPickerDialogData, DialogRef<LocationPickerDialogResult, unknown>> = {
+      data: payload,
+      ...baseConfig,
+    };
+    const dialogRef = this.dialog.open<LocationPickerDialogResult, LocationPickerDialogData>(
+      LocationPickerDialogComponent,
+      config,
+    );
     return dialogRef.closed;
   }
 }

@@ -1,0 +1,4 @@
+:host {
+  --header-height: 67px;
+  --body-max-height: calc(80dvh - var(--header-height));
+}

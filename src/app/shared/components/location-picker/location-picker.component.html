@@ -1,0 +1,74 @@
+<ul
+  class="border-primary-200 dark:border-primary-700 h-60 overflow-x-hidden overflow-y-auto rounded-sm border p-1"
+  role="tree"
+>
+  @for (node of tree(); track node.id) {
+    <ng-container [ngTemplateOutlet]="nodeTemplate" [ngTemplateOutletContext]="{ $implicit: node }"></ng-container>
+  }
+</ul>
+
+<ng-template #nodeTemplate let-node>
+  @let isSelected = selectedEntity()?.id === node.id;
+  @let isExpanded = expandedIds().has(node.id);
+
+  <li
+    role="treeitem"
+    [attr.aria-disabled]="node.disabled || null"
+    [attr.aria-expanded]="node.children.length > 0 ? isExpanded : null"
+    [attr.aria-selected]="isSelected"
+  >
+    <div class="flex w-full items-center gap-1">
+      @if (node.children.length > 0) {
+        <app-button
+          [ariaLabel]="'LOCATION_PICKER.ACTION.OPEN_GROUPS' | translate"
+          [icon]="isExpanded ? icons.chevronDown : icons.chevronRight"
+          [severity]="'secondary'"
+          [size]="'small'"
+          [type]="'button'"
+          [variant]="'ghost'"
+          (clicked)="toggleExpanded(node.id)"
+        ></app-button>
+      } @else {
+        <div class="h-6.5 w-6.5 shrink-0"></div>
+      }
+
+      <app-button
+        class="w-full"
+        [ariaLabel]="
+          node.type === 'column' ? ('LOCATION_PICKER.ENTITY.COLUMN' | translate: { index: node.index + 1 }) : node.title
+        "
+        [disabled]="node.disabled"
+        [severity]="isSelected ? 'primary' : 'secondary'"
+        [size]="'small'"
+        [type]="'button'"
+        [variant]="isSelected ? 'solid' : 'ghost'"
+        (clicked)="onNodeClick(node)"
+        fluid
+      >
+        <ng-template #templateRef>
+          <div class="flex w-full items-center justify-start gap-1 overflow-hidden">
+            <svg class="shrink-0" [size]="14" lucideFolder></svg>
+            <span class="overflow-hidden text-ellipsis whitespace-nowrap">
+              @if (node.type === "column") {
+                {{ "LOCATION_PICKER.ENTITY.COLUMN" | translate: { index: node.index + 1 } }}
+              } @else {
+                {{ node.title }}
+              }
+            </span>
+          </div>
+        </ng-template>
+      </app-button>
+    </div>
+
+    @if (isExpanded && node.children.length > 0) {
+      <ul class="pl-4" role="group">
+        @for (child of node.children; track child.id) {
+          <ng-container
+            [ngTemplateOutlet]="nodeTemplate"
+            [ngTemplateOutletContext]="{ $implicit: child }"
+          ></ng-container>
+        }
+      </ul>
+    }
+  </li>
+</ng-template>

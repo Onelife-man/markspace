@@ -6,7 +6,8 @@
       "SAVE": "Save",
       "SAVE_BOOKMARK": "Save bookmark",
       "CHANGE": "Change",
-      "DELETE": "Delete"
+      "DELETE": "Delete",
+      "DONE": "Done"
     },
     "SELECT": {
       "PLACEHOLDER": {
@@ -137,6 +138,9 @@
       "CREATE_TITLE": "Create page",
       "EDIT_TITLE": "Edit page",
       "RENAME_TITLE": "Rename page"
+    },
+    "LOCATION_PICKER": {
+      "TITLE": "Select a location"
     }
   },
   "CONFIRMATION": {

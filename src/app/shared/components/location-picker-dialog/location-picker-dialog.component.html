@@ -1,0 +1,56 @@
+<header
+  class="border-primary-200 bg-primary-200 dark:border-primary-700 dark:bg-primary-700 flex items-center justify-between border-b p-3 select-none"
+>
+  <h2 class="font-bold">{{ "DIALOG.LOCATION_PICKER.TITLE" | translate }}</h2>
+
+  <app-button
+    [ariaLabel]="'COMMON.BUTTON.CANCEL' | translate"
+    [icon]="icons.close"
+    [severity]="'danger'"
+    [variant]="'ghost'"
+    (clicked)="onCancel()"
+  ></app-button>
+</header>
+
+<main class="">
+  <div class="flex max-h-(--body-max-height) flex-col gap-y-2 overflow-hidden">
+    <div
+      class="text-primary-600 dark:text-primary-400 flex flex-col gap-2 overflow-y-auto px-4 py-6 text-sm leading-relaxed"
+    >
+      @if (loading()) {
+        <div class="flex min-h-120 w-95 items-center justify-center">
+          <div
+            class="border-accent-600 dark:border-accent-600 border-t-accent-400 dark:border-t-accent-400 h-10 w-10 animate-spin rounded-full border-4"
+          ></div>
+        </div>
+      } @else {
+        <app-location-picker
+          [allowedTargetTypes]="data.allowedTargetTypes"
+          [columns]="columns()"
+          [groups]="groups()"
+          [pages]="pages()"
+          [selectedEntitiesIdsMap]="data.selectedEntitiesIdsMap"
+          (selectionChange)="result.set($event)"
+        ></app-location-picker>
+      }
+    </div>
+
+    <div class="border-primary-200 dark:border-primary-700 flex items-center justify-evenly gap-2 border-t p-3">
+      <app-button
+        [disabled]="!result()"
+        [label]="'COMMON.BUTTON.DONE' | translate"
+        [severity]="'success'"
+        [type]="'submit'"
+        [variant]="'solid'"
+        (clicked)="onSubmit()"
+      ></app-button>
+
+      <app-button
+        [label]="'COMMON.BUTTON.CANCEL' | translate"
+        [severity]="'danger'"
+        [variant]="'ghost'"
+        (clicked)="onCancel()"
+      ></app-button>
+    </div>
+  </div>
+</main>

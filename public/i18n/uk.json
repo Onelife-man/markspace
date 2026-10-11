@@ -6,7 +6,8 @@
       "SAVE": "Зберегти",
       "SAVE_BOOKMARK": "Зберегти закладку",
       "CHANGE": "Змінити",
-      "DELETE": "Видалити"
+      "DELETE": "Видалити",
+      "DONE": "Готово"
     },
     "SELECT": {
       "PLACEHOLDER": {
@@ -137,6 +138,9 @@
       "CREATE_TITLE": "Створити сторінку",
       "EDIT_TITLE": "Редагувати сторінку",
       "RENAME_TITLE": "Перейменувати сторінку"
+    },
+    "LOCATION_PICKER": {
+      "TITLE": "Виберіть місце"
     }
   },
   "CONFIRMATION": {
