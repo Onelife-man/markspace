@@ -1,19 +1,24 @@
 @if (column(); as column) {
   <div class="flex flex-col" role="tree">
-    <div
-      class="column-drag-handle group/handle flex cursor-grab items-center justify-center rounded py-0.5 opacity-0 transition-opacity hover:opacity-100"
-    >
-      <svg
-        class="text-primary-400 group-hover/handle:text-primary-600 dark:group-hover/handle:text-primary-300 transition-colors"
-        [size]="16"
-        [strokeWidth]="1.5"
-        lucideGripVertical
-      ></svg>
-    </div>
+    @if (isEditMode()) {
+      <div class="p-2.5"></div>
+    } @else {
+      <div
+        class="column-drag-handle group/handle flex cursor-grab items-center justify-center rounded py-0.5 opacity-0 transition-opacity hover:opacity-100"
+      >
+        <svg
+          class="text-primary-400 group-hover/handle:text-primary-600 dark:group-hover/handle:text-primary-300 transition-colors"
+          [size]="16"
+          [strokeWidth]="1.5"
+          lucideGripVertical
+        ></svg>
+      </div>
+    }
 
     <div
       class="flex min-h-8 flex-1 flex-col gap-2"
       [appSortable]="groupsSortableOptions"
+      [appSortableDisabled]="isEditMode()"
       (sortEnd)="onGroupSorted($event)"
     >
       @for (groupId of column.groupsIds; track groupId) {

@@ -51,9 +51,14 @@ export class ColumnComponent {
     toObservable(this.columnId).pipe(switchMap(id => this.bookmarksFacade.columnById$(id))),
   );
   protected readonly isFocused = signal(false);
+  protected readonly isEditMode = toSignal(this.bookmarksFacade.editMode$, { initialValue: false });
   // ==================== Computed =================================================
   protected readonly addButtonWrapperClasses = computed(() =>
-    cn("h-30 py-2 opacity-0 transition-opacity", this.isFocused() === true ? "opacity-100" : "hover:opacity-100"),
+    cn(
+      "h-30 py-2 opacity-0 transition-opacity",
+      this.isFocused() === true ? "opacity-100" : "hover:opacity-100",
+      this.isEditMode() && "invisible",
+    ),
   );
   // ==================== Lifecycle ================================================
   // ==================== Event Handlers ===========================================
