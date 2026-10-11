@@ -1,0 +1,13 @@
+@if (bookmark(); as bookmark) {
+  <div
+    class="hover:bg-primary-300 hover:text-accent-700 focus-visible:outline-accent-500 dark:hover:bg-primary-700 hover:dark:text-accent-300 dark:focus-visible:outline-accent-500 flex items-center justify-start gap-2 rounded-sm px-1 py-1 text-sm -outline-offset-2 hover:underline focus-visible:outline-2"
+  >
+    <app-checkbox
+      [checked]="checked() || isParentSelected()"
+      [disabled]="isParentSelected()"
+      (changed)="changeCheckbox.emit($event.checked)"
+    ></app-checkbox>
+    <app-favicon [alt]="bookmark.title" [size]="16" [url]="bookmark.url"></app-favicon>
+    <span class="overflow-hidden text-ellipsis whitespace-nowrap" id="title">{{ bookmark.title }}</span>
+  </div>
+}

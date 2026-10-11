@@ -1,7 +1,16 @@
 @if (bookmark(); as bookmark) {
-  @if (bookmark.isRss) {
-    <app-rss [bookmark]="bookmark"></app-rss>
+  @if (isEditMode()) {
+    <app-edit-bookmark
+      [bookmark]="bookmark"
+      [checked]="isSelected()"
+      [isParentSelected]="isParentSelected()"
+      (changeCheckbox)="toggleSelection()"
+    ></app-edit-bookmark>
   } @else {
-    <app-bookmark [bookmark]="bookmark" [displayMode]="displayMode()" [iconSize]="iconSize()"></app-bookmark>
+    @if (bookmark.isRss) {
+      <app-rss [bookmark]="bookmark"></app-rss>
+    } @else {
+      <app-bookmark [bookmark]="bookmark" [displayMode]="displayMode()" [iconSize]="iconSize()"></app-bookmark>
+    }
   }
 }
