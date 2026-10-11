@@ -36,6 +36,9 @@ import { LucideCheck, LucideMinus } from "@lucide/angular";
   styleUrl: "./checkbox.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => CheckboxComponent), multi: true }],
+  host: {
+    class: "flex",
+  },
 })
 export class CheckboxComponent<T> implements ControlValueAccessor {
   // ==================== Static ===================================================
