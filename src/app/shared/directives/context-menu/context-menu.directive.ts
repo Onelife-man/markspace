@@ -26,12 +26,13 @@ export class ContextMenuDirective<T extends ContextMenuTarget> implements OnDest
   public readonly appContextMenu = input.required<T>();
   public readonly contextMenuTrigger = input<ContextMenuTrigger>("contextmenu");
   public readonly contextMenuPayload = input.required<ContextMenuPayloadMap[T]>();
+  public readonly disabled = input<boolean>(false, { alias: "appContextMenuDisabled" });
 
   private overlayRef: OverlayRef | null = null;
 
   @HostListener("click", ["$event"])
   onclick(event: MouseEvent): void {
-    if (this.contextMenuTrigger() !== "click") {
+    if (this.contextMenuTrigger() !== "click" || this.disabled()) {
       return;
     }
     event.preventDefault();
@@ -43,7 +44,7 @@ export class ContextMenuDirective<T extends ContextMenuTarget> implements OnDest
 
   @HostListener("contextmenu", ["$event"])
   onRightClick(event: MouseEvent): void {
-    if (this.contextMenuTrigger() !== "contextmenu") {
+    if (this.contextMenuTrigger() !== "contextmenu" || this.disabled()) {
       return;
     }
     event.preventDefault();
@@ -54,7 +55,7 @@ export class ContextMenuDirective<T extends ContextMenuTarget> implements OnDest
   @HostListener("keydown", ["$event"])
   onKeyDown(event: KeyboardEvent): void {
     const isContextMenuShortcut = (event.key === "F10" && event.shiftKey) || event.key === "ContextMenu";
-    if (isContextMenuShortcut) {
+    if (isContextMenuShortcut && !this.disabled()) {
       event.preventDefault();
       event.stopPropagation();
       this.open(null, true);
