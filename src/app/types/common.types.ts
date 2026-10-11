@@ -13,3 +13,10 @@ export interface EntityNodes {
   groupsNode: GroupNode[];
   bookmarksNode: BookmarkNode[];
 }
+
+export interface SelectedEntity {
+  id: ID;
+  type: EntityType;
+  parentId: ID;
+  parentType: EntityType;
+}

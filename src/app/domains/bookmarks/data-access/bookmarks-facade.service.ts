@@ -1,4 +1,5 @@
 import { BookmarksDomainActions } from "./+state/bookmarks-domain.actions";
+import { fromGroupsDomain } from "./+state/bookmarks-domain.reducer";
 import { BookmarksActions } from "./+state/bookmarks/bookmarks.actions";
 import { fromBookmarks } from "./+state/bookmarks/bookmarks.reducer";
 import { ColumnsActions } from "./+state/columns/columns.actions";
@@ -46,6 +47,12 @@ export class BookmarksFacadeService {
   public async getBookmarksByGroupId(payload: { bookmarkIds: string[] }) {
     return await firstValueFrom(this.store.select(fromBookmarks.selectBookmarks(payload.bookmarkIds)));
   }
+
+  public readonly groupsDomainLoading$ = this.store.select(fromGroupsDomain.selectLoading);
+  public readonly editMode$ = this.store.select(fromGroupsDomain.selectEditMode);
+  public readonly selectedEntitiesMap = this.store.selectSignal(fromGroupsDomain.selectSelectedEntitiesMap);
+  public readonly selectedEntities = this.store.selectSignal(fromGroupsDomain.selectSelectedEntities);
+  public readonly countSelectedEntities$ = this.store.select(fromGroupsDomain.selectCountSelectedEntities);
 
   initWholeStore(): void {
     this.store.dispatch(BookmarksDomainActions.initWholeStore());
@@ -174,5 +181,21 @@ export class BookmarksFacadeService {
   public removePage(payload: { pageId: string }) {
     const { pageId } = payload;
     this.store.dispatch(PagesActions.removePage({ pageId }));
+  }
+
+  // ---------- EDIT MODE ----------
+  public toggleEditMode() {
+    this.store.dispatch(BookmarksDomainActions.toggleEditMode());
+  }
+
+  public toggleSelection(payload: { selectedEntity: SelectedEntity }) {
+    this.store.dispatch(BookmarksDomainActions.toggleSelection({ selectedEntity: payload.selectedEntity }));
+  }
+
+  public deselection(payload: { selectedEntity: SelectedEntity }) {
+    this.store.dispatch(BookmarksDomainActions.deselection({ selectedEntity: payload.selectedEntity }));
+  }
+  public clearSelection() {
+    this.store.dispatch(BookmarksDomainActions.clearSelection());
   }
 }
