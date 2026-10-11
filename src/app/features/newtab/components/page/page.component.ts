@@ -18,9 +18,20 @@ import type { Options, SortableEvent } from "sortablejs";
   host: { class: "flex-1 flex" },
 })
 export class PageComponent {
+  // ==================== Static ===================================================
+  // ==================== Dependencies =============================================
   private readonly route = inject(ActivatedRoute);
   private readonly bookmarksFacade = inject(BookmarksFacadeService);
-
+  // ==================== Inputs ===================================================
+  // ==================== Outputs ==================================================
+  // ==================== View Queries =============================================
+  // ==================== Constants ================================================
+  protected readonly columnSortableOptions: Options = {
+    group: { name: "columns", pull: false, put: false },
+    handle: ".column-drag-handle",
+    direction: "horizontal",
+  };
+  // ==================== State ====================================================
   public readonly page = toSignal(
     this.route.paramMap.pipe(
       switchMap(params => {
@@ -33,13 +44,10 @@ export class PageComponent {
       }),
     ),
   );
-
-  protected readonly columnSortableOptions: Options = {
-    group: { name: "columns", pull: false, put: false },
-    handle: ".column-drag-handle",
-    direction: "horizontal",
-  };
-
+  protected readonly isEditMode = toSignal(this.bookmarksFacade.editMode$, { initialValue: false });
+  // ==================== Computed =================================================
+  // ==================== Lifecycle ================================================
+  // ==================== Event Handlers ===========================================
   protected onColumnSorted(event: SortableEvent): void {
     const columnId = event.item.dataset["id"];
     const pageId = event.from.closest("[data-page-id]")?.getAttribute("data-page-id");
@@ -52,4 +60,6 @@ export class PageComponent {
 
     this.bookmarksFacade.moveColumn({ columnId, pageId, fromIndex, toIndex });
   }
+  // ==================== Methods ==================================================
+  // ==================== ControlValueAccessor =====================================
 }

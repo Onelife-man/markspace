@@ -2,6 +2,7 @@
   <div
     class="flex-1"
     [appContextMenu]="'page'"
+    [appContextMenuDisabled]="isEditMode()"
     [attr.data-page-id]="page.id"
     [contextMenuPayload]="{
       id: page.id,
@@ -13,6 +14,7 @@
     <div
       class="grid gap-2"
       [appSortable]="columnSortableOptions"
+      [appSortableDisabled]="isEditMode()"
       [style]="{ 'grid-template-columns': `repeat(${page.columnsIds.length}, minmax(0, 1fr))` }"
       (sortEnd)="onColumnSorted($event)"
     >
