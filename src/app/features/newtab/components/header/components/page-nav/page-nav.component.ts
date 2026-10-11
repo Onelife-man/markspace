@@ -34,6 +34,7 @@ export class PageNavComponent {
   // ==================== State ====================================================
   // ==================== Computed =================================================
   public readonly pages = toSignal(this.bookmarksFacade.pages$, { initialValue: [] });
+  protected readonly isEditMode = toSignal(this.bookmarksFacade.editMode$, { initialValue: false });
   // ==================== Lifecycle ================================================
   // ==================== Event Handlers ===========================================
   public addPage() {

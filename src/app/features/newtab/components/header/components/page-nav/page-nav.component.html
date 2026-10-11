@@ -2,6 +2,7 @@
   <ul
     class="flex flex-wrap items-center justify-start gap-2"
     [appSortable]="navigationSortableOptions"
+    [appSortableDisabled]="isEditMode()"
     (sortEnd)="onPageSorted($event)"
   >
     @if (pages(); as pages) {
@@ -9,6 +10,7 @@
         <li class="page-item" [attr.data-id]="page.id">
           <app-button
             [appContextMenu]="'page'"
+            [appContextMenuDisabled]="isEditMode()"
             [contextMenuPayload]="{
               id: page.id,
               parentId: page.parentId,
