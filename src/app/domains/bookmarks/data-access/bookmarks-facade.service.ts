@@ -11,7 +11,7 @@ import { fromPages } from "./+state/pages/pages.reducer";
 import { inject, Injectable } from "@angular/core";
 import type { Bookmark, FullBookmarkSettings } from "@app/types/bookmarks.types";
 import type { Column } from "@app/types/columns.types";
-import type { EntityType, ID } from "@app/types/common.types";
+import type { EntityType, ID, SelectedEntity } from "@app/types/common.types";
 import type { Group } from "@app/types/groups.types";
 import type { Page } from "@app/types/pages.types";
 import { Store } from "@ngrx/store";
@@ -197,5 +197,67 @@ export class BookmarksFacadeService {
   }
   public clearSelection() {
     this.store.dispatch(BookmarksDomainActions.clearSelection());
+  }
+
+  public async bulkCopy(payload: { target: { id: ID; type: EntityType } }) {
+    const { target } = payload;
+    const selectedEntities = this.selectedEntities();
+
+    selectedEntities.forEach(async entity => {
+      switch (entity.type) {
+        case "bookmark": {
+          return this.copyBookmark({ bookmarkId: entity.id, newGroupId: target.id });
+        }
+        case "group":
+          return this.copyGroup({ groupId: entity.id, newParentId: target.id });
+      }
+    });
+
+    this.clearSelection();
+  }
+
+  public bulkMove(payload: { target: { id: ID; type: EntityType } }) {
+    const { target } = payload;
+    const selectedEntities = this.selectedEntities();
+
+    selectedEntities.forEach(entity => {
+      switch (entity.type) {
+        case "bookmark":
+          return this.moveBookmark({
+            bookmarkId: entity.id,
+            newGroupId: target.id,
+            oldGroupId: entity.parentId,
+            fromIndex: 0,
+            toIndex: 0,
+          });
+        case "group":
+          return this.moveGroup({
+            groupId: entity.id,
+            oldParentId: entity.parentId,
+            newParentId: target.id,
+            fromIndex: 0,
+            toIndex: 0,
+            oldParentType: entity.parentType,
+            newParentType: target.type,
+          });
+      }
+    });
+
+    this.clearSelection();
+  }
+
+  public bulkRemove(): void {
+    const selectedEntities = this.selectedEntities();
+
+    selectedEntities.forEach(entity => {
+      switch (entity.type) {
+        case "bookmark":
+          return this.removeBookmark({ bookmarkId: entity.id, groupId: entity.parentId });
+        case "group":
+          return this.removeGroup({ groupId: entity.id, parentId: entity.parentId, parentType: entity.parentType });
+      }
+    });
+
+    this.clearSelection();
   }
 }

@@ -360,5 +360,13 @@
       "MOVE_SYNC_FAILED": "Page moved, but the process failed. Please refresh the page before continuing.",
       "SETTINGS_REMOVE_FAILED": "Page deleted, but the process failed. Please refresh the page before continuing."
     }
+  },
+  "ACTION_TOOLBAR": {
+    "CLEAR": "Clear selection",
+    "COPY": "Copy",
+    "CUT": "Cut",
+    "DELETE": "Delete",
+    "SELECTED": "Selected:",
+    "DELETE_CONFIRMATION_MESSAGE": "Are you sure you want to delete the selected items? This action cannot be undone."
   }
 }

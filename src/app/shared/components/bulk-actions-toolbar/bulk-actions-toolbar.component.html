@@ -1,0 +1,54 @@
+@if (isEditMode()) {
+  <div class="wrapper" animate.leave="leaving">
+    <div
+      class="text-primary-600 dark:bg-primary-800 dark:text-primary-300 overflow-hidden rounded-sm bg-white shadow-sm"
+    >
+      <div class="flex items-center justify-center gap-2 p-2">
+        <app-button
+          [disabled]="!countSelectedEntities()"
+          [icon]="icons.clear"
+          [label]="'ACTION_TOOLBAR.CLEAR' | translate"
+          [loading]="isLoading()"
+          [severity]="'primary'"
+          [variant]="'outline'"
+          (clicked)="clearSelection()"
+        ></app-button>
+
+        <div class="border-primary-600 flex gap-2 border-r pr-2">
+          <span class="">{{ "ACTION_TOOLBAR.SELECTED" | translate }}</span>
+          <span class="">{{ countSelectedEntities() }}</span>
+        </div>
+
+        <app-button
+          [disabled]="!countSelectedEntities()"
+          [icon]="icons.copy"
+          [label]="'ACTION_TOOLBAR.COPY' | translate"
+          [loading]="isLoading()"
+          [severity]="'secondary'"
+          [variant]="'ghost'"
+          (clicked)="copy()"
+        ></app-button>
+
+        <app-button
+          [disabled]="!countSelectedEntities()"
+          [icon]="icons.cut"
+          [label]="'ACTION_TOOLBAR.CUT' | translate"
+          [loading]="isLoading()"
+          [severity]="'secondary'"
+          [variant]="'ghost'"
+          (clicked)="cut()"
+        ></app-button>
+
+        <app-button
+          [disabled]="!countSelectedEntities()"
+          [icon]="icons.delete"
+          [label]="'ACTION_TOOLBAR.DELETE' | translate"
+          [loading]="isLoading()"
+          [severity]="'danger'"
+          [variant]="'ghost'"
+          (clicked)="delete()"
+        ></app-button>
+      </div>
+    </div>
+  </div>
+}

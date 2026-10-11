@@ -1,0 +1,18 @@
+.wrapper {
+  display: grid;
+  padding-top: 16px;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows 200ms ease-out,
+    padding 200ms ease-out;
+
+  @starting-style {
+    grid-template-rows: 0fr;
+    padding-top: 0;
+  }
+}
+
+.wrapper.leaving {
+  grid-template-rows: 0fr;
+  padding-top: 0;
+}
