@@ -2,6 +2,13 @@
 <div class="flex items-center justify-start gap-2">
   <app-bookmark-search></app-bookmark-search>
   <app-button
+    [ariaLabel]="'MENU.EDIT_MODE' | translate"
+    [icon]="isEditMode() ? icons.editOff : icons.edit"
+    [severity]="'secondary'"
+    [variant]="'ghost'"
+    (clicked)="toggleEditMode()"
+  ></app-button>
+  <app-button
     [ariaLabel]="'MENU.SETTINGS.ROOT' | translate"
     [icon]="icons.settings"
     [route]="['/', 'settings']"

@@ -23,6 +23,7 @@
   "MENU": {
     "CREATE_NEW_PAGE": "Create new page",
     "BACK": "Back",
+    "EDIT_MODE": "Edit mode",
     "SETTINGS": {
       "ROOT": "Settings",
       "LANGUAGE": "Language",

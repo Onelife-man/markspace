@@ -23,6 +23,7 @@
   "MENU": {
     "CREATE_NEW_PAGE": "Створити нову сторінку",
     "BACK": "Назад",
+    "EDIT_MODE": "Режим редагування",
     "SETTINGS": {
       "ROOT": "Налаштування",
       "LANGUAGE": "Мова",
