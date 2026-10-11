@@ -1,8 +1,10 @@
 import { BookmarkContainerComponent } from "../bookmark-container/bookmark-container.component";
+import { NgTemplateOutlet } from "@angular/common";
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from "@angular/core";
 import { toObservable, toSignal } from "@angular/core/rxjs-interop";
 import { bookmarkSizeClasses } from "@app/constants/group.constants";
 import { BookmarksFacadeService } from "@app/domains/bookmarks/data-access/bookmarks-facade.service";
+import { CheckboxComponent } from "@app/shared/components/checkbox/checkbox.component";
 import { ContextMenuDirective } from "@app/shared/directives/context-menu/context-menu.directive";
 import { SortableDirective } from "@app/shared/directives/sortable/sortable.directive";
 import type { EntityType } from "@app/types/common.types";
@@ -15,6 +17,7 @@ import type { Options, SortableEvent } from "sortablejs";
 @Component({
   selector: "app-group",
   imports: [
+    NgTemplateOutlet,
     BookmarkContainerComponent,
     TranslatePipe,
     ContextMenuDirective,
@@ -22,6 +25,7 @@ import type { Options, SortableEvent } from "sortablejs";
     LucideFolderClosed,
     LucideEllipsisVertical,
     SortableDirective,
+    CheckboxComponent,
   ],
   templateUrl: "./group.component.html",
   styleUrl: "./group.component.css",
@@ -37,6 +41,7 @@ export class GroupComponent {
   // ==================== Inputs ===================================================
   public readonly groupId = input.required<string>();
   public readonly isSubGroup = input<boolean>();
+  public readonly isParentSelected = input<boolean>(false);
   // ==================== Outputs ==================================================
   // ==================== View Queries =============================================
   // ==================== Constants ================================================
@@ -49,6 +54,8 @@ export class GroupComponent {
   };
   // ==================== State ====================================================
   protected readonly isChildrenLoaded = signal(false);
+  protected readonly isEditMode = toSignal(this.bookmarksFacade.editMode$, { initialValue: false });
+  protected readonly selectedEntitiesMap = this.bookmarksFacade.selectedEntitiesMap;
   // ==================== Computed =================================================
   protected readonly group = toSignal(
     toObservable(this.groupId).pipe(switchMap(id => this.bookmarksFacade.groupById$(id))),
@@ -67,6 +74,7 @@ export class GroupComponent {
     }
     return false;
   });
+  protected readonly isSelected = computed(() => (this.selectedEntitiesMap()?.has(this.groupId()) ? true : false));
   protected readonly groupClasses = computed(() =>
     cn("overflow-hidden rounded-sm bg-white text-primary-600 dark:bg-primary-800 dark:text-primary-300", {
       "shadow-sm": !this.isSubGroup(),
@@ -87,6 +95,9 @@ export class GroupComponent {
       group.bookmarksType === "list" ? "pl-2" : "pl-1",
     );
   });
+  protected readonly editGroupContentClasses = computed(() =>
+    cn("grid transition-[grid-template-rows] grid-rows-[1fr]", !this.isSubGroup() && "pr-1 pb-1", "pl-2"),
+  );
   protected readonly groupContentInnerClasses = computed(() => {
     const group = this.group();
     if (!group) {
@@ -107,6 +118,15 @@ export class GroupComponent {
       const group = this.group();
       if (group && !group.collapse && !this.isChildrenLoaded()) {
         this.isChildrenLoaded.set(true);
+      }
+    });
+
+    effect(() => {
+      const isParentSelected = this.isParentSelected();
+      const isSelected = this.isSelected();
+
+      if (isParentSelected && isSelected) {
+        this.toggleSelection();
       }
     });
   }
@@ -167,6 +187,18 @@ export class GroupComponent {
       });
     }
   }
+
+  protected toggleSelection() {
+    const group = this.group();
+    if (!group) {
+      return;
+    }
+    const { id, parentId } = group;
+    this.bookmarksFacade.toggleSelection({
+      selectedEntity: { id, parentId, type: "group", parentType: this.isSubGroup() ? "group" : "column" },
+    });
+  }
+
   // ==================== Methods ==================================================
 
   // ==================== ControlValueAccessor =====================================

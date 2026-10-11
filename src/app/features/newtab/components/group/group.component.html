@@ -1,4 +1,12 @@
 @if (group(); as group) {
+  @if (isEditMode()) {
+    <ng-container *ngTemplateOutlet="editGroupTemplate; context: { group }"></ng-container>
+  } @else {
+    <ng-container *ngTemplateOutlet="groupTemplate; context: { group }"></ng-container>
+  }
+}
+
+<ng-template #groupTemplate let-group="group">
   <div
     [appContextMenu]="'group'"
     [class]="groupClasses()"
@@ -92,4 +100,41 @@
       </div>
     </div>
   </div>
-}
+</ng-template>
+
+<ng-template #editGroupTemplate let-group="group">
+  <div [class]="groupClasses()">
+    <div
+      class="group hover:text-accent-700 focus-visible:outline-accent-500 dark:hover:text-accent-300 dark:focus-visible:outline-accent-400 hover:bg-accent-500/20 flex w-full items-center justify-start gap-x-2 overflow-hidden rounded-sm p-1 -outline-offset-2 focus-visible:outline-2"
+    >
+      <app-checkbox
+        [checked]="isSelected() || isParentSelected()"
+        [disabled]="isParentSelected()"
+        (changed)="toggleSelection()"
+      ></app-checkbox>
+      <svg class="shrink-0" [size]="16" [strokeWidth]="1" lucideFolderClosed></svg>
+      <h3 class="overflow-hidden font-bold text-ellipsis whitespace-nowrap" [title]="group.title">
+        {{ group.title }}
+      </h3>
+    </div>
+
+    <div [class]="editGroupContentClasses()">
+      <div class="min-h-0 overflow-hidden">
+        @for (child of group.childIds; track child.id) {
+          @if (child.type === "bookmark") {
+            <app-bookmark-container
+              [bookmarkId]="child.id"
+              [isParentSelected]="isSelected() || isParentSelected()"
+            ></app-bookmark-container>
+          } @else if (child.type === "group") {
+            <app-group
+              [groupId]="child.id"
+              [isParentSelected]="isSelected() || isParentSelected()"
+              [isSubGroup]="true"
+            ></app-group>
+          }
+        }
+      </div>
+    </div>
+  </div>
+</ng-template>
