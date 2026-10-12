@@ -1,14 +1,16 @@
-import { LocationPickerComponent } from "./components/location-picker/location-picker.component";
 import { NgTemplateOutlet } from "@angular/common";
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from "@angular/core";
 import { FormBuilder, ReactiveFormsModule, Validators, type FormControl, type FormGroup } from "@angular/forms";
 import { BookmarksApiService } from "@app/domains/bookmarks/data-access/bookmarks-api.service";
 import { ButtonComponent } from "@app/shared/components/button/button.component";
 import { InputComponent } from "@app/shared/components/input/input.component";
+import { LocationPickerComponent } from "@app/shared/components/location-picker/location-picker.component";
 import { type ColumnNode } from "@app/types/columns.types";
+import type { EntityType } from "@app/types/common.types";
+import type { LocationPickerDialogResult } from "@app/types/dialog.types";
 import { type GroupNode } from "@app/types/groups.types";
 import { type PageNode } from "@app/types/pages.types";
-import { type LocationSelection } from "@app/types/popup.types";
+import { type LatestSelection } from "@app/types/popup.types";
 import { StorageKey } from "@app/types/storage.types";
 import { flattenBookmarks } from "@app/utils/bookmark-transformer.util";
 import { TranslatePipe } from "@ngx-translate/core";
@@ -48,11 +50,12 @@ export class PopupComponent {
   // ==================== View Queries =============================================
   // ==================== Constants ================================================
   // ==================== State ====================================================
+  protected readonly allowedTargetTypes: EntityType[] = ["group"];
+
   protected readonly isLoading = signal(true);
   protected readonly currentTab = signal<browser.tabs.Tab | undefined>(undefined);
-  protected readonly location = signal<LocationSelection | null>(null);
-  // protected readonly initialGroupId = signal<string | null>(null);
-  protected readonly initialSelection = signal<LocationSelection | null>(null);
+  protected readonly location = signal<LocationPickerDialogResult | null>(null);
+  protected readonly initialSelection = signal<LocationPickerDialogResult | null>(null);
   protected readonly pages = signal<PageNode[]>([]);
   protected readonly columns = signal<ColumnNode[]>([]);
   protected readonly groups = signal<GroupNode[]>([]);
@@ -64,13 +67,13 @@ export class PopupComponent {
   constructor() {
     forkJoin([this.getCurrentTab(), this.getLatestSelection(), this.getBookmarks()]).subscribe({
       next: ([tabs, storage, bookmarks]) => {
-        console.log(tabs, storage, bookmarks);
         const tab = tabs[0];
         this.currentTab.set(tab);
 
-        const stored = storage[STORAGE_KEY];
-        if (stored) {
-          this.initialSelection.set(stored);
+        const stored: LatestSelection | undefined = storage[STORAGE_KEY];
+        const groupId = stored?.groupId;
+        if (groupId) {
+          this.initialSelection.set({ id: groupId, type: "group" });
         }
 
         this.pages.set(bookmarks.pagesNode);
@@ -87,8 +90,7 @@ export class PopupComponent {
     });
   }
   // ==================== Event Handlers ===========================================
-  protected onLocationChange(payload: { selection: LocationSelection | null }): void {
-    console.log(payload.selection);
+  protected onLocationChange(payload: { selection: LocationPickerDialogResult | null }): void {
     this.location.set(payload.selection);
   }
 
@@ -102,10 +104,10 @@ export class PopupComponent {
     }
 
     const { title, url } = this.form.getRawValue();
-    const { groupId } = location;
+    const { id: groupId } = location;
 
     await this.bookmarksApiService.addBookmark({ title, url, groupId });
-    await this.saveLatestSelection({ selection: location });
+    await this.saveLatestSelection({ groupId });
 
     window.close();
   }
@@ -123,8 +125,8 @@ export class PopupComponent {
     return await browser.storage.local.get(STORAGE_KEY);
   }
 
-  private async saveLatestSelection(payload: { selection: LocationSelection }): Promise<void> {
-    await browser.storage.local.set({ [STORAGE_KEY]: payload.selection });
+  private async saveLatestSelection(payload: LatestSelection): Promise<void> {
+    await browser.storage.local.set({ [STORAGE_KEY]: payload });
   }
 
   private async getBookmarks() {

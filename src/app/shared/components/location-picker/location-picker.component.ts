@@ -1,6 +1,20 @@
 import { ButtonComponent } from "../button/button.component";
 import { NgTemplateOutlet } from "@angular/common";
-import { ChangeDetectionStrategy, Component, computed, input, output, signal } from "@angular/core";
+import {
+  afterNextRender,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  ElementRef,
+  inject,
+  Injector,
+  input,
+  output,
+  signal,
+  untracked,
+  type Signal,
+} from "@angular/core";
 import type { ColumnNode } from "@app/types/columns.types";
 import type { EntityType, ID } from "@app/types/common.types";
 import type { LocationPickerDialogResult } from "@app/types/dialog.types";
@@ -30,10 +44,13 @@ interface TreeNode {
 export class LocationPickerComponent {
   // ==================== Static ===================================================
   // ==================== Dependencies =============================================
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly injector = inject(Injector);
   // ==================== Inputs ===================================================
   public readonly pages = input.required<PageNode[]>();
   public readonly columns = input.required<ColumnNode[]>();
   public readonly groups = input.required<GroupNode[]>();
+  public readonly initialSelection = input<LocationPickerDialogResult | null>(null);
   public readonly allowedTargetTypes = input<EntityType[]>(["column", "group"]);
   public readonly selectedEntitiesIdsMap = input<ReadonlySet<ID>>(new Set());
   // ==================== Outputs ==================================================
@@ -48,7 +65,7 @@ export class LocationPickerComponent {
   protected readonly selectedEntity = signal<{ id: ID; type: EntityType } | null>(null);
   protected readonly expandedIds = signal<ReadonlySet<ID>>(new Set());
   // ==================== Computed =================================================
-  protected readonly tree = computed(() => {
+  protected readonly tree: Signal<TreeNode[]> = computed(() => {
     const columnsMap = new Map(this.columns().map(c => [c.id, c]));
     const groupsMap = new Map(this.groups().map(g => [g.id, g]));
     const disabledIds = this.selectedEntitiesIdsMap();
@@ -106,7 +123,40 @@ export class LocationPickerComponent {
       };
     });
   });
+  private readonly nodeIndex = computed(() => {
+    const index = new Map<ID, { node: TreeNode; parentId: ID | null }>();
+    const walk = (nodes: TreeNode[], parentId: ID | null) => {
+      for (const node of nodes) {
+        index.set(node.id, { node, parentId });
+        walk(node.children, node.id);
+      }
+    };
+    walk(this.tree(), null);
+    return index;
+  });
   // ==================== Lifecycle ================================================
+  constructor() {
+    effect(() => {
+      const initial = this.initialSelection();
+      const index = this.nodeIndex();
+
+      if (!initial || untracked(this.selectedEntity)) return;
+
+      const node = index.get(initial.id)?.node;
+      if (!node || node.disabled || !node.selectable) return;
+
+      untracked(() => {
+        this.expandedIds.set(new Set(this.getAncestorIds(node.id)));
+        this.selectedEntity.set({ id: node.id, type: node.type });
+        this.selectionChange.emit({ id: node.id, type: node.type });
+
+        afterNextRender(
+          () => this.host.nativeElement.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" }),
+          { injector: this.injector },
+        );
+      });
+    });
+  }
   // ==================== Event Handlers ===========================================
   protected onNodeClick(node: TreeNode): void {
     if (!node.selectable) {
@@ -129,5 +179,15 @@ export class LocationPickerComponent {
     });
   }
   // ==================== Methods ==================================================
+  private getAncestorIds(id: ID): ID[] {
+    const index = this.nodeIndex();
+    const result: ID[] = [];
+    let parentId = index.get(id)?.parentId ?? null;
+    while (parentId !== null) {
+      result.push(parentId);
+      parentId = index.get(parentId)?.parentId ?? null;
+    }
+    return result;
+  }
   // ==================== ControlValueAccessor =====================================
 }

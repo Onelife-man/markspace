@@ -5,7 +5,7 @@
 }
 
 <ng-template #loader>
-  <div class="flex min-h-120 w-95 items-center justify-center">
+  <div class="flex w-95 items-center justify-center">
     <div
       class="border-accent-600 dark:border-accent-600 border-t-accent-400 dark:border-t-accent-400 h-10 w-10 animate-spin rounded-full border-4"
     ></div>
@@ -13,7 +13,7 @@
 </ng-template>
 
 <ng-template #content>
-  <div class="flex min-h-120 w-95 flex-col">
+  <div class="flex w-95 flex-col">
     <!-- HEADER -->
     <header
       class="border-primary-200 dark:border-primary-700 bg-primary-200 dark:bg-primary-700 flex items-center gap-2 border-b p-3"
@@ -89,6 +89,7 @@
           "POPUP.ACTION.SAVE_TO" | translate
         }}</span>
         <app-location-picker
+          [allowedTargetTypes]="allowedTargetTypes"
           [columns]="columns()"
           [groups]="groups()"
           [initialSelection]="initialSelection()"
