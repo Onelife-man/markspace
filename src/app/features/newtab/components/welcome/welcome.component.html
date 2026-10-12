@@ -36,14 +36,24 @@
         <h2 class="text-2xl">{{ "WELCOME.BEFORE_REINSTALL.HEADING" | translate }}</h2>
       </div>
       <p class="text-warning-900 dark:text-warning-200">
+        <b>{{ "WELCOME.BEFORE_REINSTALL.SYNC_NOTE_TITLE" | translate }}</b>
         {{ "WELCOME.BEFORE_REINSTALL.SYNC_NOTE" | translate }}
       </p>
 
       <hr />
 
       <p class="text-warning-900 dark:text-warning-200">
+        <b>{{ "WELCOME.BEFORE_REINSTALL.SETTINGS_NOTE_TITLE" | translate }}</b>
         {{ "WELCOME.BEFORE_REINSTALL.SETTINGS_NOTE" | translate }}
       </p>
+
+      <app-button
+        [label]="'WELCOME.BEFORE_REINSTALL.SYNC_BUTTON' | translate"
+        [route]="['/', 'settings', 'backup']"
+        [severity]="'warning'"
+        [size]="'large'"
+        [variant]="'outline'"
+      ></app-button>
     </div>
 
     <div class="bg-primary-200 dark:bg-primary-700 flex flex-col gap-2 rounded-sm p-4">

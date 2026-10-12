@@ -288,8 +288,11 @@
 
     "BEFORE_REINSTALL": {
       "HEADING": "Before reinstalling your browser",
-      "SYNC_NOTE": "If bookmark sync is enabled, your data will be preserved after reinstallation. If not, export your bookmarks manually through your browser's bookmark manager so you don't lose anything.",
-      "SETTINGS_NOTE": "Please note: the extension's own settings are stored separately from your bookmarks and are not synced by the browser. You may want to export them if you plan to reinstall the browser and import them afterward."
+      "SYNC_NOTE_TITLE": "Bookmarks",
+      "SYNC_NOTE": "If sync is turned on in your browser, your bookmarks will be restored when you sign in to your browser account. If sync is off, export them manually through your browser’s bookmark manager so nothing gets lost.",
+      "SETTINGS_NOTE_TITLE": "Markspace Settings",
+      "SETTINGS_NOTE": "These are stored separately from your bookmarks and aren’t synced by the browser. Export them before reinstalling, then import them afterward.",
+      "SYNC_BUTTON": "Export/Import Settings"
     },
 
     "CUSTOMIZE": {
