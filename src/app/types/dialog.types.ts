@@ -16,8 +16,3 @@ export interface LocationPickerDialogData {
   allowedTargetTypes: EntityType[];
   selectedEntitiesIdsMap: ReadonlySet<ID>;
 }
-
-export interface LocationPickerDialogResult {
-  id: ID;
-  type: EntityType;
-}

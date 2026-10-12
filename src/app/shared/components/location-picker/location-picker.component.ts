@@ -17,8 +17,8 @@ import {
 } from "@angular/core";
 import type { ColumnNode } from "@app/types/columns.types";
 import type { EntityType, ID } from "@app/types/common.types";
-import type { LocationPickerDialogResult } from "@app/types/dialog.types";
 import type { GroupNode } from "@app/types/groups.types";
+import type { LocationPickerSelection } from "@app/types/location-picker.types";
 import type { PageNode } from "@app/types/pages.types";
 import { LucideChevronDown, LucideChevronRight, LucideFolder } from "@lucide/angular";
 import { TranslatePipe } from "@ngx-translate/core";
@@ -50,11 +50,11 @@ export class LocationPickerComponent {
   public readonly pages = input.required<PageNode[]>();
   public readonly columns = input.required<ColumnNode[]>();
   public readonly groups = input.required<GroupNode[]>();
-  public readonly initialSelection = input<LocationPickerDialogResult | null>(null);
+  public readonly initialSelection = input<LocationPickerSelection | null>(null);
   public readonly allowedTargetTypes = input<EntityType[]>(["column", "group"]);
   public readonly selectedEntitiesIdsMap = input<ReadonlySet<ID>>(new Set());
   // ==================== Outputs ==================================================
-  public readonly selectionChange = output<LocationPickerDialogResult | null>();
+  public readonly selectionChange = output<LocationPickerSelection | null>();
   // ==================== View Queries =============================================
   // ==================== Constants ================================================
   protected readonly icons = {

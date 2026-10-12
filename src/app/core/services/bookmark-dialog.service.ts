@@ -18,8 +18,8 @@ import type {
   AddBookmarksBulkDialogData,
   AddGroupDialogData,
   LocationPickerDialogData,
-  LocationPickerDialogResult,
 } from "@app/types/dialog.types";
+import type { LocationPickerSelection } from "@app/types/location-picker.types";
 import type { Observable } from "rxjs";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -85,14 +85,12 @@ export class BookmarkDialogService {
     return dialogRef.closed;
   }
 
-  public openLocationPickerDialog(
-    payload: LocationPickerDialogData,
-  ): Observable<LocationPickerDialogResult | undefined> {
-    const config: DialogConfig<LocationPickerDialogData, DialogRef<LocationPickerDialogResult, unknown>> = {
+  public openLocationPickerDialog(payload: LocationPickerDialogData): Observable<LocationPickerSelection | undefined> {
+    const config: DialogConfig<LocationPickerDialogData, DialogRef<LocationPickerSelection, unknown>> = {
       data: payload,
       ...baseConfig,
     };
-    const dialogRef = this.dialog.open<LocationPickerDialogResult, LocationPickerDialogData>(
+    const dialogRef = this.dialog.open<LocationPickerSelection, LocationPickerDialogData>(
       LocationPickerDialogComponent,
       config,
     );

@@ -5,8 +5,9 @@ import { ChangeDetectionStrategy, Component, inject, signal } from "@angular/cor
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { BookmarksApiService } from "@app/domains/bookmarks/data-access/bookmarks-api.service";
 import type { ColumnNode } from "@app/types/columns.types";
-import type { LocationPickerDialogData, LocationPickerDialogResult } from "@app/types/dialog.types";
+import type { LocationPickerDialogData } from "@app/types/dialog.types";
 import type { GroupNode } from "@app/types/groups.types";
+import type { LocationPickerSelection } from "@app/types/location-picker.types";
 import type { PageNode } from "@app/types/pages.types";
 import { flattenBookmarks } from "@app/utils/bookmark-transformer.util";
 import { LucideX } from "@lucide/angular";
@@ -41,7 +42,7 @@ export class LocationPickerDialogComponent {
   protected readonly pages = signal<PageNode[]>([]);
   protected readonly columns = signal<ColumnNode[]>([]);
   protected readonly groups = signal<GroupNode[]>([]);
-  protected readonly result = signal<LocationPickerDialogResult | null>(null);
+  protected readonly result = signal<LocationPickerSelection | null>(null);
   // ==================== Computed =================================================
   // ==================== Lifecycle ================================================
   constructor() {

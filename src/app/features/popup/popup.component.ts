@@ -7,8 +7,8 @@ import { InputComponent } from "@app/shared/components/input/input.component";
 import { LocationPickerComponent } from "@app/shared/components/location-picker/location-picker.component";
 import { type ColumnNode } from "@app/types/columns.types";
 import type { EntityType } from "@app/types/common.types";
-import type { LocationPickerDialogResult } from "@app/types/dialog.types";
 import { type GroupNode } from "@app/types/groups.types";
+import type { LocationPickerSelection } from "@app/types/location-picker.types";
 import { type PageNode } from "@app/types/pages.types";
 import { type LatestSelection } from "@app/types/popup.types";
 import { StorageKey } from "@app/types/storage.types";
@@ -54,8 +54,8 @@ export class PopupComponent {
 
   protected readonly isLoading = signal(true);
   protected readonly currentTab = signal<browser.tabs.Tab | undefined>(undefined);
-  protected readonly location = signal<LocationPickerDialogResult | null>(null);
-  protected readonly initialSelection = signal<LocationPickerDialogResult | null>(null);
+  protected readonly location = signal<LocationPickerSelection | null>(null);
+  protected readonly initialSelection = signal<LocationPickerSelection | null>(null);
   protected readonly pages = signal<PageNode[]>([]);
   protected readonly columns = signal<ColumnNode[]>([]);
   protected readonly groups = signal<GroupNode[]>([]);
@@ -90,7 +90,7 @@ export class PopupComponent {
     });
   }
   // ==================== Event Handlers ===========================================
-  protected onLocationChange(payload: { selection: LocationPickerDialogResult | null }): void {
+  protected onLocationChange(payload: { selection: LocationPickerSelection | null }): void {
     this.location.set(payload.selection);
   }
 
