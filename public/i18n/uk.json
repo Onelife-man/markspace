@@ -212,34 +212,14 @@
     },
     "ACTION": {
       "SAVE_TO": "Зберегти в"
+    }
+  },
+  "LOCATION_PICKER": {
+    "ENTITY": {
+      "COLUMN": "Стовпець {{ index }}"
     },
-    "LOCATION_PICKER": {
-      "ENTITY": {
-        "COLUMN": "Стовпець {{ index }}",
-        "GROUPS_COUNT": "{{ count }} груп"
-      },
-
-      "SELECT": {
-        "PAGE": "Виберіть сторінку",
-        "COLUMN": "Виберіть стовпець",
-        "GROUP": "Виберіть групу"
-      },
-
-      "LIST": {
-        "PAGES": "Сторінки",
-        "COLUMNS": "Стовпці",
-        "GROUPS": "Групи"
-      },
-
-      "EMPTY": {
-        "PAGES": "Ще немає сторінок",
-        "COLUMNS": "У цій сторінці немає стовпців",
-        "GROUPS": "Немає груп"
-      },
-
-      "ACTION": {
-        "OPEN_SUB_GROUP": "Відкрити підгрупу"
-      }
+    "ACTION": {
+      "OPEN_GROUP": "Відкрити групу"
     }
   },
   "BOOKMARK_SEARCH": {

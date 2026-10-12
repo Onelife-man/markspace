@@ -212,34 +212,14 @@
     },
     "ACTION": {
       "SAVE_TO": "Save to"
+    }
+  },
+  "LOCATION_PICKER": {
+    "ENTITY": {
+      "COLUMN": "Column {{ index }}"
     },
-    "LOCATION_PICKER": {
-      "ENTITY": {
-        "COLUMN": "Column {{ index }}",
-        "GROUPS_COUNT": "{{ count }} groups"
-      },
-
-      "SELECT": {
-        "PAGE": "Select a page",
-        "COLUMN": "Select a column",
-        "GROUP": "Select a group"
-      },
-
-      "LIST": {
-        "PAGES": "Pages",
-        "COLUMNS": "Columns",
-        "GROUPS": "Groups"
-      },
-
-      "EMPTY": {
-        "PAGES": "No pages yet",
-        "COLUMNS": "No columns in this page",
-        "GROUPS": "No groups yet"
-      },
-
-      "ACTION": {
-        "OPEN_SUB_GROUP": "Open sub-group"
-      }
+    "ACTION": {
+      "OPEN_GROUPS": "Open group"
     }
   },
   "BOOKMARK_SEARCH": {
