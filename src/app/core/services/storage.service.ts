@@ -7,7 +7,6 @@ import type {
   BookmarksOverrideSettings,
   GlobalSettings,
   GroupsOverrideSettings,
-  Language,
   OverridesSettings,
   PagesOverrideSettings,
 } from "@app/types/settings.types";
@@ -36,10 +35,19 @@ export class StorageService {
     }
 
     const settings = { ...GLOBAL_SETTINGS };
-    const browserLanguage = browser.i18n.getUILanguage() as Language;
+    const acceptLanguages = await browser.i18n.getAcceptLanguages();
 
-    if (APP_LANGUAGES.includes(browserLanguage)) {
-      settings.language = browserLanguage;
+    const appLanguagesMap = new Map(APP_LANGUAGES.map(lang => [lang.code.toLowerCase(), lang.code]));
+
+    for (const acceptLanguage of acceptLanguages) {
+      const normalizedLanguage = acceptLanguage.toLowerCase().replace(/_/g, "-");
+      const languageCode = normalizedLanguage.split("-")[0];
+      const appLanguage = appLanguagesMap.get(normalizedLanguage) ?? appLanguagesMap.get(languageCode);
+
+      if (appLanguage) {
+        settings.language = appLanguage;
+        break;
+      }
     }
 
     await this.setGlobalSettings({ settings });

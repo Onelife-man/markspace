@@ -231,10 +231,6 @@
     "NO_FEED": "No RSS feed found.",
     "NO_ITEMS": "No articles found."
   },
-  "LANGUAGE": {
-    "ENGLISH": "English",
-    "UKRAINIAN": "Ukrainian"
-  },
   "DISPLAY_TYPE": {
     "LIST": "List",
     "GRID": "Grid",

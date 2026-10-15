@@ -2,7 +2,7 @@ import { SettingsActions } from "./+state/settings.actions";
 import { fromSettings } from "./+state/settings.reducer";
 import { inject, Injectable } from "@angular/core";
 import type { GroupSettings } from "@app/types/groups.types";
-import type { Color, Language, Theme } from "@app/types/settings.types";
+import type { Color, LanguageCode, Theme } from "@app/types/settings.types";
 import { Store } from "@ngrx/store";
 
 @Injectable({
@@ -33,7 +33,7 @@ export class SettingsFacadeService {
     this.store.dispatch(SettingsActions.loadSettings());
   }
 
-  public changeLanguage(payload: { language: Language }): void {
+  public changeLanguage(payload: { language: LanguageCode }): void {
     this.store.dispatch(SettingsActions.changeLanguage({ language: payload.language }));
   }
 

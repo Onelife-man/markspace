@@ -14,11 +14,12 @@ export interface ColorPaletteOption {
   value: Color;
 }
 
-export type Language = "en" | "uk";
-export interface LanguageOption {
-  label: string;
-  value: Language;
-  img: string;
+export type LanguageCode = "en" | "uk";
+export interface LanguageCodeItem {
+  code: LanguageCode;
+  nameEn: string;
+  nameNative: string;
+  direction: "ltr" | "rtl";
 }
 
 // export type PagesListDisplay = "horizontal-header" | "vertical-sidebar";
@@ -27,7 +28,7 @@ export interface GlobalSettings {
   theme: Theme;
   primaryColor: Color;
   accentColor: Color;
-  language: Language;
+  language: LanguageCode;
   columnsCount: number;
   // pagesListDisplay: PagesListDisplay;
   // fontFamily: string;

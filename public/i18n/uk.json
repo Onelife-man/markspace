@@ -231,10 +231,6 @@
     "NO_FEED": "RSS-канал не знайдено.",
     "NO_ITEMS": "Статей не знайдено."
   },
-  "LANGUAGE": {
-    "ENGLISH": "Англійська",
-    "UKRAINIAN": "Українська"
-  },
   "DISPLAY_TYPE": {
     "LIST": "Список",
     "GRID": "Сітка",

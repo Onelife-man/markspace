@@ -1,16 +1,14 @@
 import { DEFAULT_BOOKMARK_SETTINGS } from "./bookmark.constants";
 import { DEFAULT_GROUP_SETTINGS } from "./group.constants";
 import { DEFAULT_PAGE_SETTINGS } from "./page.constants";
-import type { ColorPaletteOption, GlobalSettings, Language, LanguageOption } from "@app/types/settings.types";
+import type { ColorPaletteOption, GlobalSettings, LanguageCode, LanguageCodeItem } from "@app/types/settings.types";
 
 export const APP_MAIL = "markspace.feedback@protonmail.com";
 export const APP_GITHUB = "https://github.com/Onelife-man/markspace";
 
 export const SETTINGS_VERSION = 2;
 
-export const APP_LANGUAGES: Language[] = ["en", "uk"];
-
-export const APP_DEFAULT_LANGUAGE: Language = "en";
+export const APP_DEFAULT_LANGUAGE: LanguageCode = "en";
 
 export const APP_COLORS: ColorPaletteOption[] = [
   { label: "COLOR.AMBER", value: "amber" },
@@ -53,7 +51,7 @@ export const GLOBAL_SETTINGS: GlobalSettings = {
   bookmarks: DEFAULT_BOOKMARK_SETTINGS,
 };
 
-export const APP_LANGUAGES_WITH_LABEL: LanguageOption[] = [
-  { label: "ENGLISH", value: "en", img: "us.webp" },
-  { label: "UKRAINIAN", value: "uk", img: "ua.webp" },
+export const APP_LANGUAGES: LanguageCodeItem[] = [
+  { code: "en", nameNative: "English", nameEn: "English", direction: "ltr" },
+  { code: "uk", nameNative: "Українська", nameEn: "Ukrainian", direction: "ltr" },
 ];
