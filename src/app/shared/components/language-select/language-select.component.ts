@@ -1,10 +1,11 @@
 import { SelectComponent } from "../select/select.component";
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from "@angular/core";
+import { ChangeDetectionStrategy, Component, computed, inject } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
-import { APP_LANGUAGES_WITH_LABEL } from "@app/constants/app.constants";
+import { APP_LANGUAGES } from "@app/constants/app.constants";
 import { SettingsFacadeService } from "@app/domains/settings/data-access/settings-facade.service";
-import type { LanguageOption } from "@app/types/settings.types";
-import { TranslateService } from "@ngx-translate/core";
+import type { LanguageCodeItem } from "@app/types/settings.types";
+
+type ItemView = LanguageCodeItem & { label: string };
 
 @Component({
   selector: "app-language-select",
@@ -17,36 +18,26 @@ export class LanguageSelectComponent {
   // ==================== Static ===================================================
   // ==================== Dependencies =============================================
   private readonly settingsFacade = inject(SettingsFacadeService);
-  private readonly translateService = inject(TranslateService);
   // ==================== Inputs ===================================================
   // ==================== Outputs ==================================================
   // ==================== View Queries =============================================
   // ==================== Constants ================================================
   // ==================== State ====================================================
-  public readonly items = signal<LanguageOption[]>(this.getOptions());
+  protected readonly items: ItemView[] = APP_LANGUAGES.map(item => ({
+    ...item,
+    label: `${item.nameNative} (${item.nameEn})`,
+  }));
   public readonly language = toSignal(this.settingsFacade.selectLanguage$);
   // ==================== Computed =================================================
   public readonly defaultValue = computed(() => {
     const language = this.language();
-    return this.items().find(item => item.value === language);
+    return this.items.find(item => item.code === language);
   });
   // ==================== Lifecycle ================================================
-  constructor() {
-    this.translateService.onLangChange.subscribe({
-      next: () => this.items.set(this.getOptions()),
-    });
-  }
   // ==================== Event Handlers ===========================================
   // ==================== Methods ==================================================
-  private getOptions() {
-    return APP_LANGUAGES_WITH_LABEL.map(opt => ({
-      ...opt,
-      label: this.translateService.instant(`LANGUAGE.${opt.label}`),
-    }));
-  }
-
-  public changeLanguage(language: LanguageOption): void {
-    this.settingsFacade.changeLanguage({ language: language.value });
+  public changeLanguage(language: ItemView): void {
+    this.settingsFacade.changeLanguage({ language: language.code });
   }
   // ==================== ControlValueAccessor =====================================
 }

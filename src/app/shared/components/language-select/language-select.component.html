@@ -1,19 +1,9 @@
-<app-select [defaultValue]="defaultValue()" [options]="items()" (selectionChange)="changeLanguage($event)" filter>
-  <ng-template
-    #optionTemplate
-    let-getOptionLabel="getOptionLabel"
-    let-getOptionValue="getOptionValue"
-    let-highlightedIndex="highlightedIndex"
-    let-index="index"
-    let-isSelected="isSelected"
-    let-option="option"
-    let-selectOption="selectOption"
-  >
-    <div class="flex items-center justify-start gap-1">
-      <img [alt]="option.img" [src]="'./images/flags/' + option.img" />
-      <span [class.highlighted]="highlightedIndex === index" [class.selected]="isSelected">
-        {{ getOptionLabel(option) }}
-      </span>
-    </div>
-  </ng-template>
+<app-select
+  [defaultValue]="defaultValue()"
+  [optionLabelKey]="'label'"
+  [options]="items"
+  [optionValueKey]="'code'"
+  (selectionChange)="changeLanguage($event)"
+  filter
+>
 </app-select>
