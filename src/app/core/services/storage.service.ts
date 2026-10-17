@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import { APP_LANGUAGES, GLOBAL_SETTINGS } from "@app/constants/app.constants";
+import { APP_LANGUAGES, GLOBAL_SETTINGS, SETTINGS_VERSION } from "@app/constants/app.constants";
 import type { FullBookmarkSettings } from "@app/types/bookmarks.types";
 import type { GroupSettings } from "@app/types/groups.types";
 import type { PageSettings } from "@app/types/pages.types";
@@ -34,6 +34,18 @@ export class StorageService {
       return globalSettings;
     }
 
+    const settings = await this.buildInitialGlobalSettings();
+    await browser.storage.local.set({
+      [StorageKey.GLOBAL_SETTINGS]: settings,
+      [StorageKey.SETTINGS_VERSION]: SETTINGS_VERSION,
+    });
+    return settings;
+  }
+
+  /**
+   * Build initial global settings
+   */
+  public async buildInitialGlobalSettings(): Promise<GlobalSettings> {
     const settings = { ...GLOBAL_SETTINGS };
     const acceptLanguages = await browser.i18n.getAcceptLanguages();
 
@@ -43,14 +55,11 @@ export class StorageService {
       const normalizedLanguage = acceptLanguage.toLowerCase().replace(/_/g, "-");
       const languageCode = normalizedLanguage.split("-")[0];
       const appLanguage = appLanguagesMap.get(normalizedLanguage) ?? appLanguagesMap.get(languageCode);
-
       if (appLanguage) {
         settings.language = appLanguage;
         break;
       }
     }
-
-    await this.setGlobalSettings({ settings });
 
     return settings;
   }

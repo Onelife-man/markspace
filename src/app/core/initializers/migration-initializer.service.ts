@@ -11,6 +11,10 @@ import { StorageKey } from "@app/types/storage.types";
 export class MigrationInitializerService {
   async runMigrationsIfNeeded(): Promise<void> {
     const savedVersion = await this.getSavedVersion();
+    if (savedVersion === undefined) {
+      console.info(`[Migration] Saved version not found. Skipping migrations...`);
+      return;
+    }
     if (savedVersion === SETTINGS_VERSION) {
       console.info(`[Migration] Settings are already at v${SETTINGS_VERSION}. Skipping migrations...`);
       return;
@@ -27,11 +31,11 @@ export class MigrationInitializerService {
     console.info(`[Migration] Done. Settings are now at v${SETTINGS_VERSION}`);
   }
 
-  private async getSavedVersion(): Promise<number> {
+  private async getSavedVersion(): Promise<number | undefined> {
     const result = (await browser.storage.local.get(StorageKey.SETTINGS_VERSION)) as {
       [StorageKey.SETTINGS_VERSION]?: number;
     };
-    return result[StorageKey.SETTINGS_VERSION] ?? 0;
+    return result[StorageKey.SETTINGS_VERSION];
   }
 
   private async saveVersion(payload: { version: number }): Promise<void> {
