@@ -6,7 +6,7 @@ import type { ColorPaletteOption, GlobalSettings, LanguageCode, LanguageCodeItem
 export const APP_MAIL = "markspace.feedback@protonmail.com";
 export const APP_GITHUB = "https://github.com/Onelife-man/markspace";
 
-export const SETTINGS_VERSION = 2;
+export const SETTINGS_VERSION = 1;
 
 export const APP_DEFAULT_LANGUAGE: LanguageCode = "en";
 
