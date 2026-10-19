@@ -1,5 +1,5 @@
 <div
-  class="pointer-events-none fixed top-4 right-4 z-1000 flex max-h-dvh max-w-full min-w-96 flex-col gap-1 overflow-y-auto p-1"
+  class="pointer-events-none fixed top-4 right-4 z-1000 flex max-h-dvh max-w-full min-w-96 flex-col gap-1 overflow-hidden p-1"
 >
   @for (toast of toastService.toasts(); track toast.id) {
     <app-toast [toast]="toast" (closed)="toastService.dismiss({ id: toast.id })"></app-toast>
