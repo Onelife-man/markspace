@@ -81,9 +81,12 @@
       </div>
 
       <div class="flex items-center justify-evenly gap-2">
-        <a class="hover:underline" [href]="'mailto:' + appMail" rel="noopener noreferrer" target="_blank">{{
-          appMail
-        }}</a>
+        <div class="flex items-center gap-1">
+          <a class="hover:underline" [href]="'mailto:' + appMail" rel="noopener noreferrer" target="_blank">{{
+            appMail
+          }}</a>
+          <app-copy-button [text]="appMail" copiedLabel="COMMON.EMAIL_COPIED" copyLabel="COMMON.COPY_EMAIL" />
+        </div>
         <a class="hover:underline" [href]="appGithub + '/issues'" rel="noopener noreferrer" target="_blank">GitHub</a>
       </div>
     </div>
