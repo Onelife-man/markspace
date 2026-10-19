@@ -2,8 +2,18 @@
   <h1 class="text-2xl">{{ "SETTINGS.LANGUAGE.TITLE" | translate }}</h1>
   <article>
     <div class="flex items-center justify-start gap-2">
-      <span>{{ "SETTINGS.LANGUAGE.LABEL" | translate }}</span>
+      <span>{{ "SETTINGS.LANGUAGE.LANGUAGE.LABEL" | translate }}</span>
       <app-language-select></app-language-select>
+    </div>
+    <p class="text-warning-500 text-sm">{{ "SETTINGS.LANGUAGE.LANGUAGE.WARNING" | translate }}</p>
+    <div class="ml-1">
+      <div class="flex items-center gap-1">
+        <a class="hover:underline" [href]="'mailto:' + appMail" rel="noopener noreferrer" target="_blank">{{
+          appMail
+        }}</a>
+        <app-copy-button [text]="appMail" copiedLabel="COMMON.EMAIL_COPIED" copyLabel="COMMON.COPY_EMAIL" />
+      </div>
+      <a class="hover:underline" [href]="appGithub" rel="noopener noreferrer" target="_blank">GitHub</a>
     </div>
   </article>
 </section>

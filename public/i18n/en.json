@@ -21,7 +21,9 @@
       "NO_RESULT": "No results found"
     },
     "COPY": "Copy",
-    "COPIED": "Copied"
+    "COPIED": "Copied",
+    "EMAIL_COPIED": "Email copied",
+    "COPY_EMAIL": "Copy email"
   },
   "MENU": {
     "CREATE_NEW_PAGE": "Create new page",
@@ -40,7 +42,10 @@
   "SETTINGS": {
     "LANGUAGE": {
       "TITLE": "Language Settings",
-      "LABEL": "Language"
+      "LANGUAGE": {
+        "LABEL": "Language",
+        "WARNING": "These translations were created using AI. If you notice an error or would like to add your own language, please let me know. I would appreciate it!"
+      }
     },
     "APPEARANCE": {
       "TITLE": "Appearance Settings",
