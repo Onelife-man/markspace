@@ -1,0 +1,12 @@
+<button
+  class="not-aria-disabled:active:bg-accent-600 dark:not-aria-disabled:active:bg-accent-500 focus-visible:ring-accent-600 dark:focus-visible:ring-accent-500 text-primary-900 inline-flex cursor-pointer items-center justify-center rounded-sm transition-colors duration-150 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white focus-visible:outline-none active:scale-95 disabled:pointer-events-none disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 dark:text-white dark:focus-visible:ring-offset-black"
+  [attr.aria-label]="label()"
+  [title]="label()"
+  (click)="copy()"
+>
+  @if (copied()) {
+    <svg class="text-success-500 dark:text-success-400" [size]="16" [strokeWidth]="1" lucideCheck></svg>
+  } @else {
+    <svg [size]="16" [strokeWidth]="1" lucideCopy></svg>
+  }
+</button>

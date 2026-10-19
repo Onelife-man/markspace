@@ -19,7 +19,9 @@
         "CLOSE": "Close dropdown"
       },
       "NO_RESULT": "No results found"
-    }
+    },
+    "COPY": "Copy",
+    "COPIED": "Copied"
   },
   "MENU": {
     "CREATE_NEW_PAGE": "Create new page",
