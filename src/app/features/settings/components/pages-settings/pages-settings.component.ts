@@ -1,8 +1,7 @@
-import { ChangeDetectionStrategy, Component, inject, signal, type OnInit } from "@angular/core";
-import { GLOBAL_SETTINGS } from "@app/constants/app.constants";
-import { StorageService } from "@app/core/services/storage.service";
+import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
+import { toSignal } from "@angular/core/rxjs-interop";
+import { SettingsFacadeService } from "@app/domains/settings/data-access/settings-facade.service";
 import { InputComponent } from "@app/shared/components/input/input.component";
-import type { GlobalSettings } from "@app/types/settings.types";
 import { TranslatePipe } from "@ngx-translate/core";
 
 @Component({
@@ -12,22 +11,18 @@ import { TranslatePipe } from "@ngx-translate/core";
   styleUrl: "./pages-settings.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PagesSettingsComponent implements OnInit {
+export class PagesSettingsComponent {
   // ==================== Static ===================================================
   // ==================== Dependencies =============================================
-  private readonly storageService = inject(StorageService);
+  private readonly facade = inject(SettingsFacadeService);
   // ==================== Inputs ===================================================
   // ==================== Outputs ==================================================
   // ==================== View Queries =============================================
   // ==================== Constants ================================================
   // ==================== State ====================================================
-  protected readonly globalSettings = signal<GlobalSettings>(GLOBAL_SETTINGS);
+  protected readonly columnsCount = toSignal(this.facade.selectColumnsCount$);
   // ==================== Computed =================================================
   // ==================== Lifecycle ================================================
-  async ngOnInit(): Promise<void> {
-    const globalSettings = await this.storageService.getGlobalSettings();
-    this.globalSettings.set(globalSettings);
-  }
   // ==================== Event Handlers ===========================================
   // ==================== Methods ==================================================
   protected changeColumnsCount(event: string) {
@@ -35,6 +30,6 @@ export class PagesSettingsComponent implements OnInit {
     if (isNaN(columnsCount) || columnsCount < 1) {
       return;
     }
-    this.storageService.updateGlobalSettings({ settings: { columnsCount } });
+    this.facade.changeColumnsCount({ columnsCount });
   }
 }

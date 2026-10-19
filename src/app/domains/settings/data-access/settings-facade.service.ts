@@ -20,6 +20,7 @@ export class SettingsFacadeService {
   public selectTheme$ = this.store.select(fromSettings.selectTheme);
   public selectPrimaryColor$ = this.store.select(fromSettings.selectPrimaryColor);
   public selectAccentColor$ = this.store.select(fromSettings.selectAccentColor);
+  public selectColumnsCount$ = this.store.select(fromSettings.selectColumnsCount);
   public selectPagesSettings$ = this.store.select(fromSettings.selectPagesSettings);
   public selectColumnsSettings$ = this.store.select(fromSettings.selectColumnsSettings);
   public selectGroupsSettings$ = this.store.select(fromSettings.selectGroupsSettings);
@@ -46,6 +47,10 @@ export class SettingsFacadeService {
   }
   public changeAccentColor(payload: { accentColor: Color }): void {
     this.store.dispatch(SettingsActions.changeAccentColor({ accentColor: payload.accentColor }));
+  }
+
+  public changeColumnsCount(payload: { columnsCount: number }): void {
+    this.store.dispatch(SettingsActions.changeColumnsCount(payload));
   }
 
   public changeGroupSettings(payload: { groupSettings: GroupSettings }): void {

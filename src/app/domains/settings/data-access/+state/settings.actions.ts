@@ -25,6 +25,10 @@ export const SettingsActions = createActionGroup({
     "Change Accent Color Success": props<{ accentColor: Color }>(),
     "Change Accent Color Failure": props<{ error: string }>(),
 
+    "Change Columns Count": props<{ columnsCount: number }>(),
+    "Change Columns Count Success": props<{ columnsCount: number }>(),
+    "Change Columns Count Failure": props<{ error: string }>(),
+
     "Change Group Settings": props<{ groupSettings: GroupSettings }>(),
     "Change Group Settings Success": props<{ groupSettings: GroupSettings }>(),
     "Change Group Settings Failure": props<{ error: string }>(),

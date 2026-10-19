@@ -92,4 +92,18 @@ export class SettingsEffects {
       }),
     ),
   );
+
+  changeColumnsCount$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(SettingsActions.changeColumnsCount),
+      switchMap(async ({ columnsCount }) => {
+        try {
+          this.storageService.updateGlobalSettings({ settings: { columnsCount } });
+          return SettingsActions.changeColumnsCountSuccess({ columnsCount });
+        } catch (error) {
+          return SettingsActions.changeColumnsCountFailure({ error: (error as Error).message });
+        }
+      }),
+    ),
+  );
 }

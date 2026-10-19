@@ -28,6 +28,7 @@ export const reducer = createReducer(
     SettingsActions.changePrimaryColor,
     SettingsActions.changeAccentColor,
     SettingsActions.changeGroupSettings,
+    SettingsActions.changeColumnsCount,
     state => ({ ...state, loading: true, error: null }),
   ),
 
@@ -73,6 +74,12 @@ export const reducer = createReducer(
     settings: { ...state.settings, groups: groupSettings },
   })),
 
+  on(SettingsActions.changeColumnsCountSuccess, (state, { columnsCount }) => ({
+    ...state,
+    loading: false,
+    settings: { ...state.settings, columnsCount },
+  })),
+
   on(
     SettingsActions.loadSettingsFailure,
     SettingsActions.changeLanguageFailure,
@@ -80,6 +87,7 @@ export const reducer = createReducer(
     SettingsActions.changePrimaryColorFailure,
     SettingsActions.changeAccentColorFailure,
     SettingsActions.changeGroupSettingsFailure,
+    SettingsActions.changeColumnsCountFailure,
     (state, action) => ({ ...state, loading: false, loaded: false, error: action.error }),
   ),
 );
@@ -97,6 +105,7 @@ export const settingsFeature = createFeature({
     selectTheme: createSelector(selectSettingsState, state => state.settings.theme),
     selectPrimaryColor: createSelector(selectSettingsState, state => state.settings.primaryColor),
     selectAccentColor: createSelector(selectSettingsState, state => state.settings.accentColor),
+    selectColumnsCount: createSelector(selectSettingsState, state => state.settings.columnsCount),
     selectPagesSettings: createSelector(selectSettingsState, state => state.settings.pages),
     selectColumnsSettings: createSelector(selectSettingsState, state => state.settings.columns),
     selectGroupsSettings: createSelector(selectSettingsState, state => state.settings.groups),
@@ -114,6 +123,7 @@ export const fromSettings = {
   selectTheme: settingsFeature.selectTheme,
   selectPrimaryColor: settingsFeature.selectPrimaryColor,
   selectAccentColor: settingsFeature.selectAccentColor,
+  selectColumnsCount: settingsFeature.selectColumnsCount,
   selectPagesSettings: settingsFeature.selectPagesSettings,
   selectColumnsSettings: settingsFeature.selectColumnsSettings,
   selectGroupsSettings: settingsFeature.selectGroupsSettings,
