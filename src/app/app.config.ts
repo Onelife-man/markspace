@@ -1,5 +1,6 @@
 import { routes } from "./app.routes";
 import { APP_DEFAULT_LANGUAGE } from "./constants/app.constants";
+import { IntlMessageFormatCompilerService } from "./core/services/intl-message-format-compiler.service";
 import { registerLocaleData } from "@angular/common";
 import { provideHttpClient } from "@angular/common/http";
 import localeEn from "@angular/common/locales/en";
@@ -22,7 +23,7 @@ import { settingsFeature } from "@app/domains/settings/data-access/+state/settin
 import { provideEffects } from "@ngrx/effects";
 import { provideState, provideStore } from "@ngrx/store";
 import { provideStoreDevtools } from "@ngrx/store-devtools";
-import { provideTranslateService } from "@ngx-translate/core";
+import { provideTranslateService, TranslateCompiler } from "@ngx-translate/core";
 import { provideTranslateHttpLoader } from "@ngx-translate/http-loader";
 
 registerLocaleData(localeUk);
@@ -40,6 +41,7 @@ export const appConfig: ApplicationConfig = {
       }),
       fallbackLang: APP_DEFAULT_LANGUAGE,
       lang: APP_DEFAULT_LANGUAGE,
+      compiler: { provide: TranslateCompiler, useClass: IntlMessageFormatCompilerService },
     }),
     provideStore(),
     provideState(settingsFeature),

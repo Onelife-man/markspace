@@ -156,14 +156,14 @@
   "CONFIRMATION": {
     "TITLE": "Confirmation",
     "BOOKMARK": {
-      "DELETE": "Are you sure you want to delete the bookmark \"{{title}}\"? This action cannot be undone."
+      "DELETE": "Are you sure you want to delete the bookmark \"{title}\"? This action cannot be undone."
     },
     "GROUP": {
-      "DELETE": "Are you sure you want to delete the group \"{{title}}\"? This action cannot be undone.",
-      "DELETE_WITH_CHILDREN": "The group has {{count}} child items. Are you sure you want to delete \"{{title}}\"? This action cannot be undone."
+      "DELETE": "Are you sure you want to delete the group \"{title}\"? This action cannot be undone.",
+      "DELETE_WITH_CHILDREN": "The group has { count, plural, one {# child item} other {# child items}}. Are you sure you want to delete \"{title}\"? This action cannot be undone."
     },
     "PAGE": {
-      "DELETE": "Are you sure you want to delete the page \"{{title}}\"? This action cannot be undone."
+      "DELETE": "Are you sure you want to delete the page \"{title}\"? This action cannot be undone."
     }
   },
   "CONTEXT_MENU": {
@@ -226,7 +226,7 @@
   },
   "LOCATION_PICKER": {
     "ENTITY": {
-      "COLUMN": "Column {{ index }}"
+      "COLUMN": "Column { index }"
     },
     "ACTION": {
       "OPEN_GROUP": "Open group"
