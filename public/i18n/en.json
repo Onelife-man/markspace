@@ -18,7 +18,7 @@
         "FILTER": "Filter options",
         "CLOSE": "Close dropdown"
       },
-      "NO_RESULT": "Nothing found"
+      "NO_RESULT": "No results found"
     },
     "COPY": "Copy",
     "COPIED": "Copied",
@@ -44,7 +44,7 @@
       "TITLE": "Language settings",
       "LANGUAGE": {
         "LABEL": "Language",
-        "WARNING": "Translations are AI-generated. If you notice a mistake or want to add a new language — write to me. I'll be grateful!"
+        "WARNING": "Translations are AI-generated. If you spot a mistake or want to add a new language, just message me — I'd appreciate it!"
       }
     },
     "APPEARANCE": {
@@ -59,7 +59,7 @@
       },
       "PRIMARY_COLOR": {
         "LABEL": "Primary color",
-        "WARNING": "Bright primary colors may affect readability — experiment to find what works for you!"
+        "WARNING": "Bright primary colors can affect readability — experiment to find what works for you!"
       },
       "ACCENT_COLOR": { "LABEL": "Accent color" }
     },
@@ -150,7 +150,7 @@
       "RENAME_TITLE": "Rename page"
     },
     "LOCATION_PICKER": {
-      "TITLE": "Select a location"
+      "TITLE": "Choose a location"
     }
   },
   "CONFIRMATION": {
@@ -160,7 +160,7 @@
     },
     "GROUP": {
       "DELETE": "Are you sure you want to delete the group \"{title}\"? This action cannot be undone.",
-      "DELETE_WITH_CHILDREN": "The group has { count, plural, one {# child item} other {# child items}}. Are you sure you want to delete \"{title}\"? This action cannot be undone."
+      "DELETE_WITH_CHILDREN": "This group contains {count, plural, one {# child item} other {# child items}}. Are you sure you want to delete \"{title}\"? This action cannot be undone."
     },
     "PAGE": {
       "DELETE": "Are you sure you want to delete the page \"{title}\"? This action cannot be undone."
@@ -226,7 +226,7 @@
   },
   "LOCATION_PICKER": {
     "ENTITY": {
-      "COLUMN": "Column { index }"
+      "COLUMN": "Column {index}"
     },
     "ACTION": {
       "OPEN_GROUP": "Open group"
@@ -280,7 +280,7 @@
     "ZINC": "Zinc"
   },
   "WELCOME": {
-    "TITLE": "Thank you for installing Markspace",
+    "TITLE": "Thanks for installing Markspace",
     "SUBTITLE": "Everything is ready to go, but first a few important details.",
 
     "DATA_LOCATION": {
@@ -293,21 +293,21 @@
     },
 
     "BEFORE_REINSTALL": {
-      "HEADING": "Before reinstalling the browser",
+      "HEADING": "Before reinstalling your browser",
       "SYNC_NOTE_TITLE": "Bookmarks.",
-      "SYNC_NOTE": "If sync is enabled in your browser, bookmarks will be restored after signing in. If sync is disabled — export them manually via the browser's bookmark manager so you don't lose anything.",
+      "SYNC_NOTE": "If sync is enabled in your browser, bookmarks will be restored after you sign in. If sync is disabled, export them manually through your browser's bookmark manager so you don't lose anything.",
       "SETTINGS_NOTE_TITLE": "Markspace settings.",
-      "SETTINGS_NOTE": "They are stored separately from bookmarks and the browser doesn't sync them. Export your settings before reinstalling, and import them afterwards.",
+      "SETTINGS_NOTE": "They are stored separately from bookmarks and the browser doesn't sync them. Export your settings before reinstalling, and import them afterward.",
       "SYNC_BUTTON": "Import/Export settings"
     },
 
     "CUSTOMIZE": {
-      "HEADING": "Customize the look to your liking",
-      "DESCRIPTION": "Language, color, bookmark appearance and other parameters — in settings.",
+      "HEADING": "Customize",
+      "DESCRIPTION": "Language, color, bookmark appearance and other options are in settings.",
       "SETTINGS_BUTTON": "Settings"
     },
 
-    "FEEDBACK": "Found a bug or have a question? Write to me:",
+    "FEEDBACK": "Found a bug or have a question? Message me:",
     "FOOTER": "Have a great day and enjoy using Markspace!"
   },
   "ERROR": {
@@ -319,7 +319,7 @@
       "SETTINGS_SAVE_FAILED": "Failed to save bookmark settings",
       "MOVE_SYNC_FAILED": "The bookmark was moved, but an error occurred during the process. Please refresh the page before continuing.",
       "REMOVE_SYNC_FAILED": "The bookmark was deleted, but an error occurred during the process. Please refresh the page before continuing.",
-      "SETTINGS_REMOVE_FAILED": "The bookmark was deleted, but the settings could not be deleted. No action is needed at this time."
+      "SETTINGS_REMOVE_FAILED": "The bookmark was deleted, but its settings couldn't be removed. No action is needed right now."
     },
     "GROUP": {
       "ADD_FAILED": "Failed to add group",
@@ -330,7 +330,7 @@
       "SETTINGS_SAVE_FAILED": "Failed to save group settings",
       "MOVE_SYNC_FAILED": "The group was moved, but an error occurred during the process. Please refresh the page before continuing.",
       "REMOVE_SYNC_FAILED": "The group was deleted, but an error occurred during the process. Please refresh the page before continuing.",
-      "SETTINGS_REMOVE_FAILED": "The group was deleted, but the settings could not be deleted. No action is needed at this time."
+      "SETTINGS_REMOVE_FAILED": "The group was deleted, but its settings couldn't be removed. No action is needed right now."
     },
     "COLUMN": {
       "ADD_FAILED": "Failed to add column",
@@ -338,7 +338,7 @@
       "REMOVE_FAILED": "Failed to delete column",
       "MOVE_SYNC_FAILED": "The column was moved, but an error occurred during the process. Please refresh the page before continuing.",
       "REMOVE_SYNC_FAILED": "The column was deleted, but an error occurred during the process. Please refresh the page before continuing.",
-      "SETTINGS_REMOVE_FAILED": "The column was deleted, but the settings could not be deleted. No action is needed at this time."
+      "SETTINGS_REMOVE_FAILED": "The column was deleted, but its settings couldn't be removed. No action is needed right now."
     },
     "PAGE": {
       "ADD_FAILED": "Failed to add page",
@@ -347,7 +347,7 @@
       "MOVE_FAILED": "Failed to move page",
       "REMOVE_FAILED": "Failed to delete page",
       "MOVE_SYNC_FAILED": "The page was moved, but an error occurred during the process. Please refresh the page before continuing.",
-      "SETTINGS_REMOVE_FAILED": "The page was deleted, but the settings could not be deleted. No action is needed at this time."
+      "SETTINGS_REMOVE_FAILED": "The page was deleted, but its settings couldn't be removed. No action is needed right now."
     }
   },
   "ACTION_TOOLBAR": {
