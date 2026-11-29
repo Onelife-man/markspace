@@ -1,0 +1,361 @@
+{
+  "COMMON": {
+    "BUTTON": {
+      "CONFIRM": "Confirmă",
+      "CANCEL": "Anulează",
+      "SAVE": "Salvează",
+      "SAVE_BOOKMARK": "Salvează marcajul",
+      "CHANGE": "Schimbă",
+      "DELETE": "Șterge",
+      "DONE": "Gata"
+    },
+    "SELECT": {
+      "PLACEHOLDER": {
+        "SELECT": "Selectează...",
+        "FILTER": "Caută..."
+      },
+      "ARIA_LABEL": {
+        "FILTER": "Filtrează opțiunile",
+        "CLOSE": "Închide meniul derulant"
+      },
+      "NO_RESULT": "Nimic găsit"
+    },
+    "COPY": "Copiază",
+    "COPIED": "Copiat",
+    "EMAIL_COPIED": "E-mailul a fost copiat",
+    "COPY_EMAIL": "Copiază e-mailul"
+  },
+  "MENU": {
+    "CREATE_NEW_PAGE": "Creează o pagină nouă",
+    "BACK": "Înapoi",
+    "EDIT_MODE": "Mod de editare",
+    "SETTINGS": {
+      "ROOT": "Setări",
+      "LANGUAGE": "Limbă",
+      "APPEARANCE": "Aspect",
+      "FONTS": "Fonturi",
+      "PAGES": "Pagini",
+      "GROUPS": "Grupuri",
+      "BACKUP": "Import/Export"
+    }
+  },
+  "SETTINGS": {
+    "LANGUAGE": {
+      "TITLE": "Setări limbă",
+      "LANGUAGE": {
+        "LABEL": "Limbă",
+        "WARNING": "Traducerile sunt create cu ajutorul IA. Dacă observați o eroare sau doriți să adăugați o limbă nouă — scrieți-mi. Vă voi fi recunoscător!"
+      }
+    },
+    "APPEARANCE": {
+      "TITLE": "Setări aspect",
+      "THEME": {
+        "LABEL": "Temă",
+        "OPTIONS": {
+          "LIGHT": "Luminoasă",
+          "DARK": "Întunecată",
+          "AUTO": "Sistem"
+        }
+      },
+      "PRIMARY_COLOR": {
+        "LABEL": "Culoare principală",
+        "WARNING": "Culorile principale aprinse pot afecta lizibilitatea — experimentați pentru a găsi ceea ce funcționează pentru dumneavoastră!"
+      },
+      "ACCENT_COLOR": { "LABEL": "Culoare de accent" }
+    },
+    "PAGES": {
+      "TITLE": "Setări pagini",
+      "COLUMNS_COUNT": {
+        "LABEL": "Număr de coloane",
+        "DESCRIPTION": "Numărul de coloane pentru paginile noi"
+      }
+    },
+    "GROUPS": {
+      "TITLE": "Setări grupuri",
+      "IS_COLLAPSED": {
+        "LABEL": "Grupuri restrânse",
+        "DESCRIPTION": "Grupurile vor fi restrânse implicit."
+      },
+      "ICON_SIZE": {
+        "LABEL": "Dimensiunea pictogramelor",
+        "WARNING": "Unele site-uri nu au pictograme de dimensiuni mari — în acest caz pictograma poate apărea neclară."
+      },
+      "DISPLAY_TYPE": { "LABEL": "Tip de afișare" },
+      "DISPLAY_MODE": { "LABEL": "Mod de afișare" },
+      "IS_VISIBLE_FOLDER_ICON": {
+        "LABEL": "Afișează pictograma folderului înaintea numelui grupului"
+      },
+      "IS_VISIBLE_TOTAL_BOOKMARKS": {
+        "LABEL": "Afișează numărul de marcaje după numele grupului"
+      },
+      "IS_VISIBLE_TOTAL_BOOKMARKS_WHEN_COLLAPSED": {
+        "LABEL": "Afișează numărul de marcaje doar în modul restrâns"
+      }
+    },
+    "BACKUP": {
+      "TITLE": "Import/Export setări",
+      "IMPORT": {
+        "LABEL": "Import setări",
+        "BUTTON": "Importă"
+      },
+      "EXPORT": {
+        "LABEL": "Export setări",
+        "BUTTON": "Exportă"
+      }
+    }
+  },
+  "DIALOG": {
+    "COMMON": {
+      "LABEL": {
+        "TITLE": "Nume",
+        "URL": "URL",
+        "URLS": "Adrese URL",
+        "ICON_SIZE": "Dimensiunea pictogramelor",
+        "DISPLAY_TYPE": "Tip de afișare",
+        "DISPLAY_MODE": "Mod de afișare",
+        "IS_RSS": "RSS",
+        "RSS_MAX_ITEMS": "Numărul de articole de afișat",
+        "RSS_DISPLAY_TYPE": "Tip de afișare",
+        "LIST": "Listă",
+        "DETAILED_LIST": "Listă detaliată",
+        "CARD": "Card",
+        "GRID": "Grilă",
+        "RSS_SHOW_DESCRIPTION": "Afișează descrierea dacă există",
+        "RSS_SHOW_IMAGE": "Afișează imaginea dacă există",
+        "RSS_SHOW_DATE": "Afișează data dacă există",
+        "RSS_IMAGE_SIZE": "Dimensiunea imaginii"
+      },
+      "PLACEHOLDER": {
+        "TITLE": "Introduceți numele",
+        "URL": "https://example.com",
+        "URLS": "https://example-1.com \nhttps://example-2.net \nhttps://example-3.org",
+        "RSS_MAX_ITEMS": "10"
+      }
+    },
+    "BOOKMARK": {
+      "CREATE_TITLE": "Creează marcaj",
+      "EDIT_TITLE": "Editează marcajul"
+    },
+    "BOOKMARKS": {
+      "CREATE_TITLE": "Creează marcaje"
+    },
+    "GROUP": {
+      "CREATE_TITLE": "Creează grup",
+      "EDIT_TITLE": "Editează grupul",
+      "WITHOUT_NAME": "fără nume"
+    },
+    "PAGE": {
+      "CREATE_TITLE": "Creează pagină",
+      "EDIT_TITLE": "Editează pagina",
+      "RENAME_TITLE": "Redenumește pagina"
+    },
+    "LOCATION_PICKER": {
+      "TITLE": "Selectați locația"
+    }
+  },
+  "CONFIRMATION": {
+    "TITLE": "Confirmare",
+    "BOOKMARK": {
+      "DELETE": "Sunteți sigur că doriți să ștergeți marcajul \"{title}\"? Această acțiune nu poate fi anulată."
+    },
+    "GROUP": {
+      "DELETE": "Sunteți sigur că doriți să ștergeți grupul \"{title}\"? Această acțiune nu poate fi anulată.",
+      "DELETE_WITH_CHILDREN": "Grupul conține {count, plural, one {# element copil} few {# elemente copil} many {# de elemente copil} other {# de elemente copil}}. Sunteți sigur că doriți să ștergeți \"{title}\"? Această acțiune nu poate fi anulată."
+    },
+    "PAGE": {
+      "DELETE": "Sunteți sigur că doriți să ștergeți pagina \"{title}\"? Această acțiune nu poate fi anulată."
+    }
+  },
+  "CONTEXT_MENU": {
+    "BOOKMARK": {
+      "OPEN_IN_NEW_TAB": "Deschide într-o filă nouă",
+      "CUT": "Decupează",
+      "COPY": "Copiază",
+      "COPY_URL": "Copiază linkul",
+      "EDIT": "Editează",
+      "DELETE": "Șterge"
+    },
+    "RSS": {
+      "OPEN_IN_NEW_TAB": "Deschide într-o filă nouă",
+      "COPY_LINK": "Copiază linkul"
+    },
+    "GROUP": {
+      "TRIGGER_BUTTON": "Setări grup",
+      "OPEN_ALL": "Deschide tot",
+      "ADD_BOOKMARK": "Adaugă marcaj",
+      "ADD_BOOKMARKS": "Adaugă marcaje",
+      "ADD_GROUP": "Adaugă grup",
+      "CUT": "Decupează grupul",
+      "COPY": "Copiază grupul",
+      "PASTE_BOOKMARK": "Lipește marcajul",
+      "PASTE_GROUP": "Lipește grupul",
+      "EDIT": "Editează grupul",
+      "DELETE": "Șterge grupul"
+    },
+    "COLUMN": {
+      "TRIGGER_BUTTON": "Setări coloană",
+      "ADD_GROUP": "Adaugă grup",
+      "PASTE_GROUP": "Lipește grupul"
+    },
+    "PAGE": {
+      "DUPLICATE": "Duplică pagina",
+      "RENAME": "Redenumește pagina",
+      "EDIT": "Editează pagina",
+      "DELETE": "Șterge pagina"
+    }
+  },
+  "POPUP": {
+    "FORM": {
+      "LABEL": {
+        "TITLE": "Nume",
+        "URL": "URL"
+      },
+      "PLACEHOLDER": {
+        "TITLE": "Introduceți numele",
+        "URL": "https://example.com"
+      },
+      "ERROR": {
+        "URL": {
+          "REQUIRED": "URL-ul este obligatoriu"
+        }
+      }
+    },
+    "ACTION": {
+      "SAVE_TO": "Salvează în"
+    }
+  },
+  "LOCATION_PICKER": {
+    "ENTITY": {
+      "COLUMN": "Coloana {index}"
+    },
+    "ACTION": {
+      "OPEN_GROUP": "Deschide grupul"
+    }
+  },
+  "BOOKMARK_SEARCH": {
+    "PLACEHOLDER": {
+      "SEARCH": "Caută marcaje..."
+    }
+  },
+  "RSS": {
+    "NO_FEED": "Fluxul RSS nu a fost găsit.",
+    "NO_ITEMS": "Nu au fost găsite articole."
+  },
+  "DISPLAY_TYPE": {
+    "LIST": "Listă",
+    "GRID": "Grilă",
+    "CLOUD": "Nor"
+  },
+  "DISPLAY_MODE": {
+    "ICON_TITLE": "Pictogramă și nume",
+    "ICON": "Doar pictogramă",
+    "TITLE": "Doar nume"
+  },
+  "COLOR": {
+    "AMBER": "Chihlimbar",
+    "BLUE": "Albastru",
+    "CYAN": "Cyan",
+    "EMERALD": "Smarald",
+    "FUCHSIA": "Fucsia",
+    "GRAY": "Gri",
+    "GREEN": "Verde",
+    "INDIGO": "Indigo",
+    "LIME": "Lime",
+    "MAUVE": "Malva",
+    "MIST": "Ceață",
+    "NEUTRAL": "Neutru",
+    "OLIVE": "Oliv",
+    "ORANGE": "Portocaliu",
+    "PINK": "Roz",
+    "PURPLE": "Purpuriu",
+    "RED": "Roșu",
+    "ROSE": "Trandafiriu",
+    "SKY": "Cer",
+    "SLATE": "Ardezie",
+    "STONE": "Piatră",
+    "TAUPE": "Gri-maroniu",
+    "TEAL": "Turcoaz",
+    "VIOLET": "Violet",
+    "YELLOW": "Galben",
+    "ZINC": "Zinc"
+  },
+  "WELCOME": {
+    "TITLE": "Vă mulțumim că ați instalat Markspace",
+    "SUBTITLE": "Totul este pregătit de lucru, dar mai întâi câteva detalii importante.",
+
+    "DATA_LOCATION": {
+      "HEADING": "Unde sunt stocate datele dumneavoastră",
+      "DESCRIPTION": "Markspace nu are o bază de date proprie. Tot ceea ce vedeți sunt marcaje obișnuite ale browserului, organizate în foldere.",
+      "BREADCRUMB": {
+        "BOOKMARKS": "Marcaje",
+        "OTHER_BOOKMARKS": "Alte marcaje"
+      }
+    },
+
+    "BEFORE_REINSTALL": {
+      "HEADING": "Înainte de reinstalarea browserului",
+      "SYNC_NOTE_TITLE": "Marcaje.",
+      "SYNC_NOTE": "Dacă sincronizarea este activată în browser, marcajele vor fi restaurate după conectarea la cont. Dacă sincronizarea este dezactivată — exportați-le manual prin managerul de marcaje al browserului, pentru a nu pierde nimic.",
+      "SETTINGS_NOTE_TITLE": "Setări Markspace.",
+      "SETTINGS_NOTE": "Acestea sunt stocate separat de marcaje și browserul nu le sincronizează. Exportați setările înainte de reinstalare, iar după aceea — importați-le.",
+      "SYNC_BUTTON": "Import/Export setări"
+    },
+
+    "CUSTOMIZE": {
+      "HEADING": "Personalizați aspectul după preferințele dumneavoastră",
+      "DESCRIPTION": "Limba, culoarea, aspectul marcajelor și alte parametri — în setări.",
+      "SETTINGS_BUTTON": "Setări"
+    },
+
+    "FEEDBACK": "Ați găsit o eroare sau aveți întrebări? Scrieți-mi:",
+    "FOOTER": "O zi bună și utilizare plăcută a Markspace!"
+  },
+  "ERROR": {
+    "BOOKMARK": {
+      "ADD_FAILED": "Nu s-a putut adăuga marcajul",
+      "MOVE_FAILED": "Nu s-a putut muta marcajul",
+      "UPDATE_FAILED": "Nu s-a putut actualiza marcajul",
+      "REMOVE_FAILED": "Nu s-a putut șterge marcajul",
+      "SETTINGS_SAVE_FAILED": "Nu s-au putut salva setările marcajului",
+      "MOVE_SYNC_FAILED": "Marcajul a fost mutat, dar a apărut o eroare în timpul procesului. Vă rugăm să reîmprospătați pagina înainte de a continua lucrul.",
+      "REMOVE_SYNC_FAILED": "Marcajul a fost șters, dar a apărut o eroare în timpul procesului. Vă rugăm să reîmprospătați pagina înainte de a continua lucrul.",
+      "SETTINGS_REMOVE_FAILED": "Marcajul a fost șters, dar setările nu au putut fi șterse. Momentan nu este necesar să faceți nimic."
+    },
+    "GROUP": {
+      "ADD_FAILED": "Nu s-a putut adăuga grupul",
+      "MOVE_FAILED": "Nu s-a putut muta grupul",
+      "UPDATE_FAILED": "Nu s-a putut actualiza grupul",
+      "COPY_FAILED": "Nu s-a putut copia grupul",
+      "REMOVE_FAILED": "Nu s-a putut șterge grupul",
+      "SETTINGS_SAVE_FAILED": "Nu s-au putut salva setările grupului",
+      "MOVE_SYNC_FAILED": "Grupul a fost mutat, dar a apărut o eroare în timpul procesului. Vă rugăm să reîmprospătați pagina înainte de a continua lucrul.",
+      "REMOVE_SYNC_FAILED": "Grupul a fost șters, dar a apărut o eroare în timpul procesului. Vă rugăm să reîmprospătați pagina înainte de a continua lucrul.",
+      "SETTINGS_REMOVE_FAILED": "Grupul a fost șters, dar setările nu au putut fi șterse. Momentan nu este necesar să faceți nimic."
+    },
+    "COLUMN": {
+      "ADD_FAILED": "Nu s-a putut adăuga coloana",
+      "MOVE_FAILED": "Nu s-a putut muta coloana",
+      "REMOVE_FAILED": "Nu s-a putut șterge coloana",
+      "MOVE_SYNC_FAILED": "Coloana a fost mutată, dar a apărut o eroare în timpul procesului. Vă rugăm să reîmprospătați pagina înainte de a continua lucrul.",
+      "REMOVE_SYNC_FAILED": "Coloana a fost ștearsă, dar a apărut o eroare în timpul procesului. Vă rugăm să reîmprospătați pagina înainte de a continua lucrul.",
+      "SETTINGS_REMOVE_FAILED": "Coloana a fost ștearsă, dar setările nu au putut fi șterse. Momentan nu este necesar să faceți nimic."
+    },
+    "PAGE": {
+      "ADD_FAILED": "Nu s-a putut adăuga pagina",
+      "DUPLICATE_FAILED": "Nu s-a putut duplica pagina",
+      "UPDATE_FAILED": "Nu s-a putut actualiza pagina",
+      "MOVE_FAILED": "Nu s-a putut muta pagina",
+      "REMOVE_FAILED": "Nu s-a putut șterge pagina",
+      "MOVE_SYNC_FAILED": "Pagina a fost mutată, dar a apărut o eroare în timpul procesului. Vă rugăm să reîmprospătați pagina înainte de a continua lucrul.",
+      "SETTINGS_REMOVE_FAILED": "Pagina a fost ștearsă, dar setările nu au putut fi șterse. Momentan nu este necesar să faceți nimic."
+    }
+  },
+  "ACTION_TOOLBAR": {
+    "CLEAR": "Golește selecția",
+    "COPY": "Copiază",
+    "CUT": "Decupează",
+    "DELETE": "Șterge",
+    "SELECTED": "Selectate:",
+    "DELETE_CONFIRMATION_MESSAGE": "Sunteți sigur că doriți să ștergeți elementele selectate? Această acțiune nu poate fi anulată."
+  }
+}

@@ -14,7 +14,7 @@ export interface ColorPaletteOption {
   value: Color;
 }
 
-export type LanguageCode = "en" | "uk";
+export type LanguageCode = "en" | "ro" | "uk";
 export interface LanguageCodeItem {
   code: LanguageCode;
   nameEn: string;

@@ -53,5 +53,6 @@ export const GLOBAL_SETTINGS: GlobalSettings = {
 
 export const APP_LANGUAGES: LanguageCodeItem[] = [
   { code: "en", nameNative: "English", nameEn: "English", direction: "ltr" },
+  { code: "ro", nameNative: "Română", nameEn: "Romanian", direction: "ltr" },
   { code: "uk", nameNative: "Українська", nameEn: "Ukrainian", direction: "ltr" },
 ];

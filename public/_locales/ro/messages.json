@@ -1,0 +1,22 @@
+{
+  "author": {
+    "message": "Onelife-man",
+    "description": "Author name."
+  },
+  "extDesc": {
+    "message": "Manager de marcaje pentru memoria spațială. Organizare vizuală cu ierarhie Pagini → Coloane → Grupuri. Mereu gratuit, cu cod sursă deschis.",
+    "description": "Extension description."
+  },
+  "extName": {
+    "message": "Markspace",
+    "description": "Extension name."
+  },
+  "shortName": {
+    "message": "Markspace",
+    "description": "Short extension name."
+  },
+  "popupDefaultTitle": {
+    "message": "Markspace",
+    "description": "Default popup title."
+  }
+}
