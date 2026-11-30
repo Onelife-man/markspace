@@ -11,7 +11,7 @@ import { LogoComponent } from "@app/shared/components/logo/logo.component";
   templateUrl: "./newtab.component.html",
   styleUrl: "./newtab.component.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: "h-dvh flex flex-col overflow-auto" },
+  host: { class: "h-dvh flex flex-col" },
 })
 export class NewtabComponent {
   // ==================== Static ===================================================
