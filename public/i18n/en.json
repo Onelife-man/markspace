@@ -147,7 +147,11 @@
     "PAGE": {
       "CREATE_TITLE": "Create page",
       "EDIT_TITLE": "Edit page",
-      "RENAME_TITLE": "Rename page"
+      "RENAME_TITLE": "Rename page",
+      "BG_IMG": { "LABEL": "Background image", "REMOVE": "Remove background image" },
+      "BG_FIT": { "LABEL": "Fit" },
+      "BG_BLUR": { "LABEL": "Blur" },
+      "BG_DIM": { "LABEL": "Dim" }
     },
     "LOCATION_PICKER": {
       "TITLE": "Choose a location"

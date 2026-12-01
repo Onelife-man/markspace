@@ -1,4 +1,14 @@
 @if (page(); as page) {
+  @if (bgView(); as bg) {
+    <div
+      class="fixed inset-0 -z-10 bg-center bg-no-repeat"
+      [style.background-image]="`url('${bg.url}')`"
+      [style.background-size]="bg.fit"
+    ></div>
+    <div class="fixed inset-0 -z-10 bg-black" [style.opacity]="bg.dim"></div>
+    <div class="fixed inset-0 -z-10" [style.backdrop-filter]="`blur(${bg.blur}px)`"></div>
+  }
+
   <div
     class="flex-1"
     [appContextMenu]="'page'"

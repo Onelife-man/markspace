@@ -147,7 +147,11 @@
     "PAGE": {
       "CREATE_TITLE": "Creează pagină",
       "EDIT_TITLE": "Editează pagina",
-      "RENAME_TITLE": "Redenumește pagina"
+      "RENAME_TITLE": "Redenumește pagina",
+      "BG_IMG": { "LABEL": "Imagine de fundal", "REMOVE": "Eliminați imaginea de fundal" },
+      "BG_FIT": { "LABEL": "Adaptare" },
+      "BG_BLUR": { "LABEL": "Estompare" },
+      "BG_DIM": { "LABEL": "Întunecare" }
     },
     "LOCATION_PICKER": {
       "TITLE": "Selectați locația"

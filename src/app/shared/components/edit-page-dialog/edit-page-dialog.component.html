@@ -36,6 +36,65 @@
           fluid
         ></app-input>
       </article>
+
+      <article class="flex flex-col">
+        <label for="page-bg">{{ "DIALOG.PAGE.BG_IMG.LABEL" | translate }}</label>
+        <div class="flex justify-between gap-2">
+        <app-file-upload
+          [accept]="'image/*'"
+          [formControl]="form.controls.bgImage"
+          [id]="'page-bg'"
+          [multiple]="false"
+          fluid
+        ></app-file-upload>
+          @if (hasBg()) {
+            <app-button
+              [ariaLabel]="'DIALOG.PAGE.BG_IMG.REMOVE' | translate"
+              [icon]="icons.close"
+              [severity]="'danger'"
+              [variant]="'ghost'"
+              (clicked)="removeBgImage()"
+            ></app-button>
+          }
+        </div>
+      </article>
+
+      @if (hasBg()) {
+        <article class="flex flex-col">
+          <label for="bg-fit">{{ "DIALOG.PAGE.BG_FIT.LABEL" | translate }}</label>
+          <app-select
+            [defaultValue]="bgFitOptions[0]"
+            [formControl]="form.controls.bgFit"
+            [options]="bgFitOptions"
+            fluid
+          ></app-select>
+        </article>
+
+        <article class="flex flex-col">
+          <label for="bg-blur">{{ "DIALOG.PAGE.BG_BLUR.LABEL" | translate }}</label>
+          <app-input
+            type="number"
+            [formControl]="form.controls.bgBlur"
+            [id]="'bg-blur'"
+            [max]="100"
+            [min]="0"
+            fluid
+          ></app-input>
+        </article>
+
+        <article class="flex flex-col">
+          <label for="bg-dim">{{ "DIALOG.PAGE.BG_DIM.LABEL" | translate }}</label>
+          <app-input
+            type="number"
+            [formControl]="form.controls.bgDim"
+            [id]="'bg-dim'"
+            [max]="1"
+            [min]="0"
+            [step]="0.1"
+            fluid
+          ></app-input>
+        </article>
+      }
     </div>
 
     <div class="border-primary-200 dark:border-primary-700 flex items-center justify-evenly gap-2 border-t p-3">
