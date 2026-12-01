@@ -20,11 +20,13 @@
       <div class="flex flex-col">
         <label for="url">{{ "DIALOG.COMMON.LABEL.URLS" | translate }}</label>
         <app-textarea
+          [fieldSizing]="'content'"
           [formControl]="form.controls.urls"
           [id]="'urls'"
+          [maxHeight]="'40dvh'"
+          [minHeight]="'10lh'"
           [name]="'urls'"
           [placeholder]="'DIALOG.COMMON.PLACEHOLDER.URLS' | translate"
-          [rows]="5"
           cdkFocusInitial
           fluid
         ></app-textarea>
