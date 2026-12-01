@@ -1,4 +1,0 @@
-:host {
-  --header-height: 67px;
-  --form-max-height: calc(80dvh - var(--header-height));
-}
