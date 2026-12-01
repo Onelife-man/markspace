@@ -81,3 +81,8 @@
 .m-textarea-fluid {
   @apply w-full;
 }
+
+/* Raised */
+.m-textarea-raised {
+  @apply shadow-sm;
+}
