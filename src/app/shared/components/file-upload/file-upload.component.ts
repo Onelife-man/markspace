@@ -1,3 +1,4 @@
+import type { ElementRef } from "@angular/core";
 import {
   booleanAttribute,
   ChangeDetectionStrategy,
@@ -7,6 +8,7 @@ import {
   input,
   output,
   signal,
+  viewChild,
 } from "@angular/core";
 import { NG_VALUE_ACCESSOR, type ControlValueAccessor } from "@angular/forms";
 import { cn } from "@app/utils/tailwind.utils";
@@ -48,6 +50,7 @@ export class FileUploadComponent implements ControlValueAccessor {
   // ==================== Outputs ==================================================
   public readonly changed = output<FileList | null>();
   // ==================== View Queries =============================================
+  private readonly fileInput = viewChild.required<ElementRef<HTMLInputElement>>("fileInput");
   // ==================== Constants ================================================
   // ==================== State ====================================================
   protected readonly value = signal<FileList | null>(null);
@@ -93,6 +96,11 @@ export class FileUploadComponent implements ControlValueAccessor {
   private onTouchedFn: () => void = () => void 0;
   public writeValue(value: FileList | null): void {
     this.value.set(value);
+
+    if (!value || value.length === 0) {
+      const el = this.fileInput()?.nativeElement;
+      if (el) el.value = "";
+    }
   }
   public registerOnChange(fn: (value: FileList | null) => void): void {
     this.onChangeFn = fn;
