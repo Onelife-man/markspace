@@ -9,6 +9,7 @@ export const fullGroupSettingsKeys = keysOf<GroupSettings>({
   isVisibleFolderIcon: true,
   isVisibleTotalBookmarks: true,
   isVisibleTotalBookmarksOnlyIfCollapse: true,
+  color: true,
 });
 
 export const groupKeys = keysOf<Group>({
@@ -24,4 +25,5 @@ export const groupKeys = keysOf<Group>({
   isVisibleFolderIcon: true,
   isVisibleTotalBookmarks: true,
   isVisibleTotalBookmarksOnlyIfCollapse: true,
+  color: true,
 });

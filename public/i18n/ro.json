@@ -142,7 +142,8 @@
     "GROUP": {
       "CREATE_TITLE": "Creează grup",
       "EDIT_TITLE": "Editează grupul",
-      "WITHOUT_NAME": "fără nume"
+      "WITHOUT_NAME": "fără nume",
+      "COLOR": "Culoare grup"
     },
     "PAGE": {
       "CREATE_TITLE": "Creează pagină",

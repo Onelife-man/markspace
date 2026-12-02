@@ -75,6 +75,23 @@ export class GroupComponent {
     return false;
   });
   protected readonly isSelected = computed(() => (this.selectedEntitiesMap()?.has(this.groupId()) ? true : false));
+  protected readonly groupStyle = computed(() => {
+    const color = this.group()?.color;
+    if (!color) return;
+    return {
+      "--primary-color-50": `var(--color-${color}-50)`,
+      "--color-primary-100": `var(--color-${color}-100)`,
+      "--color-primary-200": `var(--color-${color}-200)`,
+      "--color-primary-300": `var(--color-${color}-300)`,
+      "--color-primary-400": `var(--color-${color}-400)`,
+      "--color-primary-500": `var(--color-${color}-500)`,
+      "--color-primary-600": `var(--color-${color}-600)`,
+      "--color-primary-700": `var(--color-${color}-700)`,
+      "--color-primary-800": `var(--color-${color}-800)`,
+      "--color-primary-900": `var(--color-${color}-900)`,
+      "--color-primary-950": `var(--color-${color}-950)`,
+    };
+  });
   protected readonly groupClasses = computed(() =>
     cn("overflow-hidden rounded-sm bg-white text-primary-600 dark:bg-primary-800 dark:text-primary-300", {
       "shadow-sm": !this.isSubGroup(),

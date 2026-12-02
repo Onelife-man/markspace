@@ -1,3 +1,5 @@
+import type { Color } from "./settings.types";
+
 export type IconSize = 16 | 32 | 48 | 64 | 96 | 128 | 256;
 export type BookmarksDisplayType = "list" | "grid" | "cloud";
 export type BookmarksDisplayMode = "icon-only" | "title-only" | "icon-and-title";
@@ -18,7 +20,7 @@ export interface GroupNode {
 export interface GroupSettings {
   collapse: boolean;
   // groupsFirst: boolean;
-  // color: string;
+  color?: Color;
   bookmarksIconSize: IconSize;
   bookmarksType: BookmarksDisplayType;
   // collapsedVisibleCount: number;
@@ -43,4 +45,9 @@ export interface GroupTypeOptions {
 export interface GroupDisplayModeOptions {
   label: string;
   value: BookmarksDisplayMode;
+}
+
+export interface ColorOption {
+  value: Color;
+  label: string;
 }

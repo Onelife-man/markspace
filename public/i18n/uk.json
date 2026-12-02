@@ -142,7 +142,8 @@
     "GROUP": {
       "CREATE_TITLE": "Створити групу",
       "EDIT_TITLE": "Редагувати групу",
-      "WITHOUT_NAME": "без назви"
+      "WITHOUT_NAME": "без назви",
+      "COLOR": "Колір групи"
     },
     "PAGE": {
       "CREATE_TITLE": "Створити сторінку",

@@ -63,6 +63,36 @@
           ></app-select>
         </div>
       </article>
+
+      <article>
+        <div class="flex items-center gap-2">
+          <span class="whitespace-nowrap">{{ "DIALOG.GROUP.COLOR" | translate }}</span>
+          <app-select
+            class="w-full"
+            [defaultValue]="defaultGroupColor()"
+            [options]="colorOptions"
+            (selectionChange)="onChangeColor($event)"
+          >
+            <ng-template
+              #optionTemplate
+              let-getOptionLabel="getOptionLabel"
+              let-getOptionValue="getOptionValue"
+              let-highlightedIndex="highlightedIndex"
+              let-index="index"
+              let-isSelected="isSelected"
+              let-option="option"
+              let-selectOption="selectOption"
+            >
+              <div class="flex items-center justify-start gap-1">
+                <div [class]="colorOptionClass(getOptionValue(option))"></div>
+                <span [class.highlighted]="highlightedIndex === index" [class.selected]="isSelected">
+                  {{ getOptionLabel(option) }}
+                </span>
+              </div>
+            </ng-template>
+          </app-select>
+        </div>
+      </article>
     </div>
 
     <div class="border-primary-200 dark:border-primary-700 flex items-center justify-evenly gap-2 border-t p-3">

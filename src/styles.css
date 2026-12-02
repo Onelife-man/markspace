@@ -5,6 +5,10 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@source inline(
+  "{dark:,}{bg,text,border}-{red,orange,amber,yellow,lime,green,emerald,teal,cyan,sky,blue,indigo,violet,purple,fuchsia,pink,rose,slate,gray,zinc,neutral,stone}-{50,{100..900..100},950}"
+);
+
 .sortable-ghost {
   @apply outline-accent-400 dark:outline-accent-600 rounded bg-transparent opacity-50 outline-2 -outline-offset-2 outline-dashed;
 }

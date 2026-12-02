@@ -142,7 +142,8 @@
     "GROUP": {
       "CREATE_TITLE": "Create group",
       "EDIT_TITLE": "Edit group",
-      "WITHOUT_NAME": "untitled"
+      "WITHOUT_NAME": "untitled",
+      "COLOR": "Group color"
     },
     "PAGE": {
       "CREATE_TITLE": "Create page",
